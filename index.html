@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NEBULA 9 | The NOT RISING Winter Ball</title>
+<!-- THE SHORTCUT ICON: Kathi's NR logo (ESTD 2026), cream on navy (made by icons/from_logo.py), for home screens,
+     browser favourites and tabs. The files sit at the top of nebularising.media (the thisisnotrising.github.io repo), so every
+     page on the site shares them. -->
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <!-- THE LINK PREVIEW: what a shared link to nebularising.media shows (Substack, texts, email, social): the title, one
      line, and a 1200 x 630 picture of the hall (work/share.jpg, copied to the site by build.py). Addresses are full,
      because the apps reading them fetch them from outside. -->
@@ -465,7 +472,7 @@ dialog.pop { overflow-y: auto; }
 .print.cover .ph { aspect-ratio: 816 / 1056; background: #fff; }
 .print.cover .cap { display: none; }
 .print.polaroid { padding: 0; background: none; }                     /* the Polaroid card is the picture itself */
-.print.polaroid .ph { aspect-ratio: 1020 / 1550; background: #f7f5f0; }
+.print.polaroid .ph { aspect-ratio: 1080 / 1350; background: #f6f0e6; }
 .print.polaroid .cap { display: none; }
 .print .mast { display: none; }
 .fmt { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 16px; padding: 5px; border-radius: 6px; }
@@ -649,7 +656,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .ts-box { display: flex; justify-content: center; margin-top: 12px; } .ts-box:empty { display: none; }
 /* the Wall of Humans: covers two across, each opening its guest's Substack */
 .wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .wall-grid:empty { display: none; }
-.wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 1020 / 1550; object-fit: cover; border-radius: 3px; }   /* (the Polaroid's shape) */
+.wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 1080 / 1350; object-fit: cover; border-radius: 3px; }   /* (the Polaroid's shape) */
 .wall-card figcaption { margin-top: 5px; font: 600 10px/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
 .note .stage-cap { margin-top: 6px !important; }
 /* a colour swatch on each colour choice */
@@ -657,6 +664,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* STAGING ONLY: the prompt, shown for copying */
 .prompt-box { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #f6efe2; font: 400 12px/1.45 var(--body); }
 .say { margin-top: 10px !important; font-size: 13px !important; color: var(--gold); }
+.say a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }   /* (the web link when an app isn't on the phone) */
 .wallform { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
 .wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .wallform input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #fff; font: 400 16px/1.2 var(--body); }
@@ -1850,41 +1858,53 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     }
     return c.toDataURL("image/jpeg", .92);
   };
-  /* THE POLAROID: the colour photo on a white instant-print card: the picture (3:4) with a thin border on three sides
-     and a deep one at the bottom, where two lines are scribbled in felt-tip, centred and a little askew:
+  /* THE POLAROID: the colour photo on a white instant-print card, 1080 x 1350 pixels: 4:5, the size of Kathi's own
+     Instagram and Substack posts (Dec 7), so the apps show all of it. Like a real Polaroid, the picture is nearly square
+     (980 x 1060): the portrait (3:4) fills its width, and what doesn't fit comes off the top (a tenth) and the bottom
+     (the rest), so the face and crown stay. A thin border on three sides and a deep one at the bottom, where two lines are scribbled in felt-tip, centred and a little askew:
      "I'm Ready to Soar." and "NRM Winter Ball '26". Printed like the edge marks on a roll of film (amber-brown Oswald
      capitals, a little spaced, see filmLabel): "NOT RISING MAGAZINE" centred in the top border, and "GET YOUR WINGS AT
-     NEBULARISING.MEDIA" up the right-hand border. 1020 x 1550 pixels.
+     NEBULARISING.MEDIA" up the right-hand border.
      The scribble: a thin, slanted handwriting font (Nothing You Could Do), written one letter at a time, each letter a
      little off (a touch bigger or smaller, higher or lower, tilted, the ink a little lighter or darker) and drawn twice,
      a hair apart, for the weight of a felt pen. The wobble comes from a fixed seed, so every Polaroid's writing matches.
-     The picture gets a vintage instant-film look that stays colourful, pixel by pixel (j = row, k = column):
-       1. the colour a touch richer (x 1.15), and a little punch (contrast x 1.12)
+     The picture gets a vintage instant-film look in Nebula 9's champagne (Kathi, Dec 7: "more champagne, to match the
+     vibe"), still colourful, pixel by pixel (j = row, k = column):
+       1. the colour a touch richer (x 1.08), and a little punch (contrast x 1.12)
        2. faded: milky blacks and soft whites (everything squeezed into 12% to 97%)
-       3. teal in the shadows and a warm cream in the highlights, the way instant film shifts colour
-       4. a warm light leak glowing in from the top-left corner
+       3. soft rose-taupe in the shadows and pale gold in the highlights
+       4. a champagne light leak glowing in from the top-left corner
        5. darker toward the corners, and film grain
-     The knobs: 1.15 = colour strength; .12 = how milky the blacks are; .14 = how strong the light leak is. */
+       6. a champagne veil over it all (CHAMP, the colour of the room's champagne), a little thicker in the light
+     The card is champagne-white to match (#f6f0e6).
+     The knobs: 1.08 = colour strength; .12 = how milky the blacks are; .08 = how strong the light leak is;
+     .10 = how thick the champagne veil is. */
+  const CHAMP = [.97, .89, .79];                                          // champagne (247, 227, 201)
   const polaroidOf = async filmUrl => {
     const pic = await loadImg(filmUrl);
     try { await Promise.all([document.fonts.load("400 70px 'Nothing You Could Do'"), document.fonts.load("400 27px Oswald")]); } catch (e) {}
-    const IW = 900, IH = 1200, M = 60, W = IW + 2 * M, H = M + IH + 290;
+    const W = 1080, H = 1350, M = 50, BOT = 240, IW = W - 2 * M, IH = H - M - BOT;   // the card, its borders, the picture
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
-    x.fillStyle = "#f7f5f0"; x.fillRect(0, 0, W, H);                     // the white card
-    x.drawImage(pic, M, M, IW, IH);                                       // the picture
+    x.fillStyle = "#f6f0e6"; x.fillRect(0, 0, W, H);                     // the champagne-white card
+    const k = Math.max(IW / pic.width, IH / pic.height), pw = pic.width * k, ph = pic.height * k;
+    x.save(); x.beginPath(); x.rect(M, M, IW, IH); x.clip();               // the picture, trimmed to its window:
+    x.drawImage(pic, M + (IW - pw) / 2, M - (ph - IH) * .1, pw, ph);      //   a tenth of the extra off the top, the rest off the bottom
+    x.restore();
     const d = x.getImageData(M, M, IW, IH), p = d.data;                   // the instant-film look
     const pop = v => Math.min(1, Math.max(0, (v - .5) * 1.12 + .5));
     for (let j = 0, i = 0; j < IH; j++) for (let k = 0; k < IW; k++, i += 4) {
       let r = p[i] / 255, g = p[i + 1] / 255, b = p[i + 2] / 255, l = .3 * r + .59 * g + .11 * b;
-      r = pop(l + (r - l) * 1.15); g = pop(l + (g - l) * 1.15); b = pop(l + (b - l) * 1.15);   // 1
+      r = pop(l + (r - l) * 1.08); g = pop(l + (g - l) * 1.08); b = pop(l + (b - l) * 1.08);   // 1
       r = .12 + .85 * r; g = .12 + .85 * g; b = .12 + .85 * b;                                // 2
       l = .3 * r + .59 * g + .11 * b; const sh = (1 - l) * (1 - l), hi = l * l;
-      r += -.06 * sh + .08 * hi; g += .035 * sh + .045 * hi; b += .08 * sh - .1 * hi;          // 3
+      r += .035 * sh + .04 * hi; g += .015 * sh + .025 * hi; b -= .05 * hi;                    // 3
       const lk = Math.max(0, 1 - Math.hypot(k / IW, j / IH) / .7) ** 2;
-      r += .14 * lk; g += .05 * lk; b -= .03 * lk;                                             // 4
+      r += .08 * lk; g += .065 * lk; b += .035 * lk;                                           // 4
       const dx = k / IW - .5, dy = j / IH - .5, v = 1 - .8 * (dx * dx + dy * dy), n = (Math.random() - .5) * .05;   // 5
-      p[i] = 255 * (r * v + n); p[i + 1] = 255 * (g * v + n); p[i + 2] = 255 * (b * v + n);
+      r = r * v + n; g = g * v + n; b = b * v + n;
+      const m = .10 + .08 * (.3 * r + .59 * g + .11 * b);                                       // 6
+      p[i] = 255 * (r + (CHAMP[0] - r) * m); p[i + 1] = 255 * (g + (CHAMP[1] - g) * m); p[i + 2] = 255 * (b + (CHAMP[2] - b) * m);
     }
     x.putImageData(d, M, M);
     x.strokeStyle = "rgba(0,0,0,.08)"; x.lineWidth = 2; x.strokeRect(M, M, IW, IH);   // where picture meets card
@@ -1901,7 +1921,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     filmLabel("GET YOUR WINGS AT NEBULARISING.MEDIA", W - M / 2, M + IH / 2, Math.PI / 2);   // up the right border, reading downward
     const HAND = "'Nothing You Could Do', cursive";
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;   // a fixed wobble, -0.5 to 0.5
-    x.save(); x.translate(W / 2, M + IH + 140); x.rotate(-.025);           // the label, centred, a little askew
+    x.save(); x.translate(W / 2, M + IH + BOT / 2 + 4); x.rotate(-.025);   // the label, centred, a little askew
     x.fillStyle = x.strokeStyle = "#1f1b19"; x.textBaseline = "middle";   // the felt-tip's ink
     x.lineJoin = x.lineCap = "round";                                        // (a round, soft nib)
     const LINES = ["I\u2019m Ready to Soar.", "NRM Winter Ball \u201926"];      // (\u2019 = the apostrophe in I'm and '26)
@@ -1972,10 +1992,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const download = () => { const a = document.createElement("a"); a.href = urls[fmt]; a.download = printName(); document.body.appendChild(a); a.click(); a.remove(); };
   /* SAVE AS IMAGE: on a phone, the share menu (choose Save Image: it goes to the photos); on a computer, a download.
      (Some phones open the picture instead: then press and hold it to save.) */
+  let savedPrint = null;                                                       // which print went to the photos (for SHARE ON SOCIALS)
   $("dl").addEventListener("click", async () => {
     say("Choose Save Image to put it in your photos.");
-    if (await shareSheet()) return;
-    download(); say("Saved. If nothing downloaded, press and hold your print to save it.");
+    if (await shareSheet()) { savedPrint = urls[fmt]; return; }
+    download(); savedPrint = urls[fmt]; say("Saved. If nothing downloaded, press and hold your print to save it.");
   });
   /* HANG IT: the Polaroid goes to the Sheet's Wall tab, to wait for Kathi's Show tick */
   $("hang").addEventListener("click", () => { $("wallform").hidden = false; $("say").hidden = true; humanCheck("ts-wall", "tsWall"); if (!$("w-name").value) $("w-name").value = $("c-name").value; $("w-name").focus(); });
@@ -1989,17 +2010,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (res.ok) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; say("Thank you. It goes up on the Wall once Kathi gives it the OK."); }
     else say(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
   });
-  /* SHARE ON SOCIALS: opens the four choices. None of the four takes a picture through a link, so:
-       - on a phone, each choice opens the phone's share menu with the print and its caption: the guest taps that
-         app's icon in the menu (it's there when the app is on the phone)
+  /* SHARE ON SOCIALS: opens the four choices. No app takes a picture through a link, so:
+       - on a phone, each choice copies the caption and opens that APP (its address on the phone, app): Instagram's
+         camera (the newest photo, their print, waits in the corner), Facebook's feed, a new X post with the caption
+         already in it, Substack's Notes. The print comes from their photos, so if they haven't pressed Save as image
+         yet, the line under the buttons says to do that first. If the app isn't on the phone, nothing opens: after a
+         moment the line offers the website instead.
        - on a computer, each choice saves the print, copies the caption, and opens that site in a new tab, ready for a
          new post (X even starts the post with the caption)
      CAPTION is what the post says; the link brings their friends to Nebula 9. */
   const SOCIAL = {
-    substack:  { name: "Substack",  web: () => "https://substack.com/notes" },
-    instagram: { name: "Instagram", web: () => "https://www.instagram.com/" },
-    facebook:  { name: "Facebook",  web: () => "https://www.facebook.com/" },
-    x:         { name: "X",         web: text => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) } };
+    substack:  { name: "Substack",  app: () => "https://substack.com/notes",   web: () => "https://substack.com/notes" },   // (the app claims this address)
+    instagram: { name: "Instagram", app: () => "instagram://camera",           web: () => "https://www.instagram.com/" },
+    facebook:  { name: "Facebook",  app: () => "fb://feed",                    web: () => "https://www.facebook.com/" },
+    x:         { name: "X",         app: text => "twitter://post?message=" + encodeURIComponent(text),
+                                    web: text => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) } };
   const caption = () => "I'm Ready to Soar. My portrait for the NOT RISING Winter Ball" + (STAGING ? "" : ": " + location.origin + location.pathname);
   $("share").addEventListener("click", () => {
     const show = $("socials").hidden; $("socials").hidden = !show; $("share").setAttribute("aria-expanded", String(show));
@@ -2007,8 +2032,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("socials").addEventListener("click", async e => {
     const b = e.target.closest("[data-social]"); if (!b) return;
     const s = SOCIAL[b.dataset.social], text = caption();
-    say(`In the share menu, tap ${s.name}.`);
-    if (await shareSheet(text)) return;
+    if (phone()) {
+      navigator.clipboard?.writeText(text).catch(() => {});                       // (while the tap still counts)
+      let left = false; const went = () => { left = true; };
+      document.addEventListener("visibilitychange", went, { once: true }); addEventListener("pagehide", went, { once: true });
+      const url = s.app(text);
+      if (url.startsWith("https:")) window.open(url, "_blank", "noopener"); else location.href = url;
+      const first = savedPrint === urls[fmt] ? "" : "Tap Save as image first, so your print is in your photos. ";
+      say(first + (b.dataset.social === "x" ? "Your post already has its caption: add your print from your photos."
+        : `Your caption is copied: in ${s.name}, add your print from your photos and paste.`));
+      setTimeout(() => {                                                       // still here: the app isn't on this phone
+        if (left || document.hidden) return;
+        const a = document.createElement("a"); a.href = s.web(text); a.target = "_blank"; a.rel = "noopener"; a.textContent = `open ${s.name} on the web`;
+        $("say").append(` No ${s.name} app? `, a, ".");
+      }, 1800);
+      return;
+    }
     download();
     try { await navigator.clipboard.writeText(text); } catch (err) {}
     window.open(s.web(text), "_blank", "noopener");
