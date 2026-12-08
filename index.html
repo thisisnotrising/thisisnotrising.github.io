@@ -27,7 +27,11 @@
            room. You land under the blossom canopy and scroll down two storeys
            to the glittering floor. Everything live sits on top in PERCENTAGES of the
            picture, so it stays on the right spot at every screen size.
-   PICTURE the Winter Ball render (3:4, 1086 x 1448), warmed a hair and nothing else (see WARMED, below the room).
+   PICTURE the Winter Ball render at blue hour (3:4, 1086 x 1448, and the wide 1672 x 941), Dec 8: the designer's blue-hour
+           tall; the wide is the photographic champagne wide given the tall's exact blue-hour light (so the two are one
+           room, and every spot on the wide map stays put); both theater signs are the Get Ready neon, baked in. The
+           recipe: tools/bluehour/ (README there). Warmth about 3 (the ceiling is 5-10). Finishing touches (Dec 8): a
+           fuller canopy, the rack in the looks' own fabrics, the camera aimed at the booth, the stairs open at the top.
    TYPE    Oswald for headings, Arimo for everything else (the site's own).
    ====================================================================== */
 :root {
@@ -93,14 +97,14 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    of the picture): see THE TALL MAP and THE WIDE MAP below.
      --pw, --ph  the picture's size in pixels, so the page knows its shape
      --w         how wide the picture is drawn: the screen's width, or wider if that's what it takes to fill its height
-     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.52, a little toward
-                 the vanity and the rack)
+     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.535, a little toward
+                 the vanity and the rack, so the whole On NEBULA 9 neon, its 9 included, stays on the screen: Dec 8)
      --fall      how far the snow falls: the picture's height, in cqw (1cqw = 1% of the picture's width) ---- */
 .room { position: relative; overflow: hidden; background: var(--night); }   /* overflow: the trimmed edges never widen the page */
 .art { --pw: 1086; --ph: 1448; --fall: 133.4cqw; --cx: .5; --w: max(100vw, calc(100svh * var(--pw) / var(--ph)));
   position: relative; width: var(--w); margin-left: calc(50vw - var(--w) * var(--cx)); aspect-ratio: var(--pw) / var(--ph); container-type: inline-size; }
 @supports not (height: 100svh) { .art { --w: max(100vw, calc(100vh * var(--pw) / var(--ph))); } }
-@media (max-aspect-ratio: 3/4) { .art { --cx: .52; } }
+@media (max-aspect-ratio: 3/4) { .art { --cx: .535; } }
 @media (min-aspect-ratio: 7/6) { .art { --pw: 1672; --ph: 941; --fall: 56.3cqw; } }
 .wide-only { display: none !important; }                                  /* (things drawn for one picture only) */
 @media (min-aspect-ratio: 7/6) { .wide-only { display: block !important; } .tall-only { display: none !important; } }
@@ -108,7 +112,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .art > picture > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: brightness(.06); transition: filter 2s cubic-bezier(.3,.6,.2,1); }
 .lit .art > picture > img { filter: none; }
 
-/* ---- THE HALL: a champagne winter wonderland that never quite stands still. All plain page elements over the picture,
+/* ---- THE HALL: a winter wonderland at blue hour (Dec 8; it was champagne) that never quite stands still. All plain page elements over the picture,
    moving only by fading and sliding (the cheapest kind of motion for a phone), and all of it resting while a place is open
    (see RESTING). Visitors who ask for less motion get the hall still.
      .hall-twinkle  little stars glinting on the hanging lights, the arches, the lanterns and the glittering floor
@@ -119,7 +123,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   background: radial-gradient(circle, #fff 0 18%, rgba(255,236,196,.9) 30%, rgba(255,214,150,0) 70%); border-radius: 50%; }
 .lit .hall-twinkle i { animation: hall-twinkle 5s ease-in-out infinite; }
 @keyframes hall-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1.25); } 60% { opacity: .2; transform: scale(.7); } }
-.hall-snow i { position: absolute; top: -12px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 5px rgba(255,236,200,.95); opacity: 0; }
+.hall-snow i { position: absolute; top: -12px; border-radius: 50%; background: #f7fbff; box-shadow: 0 0 5px rgba(214,232,255,.95); opacity: 0; }   /* moonlit snow, cool white (Dec 8, blue hour; it was #fffaf0 with a warm glow) */
 .lit .hall-snow i { animation: hall-snow linear infinite; }
 @keyframes hall-snow { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .85; } 85% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--drift), var(--fall)); } }
 .flash .bloom { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
@@ -172,15 +176,17 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    way back to 777 Daydream St., the name tag that follows the mouse over a place, the staging switches, and inside the
    popups every panel of buttons (Choose Hair or Choose Outfit / Surprise Me / Review My Look, I'm ready to soar...) and every single button
    in its little panel (Pick your wings, The Photobooth, Copy your look, Open ChatGPT, Download...), plus the
-   Photobooth's "Add the portrait" button. The tint: warm smoke, clear, no frosting.
+   Photobooth's "Add the portrait" button. The tint: night-blue smoke, clear, no frosting: the very acrylic behind the
+   Get Ready neon and the two Nebula Theater neons (Dec 8, for the blue-hour hall; it was a warm brown smoke,
+   74,54,34 / 42,30,20, in the champagne hall).
    Three kinds:
      - a panel or a sign on its own: the tinted glass (with a hairline edge and a soft shadow)
      - a button standing alone (a floating sign, Add the portrait): the tinted glass with a faint sheen
      - a button inside a panel: just the faint sheen, a facet on the panel's glass */
-.panel, .back, .stg, .tag, .go-panel, .mk-acts { background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.panel, .back, .stg, .tag, .go-panel, .mk-acts { background: linear-gradient(170deg, rgba(36,52,90,.6), rgba(18,26,52,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .back, .stg, .tag, .go-panel, .mk-acts { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
 .float, .file label { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06)),
-                     linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+                     linear-gradient(170deg, rgba(36,52,90,.6), rgba(18,26,52,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .go-panel > .go, .mk-acts > .go { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06));
   -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 2px rgba(0,0,0,.65);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.14); }
@@ -219,7 +225,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .at-glam   { left: 67.5%; top: 50%;   width: 18%;   height: 16%; }     /* the two glam stations and the chairs (Glam Chair) */
 .at-rack   { left: 85%;   top: 46.5%; width: 11%;   height: 23%; }     /* the rack of couture (Dressing Room) */
 .sign { top: 22.5%; }                                                   /* hanging just under the moon */
-.flash .bloom { left: 36.5%; top: 57.5%; width: 10%; }                  /* at the camera's lens */
+.flash .bloom { left: 35%; top: 57.6%; width: 10%; }                    /* at the camera's lens (Dec 8: now aimed at the booth, its rim peeking past the camera's right side) */
 .flash .wash  { left: 40%; top: 44.5%; width: 18.5%; height: 19%; }     /* over the backdrop */
 /* Get your wings, over the rack: held by its right side, at the rack's right edge (8% in from the picture's edge) or
    12px in from the screen's edge, whichever is further in (on a phone the rack runs past the screen's edge; the
@@ -227,7 +233,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .float.r { top: 44.5%; translate: 0 -50%; right: max(5%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
 .float.r .arw { rotate: 90deg; }
 /* Get your crown, its arrow pointing down at the second glam station's lit mirror (its middle is 76.3% across), from
-   just above the NEBULA 9 neon that hangs over the glam stations (from 46% down). The sign is held by its bottom right
+   just above the On NEBULA 9 neon that hangs over the glam stations (its clouds from 44% down, its words from 47%). The sign is held by its bottom right
    corner, which sits 18.5px right of the mirror's middle: that's where the arrow's middle is (the 13px padding + half
    the 11px arrow). */
 .float.c { left: calc(76.3% + 18.5px); top: 45.6%; translate: -100% -100%; }
@@ -252,7 +258,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .sign span { font-size: clamp(18px, 2.5cqw, 52px); }
   .sign small { font-size: clamp(9px, .95cqw, 20px); }
   .sign .spark { font-size: clamp(8px, .9cqw, 18px); }
-  .flash .bloom { left: 41.5%; top: 63.3%; width: 6%; }
+  .flash .bloom { left: 41.3%; top: 64.1%; width: 6%; }
   .flash .wash  { left: 43.5%; top: 54%; width: 9.5%; height: 19.5%; }
   /* Get your wings over the rack (held at 9% in from the right, clear of the drape); Get your crown over the
      second glam station (72.2%), above the NEBULA 9 neon */
@@ -261,8 +267,12 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .float.c { left: calc(72.2% + 18.5px); top: 49.5%; }
 }
 /* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
-   balcony's edge, Get your wings drops to the top of the rack */
-@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } }
+   balcony's edge, Get your wings drops to the top of the rack, tucked against the screen's right edge (12px in) so
+   it never covers the On NEBULA 9 neon (its words run from 64% to 74.4% across, Dec 8) */
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; right: max(12px, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); } }
+/* the smallest phones on their side (an iPhone SE, 375px tall): Get your wings drops just below the neon's words, onto
+   the rack's shoulders, so it clears both the neon and Get your crown */
+@media (max-height: 380px) and (min-aspect-ratio: 7/6) { .float.r { top: 59%; } }
 
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
@@ -274,7 +284,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 </style>
 
 <main class="room" id="room">
-  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, at blue hour, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing in a deep blue sky through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, each under a sign that reads Nebula Theater in ice-blue neon script on smoky night-blue glass, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up through an opening in the balcony railing. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it, aimed at the booth. On the right, under a neon sign that reads On Nebula 9, glowing on a bank of soft clouds, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers hung with gold cords and tassels, and cream with gold vines and stars, and an ivory brocade coat trimmed in white fur">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp">
       <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp">
