@@ -27,11 +27,7 @@
            room. You land under the blossom canopy and scroll down two storeys
            to the glittering floor. Everything live sits on top in PERCENTAGES of the
            picture, so it stays on the right spot at every screen size.
-   PICTURE the Winter Ball render at blue hour (3:4, 1086 x 1448, and the wide 1672 x 941), Dec 8: the designer's blue-hour
-           tall; the wide is the photographic champagne wide given the tall's exact blue-hour light (so the two are one
-           room, and every spot on the wide map stays put); both theater signs are the Get Ready neon, baked in. The
-           recipe: tools/bluehour/ (README there). Warmth about 3 (the ceiling is 5-10). Finishing touches (Dec 8): a
-           fuller canopy, the rack in the looks' own fabrics, the camera aimed at the booth, the stairs open at the top.
+   PICTURE the Winter Ball render (3:4, 1086 x 1448), warmed a hair and nothing else (see WARMED, below the room).
    TYPE    Oswald for headings, Arimo for everything else (the site's own).
    ====================================================================== */
 :root {
@@ -72,13 +68,10 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 @keyframes dot { 50% { opacity: .15; } }
 .teleport.gone { opacity: 0; pointer-events: none; }
 
-/* ---- THE TOP CORNERS: the way back (left) and, for staging only, the Day switch and the two coffee switches
-   stacked under it (right) ---- */
+/* ---- THE TOP CORNERS: the way back (left) and, for staging only, the Day switch (right) ---- */
 .back, .stg { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 10px); padding: 8px 11px; border-radius: 3px; text-decoration: none; }
 .back { left: max(14px, env(safe-area-inset-left, 0px)); }
 .stg { right: max(14px, env(safe-area-inset-right, 0px)); font-size: 9px; }
-.stg.row2 { top: calc(env(safe-area-inset-top, 0px) + 44px); }
-.stg.row3 { top: calc(env(safe-area-inset-top, 0px) + 78px); }
 .stg b { color: var(--gold); font-weight: 700; }
 </style>
 </head>
@@ -87,8 +80,6 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 <div class="teleport" id="teleport" aria-hidden="true"><p>Teleporting <i>.</i> <i>.</i> <i>.</i></p></div>
 <a class="back crystal label" href="https://nebularising.media/thetradingpost/">&#x2190;&#xFE0E; 777 Daydream St.</a>
 <button class="stg crystal label" id="stg-day" type="button" hidden>Day · <b id="stg-d"></b></button>
-<button class="stg row2 crystal label" id="stg-lost" type="button" hidden>Back from shop · <b>look lost</b></button>
-<button class="stg row3 crystal label" id="stg-clear" type="button" hidden>Coffee · <b>clear</b></button>
 
 <style>
 /* ---- THE ROOM: two pictures of the same hall (Kathi's Dec 7 set), one for each shape of screen:
@@ -102,14 +93,14 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    of the picture): see THE TALL MAP and THE WIDE MAP below.
      --pw, --ph  the picture's size in pixels, so the page knows its shape
      --w         how wide the picture is drawn: the screen's width, or wider if that's what it takes to fill its height
-     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.535, a little toward
-                 the vanity and the rack, so the whole On NEBULA 9 neon, its 9 included, stays on the screen: Dec 8)
+     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.52, a little toward
+                 the vanity and the rack)
      --fall      how far the snow falls: the picture's height, in cqw (1cqw = 1% of the picture's width) ---- */
 .room { position: relative; overflow: hidden; background: var(--night); }   /* overflow: the trimmed edges never widen the page */
 .art { --pw: 1086; --ph: 1448; --fall: 133.4cqw; --cx: .5; --w: max(100vw, calc(100svh * var(--pw) / var(--ph)));
   position: relative; width: var(--w); margin-left: calc(50vw - var(--w) * var(--cx)); aspect-ratio: var(--pw) / var(--ph); container-type: inline-size; }
 @supports not (height: 100svh) { .art { --w: max(100vw, calc(100vh * var(--pw) / var(--ph))); } }
-@media (max-aspect-ratio: 3/4) { .art { --cx: .535; } }
+@media (max-aspect-ratio: 3/4) { .art { --cx: .52; } }
 @media (min-aspect-ratio: 7/6) { .art { --pw: 1672; --ph: 941; --fall: 56.3cqw; } }
 .wide-only { display: none !important; }                                  /* (things drawn for one picture only) */
 @media (min-aspect-ratio: 7/6) { .wide-only { display: block !important; } .tall-only { display: none !important; } }
@@ -117,7 +108,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .art > picture > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: brightness(.06); transition: filter 2s cubic-bezier(.3,.6,.2,1); }
 .lit .art > picture > img { filter: none; }
 
-/* ---- THE HALL: a winter wonderland at blue hour (Dec 8; it was champagne) that never quite stands still. All plain page elements over the picture,
+/* ---- THE HALL: a champagne winter wonderland that never quite stands still. All plain page elements over the picture,
    moving only by fading and sliding (the cheapest kind of motion for a phone), and all of it resting while a place is open
    (see RESTING). Visitors who ask for less motion get the hall still.
      .hall-twinkle  little stars glinting on the hanging lights, the arches, the lanterns and the glittering floor
@@ -128,7 +119,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   background: radial-gradient(circle, #fff 0 18%, rgba(255,236,196,.9) 30%, rgba(255,214,150,0) 70%); border-radius: 50%; }
 .lit .hall-twinkle i { animation: hall-twinkle 5s ease-in-out infinite; }
 @keyframes hall-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1.25); } 60% { opacity: .2; transform: scale(.7); } }
-.hall-snow i { position: absolute; top: -12px; border-radius: 50%; background: #f7fbff; box-shadow: 0 0 5px rgba(214,232,255,.95); opacity: 0; }   /* moonlit snow, cool white (Dec 8, blue hour; it was #fffaf0 with a warm glow) */
+.hall-snow i { position: absolute; top: -12px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 5px rgba(255,236,200,.95); opacity: 0; }
 .lit .hall-snow i { animation: hall-snow linear infinite; }
 @keyframes hall-snow { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .85; } 85% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--drift), var(--fall)); } }
 .flash .bloom { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
@@ -181,17 +172,15 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    way back to 777 Daydream St., the name tag that follows the mouse over a place, the staging switches, and inside the
    popups every panel of buttons (Choose Hair or Choose Outfit / Surprise Me / Review My Look, I'm ready to soar...) and every single button
    in its little panel (Pick your wings, The Photobooth, Copy your look, Open ChatGPT, Download...), plus the
-   Photobooth's "Add the portrait" button. The tint: night-blue smoke, clear, no frosting: the very acrylic behind the
-   Get Ready neon and the two Nebula Theater neons (Dec 8, for the blue-hour hall; it was a warm brown smoke,
-   74,54,34 / 42,30,20, in the champagne hall).
+   Photobooth's "Add the portrait" button. The tint: warm smoke, clear, no frosting.
    Three kinds:
      - a panel or a sign on its own: the tinted glass (with a hairline edge and a soft shadow)
      - a button standing alone (a floating sign, Add the portrait): the tinted glass with a faint sheen
      - a button inside a panel: just the faint sheen, a facet on the panel's glass */
-.panel, .back, .stg, .tag, .go-panel, .mk-acts { background: linear-gradient(170deg, rgba(36,52,90,.6), rgba(18,26,52,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.panel, .back, .stg, .tag, .go-panel, .mk-acts { background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .back, .stg, .tag, .go-panel, .mk-acts { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
 .float, .file label { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06)),
-                     linear-gradient(170deg, rgba(36,52,90,.6), rgba(18,26,52,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+                     linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .go-panel > .go, .mk-acts > .go { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06));
   -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 2px rgba(0,0,0,.65);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.14); }
@@ -230,7 +219,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .at-glam   { left: 67.5%; top: 50%;   width: 18%;   height: 16%; }     /* the two glam stations and the chairs (Glam Chair) */
 .at-rack   { left: 85%;   top: 46.5%; width: 11%;   height: 23%; }     /* the rack of couture (Dressing Room) */
 .sign { top: 22.5%; }                                                   /* hanging just under the moon */
-.flash .bloom { left: 35%; top: 57.6%; width: 10%; }                    /* at the camera's lens (Dec 8: now aimed at the booth, its rim peeking past the camera's right side) */
+.flash .bloom { left: 36.5%; top: 57.5%; width: 10%; }                  /* at the camera's lens */
 .flash .wash  { left: 40%; top: 44.5%; width: 18.5%; height: 19%; }     /* over the backdrop */
 /* Get your wings, over the rack: held by its right side, at the rack's right edge (8% in from the picture's edge) or
    12px in from the screen's edge, whichever is further in (on a phone the rack runs past the screen's edge; the
@@ -238,7 +227,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .float.r { top: 44.5%; translate: 0 -50%; right: max(5%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
 .float.r .arw { rotate: 90deg; }
 /* Get your crown, its arrow pointing down at the second glam station's lit mirror (its middle is 76.3% across), from
-   just above the On NEBULA 9 neon that hangs over the glam stations (its clouds from 44% down, its words from 47%). The sign is held by its bottom right
+   just above the NEBULA 9 neon that hangs over the glam stations (from 46% down). The sign is held by its bottom right
    corner, which sits 18.5px right of the mirror's middle: that's where the arrow's middle is (the 13px padding + half
    the 11px arrow). */
 .float.c { left: calc(76.3% + 18.5px); top: 45.6%; translate: -100% -100%; }
@@ -263,7 +252,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .sign span { font-size: clamp(18px, 2.5cqw, 52px); }
   .sign small { font-size: clamp(9px, .95cqw, 20px); }
   .sign .spark { font-size: clamp(8px, .9cqw, 18px); }
-  .flash .bloom { left: 41.3%; top: 64.1%; width: 6%; }
+  .flash .bloom { left: 41.5%; top: 63.3%; width: 6%; }
   .flash .wash  { left: 43.5%; top: 54%; width: 9.5%; height: 19.5%; }
   /* Get your wings over the rack (held at 9% in from the right, clear of the drape); Get your crown over the
      second glam station (72.2%), above the NEBULA 9 neon */
@@ -272,12 +261,8 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .float.c { left: calc(72.2% + 18.5px); top: 49.5%; }
 }
 /* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
-   balcony's edge, Get your wings drops to the top of the rack, tucked against the screen's right edge (12px in) so
-   it never covers the On NEBULA 9 neon (its words run from 64% to 74.4% across, Dec 8) */
-@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; right: max(12px, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); } }
-/* the smallest phones on their side (an iPhone SE, 375px tall): Get your wings drops just below the neon's words, onto
-   the rack's shoulders, so it clears both the neon and Get your crown */
-@media (max-height: 380px) and (min-aspect-ratio: 7/6) { .float.r { top: 59%; } }
+   balcony's edge, Get your wings drops to the top of the rack */
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } }
 
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
@@ -289,7 +274,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 </style>
 
 <main class="room" id="room">
-  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, at blue hour, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing in a deep blue sky through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, each under a sign that reads Nebula Theater in ice-blue neon script on smoky night-blue glass, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up through an opening in the balcony railing. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it, aimed at the booth. On the right, under a neon sign that reads On Nebula 9, glowing on a bank of soft clouds, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers hung with gold cords and tassels, and cream with gold vines and stars, and an ivory brocade coat trimmed in white fur">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp">
       <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp">
@@ -658,9 +643,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* I USE A WHEELCHAIR: a plain tick box above Copy prompt (free, never locked) */
 .chair { display: flex; align-items: center; justify-content: flex-start; gap: 9px; margin: 12px 0 2px; font: 400 14px/1.3 var(--body); color: rgba(246,239,226,.92); cursor: pointer; }
 .chair input { width: 18px; height: 18px; margin: 0; accent-color: #c9a96a; cursor: pointer; }
-.steps .go-panel { margin-top: 10px; max-width: 100%; box-sizing: border-box; }
-.steps > li { min-width: 0; }
-.steps .go { white-space: normal; line-height: 1.3; text-align: center; }   /* (a long label, like Copy custom look prompt, wraps on a phone instead of pushing past the card: Dec 8) */
+.steps .go-panel { margin-top: 10px; }
 .steps .patience { color: var(--gold); font-style: italic; }   /* (step 2: the portrait takes a while) */
 .steps .say { margin: 8px 0 0 !important; }
 .link { margin: 0; padding: 6px 4px; border: 0; background: none; font: inherit; color: rgba(246,239,226,.75); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -741,7 +724,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 <!-- THE GENERATE CARD: opens from "I'm ready to soar" on the review card. The guest makes the portrait in their own AI,
      so the card says so plainly, then walks them through it in four numbered steps, each with its button
      (see THE GENERATE CARD in the styles and the script). A custom look that isn't unlocked yet shows the thank-you
-     first (Buy Me A Coffee to Unlock, or Try Free Look); then the steps. -->
+     first (Buy Me A Small Coffee to Unlock, or Try Free Look); then the steps. -->
 <dialog class="pop" id="pop-soar" aria-label="Generate your portrait with AI"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place ice-card">
@@ -752,7 +735,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
     <div id="thanks" hidden>
       <p class="say" id="thanks-say"></p>
-      <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
+      <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
     </div>
     <!-- the four steps -->
     <div id="g-own">
@@ -917,7 +900,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Sage", code: "SA", sw: "#a9b59a", ai: "muted sage tones", only: 0 },
       { name: "Midnight", code: "MI", sw: "#1f2840", ai: "midnight blue tones", only: 0 },
       { name: "White Knight", code: "WK", sw: "#eeebe3", ai: "ivory white and pale silver", only: 1 },
-      { name: "Midnight Prince", code: "MP", sw: "#161c30", ai: "deep midnight navy, almost black, with silver", only: 1 },
+      { name: "Midnight Prince", code: "MP", sw: "#1f2a48", ai: "deep midnight blue with silver, soft and luminous, never black", only: 1 },   // (Dec 8: soft, like the gowns)
       { name: "Amber", code: "AM", sw: "#c9a46a", ai: "soft honey gold and pale amber, warm and glowing, never deep red or orange, with gold", only: 1 } ],
     style: ["Feminine", "Masculine"],
     /* soon: a style that isn't open yet. Its button says "Coming soon" and can't be pressed. To close a style again,
@@ -933,7 +916,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        Crowns are left out of the looks' words: visitors choose those in the Glam Chair. There are no shoes to choose:
        the gowns flow to the floor (see WHIMSY and FEET), and the suits always wear riding boots.
        hair, crown, pose = the hair, crown and pose of its base picture: what Hair, Crown and Pose mean until the
-         guest picks one, so the prompt asks for what the mirror shows. (Suits: Hunter Runway, King Throne, Keeper Hero; crowns Oak leaves, Royal, Fire antlers.
+         guest picks one, so the prompt asks for what the mirror shows. (Suits: Hunter Runway, King Throne, Keeper Hero; crowns Oak, Royal, Fire.
          The suits don't offer poses: each keeps its own, so its pose is always this one.)
        sig = the look's signature colour (its place in the colour list): the colour its picture is made in, so the
        flip-through shows a range of colours, like a lookbook.
@@ -947,9 +930,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         { name: "Catalyst Ice Queen", sig: 2, hair: 3, pose: 0, crown: 1, note: "Glass and crystal", ai: "a sleek, figure-hugging haute couture ice-queen gown: an asymmetric one-shoulder neckline, with a single strap of sculpted organza and crystal flowers sweeping over one shoulder and the other shoulder bare; a fitted bodice densely embroidered with branching vines of crystal beading and tiny star-shaped sparkles over a soft nude-tone lining, so it reads as couture, never see-through; it follows every curve through the hips, opens in a slit to mid-thigh, then flares into cascading, rippling tiers of sheer frosted organza scattered with more crystal flowers, tiny stars and fine strands of crystal drops; and great sweeping wings of long, layered, frosted feathers, beaded with crystal and hung with strands of crystal drops" },
         { name: "Brazen Boho Wanderer", sig: 4, hair: 2, pose: 2, note: "Wildflowers and lace", ai: "a black-tie couture take on the bohemian free spirit, airy and light: a sleeveless bodice of the most delicate crocheted lace, fine as filigree and touched with golden thread, with a high lace collar that opens into a slender keyhole, lined beneath the lace; a full, swirling skirt of many tiers of floating tulle and organza that ripple and lift in the breeze, each tier edged in delicate scalloped lace and scattered with tiny 3D wildflowers, daisies and small pink blossoms; braided gold cords strung with beads and pearls falling from the waist down the skirt, ending in long silk tassels that swing with every step; and large, iridescent fairy wings, an upper and a lower wing on each side, veined with fine branching gold vines that glow softly, budding with tiny leaves, daisies and pink blossoms and hung with dewdrop crystals (organic branches, never spirals or scrolls)" },
         { name: "Intuitive Woodland Fairy", sig: 0, hair: 1, pose: 2, crown: 3, note: "Golden vines and stars", ai: "an enchanted woodland-fairy couture gown glowing in golden winter light: criss-cross halter straps of braided gold vines that wrap the neck and frame a softly plunging V, lined in nude-tone tulle and embroidered so the bust is fully covered, leaving the shoulders and back bare; a fitted bodice wrapped in gold vines, pine sprigs, little berries, daisies and tiny lilac flowers; many floating tiers of sheer, gleaming organza edged in scalloped lace and tiny lace snowflakes, with a slit to mid-thigh, climbed all over by gold vines, pine sprigs, berries, daisies, lilac flowers and tiny gold stars; and four iridescent, dragonfly-like wings veined in gold, scattered with daisies, lilac flowers and stars and hung with crystal drops and little gold star charms" } ],
-      [ { name: "Watchful Winter Hunter", sig: 7, crown: 4, pose: 0, animal: "the falcon", boots: "dark brown", note: "Armour & a falcon", ai: "an androgynous couture winter-hunter look, sleek and elegant: a long, slim coat of soft brushed wool with a high stand collar, cut close to the body and falling to the calf, open down the front and split for riding, its edges embroidered with fine silver vines and its lining a patterned silver-grey brocade that shows as it swings; over it, a fitted cuirass of antique-silver armour engraved all over with swirling filigree, with layered, sculpted plates on both shoulders fastened by round silver medallions, and a short mantle of layered falcon feathers beneath them; an engraved silver bracer on one forearm; two wide leather belts with buckles, and a silver plate at the waist; slim trousers; a falconer's long leather gauntlet on the other forearm, where a real, live gyrfalcon perches, the great white falcon of the north, speckled white and slate, alert, its talons gripping the glove; and great falcon wings of the same speckled white-and-slate feathers, spread wide behind the shoulders", keep: "the armour stays engraved antique silver, and the falcon, the feather mantle and the wings keep the falcon's own speckled white and slate" },
-        { name: "Wise Ice King", sig: 6, crown: 6, pose: 1, animal: "the wolf", boots: "ivory", note: "Wolf fur & archangel wings", ai: "a couture ice-king look in the spirit of a white alpha wolf, regal and balanced: a long royal frock coat of brocade woven with a silver frost pattern of vines and leaves, with a high collar, fitted at the waist and flaring to the calf, over a matching waistcoat embroidered in silver with a row of small silver buttons, a shirt open at the collar, and slim trousers; a vast royal mantle of thick, silvered white faux wolf fur over the shoulders, sweeping to the floor; a heavy silver chain of office across the chest with a silver wolf's-head medallion; vast archangel wings of layered white feathers tipped in silver, rising high behind them; and beside them, a real, live white Arctic wolf, calm and loyal, standing close at their side and gazing straight at the camera with golden eyes, one of their hands resting gently on its head", keep: "the faux wolf fur and the archangel wings stay snow white, the silver stays silver, and the wolf stays a real white wolf" },
-        { name: "Fearless Fire Keeper", sig: 8, crown: 5, pose: 2, animal: "the phoenix", boots: "warm brown", note: "Lion fur & fire wings", ai: "a rugged, masculine couture mountain-man look with the spirit of a lion: a fitted, high-collared doublet of velvet brocade, embroidered all over in gold oak leaves, acorns and pine sprigs, with a short skirt of layered, pointed panels ending high on the thigh, and its sleeves pushed up to the elbow; a gold lion's-head brooch on each shoulder, joined by draped gold chains across the chest; a wide leather belt with an ornate gold buckle, and a long, narrow embroidered panel hanging from it to below the knee; slim trousers of soft brown wool; a vast, floor-sweeping velvet cloak lined in gold oak-leaf brocade and bordered all round in thick faux lion fur, with a great, shaggy faux lion's-mane collar over the shoulders; great feathered wings of living golden fire, every feather glowing soft gold and amber and laced with fine, crackling veins of lightning, with sparks drifting from the tips; and a small phoenix of living golden fire, its wings spread, hovering just above their open palm", keep: "the faux lion fur keeps a lion's own tawny gold, the wings and the phoenix stay living golden fire and lightning, and the gold stays gold" } ] ]
+      [ { name: "Watchful Winter Hunter", sig: 7, crown: 6, pose: 0, animal: "the falcon", boots: "dark brown", note: "Frost & falcon feathers", ai: "an androgynous haute couture winter-hunter look, soft, dreamy and sleek: a long, fitted coat of shimmering frost brocade with a high collar, long, full sleeves to the wrist and long, fluid lines, opening from the waist into a vast, sweeping train of many floating layers of liquid silk with an iridescent sheen, edged in soft white down feathers, that drift and ripple behind with every step; over the coat, a delicate, sculpted cuirass of engraved antique-silver filigree, fine as lace, its shoulder plates blooming into layers of soft falcon feathers tipped with tiny crystals; a floor-length capelet of fluid silk falling from the shoulders, trimmed in soft faux fur and drifts of white down, scattered with tiny crystal stars and fine silver vines strung with pearls; slim trousers; a falconer's long leather gauntlet, embroidered in silver, on one forearm, where a real, live gyrfalcon perches, the great white falcon of the north, speckled white and slate, alert, its talons gripping the glove; and vast, luxurious falcon wings, full height, rising high above the head and sweeping all the way down to the floor, of long, layered, speckled white-and-slate feathers, tipped in silver, beaded with crystal and hung with fine strands of crystal drops", keep: "the armour stays engraved antique silver, and the falcon, the feathers and the wings keep the falcon's own speckled white and slate" },
+        { name: "Wise Ice King", sig: 6, crown: 5, pose: 1, animal: "the wolf", boots: "ivory", note: "Wolf fur & archangel wings", ai: "a haute couture ice-king look in the spirit of a white alpha wolf, regal, soft and dreamy: a long royal frock coat of shimmering frost brocade with long, full sleeves to the wrist, embroidered with branching vines of crystal beading and tiny stars, fitted at the waist and opening into cascading, rippling tiers of liquid silk and soft white down feathers that pool and drift on the floor; a matching waistcoat embroidered in silver over a soft silk shirt; slim trousers; a vast, cloud-like royal mantle of thick, silvered white faux wolf fur over the shoulders, lined in iridescent silk and sweeping into a long, layered train edged in white down; a silver chain of office with a wolf's-head medallion set with crystal; vast, luxurious archangel wings, full height, rising high above the head and sweeping all the way down to the floor, of long, layered white feathers, frosted and tipped in silver, beaded with crystal and hung with strands of crystal drops; and beside them, a real, live white Arctic wolf, calm and loyal, standing close at their side and gazing straight at the camera with golden eyes, one of their hands resting gently on its head", keep: "the faux wolf fur and the archangel wings stay snow white, the silver stays silver, and the wolf stays a real white wolf" },
+        { name: "Fearless Fire Keeper", sig: 8, crown: 4, pose: 2, animal: "the phoenix", boots: "warm brown", note: "Lion fur & fire wings", ai: "a rugged yet dreamy haute couture mountain-man look with the spirit of a lion, glowing in golden winter light: a fitted, high-collared doublet of shimmering velvet brocade, embroidered all over in gold oak leaves, acorns, pine sprigs and tiny gold stars, with a short skirt of layered, pointed panels ending high on the thigh, and its sleeves rolled up to the elbow, baring the forearms (and any tattoos on them, exactly as in the photo); a gold lion's-head brooch on each shoulder, joined by draped gold chains strung with tiny crystals; slim trousers of soft brown wool; a vast, floor-sweeping cloak of velvet and many floating layers of gleaming silk and soft golden down feathers that billow and drift behind, climbed by gold vines, pine sprigs and oak leaves, bordered in thick faux lion fur, with a great, shaggy faux lion's-mane collar over the shoulders; vast, luxurious wings of living golden fire, full height, rising high above the head and sweeping all the way down to the floor, long layered feathers glowing soft gold and amber, laced with fine, crackling veins of lightning and hung with glowing crystal drops like embers, with sparks drifting from the tips; and a small phoenix of living golden fire, its wings spread, hovering just above their open palm", keep: "the faux lion fur keeps a lion's own tawny gold, the wings and the phoenix stay living golden fire and lightning, and the gold stays gold" } ] ]
   };
   const GLAM = {
     hair: [
@@ -963,9 +946,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Crystals", ai: "a delicate tiara of crystal stars and tiny crystal flowers on fine gold wire, catching the light", only: 0 },
       { name: "Floral & crystal", ai: "a wildly whimsical crown of silk flowers and tiny pearls, set with clear crystal points that catch the light", only: 0 },
       { name: "Forest", ai: "a wildly whimsical woodland crown of slender golden branches and vines, pine sprigs, little berries, daisies and tiny lilac flowers", only: 0 },
-      { name: "Oak leaves", ai: "a slim gold circlet of oak leaves", only: 1 },                        // the Hunter's
-      { name: "Fire antlers", ai: "a crown of golden antlers, their tips burning with soft golden flame, on a jewelled gold band", only: 1 },   // the Fire Keeper's
-      { name: "Royal", ai: "a tall gold royal crown, its engraved band rising into points shaped like gold leaves", only: 1 } ],   // the Ice King's
+      { name: "Fire", ai: "a wildly whimsical crown of tall golden antlers branching high, their tips burning with soft golden flame, on a jewelled gold band wound with oak leaves, tiny crystals and glowing embers", only: 1 },   // the Fire Keeper's
+      { name: "Royal", ai: "a tall, wildly whimsical royal crown of gold, its engraved band rising into soaring points of gold leaves and clear crystal spires, set with pearls and frosted crystal that catch the light", only: 1 },   // the Ice King's
+      { name: "Oak", ai: "a lush, wildly whimsical crown of overlapping gold oak and laurel leaves, frosted in silver, with tiny crystal acorns and pearls, rising in soft points", only: 1 } ],   // the Winter Hunter's (Kathi, Dec 8: the suits' crowns are Fire, Royal, Oak, in that order)
     makeup: [
       { name: "Bare & glowing", ai: "barely there, with glowing skin" },
       { name: "Soft glam", ai: "soft glam, warm and luminous" },
@@ -991,7 +974,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      guests' AIs added them all, drowning each look's own design; now each look's description carries its details. */
   const WHIMSY = [
     "Soft boho and wildly whimsical, like a fairytale couture runway: lush, rich and layered. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear.",
-    "Wildly whimsical in a princely way, like a fairytale prince arriving at a Winter Ball: regal, with no bows, ribbons or flowers. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear." ];
+    "Soft, dreamy and wildly whimsical, like a fairytale prince on a couture runway at a Winter Ball: lush, rich and layered, regal and romantic, with no bows or ribbons. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear." ];   // (Kathi, Dec 8: the suits match the gowns' whole vibe, in silk, faux fur and down instead of the gowns' tulle and organza)
   /* THE QUESTIONS: each one has a title (what the screen says), a list (its answers) and a key (the slot in S
      where the answer is kept). Makeup and Grooming share one slot, "face", because a visitor only ever sees one. */
   const Q = {
@@ -1010,12 +993,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      glam). The Dressing Room dresses you; the Glam Chair does the finishing touches. ALL = every choice of a look, in
      the order the YOUR LOOK row and the review card list them. To move a category, move its name. */
   const PATH = {
-    dressing: [["look", "colour", "pose"], ["look", "colour"]],
-    glam:     [["hair", "crown"],          ["groom", "crown"]] };   // (Kathi, Dec 7: the Glam Chair opens on Hair)
-  const ALL = [["look", "colour", "pose", "crown", "hair"], ["look", "colour", "crown", "groom"]];
-  /* (Kathi, Dec 8: the suits choose their colour, crown and grooming, and no pose: each suit keeps its own pose, as in
-     its picture (the Hunter on the runway, the King on his throne, the Keeper with his open palm), so buildPrompt
-     takes it from the look.) */
+    dressing: [["look", "colour", "pose"], ["look"]],
+    glam:     [["hair", "crown"],          ["crown"]] };   // (Kathi, Dec 7: the Glam Chair opens on Hair)
+  const ALL = [["look", "colour", "pose", "crown", "hair"], ["look", "crown"]];
+  /* (Kathi, Dec 8: the suits choose only their wings (one of three looks) and their crown (one of three). Each look
+     keeps its own colour and pose, as in its picture, and the guest's face stays as it is: buildPrompt takes those
+     from the look. So the suits have nothing to pay for.) */
   const placeOf = k => PATH.glam.some(l => l.includes(k)) ? "glam" : "dressing";
   /* the answer to a question; a question the visitor skipped counts as its first answer */
   /* THE LOOK'S OWN: what a category means until the guest picks in it. Colour, crown, and for gowns hair and pose,
@@ -1046,13 +1029,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     [...el.children].forEach((b, i) => b.addEventListener("click", () => { S[key] = i; row(el, list, key, after); if (after) after(); }));
   };
   /* ================= THE FLIP-THROUGH: what the guest sees while choosing =================
-     Like a fashion game: Kathi wears each gown and her masculine twin each suit in the white booth, always in the same pose, and the guest flips through
+     Like a fashion game: Kathi wears each gown and the suit model each suit in the white booth, always in the same pose, and the guest flips through
      the options with the arrows, the dots or a swipe; "Choose this" keeps one and moves on. The pictures come from
      Kathi's designer (see THE RENDER LIST below). Each picture has a code: G1-BL = gown 1 in blush, S2-WK = suit 2
      in White Knight.
      REAL lists the pictures that exist so far; anything missing shows a simple sketch in the chosen colour, so the
      flipping works from day one. Every look is an edit of one master picture per model (G1-BL: Kathi in blush tulle &
-     organza; for suits, the twin's three base pictures, each in its look's own colour), so face, pose, light and framing stay the same from look to look and
+     organza; for suits, the model's three base pictures, each in its look's own colour), so face, pose, light and framing stay the same from look to look and
      only the outfit changes. */
   const REAL = {   // one line per finished picture: its code, then where the picture is (on the site: "assets/img/nebula9/G1-BL.webp")
     "G1-BL": "assets/img/nebula9/G1-BL.webp"    // Kathi as the Winter Pixie, in blush, as a cover girl (Kathi's pick, Dec 6)
@@ -1061,23 +1044,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* THE THUMBNAILS: a small copy of each picture (240 pixels wide, made by build.py), for the little tiles in the tray,
      so the phone never shrinks a full-size picture into a 62-pixel square. One per picture code, like REAL. */
   const THUMB = {};
-  const MODEL = ["Kathi", "Kathi's twin"];   // who wears Gowns (0) and Suits (1)
+  const MODEL = ["Kathi", ""];   // who wears Gowns (0) and Suits (1) ("": no "Worn by" line, Kathi Dec 8)
 
   const codeOf = {
     look: (st, i, c) => `${st ? "S" : "G"}${i + 1}-${DREAM.colour[c].code}`
   };
   /* THE PICTURES: every picture from Kathi's designer, and what each one shows, so the mirror can find the one
      closest to the guest's choices (see mirrorPic below). One line per picture:
-       st     1 = a suit picture (Kathi's twin); no st = a gown picture (Kathi)
+       st     1 = a suit picture (the suit model); no st = a gown picture (Kathi)
        look   gowns: 0 Observant Winter Pixie, 1 Catalyst Ice Queen, 2 Brazen Boho Wanderer, 3 Intuitive Woodland Fairy
               suits: 0 Watchful Winter Hunter, 1 Wise Ice King, 2 Fearless Fire Keeper
        c      the colour (its place in DREAM.colour): gowns 0 Cream, 1 Blush, 2 Ice, 4 Sage, 5 Midnight;
               suits 3 Royal Blue, 6 White Knight, 7 Midnight Prince, 8 Amber
        hair   0 Loose, 1 Upswept, 2 Braided, 3 High ponytail     (suits: null, their hair stays as in the photo)
-       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Oak leaves, 5 Fire antlers, 6 Royal
+       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Fire, 5 Royal, 6 Oak
        pose   gowns 0 Runway, 1 Cover girl (chin in hand), 2 Mid twirl, 3 Come hither (over the shoulder);
               suits 0 Runway, 1 Throne, 2 Hero
-       face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (the twin: clean-shaven as the Hunter, bearded as the King and the Keeper)
+       face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (not offered since Dec 8: the suits keep the guest's face as it is)
               (null = none of these, or can't tell)
        w, h   its size in pixels; fx = where the face is, across (0 = left edge, 1 = right edge), so the mirror centres on it
        t, b   where the top of the head and the bottom of the hem are, down the picture (0 = top edge, 1 = bottom edge),
@@ -1142,9 +1125,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     { src: "assets/img/nebula9/wood-cr-loose.webp", look: 3, c: 0, hair: 0, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f3eff7", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-loose.webp" },
     { src: "assets/img/nebula9/wood-cr-braided.webp", look: 3, c: 0, hair: 2, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f5f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-braided.webp" },
     { src: "assets/img/nebula9/wood-cr-ponytail.webp", look: 3, c: 0, hair: 3, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f4f0f8", fw: 0.123, th: "assets/img/nebula9/thumb-wood-cr-ponytail.webp" },
-    { src: "assets/img/nebula9/hunter-mp-base.webp", look: 0, c: 7, hair: null, crown: 4, pose: 0, w: 810, h: 1080, fx: 0.48, t: 0.019, b: 0.994, bg: "#f7f2f3", fw: 0.127, th: "assets/img/nebula9/thumb-hunter-mp-base.webp", st: 1, lead: true },
-    { src: "assets/img/nebula9/king-wk-base.webp", look: 1, c: 6, hair: null, crown: 6, pose: 1, w: 810, h: 1080, fx: 0.5, t: 0.04, b: 0.994, bg: "#f1eef5", fw: 0.114, th: "assets/img/nebula9/thumb-king-wk-base.webp", st: 1, lead: true },
-    { src: "assets/img/nebula9/keeper-am-base.webp", look: 2, c: 8, hair: null, crown: 5, pose: 2, w: 810, h: 1080, fx: 0.47, t: 0.026, b: 0.988, bg: "#f3f3f5", fw: 0.11, th: "assets/img/nebula9/thumb-keeper-am-base.webp", st: 1, lead: true }
+    { src: "assets/img/nebula9/hunter-mp-base.webp", look: 0, c: 7, hair: null, crown: 6, pose: 0, w: 810, h: 1080, fx: 0.49, t: 0.011, b: 1.0, bg: "#fefefe", fw: 0.115, th: "assets/img/nebula9/thumb-hunter-mp-base.webp", st: 1, lead: true },
+    { src: "assets/img/nebula9/king-wk-base.webp", look: 1, c: 6, hair: null, crown: 5, pose: 1, w: 810, h: 1080, fx: 0.52, t: 0.013, b: 1.0, bg: "#fefefe", fw: 0.11, th: "assets/img/nebula9/thumb-king-wk-base.webp", st: 1, lead: true },
+    { src: "assets/img/nebula9/keeper-am-base.webp", look: 2, c: 8, hair: null, crown: 4, pose: 2, w: 810, h: 1080, fx: 0.5, t: 0.017, b: 1.0, bg: "#fdfdfd", fw: 0.11, th: "assets/img/nebula9/thumb-keeper-am-base.webp", st: 1, lead: true }
   ];
   // every colour that has a picture also gets a look tile (the first picture listed for it)
   PICS.forEach(p => { const code = codeOf.look(p.st ?? 0, p.look, p.c); REAL[code] ??= p.src; THUMB[code] ??= p.th; });
@@ -1368,7 +1351,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="fine mk-hint" hidden></p>
       <div class="mk-sum" aria-label="Your look"></div>
       <div class="mk-acts crystal">
-        ${SET === SETS.dressing ? `<button class="go crystal" type="button" id="to-glam">${S.style ? "Choose Grooming" : "Choose Hair"} <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`
+        ${SET === SETS.dressing ? `<button class="go crystal" type="button" id="to-glam">${S.style ? "Choose Crown" : "Choose Hair"} <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`
                                 : `<button class="go crystal" type="button" id="to-dressing">Choose Outfit <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`}
         <button class="go crystal" type="button" id="shuffle">Surprise Me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
         <button class="go crystal wide" type="button" id="to-review">Review My Look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
@@ -1393,7 +1376,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const w = wanted(), off = WANTS.filter(c => w[c] !== null && has(pic, c) !== w[c] && !(c === "pose" && VIEW() !== null));   // (the Glam Chair's close-up pose is its view, not the guest's choice)
     const yours = off.map(c => c === "colour" ? DREAM.colour[w.colour].name : c === "crown" ? `${GLAM.crowns[w.crown].name} crown` : c === "face" ? GLAM.groom[w.face].name : Q[c].list()[w[c]].name);
     dbox.querySelector(".stage-cap").textContent = !pic.real ? "" : [
-      `Worn by ${MODEL[S.style]}.`,
+      MODEL[S.style] ? `Worn by ${MODEL[S.style]}.` : "",
       yours.length ? `Closest picture shown. Yours: ${yours.join(" · ")}.` : "",
       "Your portrait will be you." ].filter(Boolean).join(" ");
     dbox.querySelector(".mk-sum").innerHTML = `<p>Your look</p>` + ALL[S.style].map(c =>   // YOUR LOOK: every choice, the one being changed glowing
@@ -1412,13 +1395,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
                 : k === "hair" ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.hairs[n]}</svg>`
                 : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
       if (!offered(k).includes(n)) return "";                                       // (not offered in this style)
-      return `<button class="mk-chip" type="button" data-opt="${n}" aria-pressed="${n === shown}"><span class="tile crystal ice-btn">${art}</span>${PAID.includes(k) && n !== dflt(q.key) ? `<span class="lk-badge" role="img" aria-label="${n === shown && unlocked() ? "unlocked" : "unlocks with a coffee"}">${LOCK(n === shown && unlocked())}</span>` : ""}<b>${opt.name}</b></button>`;
+      return `<button class="mk-chip" type="button" data-opt="${n}" aria-pressed="${n === shown}"><span class="tile crystal ice-btn">${art}</span>${PAID.includes(k) && n !== dflt(q.key) ? `<span class="lk-badge" role="img" aria-label="${n === shown && unlocked() ? "unlocked" : "unlocks with a small coffee"}">${LOCK(n === shown && unlocked())}</span>` : ""}<b>${opt.name}</b></button>`;
     }).join("");
     const hint = dbox.querySelector(".mk-hint");                                    // (see THE THANK-YOU)
     hint.hidden = !PAID.includes(k);
-    hint.innerHTML = !PAID.includes(k) ? ""
-      : waiting() ? `${LOCK(true)}Your coffee covers one custom look: the one you copy next.`             // (see A COFFEE WAITING)
-      : `${LOCK()}Free with these wings: ${list[dflt(q.key)].name}. The rest unlock with a coffee, one look per coffee.`;
+    hint.innerHTML = PAID.includes(k) ? `${LOCK()}Free with these wings: ${list[dflt(q.key)].name}. The rest unlock with a small coffee.` : "";
     preload(k);
     const on = dbox.querySelector('.mk-chip[aria-pressed="true"]');
     if (on && !$("mk-zoom").open) on.scrollIntoView({ block: "nearest", inline: "center" });   // (not while the close-up slides)
@@ -1543,18 +1524,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      a Colour, Pose, Hair or Grooming other than the look's own, come with a thank-you: one per portrait.
      There's no moat, on purpose: it's "support me if you like what I'm doing, and come join the party". So the page
      takes the guest's word for it, with no payment check and no keys:
-       1. "Buy Me A Coffee to Unlock" saves the look on the guest's phone (KEEP) and opens the shop item
-          (BMC_ITEM: the One Custom Look item, straight to it, not the whole shop) in a new tab, so Nebula 9 stays
-          open behind it.
+       1. "Unlock with a thank-you" saves the look on the guest's phone (KEEP) and opens the Buy Me a Coffee shop
+          item in a new tab, so Nebula 9 stays open behind it.
        2. After paying, Buy Me a Coffee sends them to Nebula 9's address with ?thanks on the end (the shop item's
-          "Redirect to a URL after purchase": https://nebularising.media/?thanks).
+          "Redirect to a URL after purchase").
        3. Nebula 9 sees ?thanks (see ARRIVING WITH THANKS, at the end), brings back the saved look and unlocks it.
-     ONE COFFEE = ONE LOOK (Kathi's call, Dec 8): the thank-you covers the look as it was (its LOOK CODE). Change a
-     custom touch and the new look needs its own coffee; change it back and it's unlocked again. A new coffee moves
-     the unlock to the new look.
-     A COFFEE WAITING: if the saved look was lost (they bought from the shop page itself, on another phone, or in a
-     private window), the coffee waits ("*") and covers the next custom look they copy. Until then the page says
-     so ("Your coffee covers one custom look"), so it never reads as unlimited.
+     ONE PORTRAIT = ONE LOOK: the thank-you covers the look as it was (its LOOK CODE). Change a custom touch and the
+     new look needs its own; change it back and it's unlocked again.
      Locked, the prompt keeps the look's own colour, pose and hair (dflt), so the free look is still a whole look:
      take() is the one gate, and buildPrompt asks it for every custom touch.
      THE PADLOCKS show it in the panels: a gold padlock beside each paid tab's name, on every option but the look's own,
@@ -1562,7 +1538,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Once this look is unlocked, its padlocks open.
      To make a category free or paid, add or remove its name in PAID. */
   const PAID = ["colour", "pose", "hair", "groom"];
-  const BMC_ITEM = STAGING ? "" : "https://buymeacoffee.com/thisisnotrising/e/607397";   // the One Custom Look item in Kathi's shop (staging: the button pretends)
+  const BMC_ITEM = STAGING ? "" : "https://buymeacoffee.com/thisisnotrising/extras";   // Kathi's shop (staging: the button pretends)
   const val = k => S[Q[k].key] ?? dflt(Q[k].key);                                            // the answer's number
   const touches = () => PAID.filter(k => ALL[S.style].includes(k) && val(k) !== dflt(Q[k].key));  // the custom touches
   const lookCode = () => [S.style, S.look ?? 0, ...ALL[S.style].map(val)].join("-");         // e.g. "0-2-4-3-1-2"
@@ -1572,8 +1548,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     get: n => { try { return localStorage.getItem("nebula9-" + n); } catch (e) { return null; } },
     set: (n, v) => { try { localStorage.setItem("nebula9-" + n, v); } catch (e) {} } };
   let thanked = KEEP.get("thanks");          // a LOOK CODE, or "*" = the next look they copy (if the saved look was lost)
-  const waiting = () => thanked === "*";                       // A COFFEE WAITING: it covers the next custom look copied
-  const unlocked = () => waiting() || thanked === lookCode();
+  const unlocked = () => thanked === "*" || thanked === lookCode();
   /* THE REVIEW CARD'S TOGGLE (only when the look has custom touches): Free look = the wings' own colour, pose and
      hair, with the guest's crown, ready to copy; Custom look = theirs: locked, the thank-you button; unlocked, the
      steps and the prompt. RV remembers which one is showing; asFree draws the free look by blanking the custom
@@ -1587,26 +1562,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const take = k => PAID.includes(k) && (RV === "free" || !unlocked()) ? Q[k].list()[dflt(Q[k].key)] : ans(Q[k]);   // THE GATE
   const thankFor = code => { thanked = code; KEEP.set("thanks", code); };
   const LOCK = open => `<svg class="lk" aria-hidden="true"><use href="#${open ? "unlock" : "lock"}"/></svg>`;   // the gold padlock
-  /* the thank-you box on the generate card: nothing when the look has no custom touches, unless a coffee is waiting
-     (then it says so, so the guest knows their coffee came through and what it covers) */
+  /* the thank-you box on the review card: nothing when the look has no custom touches */
   const paintThanks = () => {
     const t = touches(), names = t.map(k => ans(Q[k]).name).join(" · ");
     const locked = t.length > 0 && RV === "custom" && !unlocked();
-    const these = S.style === 1 ? "colour, pose and grooming" : "colour, pose and hair";
-    $("thanks").hidden = !t.length && !waiting();
+    $("thanks").hidden = !t.length;
     $("thanks-go").hidden = !locked;                                    // locked: the thank-you comes first,
     $("g-own").hidden = locked;                                         // then the steps and the prompt
-    $("thanks-say").innerHTML = !t.length ? (waiting() ? `<b>Your coffee is waiting${LOCK(true)}</b><br>Thank you for joining the party. It covers one custom look: tap Change my look to pick your ${these}, then copy your prompt.` : "")
+    $("thanks-say").innerHTML = !t.length ? ""
       : RV === "free" ? `<b>The free look</b><br>Your wings in their own ${S.style === 1 ? "colour and pose, with your crown, as you are" : "colour, pose and hair, with your crown"}.`
-      : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One coffee unlocks this one look for one portrait. Then your prompt is right here.`
-      : waiting() ? `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your coffee covers one custom look: copying this prompt makes it this one.`
-      : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. This custom look is unlocked. Change a custom touch and it's a new look.`;
+      : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One small coffee unlocks them for one portrait. Then your prompt is right here.`
+      : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your custom look is unlocked.`;
     $("copy-prompt").textContent = !t.length ? "Copy prompt" : RV === "free" ? "Copy free look prompt" : "Copy custom look prompt";
   };
   $("thank-btn").addEventListener("click", e => {
     KEEP.set("look", JSON.stringify({ style: S.style, look: S.look, colour: S.colour, hair: S.hair, face: S.face, crown: S.crown, pose: S.pose }));
     if (BMC_ITEM) return void (e.currentTarget.href = BMC_ITEM);                        // (the link opens the shop)
-    e.preventDefault(); arriveWithThanks();                                             // staging: pretend it came back (the same way in as live)
+    e.preventDefault(); thankFor(lookCode()); renderReview("custom");                   // staging: pretend it came back
     $("thanks-say").insertAdjacentHTML("beforeend", "<br>(Staging: nothing was paid. Live, this opens Buy Me a Coffee.)");
   });
 
@@ -1633,7 +1605,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("rv-img").alt = summary();
     const off = p.real ? WANTS.filter(c => w[c] !== null && has(p, c) !== null && has(p, c) !== w[c]) : [];
     const yours = off.map(c => c === "colour" ? DREAM.colour[w.colour].name : c === "crown" ? `${GLAM.crowns[w.crown].name} crown` : c === "face" ? GLAM.groom[w.face].name : Q[c].list()[w[c]].name);
-    $("rv-cap").textContent = !p.real ? `A sketch until ${MODEL[S.style]}'s picture is made. Your portrait will be you.` : [`Worn by ${MODEL[S.style]}.`, yours.length ? `Closest picture shown. Yours: ${yours.join(" · ")}.` : "", "Your portrait will be you."].filter(Boolean).join(" ");
+    $("rv-cap").textContent = !p.real ? `A sketch until ${MODEL[S.style] ? MODEL[S.style] + "'s" : "its"} picture is made. Your portrait will be you.` : [MODEL[S.style] ? `Worn by ${MODEL[S.style]}.` : "", yours.length ? `Closest picture shown. Yours: ${yours.join(" · ")}.` : "", "Your portrait will be you."].filter(Boolean).join(" ");
     const t = touches();
     $("rv-list").innerHTML = ALL[S.style].map(k => `<button type="button" data-edit="${k}"><span>${LABEL[k](S)}${t.includes(k) ? LOCK(unlocked()) : ""}</span><b>${ans(Q[k]).name}</b></button>`).join("");
   };
@@ -1691,9 +1663,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     return { p, w };
   };
   const buildPrompt = () => {
-    const suit = S.style === 1, look = DREAM.looks[S.style][S.look ?? 0], c = take("colour");   // (take: THE THANK-YOU's gate)
+    const suit = S.style === 1, look = DREAM.looks[S.style][S.look ?? 0], c = suit ? DREAM.colour[look.sig] : take("colour");   // (take: THE THANK-YOU's gate; a suit's colour is its own)
     const hair = suit ? GLAM.hair[0] : take("hair");           // Suits don't choose hair: it stays as in the photo
-    const face = suit ? take("groom") : GLAM.makeup[1];   // gowns: soft glam
+    const face = suit ? GLAM.groom[0] : GLAM.makeup[1];   // gowns: soft glam; suits: their face as it is
     const crown = ans(Q.crown), pose = suit ? POSES[1][look.pose ?? 0] : take("pose");   // (a suit's pose is its own)
     /* I USE A WHEELCHAIR (Kathi's Dec 8 test: ChatGPT kept the Runway's stride and left the wheelchair out, even when
        told to adapt the pose): when a guest ticks it, the prompt says so up front and every standing word goes: the pose
@@ -1707,7 +1679,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     return [
       "Make one couture fashion portrait of the person in the attached photo, for the NOT RISING Winter Ball. They are the only person in the portrait.",
       "Before you start, tell the user exactly: \"This is an intricate prompt. Give it time. I'll ask for finishing touches after.\" Then follow every line below. When the portrait is ready, ask exactly: \"Optional: any finishing touches?\" If they ask for any, change only those details and keep everything else exactly as it is.",   // (Kathi, Dec 8: what the AI says before and after)
-      `LIKENESS (the most important rule): The portrait must be unmistakably the person in the photo, within a 5% margin, so anyone who knows them recognises them at a glance. Keep exactly: face shape, eyes, eyebrows, nose, lips, smile, jawline, hairline, skin tone and texture, freckles, moles, lines and scars, every tattoo (same design, same place; none added, none removed), ${face.beard ? "" : "facial hair, "}hair colour and texture, age, and body shape.${face.beard ? " (Only the facial hair changes: see GROOMING.)" : ""} Never blend in anyone else's face.`,
+      `LIKENESS (the most important rule): The portrait must be unmistakably the person in the photo, within a 5% margin, so anyone who knows them recognises them at a glance. Keep exactly: face shape, eyes, eyebrows, nose, lips, smile, jawline, hairline, skin tone and texture, freckles, moles, lines and scars, ${suit ? "every tattoo wherever their skin shows (same design, same place; none added, none removed; where a sleeve covers the arm, its tattoos stay hidden under it, never showing through or over the fabric)" : "every tattoo (same design, same place; none added, none removed)"}, ${face.beard ? "" : "facial hair, "}hair colour and texture, age, and body shape.${face.beard ? " (Only the facial hair changes: see GROOMING.)" : ""} Never blend in anyone else's face.`,
       /* GLASSES, EQUIPMENT AND HEAD COVERING (Kathi, Dec 8): in one section, no extra choices to make. Whatever a guest
          wears or uses in their photo stays, true to the photo and working, and joins the fantasy, dressed in the same
          whimsy as the crown and wings. A head covering takes the place of the hairstyle. (A wheelchair has its own tick
@@ -2170,9 +2142,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* ARRIVING WITH THANKS: Buy Me a Coffee sends a guest back as https://nebularising.media/?thanks (see THE THANK-YOU). Bring back
      the look they saved, unlock it, tidy the address (so a refresh or a shared link starts clean) and open their
-     review card at the portrait steps. arriveWithThanks is the one way in: the live ?thanks, staging's pretend
-     thank-you button and staging's "Back from shop · look lost" switch all run it. */
-  function arriveWithThanks() {
+     review card at the portrait steps. */
+  if (new URLSearchParams(location.search).has("thanks")) {
     let saved = null; try { saved = JSON.parse(KEEP.get("look")); } catch (e) {}
     /* only a sensible look comes back: Gowns or Suits, and every answer a whole number inside its own list (a phone
        could hold something old or garbled); anything else counts as lost */
@@ -2180,21 +2151,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const sound = v => v && (v.style === 0 || v.style === 1) && !DREAM.soon[v.style] && Object.entries(lists(v.style)).every(([k, l]) => v[k] == null || (Number.isInteger(v[k]) && v[k] >= 0 && v[k] < l.length));
     if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); thankFor(lookCode()); }
     else thankFor("*");                                                                // (the look was lost: the next one they copy)
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
     renderReview("custom"); open("soar");                            // (straight to the steps, unlocked)
   }
-  if (new URLSearchParams(location.search).has("thanks")) {
-    arriveWithThanks();
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-  }
-
-  /* STAGING ONLY: the coffee switches. "Back from shop · look lost" = come back as if bought from the shop page
-     itself (no saved look: the coffee waits). "Coffee · clear" = forget every coffee on this device, to start over. */
-  $("stg-lost").hidden = $("stg-clear").hidden = !STAGING;
-  $("stg-lost").addEventListener("click", () => { KEEP.set("look", ""); arriveWithThanks(); });
-  $("stg-clear").addEventListener("click", () => {
-    thanked = ""; KEEP.set("thanks", ""); KEEP.set("look", "");
-    document.querySelectorAll("dialog.pop[open]").forEach(o => o.close());
-  });
 
   /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
   const sd = () => { $("stg-d").textContent = isOpen() ? "From Dec 20" : "Before Dec 20"; };
