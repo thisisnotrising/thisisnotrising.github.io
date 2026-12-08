@@ -424,6 +424,8 @@ dialog.pop::backdrop { background: transparent; }
 dialog.pop { overflow-y: auto; }
 /* the gold line above each place's name says what the place is for. No numbers: guests wander in any order. */
 .note.place { padding-top: 24px; }
+/* the line under a place's title (the Dressing Room's "Which fairy are you?"), in the name plate's italic */
+.place .sub { margin: -4px auto 10px; font: italic 500 19px/1.2 "Cormorant Garamond", Georgia, serif; color: rgba(246,239,226,.88); text-shadow: 0 0 12px rgba(185,215,255,.5); }
 .kicker { margin: 0 0 6px; font: 600 10px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 /* the choices: crystal tiles; the chosen one gets a gold ring */
 .picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 16px; padding: 5px; border-radius: 8px; }
@@ -567,8 +569,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    growing with the screen up to 640px, so the mirror grows with it.
    760px wide or more, wider than tall and at least 560px tall (laptops, computers, a wide window): two columns, like
    a fashion site, both growing with the screen:
-     --mw  the mirror, on the left: as big as the screen's height allows (the height minus room for the card's heading
-           and edges, turned into a width by the mirror's shape, 880 x 1120), at most 46% of the screen's width, and
+     --mw  the mirror, on the left: as big as the screen's height allows (the height minus room for the card's heading,
+           its "Which fairy are you?" line and edges, turned into a width by the mirror's shape, 880 x 1120), at most 46% of the screen's width, and
            never more than 760px
      --rw  everything else, on the right (Feminine | Masculine, the name plate, the orbs, the tiles, YOUR LOOK and the
            buttons): the rest of the screen, between 380px and 640px
@@ -576,7 +578,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    rule does both. ---- */
 @media (min-width: 600px) and (min-height: 500px) { #pop-dressing .note, #pop-glam .note, #pop-review .note { width: min(88vw, 640px); } }
 @media (min-width: 760px) and (min-aspect-ratio: 1/1) and (min-height: 560px) {
-  #pop-dressing .note, #pop-glam .note { --mw: min(calc((100dvh - 190px) * 880 / 1120), 46vw, 760px);
+  #pop-dressing .note, #pop-glam .note { --mw: min(calc((100dvh - 220px) * 880 / 1120), 46vw, 760px);
     --rw: clamp(380px, calc(94vw - var(--mw) - 90px), 640px); width: min(94vw, calc(var(--mw) + var(--rw) + 90px)); padding: 24px 30px 26px; }
   #d-screen { display: grid; grid-template-columns: var(--mw) minmax(0, 1fr); column-gap: 30px; align-items: start; }
   #d-screen > * { grid-column: 2; min-width: 0; }
@@ -616,7 +618,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .rv-list b { font: italic 500 18px/1.15 "Cormorant Garamond", Georgia, serif; }
 .rv-list b::after { content: "\203A"; margin-left: 8px; font: 400 16px/1 var(--body); color: rgba(230,240,255,.55); }   /* a little arrow: tap to change */
 #thanks { margin: 6px 0 4px; } #thank-btn { white-space: normal; text-align: center; line-height: 1.35; } #thanks .say b { color: var(--gold); font-weight: 600; }
-#r-ready { width: 100%; }
+/* THE GENERATE CARD: a plain line saying the guest makes the portrait in their own AI (.lead), then the four steps,
+   one panel each: a gold number, the step in capitals, a line on how, and its button. */
+#pop-soar .note { text-align: center; }
+@media (min-width: 600px) and (min-height: 500px) { #pop-soar .note { width: min(88vw, 560px); } }   /* (a little wider beyond phones) */
+#pop-soar .lead { margin-top: 10px; font-size: 14px; color: rgba(246,239,226,.86); }
+.steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; text-align: left; counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding: 13px 14px 13px 56px; border-radius: 8px; background: rgba(255,255,255,.045);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); }
+.steps > li::before { content: counter(step); position: absolute; left: 14px; top: 12px; width: 28px; height: 28px; display: grid; place-items: center;
+  border-radius: 50%; font: 700 14px/1 var(--display); color: #241c12; background: linear-gradient(135deg, #f6e2ad, var(--gold)); box-shadow: 0 0 10px rgba(217,180,95,.45); }
+.steps b { display: block; padding-top: 6px; font: 700 12px/1.3 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+.steps span { display: block; margin-top: 5px; font: 400 14px/1.45 var(--body); color: rgba(246,239,226,.8); }
+.steps .go-panel { margin-top: 10px; }
+.steps .patience { color: var(--gold); font-style: italic; }   /* (step 2: the portrait takes a while) */
+.steps .say { margin: 8px 0 0 !important; }
+.link { margin: 0; padding: 6px 4px; border: 0; background: none; font: inherit; color: rgba(246,239,226,.75); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.back-to { margin-top: 14px !important; }
 /* the render list's steps */
 .note .how { margin: 14px auto 0; padding-left: 20px; max-width: 320px; text-align: left; font: 400 13.5px/1.5 var(--body); }
 .how li { margin: 4px 0; }
@@ -643,8 +661,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place ice-card">
     <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
-    <p class="kicker">Pick your wings</p>
-    <h2>Dressing Room</h2>
+    <!-- the place is the small gold line; the action is the title (Kathi, Dec 7: "so the action is obvious") -->
+    <p class="kicker">Dressing Room</p>
+    <h2>Pick your wings</h2>
+    <p class="sub">Which fairy are you?</p>
     <!-- The script draws the makeover (the mirror, the orbs, the tray) in here: see THE MAKEOVER in the script -->
     <div id="d-screen"></div>
   </div>
@@ -657,8 +677,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place ice-card">
     <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
-    <p class="kicker">Pick your crown</p>
-    <h2>Glam Chair</h2>
+    <p class="kicker">Glam Chair</p>
+    <h2>Pick your crown</h2>
     <!-- the makeover (the vanity's mirror, the orbs, the tray) moves in here: see THE ONE DOOR IN in the script -->
     <div id="g-slot"></div>
   </div>
@@ -683,28 +703,41 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="go crystal" type="button" id="rv-shuffle">Surprise me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
       <button class="go crystal wide" type="button" id="rv-ready">I'm ready to soar <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
     </div>
-    <div id="r-ready" hidden>
-      <p class="looks-h">Your portrait</p>
-      <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
-      <div id="thanks" hidden>
-        <p class="say" id="thanks-say"></p>
-        <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
-      </div>
-      <!-- copy the look, make it in your own AI, bring the portrait back to the Photobooth -->
-      <div id="g-own">
-        <ol class="how">
-          <li>Copy your look.</li>
-          <li>Open ChatGPT (or another AI that edits photos). Add one clear, well-lit photo of yourself, paste your look, and send.</li>
-          <li>Save the portrait it makes, then come back and bring it to the Photobooth.</li>
-        </ol>
-        <div class="go-panel crystal next"><button class="go crystal" type="button" id="copy-prompt">Copy your look</button></div>
-        <p class="say" id="copied" hidden></p>
-        <textarea class="prompt-box" id="prompt-box" rows="8" readonly hidden aria-label="Your look, for your AI"></textarea>
-        <div class="go-panel crystal next"><a class="go crystal" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div>
-        <p class="fine">Your photo stays with your own AI. Nebula 9 never sees it.</p>
-        <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
-      </div>
+  </div>
+</div></dialog>
+
+<!-- THE GENERATE CARD: opens from "I'm ready to soar" on the review card. The guest makes the portrait in their own AI,
+     so the card says so plainly, then walks them through it in four numbered steps, each with its button
+     (see THE GENERATE CARD in the styles and the script). A custom look that isn't unlocked yet shows the thank-you
+     first (Buy Me A Small Coffee to Unlock, or Try Free Look); then the steps. -->
+<dialog class="pop" id="pop-soar" aria-label="Generate your portrait with AI"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place ice-card">
+    <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
+    <p class="kicker">Ready to soar</p>
+    <h2>Generate your portrait with AI</h2>
+    <p class="lead">You make it yourself: copy your look as a prompt, then your own AI turns a photo of you into your portrait.</p>
+    <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
+    <div id="thanks" hidden>
+      <p class="say" id="thanks-say"></p>
+      <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
     </div>
+    <!-- the four steps -->
+    <div id="g-own">
+      <ol class="steps">
+        <li><b>Copy prompt</b><span>Keep this window open: you'll come back here.</span>
+          <div class="go-panel crystal"><button class="go crystal" type="button" id="copy-prompt">Copy prompt</button></div>
+          <p class="say" id="copied" hidden></p>
+          <textarea class="prompt-box" id="prompt-box" rows="8" readonly hidden aria-label="Your prompt, for your AI"></textarea></li>
+        <li><b>Paste in AI</b><span>ChatGPT recommended. Add one clear, well-lit photo of yourself, paste the prompt and send.</span><span class="patience">It's an intricate prompt. Give it time to develop.</span>
+          <div class="go-panel crystal"><a class="go crystal" id="open-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div></li>
+        <li><b>Save as image</b><span>Save the portrait it makes to your phone or computer.</span></li>
+        <li><b>Upload to the Photobooth</b><span>Come back here and bring your generated portrait to the Photobooth.</span>
+          <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div></li>
+      </ol>
+      <p class="fine">Your photo stays with your own AI. Nebula 9 never sees it.</p>
+    </div>
+    <p class="fine back-to"><button class="link" type="button" data-next="review">&#x2190;&#xFE0E; Change my look</button></p>
   </div>
 </div></dialog>
 
@@ -820,6 +853,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (name === "dressing" || name === "glam") toMirror(name);   // the makeover moves into this place, then is drawn
     if (name === "booth") renderBooth();
     if (name === "review") renderReview();
+    if (name === "soar") { paintThanks(); $("copied").hidden = true; $("prompt-box").hidden = true; }   // (the look as the review card left it: free or custom)
     document.body.classList.add("away");                            // (see RESTING)
     if (name === "wall") renderWall();
     d.showModal();
@@ -1484,7 +1518,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       : RV === "free" ? `<b>The free look</b><br>Your wings in their own ${S.style === 1 ? "colour and pose, with your crown, as you are" : "colour, pose and hair, with your crown"}.`
       : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One small coffee unlocks them for one portrait. Then your prompt is right here.`
       : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your custom look is unlocked.`;
-    $("copy-prompt").textContent = !t.length ? "Copy your look" : RV === "free" ? "Copy the free look" : "Copy your custom look";
+    $("copy-prompt").textContent = !t.length ? "Copy prompt" : RV === "free" ? "Copy free look prompt" : "Copy custom look prompt";
   };
   $("thank-btn").addEventListener("click", e => {
     KEEP.set("look", JSON.stringify({ style: S.style, look: S.look, colour: S.colour, hair: S.hair, face: S.face, crown: S.crown, pose: S.pose }));
@@ -1526,7 +1560,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("try-free").addEventListener("click", () => renderReview("free"));
   $("rv-list").addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) goTo(b.dataset.edit); });
   $("rv-shuffle").addEventListener("click", () => { if (S.style === null) Object.assign(S, fresh(0)); surprise(ALL[S.style]); renderReview(); });
-  $("rv-ready").addEventListener("click", () => { $("r-ready").hidden = false; $("r-ready").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("rv-ready").addEventListener("click", () => open("soar"));   // THE GENERATE CARD
   /* a picture file, shrunk to at most `max` pixels on its longest side, as a JPEG (data URL) */
   const shrink = (f, max) => new Promise((ok, no) => {
     const img = new Image(), url = URL.createObjectURL(f);
@@ -1580,6 +1614,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const crown = ans(Q.crown), pose = take("pose");
     return [
       "Make one couture fashion portrait of the person in the attached photo, for the NOT RISING Winter Ball. They are the only person in the portrait.",
+      "It's an intricate prompt. Take your time and give the portrait time to develop: follow every line below.",   // (Kathi, Dec 7)
       `LIKENESS (the most important rule): The portrait must be unmistakably the person in the photo, within a 5% margin, so anyone who knows them recognises them at a glance. Keep exactly: face shape, eyes, eyebrows, nose, lips, smile, jawline, hairline, skin tone and texture, freckles, moles, lines and scars, every tattoo (same design, same place; none added, none removed), ${face.beard ? "" : "facial hair, "}hair colour and texture, age, and body shape.${face.beard ? " (Only the facial hair changes: see GROOMING.)" : ""} Never blend in anyone else's face.`,
       "SPIRIT: Show them at their most alive and most themselves: present, warm, confident, with a spark of mischief and the light in their eyes. Keep everything that makes them human (lines, scars, freckles, tattoos, asymmetries and their real shape), because those are part of their story: the glamour comes from the light, the styling and the clothes, never from changing them. The outfit is cut and fitted to their real body.",
       `THE LOOK: ${look.ai}.`,
@@ -1891,7 +1926,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (thanked === "*" && touches().length && RV === "custom") thankFor(lookCode());  // (see THE THANK-YOU)
     const t = buildPrompt(), box = $("prompt-box");
     box.value = t;
-    try { await navigator.clipboard.writeText(t); box.hidden = true; $("copied").textContent = "Copied. Open ChatGPT, add a photo of yourself, paste your look, and send."; }
+    try { await navigator.clipboard.writeText(t); box.hidden = true; $("copied").textContent = "Copied. Next: open ChatGPT, add a photo of yourself, paste and send."; }
     catch (e) { box.hidden = false; box.select(); $("copied").textContent = "Select the text below and copy it."; }
     $("copied").hidden = false;
   });
@@ -1980,7 +2015,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); thankFor(lookCode()); }
     else thankFor("*");                                                                // (the look was lost: the next one they copy)
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    open("review"); $("r-ready").hidden = false;
+    renderReview("custom"); open("soar");                            // (straight to the steps, unlocked)
   }
 
   /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
