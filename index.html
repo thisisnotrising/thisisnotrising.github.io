@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEBULA 9 | The NOT RISING Winter Ball</title>
+<!-- THE LINK PREVIEW: what a shared link to nebularising.media shows (Substack, texts, email, social): the title, one
+     line, and a 1200 x 630 picture of the hall (work/share.jpg, copied to the site by build.py). Addresses are full,
+     because the apps reading them fetch them from outside. -->
+<meta name="description" content="Get ready (to soar) with me: pick your wings and your crown, then snap your Polaroid for the NOT RISING Winter Ball.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nebularising.media/">
+<meta property="og:title" content="NEBULA 9 | The NOT RISING Winter Ball">
+<meta property="og:description" content="Get ready (to soar) with me: pick your wings and your crown, then snap your Polaroid for the NOT RISING Winter Ball.">
+<meta property="og:image" content="https://nebularising.media/assets/img/nebula9/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
+<style>
+/* ======================================================================
+   NOT RISING · NEBULA 9, behind door 9 at 777 Daydream St. (STAGING)
+   VOICE   Oscars night at the Trading Post: black tie, full glam, boho.
+   IDEA    A stage set, built like THE SPEAK's hall: one tall render is the
+           room. You land under the blossom canopy and scroll down two storeys
+           to the glittering floor. Everything live sits on top in PERCENTAGES of the
+           picture, so it stays on the right spot at every screen size.
+   PICTURE the Winter Ball render (3:4, 1086 x 1448), warmed a hair and nothing else (see WARMED, below the room).
+   TYPE    Oswald for headings, Arimo for everything else (the site's own).
+   ====================================================================== */
+:root {
+  color-scheme: dark;
+  --night: #070605;      /* the dark around the room */
+  --ink: #f6efe2;        /* lettering over the room */
+  --gold: #d9b45f;       /* the "Teleporting" sign and "Opening soon" */
+  --display: Oswald, "Arial Narrow", sans-serif;
+  --body: Arimo, "Helvetica Neue", Arial, sans-serif;
+}
+html, body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--body); -webkit-text-size-adjust: 100%; }
+body { overflow-x: clip; }
+[hidden] { display: none !important; }
+.label { font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* RESTING: while a place is open, the room behind it is dimmed and blurred, so its twinkles pause (.away on the page);
+   while the close-up is open, the mirror's snow, glints and the card's sparkles behind it pause too (.zooming). Nothing visible changes,
+   but the phone stops redrawing the blur behind a popup every frame. */
+.away .panel .glint, .away .hall-twinkle i, .away .hall-snow i, .away .flash i, .away .sign, .away .float, .away .float .glint, .zooming .mk-snow i, .zooming .mk-glints i, .zooming .spark { animation-play-state: paused !important; }   /* (!important: the rules that start these animations would otherwise win) */
+
+/* ---- CRYSTAL GLASS: THE POST's own (copied as-is, so every button on the site matches) ---- */
+.crystal { position: relative; isolation: isolate; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55);
+  background: linear-gradient(135deg, rgba(255,255,255,.3), rgba(255,255,255,.07) 42%, rgba(255,255,255,.04) 58%, rgba(255,255,255,.18));
+  -webkit-backdrop-filter: blur(6px) saturate(1.5) brightness(1.08); backdrop-filter: blur(6px) saturate(1.5) brightness(1.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.2), 0 4px 14px rgba(0,0,0,.3); }
+.crystal::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(115deg, rgba(255,120,170,.55), rgba(255,220,120,.5) 25%, rgba(120,255,200,.45) 50%, rgba(120,170,255,.55) 75%, rgba(220,140,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .7; }
+button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
+@media (hover: hover) { .back:hover, .stg:hover, .panel button:hover, .go:hover { background-color: rgba(255,255,255,.14); } }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- TELEPORTING: gold, the box holds steady, only the dots move ---- */
+.teleport { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; background: var(--night); transition: opacity .8s; }
+.teleport p { margin: 0; padding: 14px 22px; border: 1px solid rgba(217,180,95,.6); font: 600 13px/1 var(--display); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.teleport i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .teleport i:nth-child(2) { animation-delay: .2s; } .teleport i:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 50% { opacity: .15; } }
+.teleport.gone { opacity: 0; pointer-events: none; }
+
+/* ---- THE TOP CORNERS: the way back (left) and, for staging only, the Day switch (right) ---- */
+.back, .stg { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 10px); padding: 8px 11px; border-radius: 3px; text-decoration: none; }
+.back { left: max(14px, env(safe-area-inset-left, 0px)); }
+.stg { right: max(14px, env(safe-area-inset-right, 0px)); font-size: 9px; }
+.stg b { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="teleport" id="teleport" aria-hidden="true"><p>Teleporting <i>.</i> <i>.</i> <i>.</i></p></div>
+<a class="back crystal label" href="https://nebularising.media/thetradingpost/">&#x2190;&#xFE0E; 777 Daydream St.</a>
+<button class="stg crystal label" id="stg-day" type="button" hidden>Day · <b id="stg-d"></b></button>
+
+<style>
+/* ---- THE ROOM: two pictures of the same hall (Kathi's Dec 7 set), one for each shape of screen:
+     THE TALL PICTURE (3:4, 1086 x 1448): phones, and any screen taller than it is wide (up to 7:6). It grows until it
+       is as tall as the screen and as wide as the screen, so whatever doesn't fit trims away at the sides (phones)
+       or scrolls (a tablet held upright).
+     THE WIDE PICTURE (16:9, 1672 x 941): laptops, computers, tablets and phones on their side (7:6 and wider): the
+       whole atrium at once, trimmed a little at the sides on a 16:10 laptop.
+   The page picks the picture (see <picture> in the room) by the same 7:6 rule, so a phone only downloads the tall
+   one and a laptop the wide one. Each picture has its own MAP (where the spots, signs, flash and sparkles sit, in %
+   of the picture): see THE TALL MAP and THE WIDE MAP below.
+     --pw, --ph  the picture's size in pixels, so the page knows its shape
+     --w         how wide the picture is drawn: the screen's width, or wider if that's what it takes to fill its height
+     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.52, a little toward
+                 the vanity and the rack)
+     --fall      how far the snow falls: the picture's height, in cqw (1cqw = 1% of the picture's width) ---- */
+.room { position: relative; overflow: hidden; background: var(--night); }   /* overflow: the trimmed edges never widen the page */
+.art { --pw: 1086; --ph: 1448; --fall: 133.4cqw; --cx: .5; --w: max(100vw, calc(100svh * var(--pw) / var(--ph)));
+  position: relative; width: var(--w); margin-left: calc(50vw - var(--w) * var(--cx)); aspect-ratio: var(--pw) / var(--ph); container-type: inline-size; }
+@supports not (height: 100svh) { .art { --w: max(100vw, calc(100vh * var(--pw) / var(--ph))); } }
+@media (max-aspect-ratio: 3/4) { .art { --cx: .52; } }
+@media (min-aspect-ratio: 7/6) { .art { --pw: 1672; --ph: 941; --fall: 56.3cqw; } }
+.wide-only { display: none !important; }                                  /* (things drawn for one picture only) */
+@media (min-aspect-ratio: 7/6) { .wide-only { display: block !important; } .tall-only { display: none !important; } }
+/* the lights come up as you arrive (the same entrance as every room in THE SPEAK) */
+.art > picture > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; filter: brightness(.06); transition: filter 2s cubic-bezier(.3,.6,.2,1); }
+.lit .art > picture > img { filter: none; }
+
+/* ---- THE HALL: a champagne winter wonderland that never quite stands still. All plain page elements over the picture,
+   moving only by fading and sliding (the cheapest kind of motion for a phone), and all of it resting while a place is open
+   (see RESTING). Visitors who ask for less motion get the hall still.
+     .hall-twinkle  little stars glinting on the hanging lights, the arches, the lanterns and the glittering floor
+     .hall-snow     a few flakes drifting down through the whole hall (--fall: the picture's height)
+     .flash         every 9 seconds the camera flashes twice, like a real photobooth: a bloom at the lens, a wash on the booth ---- */
+.hall-twinkle, .hall-snow, .flash { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hall-twinkle i { position: absolute; width: 1.6cqw; height: 1.6cqw; min-width: 7px; min-height: 7px; translate: -50% -50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 18%, rgba(255,236,196,.9) 30%, rgba(255,214,150,0) 70%); border-radius: 50%; }
+.lit .hall-twinkle i { animation: hall-twinkle 5s ease-in-out infinite; }
+@keyframes hall-twinkle { 0%, 100% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1.25); } 60% { opacity: .2; transform: scale(.7); } }
+.hall-snow i { position: absolute; top: -12px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 5px rgba(255,236,200,.95); opacity: 0; }
+.lit .hall-snow i { animation: hall-snow linear infinite; }
+@keyframes hall-snow { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: .85; } 85% { opacity: .7; } 100% { opacity: 0; transform: translate(var(--drift), var(--fall)); } }
+.flash .bloom { position: absolute; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0 10%, rgba(255,255,255,.85) 22%, rgba(255,246,226,.35) 45%, rgba(255,246,226,0) 70%); }
+.flash .wash { position: absolute; background: rgba(255,255,255,.75); opacity: 0; border-radius: 50% 50% 2px 2px / 24% 24% 2px 2px; }   /* (the backdrop's arched top) */
+.lit .flash i { animation: flash 9s ease-out 4s infinite; }
+@keyframes flash { 0%, 90%, 100% { opacity: 0; } 91% { opacity: .9; } 92% { opacity: .15; } 93.5% { opacity: 1; } 97% { opacity: 0; } }
+/* ---- THE WELCOME: a sign in champagne neon script, hanging from the full moon on two fine gold chains (between the
+   moon and the bar, see the MAPS) and swaying a little; it flickers on as the lights come up. Then two crystal
+   invitations float gently, each pointing down at its place. ---- */
+.sign { position: absolute; left: 50%; translate: -50% -50%; margin: 0; padding: 1.4cqw 3.4cqw 1.6cqw; min-width: 26cqw;
+  display: grid; justify-items: center; text-align: center; transform-origin: 50% -40%; opacity: 0; pointer-events: none;
+  border-radius: 50% 50% 14px 14px / 34% 34% 14px 14px; border: 1px solid rgba(240,212,160,.75);
+  background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 22px rgba(255,206,140,.5), 0 6px 18px rgba(40,24,10,.35);
+  font-family: "Sacramento", "Nothing You Could Do", cursive; color: #fff6e4; line-height: .95;
+  text-shadow: 0 0 2px #fff, 0 0 7px rgba(255,220,160,.95), 0 0 16px rgba(255,190,110,.85), 0 0 30px rgba(255,165,90,.55); }
+.sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 1px; height: 7cqw; background: linear-gradient(rgba(230,200,140,0), rgba(230,200,140,.9)); }
+.sign::before { left: 22%; } .sign::after { right: 22%; }
+.sign span { font-size: clamp(24px, 6.2cqw, 84px); }
+.sign small { font-size: clamp(15px, 3.6cqw, 48px); margin: -.1em 0 .05em; color: #ffe9c4; }
+.sign .spark { position: absolute; right: 6%; top: 10%; font-style: normal; font-size: clamp(10px, 2.2cqw, 26px); color: #fff; text-shadow: 0 0 8px #fff, 0 0 14px rgba(255,214,150,.9); }
+.lit .sign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
+@keyframes neon-on { 0% { opacity: 0; } 12% { opacity: .85; } 18% { opacity: .15; } 30% { opacity: 1; } 36% { opacity: .35; } 48%, 100% { opacity: 1; } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+/* THE NAVIGATION SIGNS: the floating signs (Get your wings, Get your crown) and the navigation panel wear the Trading
+   Post's crystal: rectangular, sharp corners (3px), the prism ring (.crystal), the glint sweeping across. The glass is
+   the "Get ready" sign's: clear and see-through (no frosting, no blur), with the same warm smoky tint, so the signs
+   stand out against the champagne room while the room still shows through:
+     - the panel (and the way-back sign) is just the tinted glass, as clear as the "Get ready" sign
+     - each button is a facet on it: a faint crystal sheen (a little light at two corners, clear middle), no extra
+       tint; a floating sign, with no panel behind it, is the tinted glass with that faint sheen
+   White capitals with a dark shadow, as everywhere on the street. */
+.float, .panel > button { display: flex; align-items: center; gap: 8px; margin: 0; padding: 11px 13px; border-radius: 3px;
+  overflow: hidden; white-space: nowrap; font: 700 9px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06));
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.14);
+  text-shadow: 0 1px 2px rgba(0,0,0,.65); touch-action: manipulation; }
+/* THE TINTED GLASS, on every navigation sign in Nebula 9, so they all match: the hall's floating signs, the panel, the
+   way back to 777 Daydream St., the name tag that follows the mouse over a place, the staging switches, and inside the
+   popups every panel of buttons (Glam Chair / Surprise me / Review look, I'm ready to soar...) and every single button
+   in its little panel (Pick your wings, The Photobooth, Copy your look, Open ChatGPT, Download...), plus the
+   Photobooth's "Add the portrait" button. The tint is the "Get ready" sign's (see .sign): clear, no frosting.
+   Three kinds:
+     - a panel or a sign on its own: the tinted glass (with a hairline edge and a soft shadow)
+     - a button standing alone (a floating sign, Add the portrait): the tinted glass with a faint sheen
+     - a button inside a panel: just the faint sheen, a facet on the panel's glass */
+.panel, .back, .stg, .tag, .go-panel, .mk-acts { background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.back, .stg, .tag, .go-panel, .mk-acts { box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
+.float, .file label { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06)),
+                     linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.go-panel > .go, .mk-acts > .go { background: linear-gradient(135deg, rgba(255,255,255,.1), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.06));
+  -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 2px rgba(0,0,0,.65);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.14); }
+.float { font-size: clamp(9px, 1.5cqw, 11px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), 0 6px 16px rgba(0,0,0,.35); }   /* (a sign floating in the room grows a little with it) */
+/* ARRIVING, in order: "Teleporting . . .", the neon sign (from 1s), Get your wings (2.4s), Get your crown (3s), and
+   last the navigation (4.2s) */
+.float { position: absolute; translate: -50% -50%; z-index: 2; opacity: 0; transition: opacity 1s 2.4s; }
+.float + .float { transition-delay: 3s; }
+.float .arw, .panel > button .arw { width: 11px; height: 11px; }
+.lit .float { opacity: 1; animation: float-bob 3.8s ease-in-out 2.4s infinite alternate; }
+.lit .float + .float { animation-delay: 3.3s; }
+.lit .float .glint { animation: ice-glint 7s ease-in-out 3s infinite; }
+@keyframes float-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }   /* (not "bob": the scroll cue's arrow already has that name) */
+@media (hover: hover) { .float:hover, .panel > button:hover { box-shadow: inset 0 0 0 1px #fff, inset 0 1px 0 #fff, 0 0 14px rgba(255,236,200,.55), 0 4px 12px rgba(0,0,0,.3); } }
+@media (prefers-reduced-motion: reduce) { .hall-snow, .hall-twinkle, .flash { display: none; } .sign, .float, .panel { opacity: 1; transition: none; } }
+
+/* ---- THE SPOTS: invisible buttons on the picture. A warm glow when you point at one ---- */
+.spot { position: absolute; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 6px; transition: background .3s, box-shadow .3s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.spot:hover, .spot:focus-visible { background: rgba(255,236,200,.07); box-shadow: 0 0 0 1px rgba(255,236,200,.2), 0 0 40px rgba(255,200,130,.2); }
+@media (hover: none) { .spot:hover { background: transparent; box-shadow: none; } }
+/* the name tag that follows the mouse over a spot */
+.tag { position: fixed; z-index: 7; pointer-events: none; white-space: nowrap; transform: translate(14px, 14px); padding: 8px 12px; border-radius: 3px; }
+
+/* ================= THE MAPS: where everything sits on each picture, in % of the picture (left and top from its top left
+   corner, then width and height). To move a spot, the sign, the flash or a floating sign, change its numbers here:
+   one block per picture (the sparkles are in the room itself, one row per picture). ================= */
+/* ---- THE TALL MAP (1086 x 1448: phones and upright tablets) ---- */
+.at-wall   { left: 4%;    top: 44%;   width: 16.5%; height: 20%; }     /* the Wall of Humans */
+.at-stairs { left: 20.5%; top: 37%;   width: 10.5%; height: 25%; }     /* the spiral staircase, up to Nebula Theater */
+.at-up-l   { left: 9%;    top: 26.5%; width: 26%;   height: 13.5%; }   /* Nebula Theater: the halls upstairs, left */
+.at-bar    { left: 35%;   top: 33%;   width: 30%;   height: 7%; }      /*   the bar between them */
+.at-up-r   { left: 65%;   top: 26.5%; width: 26%;   height: 13.5%; }   /*   and the halls on the right */
+.at-booth  { left: 35%;   top: 46%;   width: 22%;   height: 18%; }     /* the Photobooth: the NOT RISING backdrop */
+.at-camera { left: 37%;   top: 55%;   width: 7.5%;  height: 12%; }     /*   and its camera on the tripod */
+.at-mirror { left: 58%;   top: 50%;   width: 4%;    height: 9%; }      /* the gold floor mirror (Dressing Room) */
+.at-glam   { left: 62.5%; top: 49%;   width: 17%;   height: 13.5%; }   /* the vanity and its chairs (Glam Chair) */
+.at-rack   { left: 79.5%; top: 48.5%; width: 13.5%; height: 21%; }     /* the rack of couture (Dressing Room) */
+.sign { top: 26%; }                                                     /* hanging just under the moon */
+.flash .bloom { left: 42.8%; top: 57.2%; width: 12%; }                  /* at the camera's lens */
+.flash .wash  { left: 36%; top: 46.5%; width: 21%; height: 17.5%; }     /* over the backdrop */
+/* Get your wings, over the rack: held by its right side, at the rack's right edge (8% in from the picture's edge) or
+   12px in from the screen's edge, whichever is further in (on a phone the rack runs past the screen's edge; the
+   picture's overhang past the screen = its width x (1 - --cx) - half the screen). Its arrow points down at the rack. */
+.float.r { top: 46.4%; translate: 0 -50%; right: max(8%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
+.float.r .arw { rotate: 90deg; }
+/* Get your crown, its arrow pointing down at the vanity's lit mirror (its middle is 70.7% across), from just above
+   the NEBULA 9 neon that hangs over the vanity (from 45.8% down). The sign is held by its bottom right corner, which
+   sits 18.5px right of the mirror's middle: that's where the arrow's middle is (the 13px padding + half the 11px arrow). */
+.float.c { left: calc(70.7% + 18.5px); top: 45.4%; translate: -100% -100%; }
+/* a phone: only the middle of the room shows (about 21% to 83% across), so Get your wings rises over the balcony,
+   clear of Get your crown, and points down and right, to the rack at the screen's edge */
+@media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } }
+/* ---- THE WIDE MAP (1672 x 941: laptops, computers, tablets and phones on their side) ---- */
+@media (min-aspect-ratio: 7/6) {
+  .at-wall   { left: 7%;    top: 45%;   width: 19%;   height: 30%; }
+  .at-stairs { left: 26.5%; top: 36%;   width: 9.5%;  height: 38%; }
+  .at-up-l   { left: 11%;   top: 19%;   width: 29%;   height: 22%; }
+  .at-bar    { left: 40%;   top: 30%;   width: 20%;   height: 11%; }
+  .at-up-r   { left: 60%;   top: 19%;   width: 29%;   height: 22%; }
+  .at-booth  { left: 42.5%; top: 50%;   width: 14%;   height: 23%; }
+  .at-camera { left: 42.5%; top: 60%;   width: 5.5%;  height: 17%; }
+  .at-mirror { left: 55%;   top: 54.5%; width: 3%;    height: 14%; }
+  .at-glam   { left: 62.5%; top: 53%;   width: 17%;   height: 21%; }    /* both vanities and the chairs */
+  .at-rack   { left: 79.5%; top: 51%;   width: 11%;   height: 30%; }
+  /* the sign hangs between the moon and the bar, smaller: the wide picture is half as tall for its width */
+  .sign { top: 22.3%; padding: .56cqw 1.36cqw .64cqw; min-width: 10.4cqw; }
+  .sign::before, .sign::after { height: 2.8cqw; }
+  .sign span { font-size: clamp(18px, 2.5cqw, 52px); }
+  .sign small { font-size: clamp(12px, 1.45cqw, 30px); }
+  .sign .spark { font-size: clamp(8px, .9cqw, 18px); }
+  .flash .bloom { left: 46.3%; top: 63.3%; width: 7%; }
+  .flash .wash  { left: 43%; top: 50%; width: 13.3%; height: 23%; }
+  /* Get your wings over the rack (its right edge at 89.5%); Get your crown over the right-hand vanity (69.6%) */
+  .float.r { top: 47.3%; right: max(10.5%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
+  .float.r .arw { rotate: 90deg; }
+  .float.c { left: calc(69.6% + 18.5px); top: 46.6%; }
+}
+/* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
+   balcony's edge, Get your wings drops to the top of the rack */
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 44.5%; } .float.r { top: 49.5%; } }
+
+/* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
+.cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
+  display: grid; justify-items: center; gap: 6px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); pointer-events: none; opacity: 0; transition: opacity .6s; }
+.cue::after { content: ""; width: 11px; height: 11px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); animation: bob 1.6s ease-in-out infinite; }
+.lit .cue { opacity: 1; transition-delay: 1.6s; }
+.lit .cue.gone { opacity: 0; transition-delay: 0s; }
+@keyframes bob { 50% { transform: translateY(5px) rotate(45deg); } }
+</style>
+
+<main class="room" id="room">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with glowing strands of light like wisteria, a glowing full moon at its heart and sheer ivory drapes swagged beneath. Upstairs, a gold-railed balcony wound with roses runs around the hall past arched doors under the words Nebula Theater, to a bar with three arched, backlit bottle shelves. On the left, a wall of Polaroid portraits in even rows and a gold spiral staircase up to the balcony. A glittering pale marble aisle runs through two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026 in black, with a vintage camera on a wooden tripod. On the right, under a neon sign that reads Nebula 9, a gold floor mirror, a vanity with a bulb-lit mirror, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: a black coat embroidered in gold, and gowns in blue, ice and blush">
+    <picture>
+      <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp">
+      <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp">
+    </picture>
+    <!-- THE SPOTS: invisible buttons on the picture; where each one sits is in THE MAPS (in the styles).
+         data-pop = the popup it opens, data-name = its name tag. -->
+    <button class="spot at-up-l"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs"></button>
+    <button class="spot at-bar"    data-pop="theater"  data-name="Nebula Theater"     aria-label="The bar upstairs, Nebula Theater"></button>
+    <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs"></button>
+    <button class="spot at-stairs" data-pop="theater"  data-name="Up to Nebula Theater" aria-label="The stairs up to Nebula Theater"></button>
+    <button class="spot at-wall"   data-pop="wall"     data-name="The Wall of Humans" aria-label="The Wall of Humans"></button>
+    <button class="spot at-booth"  data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth"></button>
+    <button class="spot at-camera" data-pop="booth"    data-name="The Camera"         aria-label="The Camera"></button>
+    <button class="spot at-mirror" data-pop="dressing" data-name="The Mirror"         aria-label="The Mirror"></button>
+    <button class="spot at-glam"   data-pop="glam"     data-name="Glam Chair"         aria-label="Glam Chair"></button>
+    <button class="spot at-rack"   data-pop="dressing" data-name="Dressing Room"      aria-label="Dressing Room"></button>
+    <!-- THE HALL COMES ALIVE: twinkling lights (one row per picture: on its hanging lights, sconces, vanity bulbs and
+         glittering floor), falling snow and the photobooth's flash (see THE HALL in the styles) -->
+    <div class="hall-twinkle tall-only" aria-hidden="true"><i style="left:22%;top:22%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:30%;top:12%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:38%;top:26%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:24%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:11%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:20%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:83%;top:26%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:7%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:12.5%;top:29.5%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:88.5%;top:29%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:84%;top:47%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:69%;top:50.5%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:72.5%;top:54.5%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:30%;top:80%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:48%;top:88%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:63%;top:77%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:44%;top:71%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:70%;top:90%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:24%;top:92%;animation-delay:4.2s;animation-duration:4.9s"></i></div>
+    <div class="hall-twinkle wide-only" aria-hidden="true"><i style="left:20%;top:14%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:28%;top:6%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:36%;top:18%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:62%;top:16%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:70%;top:6%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:78%;top:15%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:85%;top:10%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:57%;top:22%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:13%;top:22.5%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:87.3%;top:22.5%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:26%;top:28%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:74%;top:28%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:64%;top:55%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:70.5%;top:60%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:84%;top:46%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:30%;top:85%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:50%;top:90%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:63%;top:82%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:45%;top:78%;animation-delay:4.2s;animation-duration:4.9s"></i><i style="left:75%;top:92%;animation-delay:1.5s;animation-duration:5.2s"></i><i style="left:22%;top:88%;animation-delay:3.2s;animation-duration:4.4s"></i></div>
+    <div class="hall-snow" aria-hidden="true"><i style="left:8%;width:4px;height:4px;animation-duration:17s;animation-delay:-0s;--drift:10px"></i><i style="left:17%;width:3px;height:3px;animation-duration:21s;animation-delay:-6s;--drift:-8px"></i><i style="left:26%;width:5px;height:5px;animation-duration:15s;animation-delay:-11s;--drift:12px"></i><i style="left:35%;width:3px;height:3px;animation-duration:19s;animation-delay:-3s;--drift:-5px"></i><i style="left:44%;width:4px;height:4px;animation-duration:23s;animation-delay:-9s;--drift:7px"></i><i style="left:53%;width:3px;height:3px;animation-duration:16s;animation-delay:-1s;--drift:-10px"></i><i style="left:62%;width:5px;height:5px;animation-duration:20s;animation-delay:-7s;--drift:8px"></i><i style="left:71%;width:3px;height:3px;animation-duration:18s;animation-delay:-12s;--drift:-6px"></i><i style="left:80%;width:4px;height:4px;animation-duration:22s;animation-delay:-4s;--drift:5px"></i><i style="left:89%;width:3px;height:3px;animation-duration:17s;animation-delay:-10s;--drift:-9px"></i><i style="left:13%;width:3px;height:3px;animation-duration:24s;animation-delay:-15s;--drift:6px"></i><i style="left:58%;width:4px;height:4px;animation-duration:19s;animation-delay:-14s;--drift:-4px"></i><i style="left:39%;width:3px;height:3px;animation-duration:21s;animation-delay:-17s;--drift:9px"></i><i style="left:76%;width:5px;height:5px;animation-duration:16s;animation-delay:-18s;--drift:-7px"></i></div>
+    <div class="flash" aria-hidden="true"><i class="bloom"></i><i class="wash"></i></div>
+    <!-- THE WELCOME: the sign hanging under the blossoms, and two floating invitations (see THE WELCOME in the styles) -->
+    <p class="sign" aria-label="Get ready (to soar) with me"><span>Get ready</span><small>(to soar)</small><span>with me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></p>
+    <button class="float crystal r" type="button" data-pop="dressing">Get your wings<svg class="arw"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
+    <button class="float crystal c" type="button" data-pop="glam">Get your crown<svg class="arw" style="rotate:90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
+  </div>
+</main>
+<p class="cue label" id="cue" aria-hidden="true">Scroll down</p>
+<div class="tag crystal label" id="tag" hidden></div>
+
+<style>
+/* ---- THE PANEL: the navigation, 2 x 2, in THE NAVIGATION SIGNS' crystal: Photobooth | Dressing Room / Wall of Humans |
+   Glam Chair. Plain white arrows (one drawing, turned) point the way from where you stand: the Photobooth and the
+   Dressing Room up ahead, the Wall on your left, the Glam Chair beyond the arch, ahead and right.
+   Centred on every screen; it appears last, after the sign and the floating buttons (see ARRIVING). ---- */
+.panel { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px; border-radius: 4px; width: max-content;   /* (max-content: a fixed panel at left 50% would otherwise only get half the screen) */
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.35);
+  opacity: 0; pointer-events: none; transition: opacity 1s 4.2s; }
+.lit .panel { opacity: 1; pointer-events: auto; }
+.panel button:active { background-color: rgba(255,255,255,.3); }
+.lit .panel > button .glint { animation: ice-glint 7s ease-in-out 4.6s infinite; }
+.lit .panel > button:nth-child(2) .glint { animation-delay: 4.85s; } .lit .panel > button:nth-child(3) .glint { animation-delay: 5.1s; }
+.lit .panel > button:nth-child(4) .glint { animation-delay: 5.35s; }
+.arw { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+@media (max-width: 360px) { .panel > button { letter-spacing: .12em; padding: 9px 10px; } }
+/* a phone on its side: the cue moves to the bottom left corner (the navigation stays centred, as on every screen) */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .cue { left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; }
+}
+</style>
+<style>
+/* ---- ICE ROYAL: the menu panel's look, and the Dressing Room's (a larger version of the same menu).
+   It's THE POST's crystal glass (so it still belongs to the street), turned to ice:
+     - frosted: what's behind is blurred more and drained of colour, under a pale ice-blue wash (.ice background)
+     - cut facets: a faint diagonal pattern of fine lines, like a cut crystal's faces (the repeating gradient)
+     - a prism edge: the rainbow ring around every crystal button, shifted toward ice blue, lilac, silver and a
+       touch of gold for the royal part (the ::before layers), with a soft blue glow around the whole panel
+     - a glint: the same sweep of light as the Jukebox and Bookstand signs at THE POST, running across the
+       buttons one after another (.glint)
+     - little stars at the edge that twinkle in turn, like light catching a Swarovski stone (.spark)
+   White lettering with a dark shadow and a faint blue halo, so it reads over bright snow and a dark floor.
+   Three names to know:  .ice = an ice panel (the frosted glass that holds the buttons)
+                         .ice > button, .ice > .pick, .ice-btn = an ice button inside it
+                         .ice-card = the Dressing Room's card, a darker sheet of the same crystal
+   Visitors who ask for less motion get it all still (the reduced-motion rule at the top stops every animation). ---- */
+.ice {
+  background: linear-gradient(160deg, rgba(230,242,255,.5), rgba(186,212,255,.3) 45%, rgba(204,198,255,.26) 62%, rgba(234,245,255,.42));
+  -webkit-backdrop-filter: blur(10px) saturate(.4) brightness(.72); backdrop-filter: blur(10px) saturate(.4) brightness(.72);   /* saturate(.4): drains the colour out, so it reads as frost; brightness(.72): dims the bright floor behind, so the white letters stand out */
+  box-shadow: inset 0 0 0 1px rgba(236,246,255,.75), inset 0 1px 0 #fff, 0 0 18px rgba(255,220,160,.4), 0 6px 18px rgba(0,0,0,.35); }   /* (the glow: champagne, as on the floating buttons) */
+.ice::before, .ice > button::before, .ice > .pick::before, .ice-btn::before { opacity: .95;
+  background: linear-gradient(115deg, rgba(185,222,255,.95), rgba(232,205,255,.9) 22%, rgba(255,255,255,.95) 42%, rgba(255,214,150,.75) 58%, rgba(175,212,255,.95) 78%, rgba(222,196,255,.9)); }
+.ice::before { padding: 1.5px; }
+.ice > button, .ice > .pick, .ice-btn { overflow: hidden; -webkit-backdrop-filter: none; backdrop-filter: none;   /* the panel already frosts what's behind */
+  background: linear-gradient(135deg, rgba(240,248,255,.38), rgba(205,225,255,.1) 42%, rgba(200,215,255,.06) 58%, rgba(232,240,255,.26));
+  text-shadow: 0 1px 2px rgba(10,22,55,.65), 0 0 10px rgba(185,215,255,.75); }
+.ice-btn { -webkit-backdrop-filter: blur(10px) saturate(.4) brightness(1.12); backdrop-filter: blur(10px) saturate(.4) brightness(1.12);   /* a button standing on its own frosts for itself */
+  box-shadow: inset 0 0 0 1px rgba(236,246,255,.7), inset 0 1px 0 #fff, 0 0 14px rgba(165,200,255,.3); }
+.glint { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%) 130% 0 / 260% 100% no-repeat; }
+/* in the Dressing Room the sweep starts as soon as a screen appears, then comes back every 6 seconds */
+.lit .picks.ice .glint { animation: ice-glint 6s ease-in-out .45s infinite; }
+.lit .picks.ice > :nth-child(2) .glint { animation-delay: .6s; }  .lit .picks.ice > :nth-child(3) .glint { animation-delay: .75s; }
+.lit .picks.ice > :nth-child(4) .glint { animation-delay: .9s; }  .lit .picks.ice > :nth-child(5) .glint { animation-delay: 1.05s; }
+.lit .picks.ice > :nth-child(6) .glint { animation-delay: 1.2s; }
+@keyframes ice-glint { 0% { background-position: 130% 0; } 18%, 100% { background-position: -30% 0; } }
+/* THE CARDS (Dressing Room, Glam Chair, Your look): the same glass as the hall's floating buttons (THE FLOATING
+   LOOK): smooth slate-blue glass, no stripes, a white hairline with a bright top edge, the prism ring and a champagne
+   glow. A little deeper than the buttons, so the lettering on it reads easily. */
+#pop-dressing { background: rgba(8,10,18,.58); }
+.note.ice-card { position: relative; isolation: isolate;   /* (.note.ice-card: two names, so it wins over the plain black .note card) */
+  background: linear-gradient(140deg, rgba(92,104,140,.62), rgba(46,52,80,.6) 55%, rgba(40,44,72,.66));
+  -webkit-backdrop-filter: blur(14px) saturate(.7); backdrop-filter: blur(14px) saturate(.7);
+  box-shadow: inset 0 0 0 1px rgba(236,246,255,.6), inset 0 1px 0 rgba(255,255,255,.9), 0 0 30px rgba(255,220,160,.32), 0 20px 60px rgba(0,0,0,.55); }
+.note.ice-card::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; padding: 1.5px; opacity: .7;
+  background: linear-gradient(115deg, rgba(255,120,170,.55), rgba(255,220,120,.5) 25%, rgba(120,255,200,.45) 50%, rgba(120,170,255,.55) 75%, rgba(220,140,255,.5));   /* (the prism ring of .crystal, as the buttons wear it) */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+/* the menu's lettering, larger: the same face, weight and spacing as the panel's buttons */
+.ice > .pick { padding: 15px 10px; min-height: 54px; font: 700 12.5px/1.3 var(--body); letter-spacing: .16em; }
+.ice > .pick small { margin-top: 6px; font: 400 11.5px/1.35 var(--body); letter-spacing: .01em; color: rgba(240,246,255,.86); }
+/* chosen: brighter ice with a ring of white light (instead of the old gold ring) */
+.ice > .pick[aria-pressed="true"] { background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(222,236,255,.3) 50%, rgba(236,244,255,.48));
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.95), 0 0 18px rgba(175,210,255,.75); }
+.spark { position: absolute; z-index: 2; pointer-events: none; font: 400 17px/1 sans-serif; font-style: normal; color: #fff; opacity: .8;
+  text-shadow: 0 0 6px #fff, 0 0 12px rgba(170,205,255,.95); }
+.spark.s1 { left: -7px; top: -9px; } .spark.s2 { right: 20%; top: -9px; font-size: 13px; } .spark.s3 { right: -7px; bottom: -8px; font-size: 14px; }
+.ice-card .spark.s1 { left: -8px; top: -10px; font-size: 22px; } .ice-card .spark.s2 { right: auto; left: 30%; top: auto; bottom: -9px; font-size: 14px; } .ice-card .spark.s3 { right: -8px; bottom: 26%; font-size: 17px; }
+.lit .spark { opacity: 0; animation: twinkle 4.2s ease-in-out infinite; }
+.lit .spark.s2 { animation-delay: 1.4s; } .lit .spark.s3 { animation-delay: 2.8s; }
+@keyframes twinkle { 0%, 100% { opacity: 0; scale: .4; rotate: 0deg; } 12% { opacity: 1; scale: 1; } 30% { opacity: 0; scale: .5; rotate: 45deg; } }
+@media (prefers-reduced-motion: reduce) { .lit .spark { opacity: .8; } }   /* still, but there */
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arw" viewBox="0 0 12 12"><path d="M1.5 6h9M7 2.5 10.5 6 7 9.5"/></symbol><symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol><symbol id="unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.6-1.8"/></symbol></svg>
+<nav class="panel crystal" aria-label="Nebula 9">
+  <button class="crystal" type="button" data-pop="booth"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Photobooth<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Wall of Humans<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
+  <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
+</nav>
+
+<style>
+/* ---- THE POPUPS: built like THE SPEAK's (the room dimmed and blurred behind, a card, a crystal button, a round x) ---- */
+dialog.pop { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; box-sizing: border-box;
+  background: rgba(6,6,8,.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: var(--ink); overscroll-behavior: contain; }
+dialog.pop[open] { display: grid; place-items: center; animation: fade .35s ease-out; }
+dialog.pop::backdrop { background: transparent; }
+@keyframes fade { from { opacity: 0; } }
+.box { position: relative; display: grid; justify-items: center; gap: 18px; outline: none; animation: pop .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes pop { from { opacity: 0; scale: .92; } }
+.close { position: absolute; top: -14px; right: -14px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #555; background: #111; color: #f4f1ea;
+  font: 400 24px/1 var(--body); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.close:hover, .close:focus-visible { background: #f4f1ea; color: #111; outline: none; }
+/* the card: black glass with a hairline of gold, like a printed invitation for the night */
+.note { width: min(86vw, 400px); box-sizing: border-box; padding: 28px 26px 24px; border-radius: 14px; text-align: center;
+  background: linear-gradient(160deg, #17130d, #0b0a08 60%); box-shadow: inset 0 0 0 1px rgba(217,180,95,.35), 0 20px 60px rgba(0,0,0,.7); }
+.note h2 { margin: 0 0 10px; font: 600 clamp(22px, 6vw, 28px)/1.1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: #fff; }
+.note p { margin: 0 auto; max-width: 30em; font: 400 15px/1.5 var(--body); text-wrap: pretty; }
+.soon { display: inline-block; margin-top: 16px; padding: 7px 10px; border: 1px solid rgba(217,180,95,.6); font: 600 10px/1 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.go-panel { display: inline-block; padding: 5px; border-radius: 6px; }
+.go { display: inline-flex; align-items: center; gap: .9em; padding: 13px 18px; border-radius: 3px; white-space: nowrap; text-decoration: none; font: 700 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+</style>
+
+<style>
+/* ---- THE VISITOR'S NIGHT: Dressing Room -> Glam Chair -> Photobooth.
+   Each popup is one step; a crystal "Next" button walks you to the next one, but every step can also be
+   opened on its own from the room or the panel, in any order. What you've chosen lives in S (the script). ---- */
+dialog.pop { overflow-y: auto; }
+/* the gold line above each place's name says what the place is for. No numbers: guests wander in any order. */
+.note.place { padding-top: 24px; }
+.kicker { margin: 0 0 6px; font: 600 10px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+/* the choices: crystal tiles; the chosen one gets a gold ring */
+.picks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 16px; padding: 5px; border-radius: 8px; }
+.pick { margin: 0; padding: 13px 8px; border-radius: 5px; font: 600 13px/1.2 var(--display); letter-spacing: .1em; text-transform: uppercase; min-height: 48px; }
+.pick small { display: block; margin-top: 5px; font: 400 11px/1.35 var(--body); letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.78); }
+.pick[aria-pressed="true"] { background-color: rgba(217,180,95,.28); box-shadow: inset 0 0 0 2px var(--gold), 0 4px 14px rgba(0,0,0,.3); }
+.picks .pick:last-child:nth-child(odd) { grid-column: span 2; }   /* an odd one out (3 looks) takes the whole last row */
+.looks-h { margin: 18px 0 0; font: 600 11px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.next { margin-top: 18px; }
+.go[disabled] { opacity: .45; cursor: default; }
+/* the Glam Chair's mirror: an arched frame that shows your photo once you've chosen one */
+.mirror { width: min(52vw, 200px); aspect-ratio: 3 / 4; margin: 16px auto 0; display: grid; place-items: center; overflow: hidden;
+  border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px; background: radial-gradient(#2a2318, #110e0a); box-shadow: inset 0 0 0 3px #c9a45a, 0 0 0 6px rgba(255,214,140,.12), 0 0 30px rgba(255,200,120,.25); }
+.mirror img { width: 100%; height: 100%; object-fit: cover; }
+.mirror span { font: 400 13px/1.3 var(--body); color: rgba(255,255,255,.55); }
+.file { margin-top: 14px; }
+.file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file label { display: inline-flex; align-items: center; gap: .6em; padding: 12px 16px; border-radius: 3px; cursor: pointer; font: 700 11px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
+.file input:focus-visible + label { outline: 2px solid #fff; outline-offset: 3px; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 16px auto 0; max-width: 300px; text-align: left; font: 400 14px/1.4 var(--body); cursor: pointer; }
+.check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold); }
+.fine { margin: 10px auto 0 !important; font-size: 12px !important; line-height: 1.45 !important; color: rgba(246,239,226,.66); max-width: 300px !important; }
+/* the Photobooth: what's still missing, or the camera button */
+.b-how { margin-top: 14px !important; font-size: 14px !important; }
+/* THE PRINT: an instant print that develops from dark (the AI's wait, 15-30 seconds on the real site; 4 here) */
+.print { position: relative; width: min(64vw, 250px); margin: 18px auto 0; padding: 10px 10px 40px; background: #f6f2ea; border-radius: 2px; box-shadow: 0 2px 0 rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.6); }
+.ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0d0b09; }   /* the shape of the Nebula 9 Dream set */
+.ph img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.06) contrast(.7) blur(3px); transition: filter 3.6s ease-in; }
+.print.developed .ph img { filter: none; }
+.print .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 400 15px/1 "Nothing You Could Do", cursive, var(--body); color: #3a3229; }
+.dev { margin-top: 12px !important; font: 600 11px/1 var(--display) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+.dev i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .dev i:nth-child(2) { animation-delay: .2s; } .dev i:nth-child(3) { animation-delay: .4s; }
+/* the black-and-white cover: the same portrait, full bleed, in black and white, NOT RISING across the top */
+/* THE COVER first: a NOT RISING cover, built by the code exactly like the real covers (black page, masthead, the
+   black-and-white photo, the guest's name), as it will hang on the Wall of Humans. "Colour photo" shows the colour one. */
+.print.cover { padding: 0; background: #fff; }   /* the Winter Ball cover: the magazine in reverse, black on white */
+.print.cover .ph { aspect-ratio: 816 / 1056; background: #fff; }
+.print.cover .cap { display: none; }
+.print.polaroid { padding: 0; background: none; }                     /* the Polaroid card is the picture itself */
+.print.polaroid .ph { aspect-ratio: 1020 / 1550; background: #f7f5f0; }
+.print.polaroid .cap { display: none; }
+.print .mast { display: none; }
+.fmt { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 16px; padding: 5px; border-radius: 6px; }
+.fmt .pick { min-height: 0; padding: 10px 10px; font-size: 11px; }
+.fmt .pick:last-child { grid-column: span 2; }   /* three choices: the two covers side by side, the photo underneath */
+.acts { display: grid; gap: 6px; margin-top: 12px; width: 100%; box-sizing: border-box; }
+.acts .go { width: 100%; justify-content: center; box-sizing: border-box; white-space: normal; font-size: 11px; letter-spacing: .14em; }
+/* once developed, switching between the print and the cover is quick */
+.print.done .ph img { transition: filter .4s; }
+/* the render list's rows: a code on the left, a name on the right */
+/* ---- THE MAKEOVER: the Dressing Room as a dress-up game on the night of the Winter Ball.
+   A gold mirror with the look inside it (frosted at the edges, snowing softly, crystal snowflakes on the frame,
+   glints of light), a name plate in a ball-night serif, a row of crystal orbs (one per category), a tray of crystal
+   chips (that category's choices), and Surprise me / I'm ready. Every crystal piece is the menu's ice glass. ---- */
+.mk-style { display: inline-flex; gap: 4px; margin-top: 12px; padding: 4px; border-radius: 999px; }
+.mk-style button { padding: 10px 20px; border-radius: 999px; font: 700 11px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: #fff; }
+.rv-mode { margin: 0 0 12px; } .rv-mode button { padding: 9px 15px; letter-spacing: .16em; }
+.mk-style button:disabled { cursor: default; opacity: .75; padding-top: 7px; padding-bottom: 6px; }   /* a style that's coming soon */
+.mk-style button small { display: block; margin-top: 3px; font-size: 7.5px; letter-spacing: .2em; color: var(--gold); }
+.mk-style button[aria-pressed="true"] { background: rgba(255,255,255,.5); box-shadow: inset 0 0 0 1px #fff, 0 0 12px rgba(175,210,255,.75); }
+.mk-mirror { position: relative; margin: 14px -4px 0; border-radius: 10px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 0 0 1px rgba(236,246,255,.75), 0 0 22px rgba(165,200,255,.35), 0 8px 24px rgba(0,0,0,.35); }
+.mk-mirror > svg { display: block; width: 100%; height: auto; }
+.mk-mirror > .flip { position: absolute; top: 50%; translate: 0 -50%; margin: 0; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; }
+.mk-mirror > .flip.prev { left: 8px; } .mk-mirror > .flip.next { right: 8px; }
+.flip .arw { width: 14px; height: 14px; }
+#mk-img { animation: mk-in .5s ease-out; }
+.mk-mirror { cursor: zoom-in; }
+.mk-mirror.no-zoom { cursor: auto; } .mk-mirror.no-zoom > .zoom { display: none; }
+.mk-mirror > .zoom { position: absolute; right: 10px; bottom: 10px; margin: 0; padding: 8px 12px 8px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
+  font: 700 9px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: #fff; cursor: zoom-in; }
+.mk-mirror > .zoom svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+/* THE CLOSE-UP: the whole picture over everything, on dark glass, in a strip you swipe sideways through (one picture
+   per choice in the category you're in); any tap closes it */
+dialog.zoom { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; box-sizing: border-box;
+  background: rgba(6,6,10,.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: zoom-out; overscroll-behavior: contain; }
+dialog.zoom[open] { display: grid; place-items: center; animation: fade .3s ease-out; }
+dialog.zoom::backdrop { background: transparent; }
+dialog.zoom .zoom-strip { width: 100%; height: 100vh; height: 100dvh; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+dialog.zoom .zoom-strip::-webkit-scrollbar { display: none; }
+dialog.zoom figure { flex: 0 0 100%; margin: 0; padding: 16px; box-sizing: border-box; display: grid; place-content: center; justify-items: center; gap: 12px; scroll-snap-align: center; scroll-snap-stop: always; }
+dialog.zoom figcaption b { display: block; margin-bottom: 4px; font: italic 500 20px/1.1 "Cormorant Garamond", Georgia, serif; letter-spacing: 0; text-transform: none; color: #fff; }
+dialog.zoom .zoom-flip { position: fixed; top: 50%; translate: 0 -50%; margin: 0; width: 42px; height: 42px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+dialog.zoom .zoom-flip.prev { left: 10px; } dialog.zoom .zoom-flip.next { right: 10px; }
+dialog.zoom .zoom-flip[hidden] { display: none; }
+dialog.zoom img { display: block; max-width: min(94vw, 900px); max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(236,246,255,.6), 0 0 30px rgba(165,200,255,.35); animation: pop .35s cubic-bezier(.2,.7,.2,1); }
+dialog.zoom figcaption { font: 700 10px/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; color: rgba(235,243,255,.9); text-align: center; }
+dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+/* GUARDING THE MODEL PICTURES: no press-and-hold "Save image", no right-click "Save as", no dragging them out (the
+   script blocks the menus, see GUARD). Screenshots still work: a velvet rope, not a vault. The guest's own prints in
+   the Photobooth aren't guarded: those are theirs to save. */
+.mk-mirror, .mk-tray, dialog.zoom, .rv-pic { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.mk-tray img, dialog.zoom img, .rv-pic img { -webkit-user-drag: none; }
+@keyframes mk-in { from { opacity: 0; } }
+.mk-snow, .mk-glints { position: absolute; inset: 0; pointer-events: none; }
+.mk-snow i { position: absolute; top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgba(150,170,200,.45), 0 0 4px rgba(255,255,255,.9); animation: mk-fall linear infinite; }
+@keyframes mk-fall { from { transform: translate(0, 0); } to { transform: translate(var(--drift, 8px), 560px); } }
+.mk-glints i { position: absolute; translate: -50% -50%; font-style: normal; font-size: 13px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 12px rgba(190,215,255,.95); opacity: 0; animation: mk-twinkle 4.8s ease-in-out infinite; }
+@keyframes mk-twinkle { 0%, 100% { opacity: 0; scale: .3; } 12% { opacity: 1; scale: 1; } 28% { opacity: 0; scale: .4; } }
+@media (prefers-reduced-motion: reduce) { .mk-snow, .mk-glints i { display: none; } }
+.mk-burst { position: absolute; inset: 0; pointer-events: none; }
+.mk-burst i { position: absolute; left: 50%; top: 42%; font-style: normal; font-size: 15px; color: #fff; text-shadow: 0 0 8px #fff, 0 0 16px rgba(170,205,255,.95); animation: mk-pop .9s ease-out forwards; }
+@keyframes mk-pop { from { transform: translate(-50%, -50%) scale(.3); opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1); opacity: 0; } }
+.note .mk-plate { margin: 12px 0 0; }
+.mk-plate span { display: block; font: 700 9px/1 var(--display); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
+.mk-plate em { display: block; margin-top: 6px; font: italic 500 25px/1.1 "Cormorant Garamond", Georgia, serif; color: #fff; text-shadow: 0 0 14px rgba(185,215,255,.75); }
+.mk-plate small { display: block; margin-top: 4px; font: 400 12px/1.35 var(--body); color: rgba(235,243,255,.85); }
+.mk-cats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; margin-top: 14px; }
+.mk-cat { display: grid; justify-items: center; gap: 6px; padding: 2px 0; border: 0; background: none; cursor: pointer; color: #fff; }
+.mk-cat .orb { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; }
+.mk-cat svg, .mk-chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mk-cat b { font: 700 8.5px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; color: rgba(235,243,255,.85); }
+.mk-cat[aria-selected="true"] .orb { background: rgba(255,255,255,.42); box-shadow: inset 0 0 0 2px #fff, 0 0 16px rgba(175,210,255,.9); }
+.mk-cat .star { position: absolute; right: -3px; top: -5px; font-style: normal; font-size: 12px; color: #fff; text-shadow: 0 0 6px #fff, 0 0 10px rgba(170,205,255,.95); }
+.mk-tray { display: flex; gap: 8px; margin: 12px -8px 0; padding: 6px 8px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.mk-tray > :first-child { margin-left: auto; } .mk-tray > :last-child { margin-right: auto; }   /* centred when they fit; a swipe when they don't */
+.mk-tray::-webkit-scrollbar { display: none; }
+.mk-chip { flex: none; width: 66px; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; scroll-snap-align: center; color: #fff; }
+/* THE PADLOCKS (see THE THANK-YOU): gold, on every custom touch: the tab, each option but the look's own, the YOUR LOOK
+   row and the review card. Open = this look is unlocked. */
+.lk { width: 1.15em; height: 1.15em; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; vertical-align: -.2em; margin-left: .35em; }
+.mk-cat b .lk, .mk-sum .lk { width: 1.15em; height: 1.15em; fill: none; stroke: var(--gold); stroke-width: 2.2; }   /* (beats .mk-cat svg, the orb icons' size) */
+.mk-chip { position: relative; }
+.mk-chip .lk-badge { position: absolute; top: -3px; right: -1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(12,14,26,.8); box-shadow: 0 0 0 1px rgba(217,180,95,.55); }
+.mk-chip .lk-badge .lk { width: 11px; height: 11px; margin: 0; vertical-align: 0; }
+.mk-hint { margin: 8px 0 0 !important; } .mk-hint .lk { margin: 0 .3em 0 0; }
+.mk-chip .tile { width: 62px; height: 62px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
+.mk-chip .tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.mk-chip .tile .sw { width: 34px; height: 34px; margin: 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.75); }
+.mk-chip b { font: 700 8.5px/1.25 var(--body); letter-spacing: .1em; text-transform: uppercase; color: rgba(235,243,255,.88); text-align: center; }
+.mk-chip[aria-pressed="true"] .tile { background: rgba(255,255,255,.4); box-shadow: inset 0 0 0 2px #fff, 0 0 14px rgba(175,210,255,.9); }
+.mk-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; padding: 6px; border-radius: 8px; }
+.mk-acts .go { justify-content: center; padding: 12px 8px; font-size: 10px; letter-spacing: .14em; line-height: 1.3; white-space: normal; text-align: center; }   /* (long place names wrap, never clip) */
+.mk-acts .wide { grid-column: 1 / -1; }                             /* the way forward, across the whole row */
+/* ---- THE MAKEOVER ON BIGGER SCREENS: the Dressing Room, the Glam Chair and the review card grow with the screen.
+   Phones (and phones on their side): one column, as above (the card is at most 400px wide).
+   600px wide or more and taller than it is wide (a tablet held upright, a narrow window): the same one column,
+   growing with the screen up to 640px, so the mirror grows with it.
+   760px wide or more, wider than tall and at least 560px tall (laptops, computers, a wide window): two columns, like
+   a fashion site, both growing with the screen:
+     --mw  the mirror, on the left: as big as the screen's height allows (the height minus room for the card's heading
+           and edges, turned into a width by the mirror's shape, 880 x 1120), at most 46% of the screen's width, and
+           never more than 760px
+     --rw  everything else, on the right (Feminine | Masculine, the name plate, the orbs, the tiles, YOUR LOOK and the
+           buttons): the rest of the screen, between 380px and 640px
+   The heading stays centred above both. #d-screen is the makeover itself, which moves between the two places, so one
+   rule does both. ---- */
+@media (min-width: 600px) and (min-height: 500px) { #pop-dressing .note, #pop-glam .note, #pop-review .note { width: min(88vw, 640px); } }
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) and (min-height: 560px) {
+  #pop-dressing .note, #pop-glam .note { --mw: min(calc((100dvh - 190px) * 880 / 1120), 46vw, 760px);
+    --rw: clamp(380px, calc(94vw - var(--mw) - 90px), 640px); width: min(94vw, calc(var(--mw) + var(--rw) + 90px)); padding: 24px 30px 26px; }
+  #d-screen { display: grid; grid-template-columns: var(--mw) minmax(0, 1fr); column-gap: 30px; align-items: start; }
+  #d-screen > * { grid-column: 2; min-width: 0; }
+  #d-screen > .mk-mirror { grid-column: 1; grid-row: 1 / span 9; margin: 6px 0 0; }
+  #d-screen > .mk-style { margin-top: 6px; justify-self: center; }
+  #d-screen > .mk-plate { justify-self: center; }                          /* (the name plate and the orbs stay together in the */
+  #d-screen > .mk-cats { width: 100%; max-width: 470px; justify-self: center; }   /*  middle of a wide column) */
+  /* the review card: the picture on the left (3:4, as big as the screen's height allows, at most 42% of the screen's
+     width and 640px), staying in view while the steps below the buttons scroll (sticky); the toggle, the list, the
+     buttons and the steps on the right, like the makeover's right column (--rw) */
+  #pop-review .note { --pw: min(calc((100dvh - 210px) * 3 / 4), 42vw, 640px);
+    --rw: clamp(380px, calc(94vw - var(--pw) - 90px), 640px); width: min(94vw, calc(var(--pw) + var(--rw) + 90px)); padding: 24px 30px 26px;
+    display: grid; grid-template-columns: var(--pw) minmax(0, 1fr); column-gap: 30px; align-items: start; }
+  #pop-review .note > * { grid-column: 2; min-width: 0; }
+  #pop-review .note > .kicker, #pop-review .note > h2 { grid-column: 1 / -1; }
+  #pop-review .rv-pic { grid-column: 1; grid-row: 3 / span 4; margin: 6px 0 0; position: sticky; top: 0; }
+  #pop-review .rv-frame { width: 100%; }
+  #pop-review .rv-mode { justify-self: center; margin-top: 6px; }
+  #pop-review .rv-list { margin-top: 0; }
+}
+/* YOUR LOOK: every choice of the look in one row of little pills under the mirror. The one being changed glows gold;
+   tap any to change it (in whichever place it belongs). */
+.mk-sum { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 12px 0 0; }
+.mk-sum p { width: 100%; max-width: none; margin: 0 0 3px; font: 600 9px/1 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
+.mk-sum button { margin: 0; padding: 6px 10px; border: 1px solid rgba(230,240,255,.32); border-radius: 999px; background: rgba(255,255,255,.06);
+  color: rgba(240,246,255,.88); font: 600 10px/1.15 var(--body); letter-spacing: .04em; cursor: pointer; touch-action: manipulation; }
+.mk-sum button[aria-current="true"] { border-color: var(--gold); color: #fff; box-shadow: 0 0 10px rgba(217,180,95,.45); }
+/* THE REVIEW CARD: the look's picture, then one line per choice (tap one to change it) */
+.rv-pic { margin: 14px 0 0; width: 100%; }
+.rv-frame { width: 64%; margin: 0 auto; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 1px rgba(236,246,255,.55), 0 0 22px rgba(165,200,255,.3); }
+.rv-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rv-pic figcaption { margin-top: 8px; }
+.rv-list { display: grid; gap: 6px; width: 100%; margin-top: 14px; }
+.rv-list button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 10px 12px; box-sizing: border-box;
+  border: 1px solid rgba(230,240,255,.25); border-radius: 6px; background: rgba(255,255,255,.05); color: #fff; text-align: right; cursor: pointer; touch-action: manipulation; }
+.rv-list span { flex: none; font: 600 10px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
+.rv-list b { font: italic 500 18px/1.15 "Cormorant Garamond", Georgia, serif; }
+.rv-list b::after { content: "\203A"; margin-left: 8px; font: 400 16px/1 var(--body); color: rgba(230,240,255,.55); }   /* a little arrow: tap to change */
+#thanks { margin: 6px 0 4px; } #thank-btn { white-space: normal; text-align: center; line-height: 1.35; } #thanks .say b { color: var(--gold); font-weight: 600; }
+#r-ready { width: 100%; }
+/* the render list's steps */
+.note .how { margin: 14px auto 0; padding-left: 20px; max-width: 320px; text-align: left; font: 400 13.5px/1.5 var(--body); }
+.how li { margin: 4px 0; }
+/* the bot trap: a box no person sees or fills in */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+/* the human check's little widget (only appears once the site has its Turnstile key) */
+.ts-box { display: flex; justify-content: center; margin-top: 12px; } .ts-box:empty { display: none; }
+/* the Wall of Humans: covers two across, each opening its guest's Substack */
+.wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .wall-grid:empty { display: none; }
+.wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 1020 / 1550; object-fit: cover; border-radius: 3px; }   /* (the Polaroid's shape) */
+.wall-card figcaption { margin-top: 5px; font: 600 10px/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+.note .stage-cap { margin-top: 6px !important; }
+/* a colour swatch on each colour choice */
+.sw { display: inline-block; width: 12px; height: 12px; margin-right: .55em; vertical-align: -1px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255,255,255,.7); }
+/* STAGING ONLY: the prompt, shown for copying */
+.prompt-box { width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #f6efe2; font: 400 12px/1.45 var(--body); }
+.say { margin-top: 10px !important; font-size: 13px !important; color: var(--gold); }
+.wallform { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
+.wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.wallform input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #fff; font: 400 16px/1.2 var(--body); }
+</style>
+
+<dialog class="pop" id="pop-dressing" aria-label="Dressing Room"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place ice-card">
+    <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
+    <p class="kicker">Pick your wings</p>
+    <h2>Dressing Room</h2>
+    <!-- The script draws the makeover (the mirror, the orbs, the tray) in here: see THE MAKEOVER in the script -->
+    <div id="d-screen"></div>
+  </div>
+</div></dialog>
+
+<!-- THE CLOSE-UP: the mirror's picture, whole (see THE CLOSE-UP in the script) -->
+<dialog class="zoom" id="mk-zoom" aria-label="The look up close"><button class="close" type="button" aria-label="Close">&times;</button><div class="zoom-strip"></div><button class="zoom-flip prev crystal ice-btn" type="button" aria-label="Previous"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button><button class="zoom-flip next crystal ice-btn" type="button" aria-label="Next"><svg class="arw"><use href="#arw"/></svg></button></dialog>
+
+<dialog class="pop" id="pop-glam" aria-label="Glam Chair"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place ice-card">
+    <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
+    <p class="kicker">Pick your crown</p>
+    <h2>Glam Chair</h2>
+    <!-- the makeover (the vanity's mirror, the orbs, the tray) moves in here: see THE ONE DOOR IN in the script -->
+    <div id="g-slot"></div>
+  </div>
+</div></dialog>
+
+<!-- THE REVIEW CARD: the whole look in one place, every choice a way back to change it, then the portrait steps
+     (see THE REVIEW CARD in the script) -->
+<dialog class="pop" id="pop-review" aria-label="Your look"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place ice-card">
+    <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
+    <p class="kicker">Make your portrait</p>
+    <h2>Your look</h2>
+    <div class="mk-style crystal ice rv-mode" id="rv-mode" role="group" aria-label="Free look or custom look" hidden>
+      <button type="button" data-mode="free" aria-pressed="false">Free look</button>
+      <button type="button" data-mode="custom" aria-pressed="true">Custom look<svg class="lk" aria-hidden="true"><use href="#lock"/></svg></button>
+    </div>
+    <figure class="rv-pic"><div class="rv-frame"><img id="rv-img" alt=""></div><figcaption class="fine" id="rv-cap"></figcaption></figure>
+    <div class="rv-list" id="rv-list"></div>
+    <div class="mk-acts crystal">
+      <button class="go crystal" type="button" data-next="dressing">Update look <span aria-hidden="true">&#x21BA;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" id="rv-shuffle">Surprise me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
+      <button class="go crystal wide" type="button" id="rv-ready">I'm ready to soar <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+    </div>
+    <div id="r-ready" hidden>
+      <p class="looks-h">Your portrait</p>
+      <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
+      <div id="thanks" hidden>
+        <p class="say" id="thanks-say"></p>
+        <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div>
+      </div>
+      <!-- copy the look, make it in your own AI, bring the portrait back to the Photobooth -->
+      <div id="g-own">
+        <ol class="how">
+          <li>Copy your look.</li>
+          <li>Open ChatGPT (or another AI that edits photos). Add one clear, well-lit photo of yourself, paste your look, and send.</li>
+          <li>Save the portrait it makes, then come back and bring it to the Photobooth.</li>
+        </ol>
+        <div class="go-panel crystal next"><button class="go crystal" type="button" id="copy-prompt">Copy your look</button></div>
+        <p class="say" id="copied" hidden></p>
+        <textarea class="prompt-box" id="prompt-box" rows="8" readonly hidden aria-label="Your look, for your AI"></textarea>
+        <div class="go-panel crystal next"><a class="go crystal" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div>
+        <p class="fine">Your photo stays with your own AI. Nebula 9 never sees it.</p>
+        <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      </div>
+    </div>
+  </div>
+</div></dialog>
+
+<dialog class="pop" id="pop-booth" aria-label="The Photobooth"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place">
+    <p class="kicker">Snap a photo</p>
+    <h2>The Photobooth</h2>
+    <div id="b-ready">
+      <!-- no portrait yet: one door, to the Dressing Room -->
+      <div id="b-todo">
+        <p class="b-how">No portrait yet?</p>
+        <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="dressing" id="todo-look">Pick your wings <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      </div>
+      <!-- the portrait the guest's own AI made -->
+      <div id="b-own">
+        <div class="mirror" id="b-mirror"><span>Your portrait</span></div>
+        <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal">Add the portrait your AI made</label></div>
+        <label class="check"><input type="checkbox" id="ok-own"><span>I'm 18 or older, and this portrait is of me.</span></label>
+        <p class="fine" id="b-fine">Your portrait stays on your device.</p>
+      </div>
+      <div id="b-go" hidden>
+        <form class="wallform" id="b-name" onsubmit="return false" hidden><label for="c-name">Your name, for the cover</label><input id="c-name" maxlength="28" autocomplete="name" placeholder="First and last name"></form>
+        <input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="go-panel crystal next"><button class="go crystal" type="button" id="shoot" disabled>Take the photo <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      </div>
+      <p class="say" id="b-say" hidden></p>
+    </div>
+    <!-- the print -->
+    <div id="b-print" hidden>
+      <div class="print" id="print">
+        <div class="ph"><img id="print-img" alt="Your portrait"></div>
+        <div class="mast">NOT RISING</div>
+        <div class="cap" id="print-cap">Winter Ball</div>
+      </div>
+      <p class="dev" id="dev">Developing <i>.</i> <i>.</i> <i>.</i></p>
+      <div id="b-after" hidden>
+        <div class="fmt crystal" role="group" aria-label="Your print">
+          <button class="pick crystal" type="button" data-fmt="cover" aria-pressed="true">B&amp;W cover</button>
+          <button class="pick crystal" type="button" data-fmt="colourcover" aria-pressed="false">Colour cover</button>
+          <button class="pick crystal" type="button" data-fmt="colour" aria-pressed="false">Polaroid</button>
+        </div>
+        <div class="go-panel crystal acts">
+          <button class="go crystal" type="button" id="dl">Download <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="share">Share on Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="hang">Hang your Polaroid on the Wall of Humans <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+        </div>
+        <p class="say" id="say" hidden></p>
+        <form class="wallform" id="wallform" hidden>
+          <label for="w-name">Your name</label><input id="w-name" autocomplete="name" required maxlength="60">
+          <label for="w-ss">Your Substack</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com" maxlength="200">
+          <div class="ts-box" id="ts-wall"></div>
+          <div class="go-panel crystal"><button class="go crystal" type="submit" id="hang-it">Hang it <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div></dialog>
+
+<!-- NEBULA THEATER: the halls upstairs, where humans will gather. Coming soon: for now its doors (on the new stage's
+     balcony) open this sign. -->
+<dialog class="pop" id="pop-theater" aria-label="Nebula Theater"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note place">
+    <p class="kicker">Upstairs</p>
+    <h2>Nebula Theater</h2>
+    <p>The halls where humans gather.</p>
+    <span class="soon">Coming soon</span>
+  </div>
+</div></dialog>
+
+<dialog class="pop" id="pop-wall" aria-label="The Wall of Humans"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note">
+    <h2>The Wall of Humans</h2>
+    <p>The guest book. Every guest's Polaroid hangs here, and each one opens their Substack.</p>
+    <p class="say" id="wall-mine" hidden>Yours is waiting for Kathi's OK.</p>
+    <div class="wall-grid" id="wall-grid"></div>
+    <span class="soon" id="wall-soon">First Polaroids soon</span>
+  </div>
+  <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+</div></dialog>
+
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  /* STAGING = this is the staging copy: shows the staging tools (the warmth switch, the render list). build.py sets it
+     to false for the live site, which hides them. */
+  const STAGING = "no" === "yes";
+  const room = $("room"), teleport = $("teleport"), tag = $("tag"), cue = $("cue");
+
+  /* ARRIVING: "Teleporting . . ." until the picture is ready, then you land at the ceiling and the lights come up */
+  try { history.scrollRestoration = "manual"; } catch (e) {}
+  window.scrollTo(0, 0);
+  let arrived = false;
+  const arrive = () => { if (arrived) return; arrived = true; teleport.classList.add("gone"); setTimeout(() => document.body.classList.add("lit"), 250); };
+  const art = $("art-a");
+  (art.decode ? art.decode() : Promise.resolve()).then(arrive, arrive);
+  setTimeout(arrive, 4000);                       // never wait longer than 4 seconds
+
+  /* SCROLL DOWN fades once you start walking down (and comes back if you return to the ceiling) */
+  /* (on a screen where the whole room already fits, there's nothing to scroll, so no cue) */
+  const onScroll = () => cue.classList.toggle("gone", window.scrollY > 40 || document.documentElement.scrollHeight - innerHeight < 60);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll); onScroll();
+
+  /* THE ONE DOOR IN: every spot, every panel button and every "Next" opens its popup through open()
+     (it closes whichever popup is open first, so only one is ever up) */
+  const open = name => {
+    const d = $("pop-" + name); if (!d || d.open) return;
+    document.querySelectorAll("dialog.pop[open]").forEach(o => o.close());
+    if (name === "dressing" || name === "glam") toMirror(name);   // the makeover moves into this place, then is drawn
+    if (name === "booth") renderBooth();
+    if (name === "review") renderReview();
+    document.body.classList.add("away");                            // (see RESTING)
+    if (name === "wall") renderWall();
+    d.showModal();
+  };
+  document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
+  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
+
+  /* ================= THE VISITOR'S NIGHT: NEBULA 9 DREAM =================
+     One vibe for everyone: soft, dreamy materials. Visitors shape their own look inside it.
+     S holds what this visitor has chosen. Nothing is saved anywhere: close the page and it's gone.
+     Every list below has a "name" (what the visitor sees) and an "ai" (how it's described to the AI).
+     The wording works for every gender, skin tone and hair texture: no option is "for women" or "for men",
+     and hair is always described from the visitor's own photo. */
+  const DREAM = {
+    colour: [
+      /* only: which style wears the colour (0 Gowns, 1 Suits). Royal Blue took Burgundy's old place (3), so every
+         gown picture keeps its colour number. */
+      { name: "Cream", code: "CR", sw: "#e9dcc6", ai: "cream and champagne tones", only: 0 },
+      { name: "Blush", code: "BL", sw: "#e8c4bd", ai: "soft blush tones", only: 0 },
+      { name: "Ice", code: "IB", sw: "#cfdff0", ai: "pale ice-blue tones with silver", only: 0 },
+      { name: "Royal Blue", code: "RB", sw: "#27408b", ai: "rich royal blue with gold", only: 1 },
+      { name: "Sage", code: "SA", sw: "#a9b59a", ai: "muted sage tones", only: 0 },
+      { name: "Midnight", code: "MI", sw: "#1f2840", ai: "midnight blue tones", only: 0 },
+      { name: "White Knight", code: "WK", sw: "#eeebe3", ai: "ivory white and pale silver", only: 1 },
+      { name: "Midnight Prince", code: "MP", sw: "#161c30", ai: "deep midnight navy, almost black, with silver", only: 1 } ],
+    style: ["Feminine", "Masculine"],
+    /* soon: a style that isn't open yet. Its button says "Coming soon" and can't be pressed (Masculine, Dec 7: its
+       looks, colours, poses, crowns and grooming are all written below, waiting for their pictures). To open it,
+       change its true to false. */
+    soon: [false, true],
+    /* the looks, one list per style: looks[0] = Gowns, looks[1] = Suits.
+       Suits run from the most masculine (the winter warrior) to the most androgynous (the elf mage).
+       Crowns are left out of the looks' words: visitors choose those in the Glam Chair. There are no shoes to choose:
+       the gowns flow to the floor (see WHIMSY and FEET), and the suits always wear riding boots.
+       hair, crown, pose = the hair, crown and pose of its base picture: what Hair, Crown and Pose mean until the
+         guest picks one, so the prompt asks for what the mirror shows. (Suits: their pose is Runway, 0.)
+       sig = the look's signature colour (its place in the colour list): the colour its picture is made in, so the
+       flip-through shows a range of colours, like a lookbook. */
+    looks: [
+      [ { name: "Observant Winter Pixie", sig: 1, hair: 0, pose: 1, note: "Tulle & organza", ai: "a haute couture off-the-shoulder ball gown: soft off-the-shoulder sleeves made entirely of hand-sewn 3D silk flowers, a sculpted bodice blooming with more of them, and a vast, cloud-like skirt of many floating tiers of sheer silk tulle and organza with an iridescent shimmer, scattered with large 3D silk roses and climbed by fine gold vines strung with pearls and tiny crystals; and large iridescent fairy wings shimmering in the gown's colour and gold, veined in gold and hung with fine chains of crystal drops" },
+        { name: "Catalyst Ice Queen", sig: 2, hair: 3, pose: 0, crown: 1, note: "Glass and crystal", ai: "a sleek, figure-hugging haute couture ice-queen gown: an asymmetric one-shoulder neckline, with a single strap of sculpted organza and crystal flowers sweeping over one shoulder and the other shoulder bare; a fitted bodice densely embroidered with branching vines of crystal beading and tiny star-shaped sparkles over a soft nude-tone lining, so it reads as couture, never see-through; it follows every curve through the hips, opens in a slit to mid-thigh, then flares into cascading, rippling tiers of sheer frosted organza scattered with more crystal flowers, tiny stars and fine strands of crystal drops; and great sweeping wings of long, layered, frosted feathers, beaded with crystal and hung with strands of crystal drops" },
+        { name: "Brazen Boho Wanderer", sig: 4, hair: 2, pose: 2, note: "Wildflowers and lace", ai: "a black-tie couture take on the bohemian free spirit: a sleeveless bodice of fine crocheted lace with a high collar that opens into a slender keyhole, lined beneath the lace; a full, swirling skirt of many tiers of floating tulle, each edged in scalloped lace and scattered with tiny embroidered wildflowers, daisies and small roses; braided gold cords strung with beads and pearls hanging from the waist down the skirt, ending in long silk tassels that swing with every step; and iridescent fairy wings veined in curling gold, woven with daisies and hung with fine chains of crystal drops" },
+        { name: "Intuitive Woodland Fairy", sig: 0, hair: 1, pose: 2, crown: 3, note: "Golden vines and stars", ai: "an enchanted woodland-fairy couture gown glowing in golden winter light: criss-cross halter straps of braided gold vines that wrap the neck and frame a softly plunging V, lined in nude-tone tulle and embroidered so the bust is fully covered, leaving the shoulders and back bare; a fitted bodice wrapped in gold vines, pine sprigs, little berries, daisies and tiny lilac flowers; many floating tiers of sheer, gleaming organza edged in scalloped lace and tiny lace snowflakes, with a slit to mid-thigh, climbed all over by gold vines, pine sprigs, berries, daisies, lilac flowers and tiny gold stars; and four iridescent, dragonfly-like wings veined in gold, scattered with daisies, lilac flowers and stars and hung with crystal drops and little gold star charms" } ],
+      [ { name: "Fearless Winter Warrior", sig: 3, crown: 4, note: "Armour & falcon wings", ai: "a couture winter-warrior look: sculpted plate armour over a long brocade tunic, a faux-fur-trimmed cape thrown over one shoulder, a wide belt with a gold buckle, fitted trousers, and great falcon wings of barred feathers spread wide behind the shoulders" },
+        { name: "Wise Ice King", sig: 3, crown: 4, note: "Brocade & archangel wings", ai: "a couture ice-king look: a long royal frock coat of embroidered brocade with a high collar, a floor-length cape trimmed in white faux fur, a sash and a jewelled chain of office, and vast archangel wings of layered white feathers" },
+        { name: "Watchful Elf Mage", sig: 3, crown: 5, note: "Silk & lightning wings", ai: "an androgynous elven prince-mage look: a long, slim, high-collared silk coat with flowing open sleeves, fine embroidery of runes and leaves, a sheer layered tunic beneath, slim trousers, and wings like branching lightning, made of glowing translucent crystal" } ] ]
+  };
+  const GLAM = {
+    hair: [
+      { name: "Loose", ai: "long, loose, romantic waves in their own natural texture, tumbling past the shoulders and lifting softly in the breeze but always off the face, wildly whimsical and dreamy" },
+      { name: "Upswept", ai: "swept up into a soft, tousled, romantic updo, with loose wisps drifting in the breeze, wildly whimsical and dreamy" },
+      { name: "Braided", ai: "a long, loose side braid over one shoulder, softly undone, with a few loose waves framing the face and tiny flowers woven through it, wildly whimsical and dreamy" },
+      { name: "High ponytail", ai: "wild, voluminous, tousled waves swept back off the face into a high, full ponytail that flows in the breeze, wildly whimsical and dreamy" } ],
+    /* crowns: one list, marked like the colours (only: 0 Gowns, 1 Suits), so the gown pictures keep their numbers */
+    crowns: [
+      { name: "Flowers", ai: "a wildly whimsical crown of fresh and silk flowers, tiny pearls and fine gold vines", only: 0 },
+      { name: "Crystals", ai: "a delicate tiara of crystal stars and tiny crystal flowers on fine gold wire, catching the light", only: 0 },
+      { name: "Floral & crystal", ai: "a wildly whimsical crown of silk flowers and tiny pearls, set with clear crystal points that catch the light", only: 0 },
+      { name: "Forest", ai: "a wildly whimsical woodland crown of slender golden branches and vines, pine sprigs, little berries, daisies and tiny lilac flowers", only: 0 },
+      { name: "Gold", ai: "a slim gold crown of oak leaves", only: 1 },
+      { name: "Lightning", ai: "a crown of jagged gold lightning bolts set with clear crystal", only: 1 } ],
+    makeup: [
+      { name: "Bare & glowing", ai: "barely there, with glowing skin" },
+      { name: "Soft glam", ai: "soft glam, warm and luminous" },
+      { name: "Bold lip", ai: "a bold lip, everything else soft" },
+      { name: "Smoky eye", ai: "a soft smoky eye" } ],
+    groom: [
+      /* beard: true = this choice decides the facial hair, so the LIKENESS rule stops keeping it as in the photo */
+      { name: "As I am", ai: "none: their face, skin and any facial hair exactly as in the photo" },
+      { name: "Clean shaven", ai: "freshly clean-shaven, a smooth face with no beard or moustache, the skin exactly as in the photo", beard: true },
+      { name: "Bearded", ai: "a full, neatly groomed beard in their own hair colour and texture, the skin exactly as in the photo", beard: true } ]
+  };
+  /* THE WHIMSY, one paragraph per style (WHIMSY[0] = Gowns, WHIMSY[1] = Suits). The guest's prompt and the render
+     list both use these words, so the models wear exactly what the guests will. */
+  /* THE FEET: no shoes to choose. Gowns: all fabric, the feet hidden; if a toe shows, it's pointed Swarovski glass.
+     Suits: riding boots, the same in Garrett's pictures and the guests' portraits. */
+  const FEET = [
+    "FEET: hidden under the gown's floor-length hem, which pools on the floor: it's all fabric, barely any shoes. If a toe peeks out at all, it is the pointed tip of a dreamy, wildly whimsical slipper of clear faceted Swarovski crystal glass, catching tiny rainbow glints.",
+    "SHOES (as couture as the outfit): tall polished leather riding boots with antique gold buckles." ];
+  /* ALLURE (gowns): sensual, the way boho royalty is, and still black tie. Guests' AIs tended to make the bodices
+     see-through and the slits hip-high; this line keeps the allure and adds a touch of class. */
+  const ALLURE = "ALLURE: Sensual and confident, like boho royalty, and still black tie: bare shoulders and a glimpse of leg are part of the magic. The bodice is lined, never see-through at the bust; the neckline sits secure; any slit stops at mid-thigh.";
+  /* MOOD: the feeling only. It used to list adornments (ribbons, a train, frost, snowflakes) for every look, and the
+     guests' AIs added them all, drowning each look's own design; now each look's description carries its details. */
+  const WHIMSY = [
+    "Soft boho and wildly whimsical, like a fairytale couture runway: lush, rich and layered. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear.",
+    "Wildly whimsical in a princely way, like a fairytale prince arriving at a Winter Ball: regal and masculine, with no bows, ribbons or flowers. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear." ];
+  /* THE QUESTIONS: each one has a title (what the screen says), a list (its answers) and a key (the slot in S
+     where the answer is kept). Makeup and Grooming share one slot, "face", because a visitor only ever sees one. */
+  const Q = {
+    look:   { title: () => "Your wings", list: () => DREAM.looks[S.style], key: "look" },
+    colour: { title: () => "Colour",   list: () => DREAM.colour,        key: "colour" },
+    hair:   { title: () => "Your hair",     list: () => GLAM.hair,           key: "hair" },
+    makeup: { title: () => "Makeup",   list: () => GLAM.makeup,         key: "face" },
+    groom:  { title: () => "Grooming", list: () => GLAM.groom,          key: "face" },
+    crown:  { title: () => "Your crown",    list: () => GLAM.crowns,         key: "crown" },
+    pose:   { title: () => "Pose",     list: () => POSES[S.style],      key: "pose" }
+  };
+  /* which options of a category this style offers: their places in the list (an option marked "only" belongs to
+     that style alone: the colours and the crowns) */
+  const offered = k => Q[k].list().map((o, n) => n).filter(n => (Q[k].list()[n].only ?? S.style) === S.style);
+  /* THE PATH: which categories each place offers, in order: one list for Gowns, one for Suits (makeup is set: soft
+     glam). The Dressing Room dresses you; the Glam Chair does the finishing touches. ALL = every choice of a look, in
+     the order the YOUR LOOK row and the review card list them. To move a category, move its name. */
+  const PATH = {
+    dressing: [["look", "colour", "pose"], ["look", "colour", "pose"]],
+    glam:     [["crown", "hair"],          ["crown", "groom"]] };
+  const ALL = [["look", "colour", "pose", "crown", "hair"], ["look", "colour", "pose", "crown", "groom"]];
+  const placeOf = k => PATH.glam.some(l => l.includes(k)) ? "glam" : "dressing";
+  /* the answer to a question; a question the visitor skipped counts as its first answer */
+  /* THE LOOK'S OWN: what a category means until the guest picks in it. Colour, crown, and for gowns hair and pose,
+     are the look's own (as its base picture has them); anything else, its first option. (k = a choice's name in S) */
+  const dflt = k => { const L = DREAM.looks[S.style][S.look ?? 0];
+    return k === "colour" ? L.sig : k === "hair" || k === "crown" || k === "pose" ? L[k] ?? 0 : 0; };
+  const ans = q => q.list()[S[q.key] ?? dflt(q.key)];   // (an unchosen colour or crown is the look's own)
+  const POSES = [
+    [ { name: "Runway", ai: "striding toward the camera as if down a couture runway, one step forward through the flowing layers, shoulders back and chin up, the fabric and wings streaming behind them" },
+      { name: "Cover girl", frame: "waist", ai: "a close, glamorous magazine-cover pose: seated and leaning in, chin resting lightly on one hand, smiling softly and knowingly straight into the camera, the gown and wings pooling around them" },
+      { name: "Mid twirl", ai: "the moment a twirl swirls the skirt out: standing tall and facing the camera, shoulders and hips square to it, both arms reaching out low at the sides with the hands lightly holding the skirt's edges out at hip height, elbows softly bent, a joyful smile, the hair lifting in the breeze; the skirt fans out wide in a full, swirling circle around them with the ribbons and wings" },
+      { name: "Come hither", frame: "waist", ai: "a close, alluring pose: turned away from the camera, glancing back over one shoulder straight into it with a soft, inviting, knowing smile, the hair and the wings framing them" } ],
+    /* prop: something the pose needs in the white studio (the SET line lets it in) */
+    [ { name: "Runway", ai: "striding toward the camera as if down a runway, cape and wings flowing behind, chin up, face in sharp focus" },
+      { name: "Throne", prop: "the throne", ai: "seated like a king on a carved white-and-gold throne, one forearm on the armrest, leaning slightly forward with a steady, warm gaze, the wings rising behind the throne" },
+      { name: "Hero", ai: "feet planted apart, shoulders square to the camera, one hand over the heart, chin lifted, wings spread wide" } ] ];
+  /* S = everything this visitor has chosen. null = not chosen yet. "at" = which Dressing Room screen is showing
+     (0 = Gowns | Suits, 1 to 5 = the questions, 6 = the summary). "full" = they've answered every question once. */
+  const S = { style: null, look: null, colour: null, hair: null, face: null, crown: null, cat: 0, touched: {},
+              pose: null, portrait: null, okOwn: false, tsWall: null, hung: false };
+
+  /* one helper draws any row of choices; tapping one remembers it in S and redraws the row */
+  const pick = (label, sub, pressed, sw) => `<button class="pick crystal" type="button" aria-pressed="${pressed}">${sw ? `<i class="sw" style="background:${sw}"></i>` : ""}${label}${sub ? `<small>${sub}</small>` : ""}<i class="glint" aria-hidden="true"></i></button>`;
+  const row = (el, list, key, after) => {
+    el.innerHTML = list.map((o, i) => pick(o.name, o.note, S[key] === i, o.sw)).join("");
+    [...el.children].forEach((b, i) => b.addEventListener("click", () => { S[key] = i; row(el, list, key, after); if (after) after(); }));
+  };
+  /* ================= THE FLIP-THROUGH: what the guest sees while choosing =================
+     Like a fashion game: Kathi wears each gown and Garrett each suit in the white booth, always in the same pose, and the guest flips through
+     the options with the arrows, the dots or a swipe; "Choose this" keeps one and moves on. The pictures come from
+     Kathi's designer (see THE RENDER LIST below). Each picture has a code: G1-BL = gown 1 in blush, S2-WK = suit 2
+     in White Knight.
+     REAL lists the pictures that exist so far; anything missing shows a simple sketch in the chosen colour, so the
+     flipping works from day one. Every look is an edit of one master picture per model (G1-BL: Kathi in blush tulle &
+     organza; for suits, Garrett's three base pictures in Royal Blue), so face, pose, light and framing stay the same from look to look and
+     only the outfit changes. */
+  const REAL = {   // one line per finished picture: its code, then where the picture is (on the site: "assets/img/nebula9/G1-BL.webp")
+    "G1-BL": "assets/img/nebula9/G1-BL.webp"    // Kathi as the Winter Pixie, in blush, as a cover girl (Kathi's pick, Dec 6)
+    // (every other picture, gowns and suits, is in PICS below)
+  };
+  /* THE THUMBNAILS: a small copy of each picture (240 pixels wide, made by build.py), for the little tiles in the tray,
+     so the phone never shrinks a full-size picture into a 62-pixel square. One per picture code, like REAL. */
+  const THUMB = {};
+  const MODEL = ["Kathi", "Garrett"];   // who wears Gowns (0) and Suits (1)
+
+  const codeOf = {
+    look: (st, i, c) => `${st ? "S" : "G"}${i + 1}-${DREAM.colour[c].code}`
+  };
+  /* THE PICTURES: every picture from Kathi's designer, and what each one shows, so the mirror can find the one
+     closest to the guest's choices (see mirrorPic below). One line per picture:
+       st     1 = a suit picture (Garrett); no st = a gown picture (Kathi)
+       look   gowns: 0 Observant Winter Pixie, 1 Catalyst Ice Queen, 2 Brazen Boho Wanderer, 3 Intuitive Woodland Fairy
+              suits: 0 Fearless Winter Warrior, 1 Wise Ice King, 2 Watchful Elf Mage
+       c      the colour (its place in DREAM.colour): gowns 0 Cream, 1 Blush, 2 Ice, 4 Sage, 5 Midnight;
+              suits 3 Royal Blue, 6 White Knight, 7 Midnight Prince
+       hair   0 Loose, 1 Upswept, 2 Braided, 3 High ponytail     (suits: null, their hair stays as in the photo)
+       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Gold, 5 Lightning
+       pose   gowns 0 Runway, 1 Cover girl (chin in hand), 2 Mid twirl, 3 Come hither (over the shoulder);
+              suits 0 Runway, 1 Throne, 2 Hero
+       face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (Garrett's own beard: As I am and Bearded look alike)
+              (null = none of these, or can't tell)
+       w, h   its size in pixels; fx = where the face is, across (0 = left edge, 1 = right edge), so the mirror centres on it
+       t, b   where the top of the head and the bottom of the hem are, down the picture (0 = top edge, 1 = bottom edge),
+              so the mirror can put every head at the same spot and every hem at the bottom (measured by frame.py)
+       bg     the studio colour along its top edge, to fill any sliver of glass above a picture that starts at the head
+       fw     how wide the face is, as a share of the picture's width (small = full-length): the Glam Chair shows those up close
+       th     its thumbnail, for the tray's little tiles
+       lead   true for each look's own picture (Kathi's pick): the one the mirror shows first, before anything is chosen
+     To add a picture: put it in work/pics/ (on the site: assets/img/nebula9/), add its line here, and it joins in. */
+  const PICS = [
+    { src: REAL["G1-BL"], look: 0, c: 1, hair: 0, crown: null, pose: 1, w: 810, h: 1080, fx: 0.41, t: 0.008, b: 0.991, bg: "#dcc4ba", fw: 0.175, th: "assets/img/nebula9/thumb-G1-BL.webp", lead: true },
+    { src: "assets/img/nebula9/pixie-cr-cover.webp", look: 0, c: 0, hair: 0, crown: null, pose: 1, w: 810, h: 1077, fx: 0.41, t: 0.008, b: 0.99, bg: "#dfc6bc", fw: 0.17, th: "assets/img/nebula9/thumb-pixie-cr-cover.webp" },
+    { src: "assets/img/nebula9/pixie-ib-cover.webp", look: 0, c: 2, hair: 0, crown: null, pose: 1, w: 810, h: 1077, fx: 0.41, t: 0.003, b: 0.988, bg: "#d9c4b9", fw: 0.165, th: "assets/img/nebula9/thumb-pixie-ib-cover.webp" },
+    { src: "assets/img/nebula9/pixie-sa-cover.webp", look: 0, c: 4, hair: 0, crown: null, pose: 1, w: 810, h: 1077, fx: 0.41, t: 0.009, b: 0.991, bg: "#dcc5ba", fw: 0.173, th: "assets/img/nebula9/thumb-pixie-sa-cover.webp" },
+    { src: "assets/img/nebula9/pixie-mi-cover.webp", look: 0, c: 5, hair: 0, crown: null, pose: 1, w: 810, h: 1077, fx: 0.41, t: 0.003, b: 0.993, bg: "#dcc4b8", fw: 0.175, th: "assets/img/nebula9/thumb-pixie-mi-cover.webp" },
+    { src: "assets/img/nebula9/pixie-bl-runway.webp", look: 0, c: 1, hair: 0, crown: null, pose: 0, w: 810, h: 1080, fx: 0.5, t: 0.007, b: 1.0, bg: "#dcc3b9", fw: 0.115, th: "assets/img/nebula9/thumb-pixie-bl-runway.webp" },
+    { src: "assets/img/nebula9/pixie-bl-hither.webp", look: 0, c: 1, hair: 0, crown: null, pose: 3, w: 810, h: 1080, fx: 0.43, t: 0.003, b: 1.0, bg: "#dbbfb0", fw: 0.244, th: "assets/img/nebula9/thumb-pixie-bl-hither.webp" },
+    { src: "assets/img/nebula9/pixie-bl-twirl.webp", look: 0, c: 1, hair: 0, crown: null, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.009, b: 1.0, bg: "#d6bfb5", fw: 0.193, th: "assets/img/nebula9/thumb-pixie-bl-twirl.webp" },
+    { src: "assets/img/nebula9/pixie-bl-hither-upswept.webp", look: 0, c: 1, hair: 1, crown: null, pose: 3, w: 810, h: 1080, fx: 0.39, t: 0.0, b: 1.0, bg: "#d5b7a6", fw: 0.3, th: "assets/img/nebula9/thumb-pixie-bl-hither-upswept.webp" },
+    { src: "assets/img/nebula9/pixie-bl-hither-braided.webp", look: 0, c: 1, hair: 2, crown: null, pose: 3, w: 810, h: 1080, fx: 0.4, t: 0.0, b: 1.0, bg: "#e4c6bd", fw: 0.268, th: "assets/img/nebula9/thumb-pixie-bl-hither-braided.webp" },
+    { src: "assets/img/nebula9/pixie-bl-hither-ponytail.webp", look: 0, c: 1, hair: 3, crown: null, pose: 3, w: 810, h: 1080, fx: 0.39, t: 0.009, b: 1.0, bg: "#e4ccc4", fw: 0.259, th: "assets/img/nebula9/thumb-pixie-bl-hither-ponytail.webp" },
+    { src: "assets/img/nebula9/g1-crown-flower.webp", look: 0, c: 1, hair: null, crown: 0, pose: 3, w: 593, h: 650, fx: 0.42, t: 0.0, b: 1.0, bg: "#f2e8ea", fw: 0.268, th: "assets/img/nebula9/thumb-g1-crown-flower.webp" },
+    { src: "assets/img/nebula9/g1-crown-crystal.webp", look: 0, c: 1, hair: null, crown: 1, pose: 3, w: 594, h: 650, fx: 0.42, t: 0.032, b: 1.0, bg: "#f2e9ec", fw: 0.264, th: "assets/img/nebula9/thumb-g1-crown-crystal.webp" },
+    { src: "assets/img/nebula9/g1-crown-mixed.webp", look: 0, c: 1, hair: null, crown: 2, pose: 3, w: 593, h: 651, fx: 0.42, t: 0.028, b: 1.0, bg: "#f2e8ea", fw: 0.288, th: "assets/img/nebula9/thumb-g1-crown-mixed.webp" },
+    { src: "assets/img/nebula9/g1-crown-forest.webp", look: 0, c: 1, hair: null, crown: 3, pose: 3, w: 594, h: 651, fx: 0.42, t: 0.012, b: 1.0, bg: "#f3eaee", fw: 0.274, th: "assets/img/nebula9/thumb-g1-crown-forest.webp" },
+    { src: "assets/img/nebula9/queen-ib-runway.webp", look: 1, c: 2, hair: 3, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#efe5e6", fw: 0.115, th: "assets/img/nebula9/thumb-queen-ib-runway.webp", lead: true },
+    { src: "assets/img/nebula9/queen-cr-runway.webp", look: 1, c: 0, hair: 3, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.007, b: 1.0, bg: "#f1e5e6", fw: 0.116, th: "assets/img/nebula9/thumb-queen-cr-runway.webp" },
+    { src: "assets/img/nebula9/queen-bl-runway.webp", look: 1, c: 1, hair: 3, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#f0e4e5", fw: 0.173, th: "assets/img/nebula9/thumb-queen-bl-runway.webp" },
+    { src: "assets/img/nebula9/queen-sa-runway.webp", look: 1, c: 4, hair: 3, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.007, b: 1.0, bg: "#efe5e6", fw: 0.114, th: "assets/img/nebula9/thumb-queen-sa-runway.webp" },
+    { src: "assets/img/nebula9/queen-mi-runway.webp", look: 1, c: 5, hair: 3, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.007, b: 1.0, bg: "#f1e5e6", fw: 0.114, th: "assets/img/nebula9/thumb-queen-mi-runway.webp" },
+    { src: "assets/img/nebula9/queen-mi-cover.webp", look: 1, c: 5, hair: 3, crown: 1, pose: 1, w: 810, h: 1080, fx: 0.47, t: 0.067, b: 1.0, bg: "#eedfe0", fw: 0.131, th: "assets/img/nebula9/thumb-queen-mi-cover.webp" },
+    { src: "assets/img/nebula9/queen-mi-hither.webp", look: 1, c: 5, hair: 3, crown: 1, pose: 3, w: 810, h: 1080, fx: 0.44, t: 0.0, b: 1.0, bg: "#efdada", fw: 0.305, th: "assets/img/nebula9/thumb-queen-mi-hither.webp" },
+    { src: "assets/img/nebula9/queen-mi-twirl.webp", look: 1, c: 5, hair: 3, crown: 1, pose: 2, w: 810, h: 1080, fx: 0.5, t: 0.013, b: 1.0, bg: "#eedfe1", fw: 0.111, th: "assets/img/nebula9/thumb-queen-mi-twirl.webp" },
+    { src: "assets/img/nebula9/queen-ib-hither.webp", look: 1, c: 2, hair: 3, crown: 1, pose: 3, w: 810, h: 1080, fx: 0.38, t: 0.0, b: 1.0, bg: "#ddc3b6", fw: 0.251, th: "assets/img/nebula9/thumb-queen-ib-hither.webp" },
+    { src: "assets/img/nebula9/queen-ib-loose.webp", look: 1, c: 2, hair: 0, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.018, b: 1.0, bg: "#eee4e6", fw: 0.12, th: "assets/img/nebula9/thumb-queen-ib-loose.webp" },
+    { src: "assets/img/nebula9/queen-ib-upswept.webp", look: 1, c: 2, hair: 1, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.018, b: 1.0, bg: "#f1e6e7", fw: 0.125, th: "assets/img/nebula9/thumb-queen-ib-upswept.webp" },
+    { src: "assets/img/nebula9/queen-ib-braided.webp", look: 1, c: 2, hair: 2, crown: 1, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.019, b: 1.0, bg: "#efe5e7", fw: 0.121, th: "assets/img/nebula9/thumb-queen-ib-braided.webp" },
+    { src: "assets/img/nebula9/queen-ib-crown-flowers.webp", look: 1, c: 2, hair: 3, crown: 0, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#efe5e6", fw: 0.12, th: "assets/img/nebula9/thumb-queen-ib-crown-flowers.webp" },
+    { src: "assets/img/nebula9/queen-ib-crown-mixed.webp", look: 1, c: 2, hair: 3, crown: 2, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#eee4e5", fw: 0.119, th: "assets/img/nebula9/thumb-queen-ib-crown-mixed.webp" },
+    { src: "assets/img/nebula9/queen-ib-crown-forest.webp", look: 1, c: 2, hair: 3, crown: 3, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.003, b: 1.0, bg: "#eee5e6", fw: 0.117, th: "assets/img/nebula9/thumb-queen-ib-crown-forest.webp" },
+    { src: "assets/img/nebula9/boho-sa-base.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.017, b: 1.0, bg: "#b38c74", fw: 0.121, th: "assets/img/nebula9/thumb-boho-sa-base.webp", lead: true },
+    { src: "assets/img/nebula9/boho-sa-hither.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 3, w: 810, h: 1080, fx: 0.54, t: 0.0, b: 1.0, bg: "#fefefe", fw: 0.327, th: "assets/img/nebula9/thumb-boho-sa-hither.webp" },
+    { src: "assets/img/nebula9/boho-sa-runway.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 0, w: 810, h: 1080, fx: 0.51, t: 0.019, b: 1.0, bg: "#b48a70", fw: 0.125, th: "assets/img/nebula9/thumb-boho-sa-runway.webp" },
+    { src: "assets/img/nebula9/boho-sa-cover.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 1, w: 810, h: 1080, fx: 0.45, t: 0.031, b: 1.0, bg: "#b68c73", fw: 0.153, th: "assets/img/nebula9/thumb-boho-sa-cover.webp" },
+    { src: "assets/img/nebula9/boho-sa-loose.webp", look: 2, c: 4, hair: 0, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.51, t: 0.024, b: 1.0, bg: "#b78f73", fw: 0.235, th: "assets/img/nebula9/thumb-boho-sa-loose.webp" },
+    { src: "assets/img/nebula9/boho-sa-upswept.webp", look: 2, c: 4, hair: 1, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.51, t: 0.015, b: 1.0, bg: "#b68a70", fw: 0.13, th: "assets/img/nebula9/thumb-boho-sa-upswept.webp" },
+    { src: "assets/img/nebula9/boho-sa-ponytail.webp", look: 2, c: 4, hair: 3, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.51, t: 0.013, b: 1.0, bg: "#b68d74", fw: 0.125, th: "assets/img/nebula9/thumb-boho-sa-ponytail.webp" },
+    { src: "assets/img/nebula9/boho-cr-free.webp", look: 2, c: 0, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.022, b: 1.0, bg: "#bb9075", fw: 0.12, th: "assets/img/nebula9/thumb-boho-cr-free.webp" },
+    { src: "assets/img/nebula9/boho-bl-free.webp", look: 2, c: 1, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.021, b: 1.0, bg: "#ba9179", fw: 0.12, th: "assets/img/nebula9/thumb-boho-bl-free.webp" },
+    { src: "assets/img/nebula9/boho-ib-free.webp", look: 2, c: 2, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.02, b: 1.0, bg: "#b69380", fw: 0.123, th: "assets/img/nebula9/thumb-boho-ib-free.webp" },
+    { src: "assets/img/nebula9/boho-mi-free.webp", look: 2, c: 5, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.015, b: 1.0, bg: "#b38b74", fw: 0.125, th: "assets/img/nebula9/thumb-boho-mi-free.webp" },
+    { src: "assets/img/nebula9/wood-cr-base.webp", look: 3, c: 0, hair: 1, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.009, b: 1.0, bg: "#f3eff7", fw: 0.115, th: "assets/img/nebula9/thumb-wood-cr-base.webp", lead: true },
+    { src: "assets/img/nebula9/wood-bl-twirl.webp", look: 3, c: 1, hair: 1, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.013, b: 1.0, bg: "#e5cfc5", fw: 0.122, th: "assets/img/nebula9/thumb-wood-bl-twirl.webp" },
+    { src: "assets/img/nebula9/wood-ib-twirl.webp", look: 3, c: 2, hair: 1, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.026, b: 1.0, bg: "#d9c2bb", fw: 0.121, th: "assets/img/nebula9/thumb-wood-ib-twirl.webp" },
+    { src: "assets/img/nebula9/wood-sa-twirl-new.webp", look: 3, c: 4, hair: 1, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.015, b: 1.0, bg: "#ecd5c9", fw: 0.119, th: "assets/img/nebula9/thumb-wood-sa-twirl-new.webp" },
+    { src: "assets/img/nebula9/wood-mi-twirl.webp", look: 3, c: 5, hair: 1, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.021, b: 1.0, bg: "#e5cec4", fw: 0.125, th: "assets/img/nebula9/thumb-wood-mi-twirl.webp" },
+    { src: "assets/img/nebula9/wood-cr-runway.webp", look: 3, c: 0, hair: 1, crown: 3, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#f1e9f0", fw: 0.12, th: "assets/img/nebula9/thumb-wood-cr-runway.webp" },
+    { src: "assets/img/nebula9/wood-cr-cover.webp", look: 3, c: 0, hair: 1, crown: 3, pose: 1, w: 810, h: 1080, fx: 0.45, t: 0.005, b: 1.0, bg: "#efe6eb", fw: 0.17, th: "assets/img/nebula9/thumb-wood-cr-cover.webp" },
+    { src: "assets/img/nebula9/wood-cr-hither.webp", look: 3, c: 0, hair: 1, crown: 3, pose: 3, w: 810, h: 1080, fx: 0.4, t: 0.0, b: 1.0, bg: "#f6f0f7", fw: 0.267, th: "assets/img/nebula9/thumb-wood-cr-hither.webp" },
+    { src: "assets/img/nebula9/wood-cr-crown-flowers.webp", look: 3, c: 0, hair: 1, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.03, b: 1.0, bg: "#f4eff8", fw: 0.12, th: "assets/img/nebula9/thumb-wood-cr-crown-flowers.webp" },
+    { src: "assets/img/nebula9/wood-cr-crown-crystal.webp", look: 3, c: 0, hair: 1, crown: 1, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.021, b: 1.0, bg: "#f4eff8", fw: 0.115, th: "assets/img/nebula9/thumb-wood-cr-crown-crystal.webp" },
+    { src: "assets/img/nebula9/wood-cr-crown-mixed.webp", look: 3, c: 0, hair: 1, crown: 2, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.029, b: 1.0, bg: "#f4f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-crown-mixed.webp" },
+    { src: "assets/img/nebula9/wood-cr-loose.webp", look: 3, c: 0, hair: 0, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f3eff7", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-loose.webp" },
+    { src: "assets/img/nebula9/wood-cr-braided.webp", look: 3, c: 0, hair: 2, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f5f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-braided.webp" },
+    { src: "assets/img/nebula9/wood-cr-ponytail.webp", look: 3, c: 0, hair: 3, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f4f0f8", fw: 0.123, th: "assets/img/nebula9/thumb-wood-cr-ponytail.webp" }
+  ];
+  // every colour that has a picture also gets a look tile (the first picture listed for it)
+  PICS.forEach(p => { const code = codeOf.look(p.st ?? 0, p.look, p.c); REAL[code] ??= p.src; THUMB[code] ??= p.th; });
+  /* the stand-in sketches: small drawings made by the code (SVG), labelled "sketch, render coming" */
+  const svg = (w, h, body) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs>
+      <radialGradient id="bg" cx="50%" cy="38%" r="80%"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#e9e5de"/></radialGradient>
+      <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset=".5" stop-color="#c3d3e6"/><stop offset="1" stop-color="#eef4fc"/></linearGradient>
+      <linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#b8913e"/><stop offset=".5" stop-color="#f1d58e"/><stop offset="1" stop-color="#a98232"/></linearGradient>
+      <linearGradient id="sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".38"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs><rect width="${w}" height="${h}" fill="url(#bg)"/>${body}
+    <text x="${w / 2}" y="${h - 12}" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="9" letter-spacing="2.5" fill="#a39d93">SKETCH · RENDER COMING</text></svg>`);
+  const lookSketch = (st, hex) => svg(300, 400, st === 0
+    ? `<ellipse cx="150" cy="370" rx="118" ry="12" fill="#000" opacity=".07"/>
+       <rect x="140" y="52" width="20" height="16" rx="4" fill="url(#cr)" stroke="#b5c6da"/>
+       <path d="M110 84 Q150 66 190 84 L184 118 Q178 150 168 170 L132 170 Q122 150 116 118 Z" fill="url(#cr)" stroke="#b5c6da"/>
+       <path d="M116 98 Q150 90 184 98 L170 170 L130 170 Z" fill="${hex}"/>
+       <path d="M130 166 L170 166 Q236 262 266 366 Q150 388 34 366 Q64 262 130 166 Z" fill="${hex}"/>
+       <path d="M130 166 L170 166 Q236 262 266 366 Q150 388 34 366 Q64 262 130 166 Z" fill="url(#sh)"/>
+       <path d="M86 300 Q150 318 214 300 M62 342 Q150 364 238 342" stroke="#fff" stroke-opacity=".4" fill="none" stroke-width="2"/>`
+    : `<ellipse cx="150" cy="370" rx="70" ry="9" fill="#000" opacity=".08"/>
+       <rect x="140" y="50" width="20" height="16" rx="4" fill="url(#cr)" stroke="#b5c6da"/>
+       <path d="M104 84 Q150 64 196 84 L198 206 L102 206 Z" fill="${hex}"/>
+       <path d="M104 84 Q150 64 196 84 L198 206 L102 206 Z" fill="url(#sh)"/>
+       <path d="M138 72 L150 132 L162 72" stroke="#fff" stroke-opacity=".6" fill="none" stroke-width="2"/>
+       <path d="M114 204 L186 204 L180 358 L156 358 L150 250 L144 358 L120 358 Z" fill="${hex}"/>
+       <path d="M114 204 L186 204 L180 358 L156 358 L150 250 L144 358 L120 358 Z" fill="#000" opacity=".12"/>
+       <rect x="146" y="358" width="8" height="12" fill="url(#gd)"/>`);
+  /* a look's picture in colour c: the real one if it exists. On the look screen (any = true), the same look in another
+     colour will do until that colour is made, so guests see the model wearing it; otherwise, the sketch.
+     It also says which colour it's showing (shown) and whether it's a real picture (real). */
+  const lookPic = (st, look, c, any) => {
+    for (const n of any ? [c, DREAM.looks[st][look].sig, ...DREAM.colour.keys()] : [c]) { const code = codeOf.look(st, look, n), src = REAL[code]; if (src) return { src, th: THUMB[code] || src, code, shown: n, real: true }; }
+    return { src: lookSketch(st, DREAM.colour[c].sw), shown: c, real: false };
+  };
+  const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  /* THE CLOSEST PICTURE: which of the gown's pictures the mirror shows. Each picture of this gown gets points: for
+     everything the guest wants, a picture that shows it gains points and one that shows something else loses a few
+     (one that can't tell, null, neither). What they're flipping through right now counts most (8), then the colour (4),
+     then the rest (2): so flipping through crowns shows the crowns, flipping through colours shows the colours.
+     The most points wins; on a tie, the picture listed first in PICS. */
+  const WANTS = ["colour", "hair", "crown", "pose", "face"];   // (face: the suits' grooming; gowns leave it out)
+  const has = (p, k) => (k === "colour" ? p.c : p[k]) ?? null;   // what picture p shows for k (null: can't tell)
+  const bestPic = (look, want, now) => {
+    let best = null, most = -Infinity;
+    for (const p of PICS) {
+      if (p.look !== look || (p.st ?? 0) !== S.style) continue;   // (st: 1 = a suit picture)
+      let pts = want.pose !== null ? 0 : p.lead ? 1 : p.pose === null ? .5 : 0;   // no pose chosen yet: the look's own picture, then the standing ones
+      for (const k of WANTS) {
+        if (want[k] === null) continue;
+        const w = k === now ? 8 : k === "colour" ? 4 : 2;
+        if (has(p, k) === want[k]) pts += w; else if (has(p, k) !== null) pts -= w / 4;
+      }
+      if (pts > most) { most = pts; best = p; }
+    }
+    return best;
+  };
+  /* what the guest wants right now: their choices (null = not chosen), plus whatever the name plate shows in the
+     category they're in (an unchosen colour or crown is the look's own; anything else, its first option) */
+  /* VIEW: in the Glam Chair the mirror shows gowns in the Come hither pose (3), a close-up for hair and crown, while the
+     guest's own pose stays as chosen. On the Pose tab it shows the poses, as in the Dressing Room. */
+  const VIEW = () => SET === SETS.glam && S.style === 0 && catKey() !== "pose" ? 3 : null;
+  const wanted = () => {
+    const k = Q[catKey()].key, w = { colour: S.colour ?? dflt("colour"), hair: S.hair, crown: S.crown, pose: VIEW() ?? S.pose, face: S.style ? S.face : null };
+    if (k in w && w[k] === null) w[k] = dflt(k);
+    return w;
+  };
+  /* the mirror's picture: the closest one; with no picture of the look yet, its sketch */
+  const mirrorPic = () => {
+    const look = S.look ?? 0;
+    { const p = bestPic(look, wanted(), Q[catKey()].key); if (p) return { ...p, real: true }; }
+    const p = lookPic(S.style, look, S.colour ?? sigOf(look), true);
+    return { ...p, look, c: p.shown, w: p.real ? 810 : 300, h: p.real ? 1080 : 400, fx: .5, t: .03, b: .97 };
+  };
+  /* ================= THE MAKEOVER: the Dressing Room as a dress-up game =================
+     It opens straight into the mirror, on Gowns (the Gowns | Suits switch sits on top). One screen stays put while you play:
+       - the MIRROR shows the model wearing the look, in its colour; the arrows or a sideways swipe flip through the
+         choices of the category you're in
+       - the NAME PLATE says the category and what's chosen
+       - the ORBS are the categories (PATH): tap any, in any order; each gets a little star once you've chosen in it
+       - the TRAY holds that category's choices: a picture for each look,
+         a swatch for each colour, the category's icon for the rest. Tapping one chooses it, with a burst of sparkles.
+       - THE BUTTONS: the other place, SURPRISE ME (random choices in this place's categories) and REVIEW LOOK.
+       - YOUR LOOK: every choice of the look in a row of pills; tap one to change it, wherever it lives. The model starts in the first
+         look in its own colour; anything not chosen keeps its first choice ("As in my photo" and the like).
+     Only the parts that change are redrawn (paint), so the snow inside the mirror never stops falling. */
+  const ICON = {   // little line drawings, 24 x 24
+    look: '<path d="M3 18c4 1 9-.2 12-3.4 2.6-2.7 4.4-6.5 6-10.6-4.2 1-8 3.4-10.6 6.6"/><path d="M5.6 14.4c2.6.2 5-.4 7-1.8M8.8 10.6c1.8.1 3.4-.2 4.8-1"/>',   // a wing
+    colour: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.7-.7 1.7-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.6 1.7-1.6h2a4.6 4.6 0 0 0 4.6-4.6c0-3.8-4-6.8-9-6.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.3" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+    hair: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 17M8.2 15.7 20 7"/>',
+    hairs: [   // one little drawing per hairstyle, in GLAM.hair's order
+      '<circle cx="12" cy="8" r="3.6"/><path d="M8.4 7c-3 3-3.2 8-1 13M15.6 7c3 3 3.6 8 1.2 13M10.2 11.6c-1.2 3-.8 6 .4 8.4M13.8 11.6c1.2 3 .9 6-.3 8.4"/>',
+      '<circle cx="12" cy="13" r="4.2"/><circle cx="12" cy="5.6" r="2.8"/><path d="M8 11.6c.6-2 2.2-3.2 4-3.2s3.4 1.2 4 3.2"/>',
+      '<circle cx="12" cy="6" r="3.6"/><path d="M12 9.6c-2.2 1.5-2.2 3 0 4.5 2.2 1.5 2.2 3 0 4.5M12 9.6c2.2 1.5 2.2 3 0 4.5-2.2 1.5-2.2 3 0 4.5M12 18.6v2.8"/>',
+      '<circle cx="10.5" cy="12" r="4.2"/><path d="M13.2 8.4c2-2.2 5.2-2.4 6.3-.2 1.2 2.6-.4 6.4-1.6 10-.4 1.2-1.3 1.4-1.5.2"/><path d="M13 8.6l1.6 1.4"/>' ],
+    groom: '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3 20 17M8.2 15.7 20 7"/>',
+    makeup: '<path d="M14.5 4.5l5 5-7.8 7.8a3.5 3.5 0 0 1-5-5z"/><path d="M10.2 8.8l5 5"/><path d="M6.7 17.3 4 20"/>',
+    crown: '<path d="M3.5 8.5l4 3.5L12 5l4.5 7 4-3.5-1.8 10.5H5.3z"/><circle cx="12" cy="4" r="1"/>',
+    pose: '<circle cx="12" cy="4.5" r="2"/><path d="M12 7v6M12 13l-3.5 7.5M12 13l3.5 7.5M12 8.6 6.5 5.5M12 8.6l5.5-3.1"/>'
+  };
+  const LABEL = { look: () => "Wings", colour: () => "Colour", hair: () => "Hair", groom: () => "Grooming", makeup: () => "Makeup", crown: () => "Crown", pose: () => "Pose" };
+  /* THE REFERENCE TILES: little pictures from Kathi's mood board, one per hairstyle, crown and pose (gowns) */
+  const REF = {
+    hair: ["assets/img/nebula9/tile-hair-loose.webp", "assets/img/nebula9/tile-hair-upswept.webp", "assets/img/nebula9/tile-hair-braided.webp", "assets/img/nebula9/tile-hair-ponytail.webp"],
+    crown: ["assets/img/nebula9/tile-crown-flowers.webp", "assets/img/nebula9/tile-crown-crystals.webp", "assets/img/nebula9/tile-crown-mixed.webp", "assets/img/nebula9/tile-crown-forest.webp"],
+    pose: ["assets/img/nebula9/tile-pose-runway.webp", "assets/img/nebula9/tile-pose-chin.webp", "assets/img/nebula9/tile-pose-twirl.webp", "assets/img/nebula9/tile-pose-hither.webp"] };
+  const dbox = $("d-screen");
+  /* moving the makeover between the two places: it sits in the Dressing Room's card or the Glam Chair's (#g-slot).
+     The Dressing Room remembers its tab; the Glam Chair opens on Crown. A tap on YOUR LOOK or the
+     review card can ask for a particular tab (goTo). */
+  const home = { dressing: dbox.parentNode, glam: $("g-slot") }, tabOf = { dressing: 0 };
+  let wantTab = null;
+  const toMirror = name => {
+    if (S.style === null) Object.assign(S, fresh(0));
+    if (SET === SETS.dressing) tabOf.dressing = S.cat;
+    SET = SETS[name]; home[name].appendChild(dbox);
+    const at = wantTab ? PATH[name][S.style].indexOf(wantTab) : -1; wantTab = null;
+    S.cat = at >= 0 ? at : name === "glam" ? 0 : tabOf.dressing;
+    renderDressing();
+  };
+  const goTo = k => {                                               // change category k, wherever it lives
+    const name = placeOf(k);
+    if (SET.name === name && $("pop-" + name).open) { S.cat = PATH[name][S.style].indexOf(k); return paint(); }
+    wantTab = k; open(name);
+  };
+  const summary = () => ALL[S.style].map(k => ans(Q[k]).name).join(" · ");
+  const catKey = () => PATH[SET.name][S.style][S.cat];
+  const sigOf = i => DREAM.looks[S.style][i].sig;
+
+  /* THE MIRROR: Kathi's render of the corner (the gold pebble mirror, ladder, pampas, fur stools), cropped up close and
+     given the portraits' film grade (tools_mirror.py). The page lays it out in layers, bottom to top:
+       1. the corner picture (880 x 1120: every number below is in its pixels)
+       2. the look, filling the glass. A MASK (a black-and-white picture of the glass: white = glass) lets it show only
+          on the glass, so the frame and the frosted twigs in front stay in front, and the FILTER gives it the same film
+          grade as the corner, so the two colours match. The picture is made as tall as the glass and centred on the
+          face (place, below), so the sides of wide pictures (wing tips, the edges of a skirt) fall outside the glass;
+          tapping the mirror shows the whole picture (THE CLOSE-UP).
+       3. a streak of light across the glass
+       4. falling snow and twinkling glints on the crystal drops: plain page elements laid over the picture (not part
+          of it), so the phone can move them without redrawing the picture and its mask every frame. */
+  /* TWO MIRRORS, ONE MAKEOVER: the Dressing Room and the Glam Chair share the same mirror, orbs and tray (one set of
+     page elements, moved into whichever place is open: see THE ONE DOOR IN). Only the backdrop changes. Each SET is:
+       img, mask  the backdrop (880 x 1120) and its glass (white = glass)
+       glass      the glass's box, in the backdrop's pixels
+       head, hem  where the top of the head and the hem go (see place, below)
+       name       which place it is (its tabs are in PATH)
+       glints     the twinkles: [left %, top %, delay s]
+     THE GLAM CHAIR also shows every gown up close, in the Come hither pose (VIEW, below), except on the Pose tab. */
+  const SETS = {
+    dressing: { name: "dressing", img: "assets/img/nebula9/mirror-corner.webp", mask: "assets/img/nebula9/mirror-mask.png", label: "A gold mirror in a frosted corner, showing the look",
+                glass: { x: 180, y: 88, w: 432, h: 884 }, head: 116, hem: 950,
+                glints: [[11.4, 9.4, 0], [23.5, 9.6, 2.6], [15.5, 17.9, 1.3], [19.5, 23, 3.8], [15.7, 33.9, 0.7], [40.9, 5.2, 3.1], [10.2, 19.2, 4.4]] },   // the crystal drops, the snowy top of the frame, the ladder
+    glam:     { name: "glam", img: "assets/img/nebula9/vanity.webp", mask: "assets/img/nebula9/vanity-mask.png", label: "A carved wooden vanity mirror ringed with glowing Edison bulbs, showing the look",
+                glass: { x: 173, y: 235, w: 531, h: 583 }, head: 254, hem: 818,
+                glints: [[18.2, 18.9, 0], [55.2, 18.2, 2.2], [79.3, 18, 4.1], [14.8, 40.9, 1.1], [81.1, 43.5, 3.2], [33.8, 74.6, .5], [53.2, 76.6, 2.7]] } };   // twinkles on the bulbs
+  let SET = SETS.dressing;
+  /* where picture p goes, so every look stands in the mirror the same way: the top of the head at head, the hem at
+     hem, the face centred across. The size (k) is whichever is biggest of: head-to-hem fitting head-to-hem; the picture
+     as wide as the glass; the picture reaching the bottom of the glass (for close-ups, which run off their bottom edge).
+     It never slides so far over that a gap shows at either side.
+     UP CLOSE: in the Glam Chair (except on the Pose tab) a full-length picture is shown from the head to the waist, as if
+     the hem were 42% of the way down from the head. Full-length = a small face (fw, the face's width as a share of the
+     picture's, under .15; close-ups are about .2 to .3). Suits: their real render counts as full-length. */
+  const CLOSE = () => SET === SETS.glam && catKey() !== "pose";
+  const place = p => {
+    const G = SET.glass, HEAD = SET.head, HEM = SET.hem;
+    const full = p.fw == null ? !!p.real && S.style === 1 : p.fw < .15;
+    const b = CLOSE() && full ? p.t + (p.b - p.t) * .42 : p.b;
+    const k = Math.max((HEM - HEAD) / ((b - p.t) * p.h), G.w / p.w, (G.y + G.h - HEAD) / ((1 - p.t) * p.h));
+    const w = p.w * k, h = p.h * k;
+    const x = Math.min(G.x, Math.max(G.x + G.w - w, G.x + G.w / 2 - p.fx * w));
+    return { x, y: HEAD - p.t * h, width: w, height: h };
+  };
+  const mirrorSvg = ({ img, mask, label, glass: GLASS }) => `<svg viewBox="0 0 880 1120" role="img" aria-label="${label}">
+    <defs>
+      <mask id="mk-glass" maskUnits="userSpaceOnUse" x="0" y="0" width="880" height="1120"><image href="${mask}" width="880" height="1120" preserveAspectRatio="none"/></mask>
+      <filter id="mk-film" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values=".88"/>
+        <feComponentTransfer><feFuncR type="linear" slope=".9785" intercept=".0404"/><feFuncG type="linear" slope=".95" intercept=".0392"/><feFuncB type="linear" slope=".8835" intercept=".0365"/></feComponentTransfer>
+      </filter>
+      <linearGradient id="mk-edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".035" stop-color="#fff"/></linearGradient>
+      <mask id="mk-feather" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#mk-edge)"/></mask>   <!-- the picture's top edge fades into the studio colour -->
+      <linearGradient id="mk-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".56" stop-color="#fff" stop-opacity=".1"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <image href="${img}" width="880" height="1120"/>
+    <g mask="url(#mk-glass)">
+      <rect id="mk-bg" x="${GLASS.x}" y="${GLASS.y}" width="${GLASS.w}" height="${GLASS.h}" fill="#f6f2f1" filter="url(#mk-film)"/>   <!-- the studio colour, behind the picture -->
+      <image id="mk-img" preserveAspectRatio="none" filter="url(#mk-film)" mask="url(#mk-feather)"/>
+      <rect x="${GLASS.x}" y="${GLASS.y}" width="${GLASS.w}" height="${GLASS.h}" fill="#fff" opacity=".05"/>   <!-- a breath of haze: the look sits behind glass -->
+      <rect x="${GLASS.x}" y="${GLASS.y}" width="${GLASS.w}" height="${GLASS.h}" fill="url(#mk-sheen)"/>
+    </g>
+  </svg>`;
+  // the snow: [left %, delay s, size px, seconds to fall, sideways drift px]
+  const SNOW = [[6, 0, 4, 11, 8], [15, 4.6, 3, 13, -6], [27, 2.1, 5, 10, 10], [38, 7.3, 3, 12, -4], [49, 1.2, 4, 14, 6], [58, 5.5, 3, 11, -8],
+                [67, 3.4, 5, 12.5, 7], [76, 8.8, 3, 10.5, -5], [86, 0.6, 4, 13.5, 4], [94, 6.2, 3, 12, -7], [21, 9.6, 3, 15, 5], [72, 10.4, 4, 14, -3]]
+    .map(([l, d, s, dur, x]) => `<i style="left:${l}%;width:${s}px;height:${s}px;animation-duration:${dur}s;animation-delay:-${d}s;--drift:${x}px"></i>`).join("");
+  const glintsOf = set => set.glints.map(([l, tp, d]) => `<i style="left:${l}%;top:${tp}%;animation-delay:${d}s">&#x2726;&#xFE0E;</i>`).join("");
+  const arrow = d => `<button class="flip crystal ice-btn ${d}" type="button" aria-label="${d === "prev" ? "Previous" : "Next"}"><svg class="arw"${d === "prev" ? ' style="rotate:180deg"' : ""}><use href="#arw"/></svg></button>`;
+
+  /* draw the makeover's frame (then paint fills it in) */
+  const renderDressing = () => {
+    if (S.style === null) Object.assign(S, fresh(0));   // the first visit: Gowns, the model in the first look
+    dbox.innerHTML = `
+      <div class="mk-style crystal ice" role="group" aria-label="Feminine or masculine">${DREAM.style.map((n, i) => DREAM.soon[i] ? `<button type="button" disabled aria-label="${n}, coming soon">${n}<small>Coming soon</small></button>` : `<button type="button" data-style="${i}" aria-pressed="${S.style === i}">${n}</button>`).join("")}</div>
+      <div class="mk-mirror">${mirrorSvg(SET)}<div class="mk-snow" aria-hidden="true">${SNOW}</div><div class="mk-glints" aria-hidden="true">${glintsOf(SET)}</div>${arrow("prev")}${arrow("next")}<div class="mk-burst"></div><button class="zoom crystal ice-btn" type="button" aria-label="See the picture up close"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg>Up close</button></div>
+      <p class="mk-plate" aria-live="polite"></p>
+      <p class="fine stage-cap"></p>
+      <div class="mk-cats" role="tablist" aria-label="What to change"></div>
+      <div class="mk-tray"></div>
+      <p class="fine mk-hint" hidden></p>
+      <div class="mk-sum" aria-label="Your look"></div>
+      <div class="mk-acts crystal">
+        ${SET === SETS.dressing ? `<button class="go crystal" type="button" id="to-glam">Glam Chair <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`
+                                : `<button class="go crystal" type="button" id="to-dressing">Dressing Room <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`}
+        <button class="go crystal" type="button" id="shuffle">Surprise me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
+        <button class="go crystal wide" type="button" id="to-review">Review look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+      </div>`;
+    paint();
+  };
+  /* paint: the mirror's picture, the name plate, the caption, the orbs and the tray, as they are now */
+  const paint = () => {
+    const k = catKey(), q = Q[k], list = q.list(), now = S[q.key];
+    const look = S.look ?? 0, want = S.colour ?? sigOf(look), pic = paint.pic = mirrorPic();   // (paint.pic: for the close-up)
+    const show = src => { const img = dbox.querySelector("#mk-img");
+      if (!img || img.getAttribute("href") === src) return;
+      const fresh = img.cloneNode(); fresh.setAttribute("href", src);                  // a fresh copy fades in,
+      Object.entries(place(pic)).forEach(([a, v]) => fresh.setAttribute(a, Math.round(v)));   // standing in the glass
+      if (pic.bg) dbox.querySelector("#mk-bg").setAttribute("fill", pic.bg);
+      img.replaceWith(fresh); };
+    show(pic.src);
+    dbox.querySelector(".mk-mirror").classList.toggle("no-zoom", !pic.real);          // a sketch has no close-up: no button, no zoom cursor
+    const shown = now ?? dflt(q.key), o = list[shown];   // (an unchosen category shows the look's own)
+    dbox.querySelector(".mk-plate").innerHTML = `<span>${q.title()}</span><em>${o.name}</em>`;
+    // the caption: when the picture doesn't show everything they want, it says what theirs will have
+    const w = wanted(), off = WANTS.filter(c => w[c] !== null && has(pic, c) !== w[c] && !(c === "pose" && VIEW() !== null));   // (the Glam Chair's close-up pose is its view, not the guest's choice)
+    const yours = off.map(c => c === "colour" ? DREAM.colour[w.colour].name : c === "crown" ? `${GLAM.crowns[w.crown].name} crown` : c === "face" ? GLAM.groom[w.face].name : Q[c].list()[w[c]].name);
+    dbox.querySelector(".stage-cap").textContent = !pic.real ? "" : [
+      `Worn by ${MODEL[S.style]}.`,
+      yours.length ? `Closest picture shown. Yours: ${yours.join(" · ")}.` : "",
+      "Your portrait will be you." ].filter(Boolean).join(" ");
+    dbox.querySelector(".mk-sum").innerHTML = `<p>Your look</p>` + ALL[S.style].map(c =>   // YOUR LOOK: every choice, the one being changed glowing
+      `<button type="button" data-jump="${c}" aria-current="${c === k}" aria-label="${LABEL[c](S)}: ${ans(Q[c]).name}">${ans(Q[c]).name}${touches().includes(c) ? LOCK(unlocked()) : ""}</button>`).join("");
+    dbox.querySelector(".mk-cats").innerHTML = PATH[SET.name][S.style].map((c, i) => `<button class="mk-cat" type="button" role="tab" data-cat="${i}" aria-selected="${i === S.cat}"><span class="orb crystal ice-btn"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[c]}</svg>${S.touched[c] ? '<i class="star" aria-label="chosen">&#x2726;&#xFE0E;</i>' : ""}</span><b>${LABEL[c](S)}${PAID.includes(c) ? LOCK() : ""}</b></button>`).join("");
+    dbox.querySelector(".mk-tray").innerHTML = list.map((opt, n) => {
+      const pp = k === "pose" ? bestPic(look, { ...wanted(), pose: n }, "pose") : null;   // this gown in pose n
+      const lt = k === "look" ? lookPic(S.style, n, S.colour ?? sigOf(n), true) : null;
+      const art = k === "look" ? `<img alt="" data-look="${n}" src="${lt.th || lt.src}">`
+                : k === "colour" ? `<i class="sw" style="background:${opt.sw}"></i>`
+                : pp && pp.pose === n ? `<img alt="" src="${pp.th || pp.src}" style="object-position:${pp.fx * 100}% 6%">`
+                : S.style === 0 && REF[k] ? `<img alt="" src="${REF[k][n]}">`                     // the tile from the sheets
+                : k === "hair" ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.hairs[n]}</svg>`
+                : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+      if (!offered(k).includes(n)) return "";                                       // (not offered in this style)
+      return `<button class="mk-chip" type="button" data-opt="${n}" aria-pressed="${n === shown}"><span class="tile crystal ice-btn">${art}</span>${PAID.includes(k) && n !== dflt(q.key) ? `<span class="lk-badge" role="img" aria-label="${n === shown && unlocked() ? "unlocked" : "unlocks with a small coffee"}">${LOCK(n === shown && unlocked())}</span>` : ""}<b>${opt.name}</b></button>`;
+    }).join("");
+    const hint = dbox.querySelector(".mk-hint");                                    // (see THE THANK-YOU)
+    hint.hidden = !PAID.includes(k);
+    hint.innerHTML = PAID.includes(k) ? `${LOCK()}Free with these wings: ${list[dflt(q.key)].name}. The rest unlock with a small coffee.` : "";
+    preload(k);
+    const on = dbox.querySelector('.mk-chip[aria-pressed="true"]');
+    if (on && !$("mk-zoom").open) on.scrollIntoView({ block: "nearest", inline: "center" });   // (not while the close-up slides)
+  };
+  /* PRELOAD: on the live site each picture is its own file, fetched when it's first needed. So after every change,
+     while the phone is idle, quietly fetch the pictures for the choice before and after this one in the category the
+     guest is in: the next flip, swipe or arrow shows its picture at once. (Pictures already inside the page, as in
+     staging, are skipped: there's nothing to fetch.) */
+  const fetched = new Set();
+  const preload = k => (window.requestIdleCallback || setTimeout)(() => {
+    const ok = offered(k), at = ok.indexOf(S[Q[k].key] ?? dflt(Q[k].key));
+    [ok[at + 1], ok[at - 1]].forEach(n => {
+      if (n === undefined) return;
+      const src = picFor(k, n).src;
+      if (src && !src.startsWith("data:") && !fetched.has(src)) { fetched.add(src); new Image().src = src; }
+    });
+  });
+  /* a little burst of sparkles across the mirror (not for visitors who ask for less motion) */
+  const burst = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = dbox.querySelector(".mk-burst"); if (!box) return;
+    box.innerHTML = Array.from({ length: 9 }, (_, n) => { const a = n / 9 * Math.PI * 2, r = 60 + (n % 3) * 18;
+      return `<i style="--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r)}px;animation-delay:${(n % 3) * 60}ms">&#x2726;&#xFE0E;</i>`; }).join("");
+    setTimeout(() => { box.innerHTML = ""; }, 1100);
+  };
+  /* choose option n in the category you're in */
+  const choose = n => {
+    const k = catKey(), q = Q[k];
+    S[q.key] = n; S.touched[k] = true;
+    if (!$("mk-zoom").open) burst();                                                  // (no sparkles behind the close-up)
+    paint();
+  };
+  /* the arrows and the swipe: the next (1) or previous (-1) choice in the category you're in, wrapping round */
+  const flip = d => {
+    const k = catKey(), q = Q[k], ok = offered(k), n = ok.length;                    // only the options this style offers
+    const from = ok.indexOf(S[q.key] ?? dflt(q.key));
+    choose(ok[((from < 0 ? (d > 0 ? -1 : 0) : from) + d + n) % n]);
+  };
+  // a fresh start in style i (0 Gowns, 1 Suits): the model in its first look, nothing chosen yet
+  const fresh = i => ({ style: i, look: 0, colour: null, hair: null, face: null, crown: null, pose: null, cat: 0, touched: {} });
+  const chooseStyle = i => {
+    if (S.style !== i) Object.assign(S, fresh(i));   // the other style starts fresh; the same one picks up where you were
+    if (SET === SETS.glam) S.cat = 0;                                                  // (the Glam Chair stays on Crown)
+    renderDressing();
+  };
+  /* SURPRISE ME: a random choice in each of these categories. Each place surprises its own (the Dressing Room: gown,
+     colour and pose; the Glam Chair: hair and crown); the review card surprises the whole look. */
+  const surprise = keys => {
+    const any = k => { const ok = offered(k); return ok[Math.floor(Math.random() * ok.length)]; };   // a random one this style offers
+    keys.forEach(k => { S[Q[k].key] = any(k); S.touched[k] = true; });
+  };
+  /* one listener for every tap inside the Dressing Room (the buttons are redrawn as you play) */
+  dbox.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) { if (e.target.closest(".mk-mirror") && !swiped) openZoom(); return; }   // a tap on the mirror: the close-up
+    if (b.classList.contains("zoom")) return openZoom();
+    if (b.id === "to-glam") return open("glam");
+    if (b.id === "to-dressing") return open("dressing");
+    if (b.id === "to-review") return open("review");
+    if (b.id === "shuffle") { surprise(PATH[SET.name][S.style]); burst(); return paint(); }
+    if (b.dataset.jump) return goTo(b.dataset.jump);
+    if (b.dataset.style !== undefined) return chooseStyle(Number(b.dataset.style));
+    if (b.dataset.cat !== undefined) { S.cat = Number(b.dataset.cat); return paint(); }
+    if (b.dataset.opt !== undefined) return choose(Number(b.dataset.opt));
+    if (b.classList.contains("flip")) return flip(b.classList.contains("next") ? 1 : -1);
+  });
+  /* the swipe: a finger (or mouse) dragged more than 40px sideways across the mirror flips it */
+  let sx = null, swiped = false;                     // (swiped: so the tap that ends a swipe doesn't open the close-up)
+  dbox.addEventListener("pointerdown", e => { swiped = false; sx = e.target.closest(".mk-mirror") && !e.target.closest("button") ? e.clientX : null; });
+  dbox.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { swiped = true; flip(dx < 0 ? 1 : -1); } });
+  dbox.addEventListener("pointercancel", () => { sx = null; });
+
+  /* THE CLOSE-UP: tapping the mirror (or its "Up close" button) opens the picture it's showing, whole and big, in a
+     strip of pictures: one for every choice in the category the guest is in (every colour, every pose...), each the
+     picture the mirror would show for it, with its name and what the picture shows. A sideways swipe (or the arrows, or
+     the keyboard's arrow keys) moves to the next one, and landing on one chooses it, just like the mirror's arrows, so
+     the mirror behind is ready when the close-up closes. Any tap, the x or Escape closes it.
+     How the strip works: the pictures sit side by side, each as wide as the screen, and the browser "snaps" each one to
+     the middle after a swipe (CSS scroll-snap). Which one is showing = how far the strip is scrolled / the screen's width. */
+  const zoom = $("mk-zoom"), strip = zoom.querySelector(".zoom-strip");
+  /* the picture the mirror would show if the guest chose option n in category k (chosen for a moment, then put back) */
+  const picFor = (k, n) => { const key = Q[k].key, keep = S[key]; S[key] = n; const p = mirrorPic(); S[key] = keep; return p; };
+  let zOpts = [];                                                                     // the options in the strip, in order
+  const zW = () => (strip.firstElementChild || strip).getBoundingClientRect().width;  // one picture's width
+  const zAt = () => Math.round(strip.scrollLeft / zW());                              // which one is showing
+  const zArrows = () => { const i = zAt(); zoom.querySelector(".prev").hidden = i <= 0; zoom.querySelector(".next").hidden = i >= zOpts.length - 1; };
+  const openZoom = () => {
+    if (!paint.pic || !paint.pic.real) return;                                        // (a sketch has no close-up)
+    const k = catKey(), list = Q[k].list(), now = S[Q[k].key] ?? dflt(Q[k].key);
+    zOpts = offered(k);
+    strip.innerHTML = zOpts.map((n, i) => { const p = picFor(k, n);
+      return `<figure><img alt="${list[n].name}, up close" src="${p.src}" loading="${Math.abs(i - zOpts.indexOf(now)) < 2 ? "eager" : "lazy"}"><figcaption><b>${list[n].name}</b></figcaption></figure>`; }).join("");
+    zoom.showModal(); document.body.classList.add("zooming");                               // (see RESTING)
+    strip.scrollLeft = Math.max(0, zOpts.indexOf(now)) * zW();                       // open on the one in the mirror
+    zArrows();
+  };
+  let zTimer = null;
+  strip.addEventListener("scroll", () => {                                            // a swipe has settled: choose that one
+    clearTimeout(zTimer);
+    zTimer = setTimeout(() => {
+      zArrows();
+      const n = zOpts[zAt()], q = Q[catKey()];
+      if (n !== undefined && zoom.open && n !== (S[q.key] ?? dflt(q.key))) choose(n);
+    }, 140);
+  }, { passive: true });
+  const zGo = d => strip.scrollTo({ left: (zAt() + d) * zW(), behavior: "smooth" });
+  zoom.addEventListener("close", () => { document.body.classList.remove("zooming"); paint(); });                                      // back in the mirror: the tray catches up
+  zoom.addEventListener("click", e => {
+    const f = e.target.closest(".zoom-flip");
+    if (f) return zGo(f.classList.contains("next") ? 1 : -1);                         // the arrows move, they don't close
+    zoom.close();
+  });
+  zoom.addEventListener("keydown", e => { if (e.key === "ArrowRight") zGo(1); if (e.key === "ArrowLeft") zGo(-1); });
+
+  /* THE NEBULA 9 SCRIPT: the address of Kathi's Nebula 9 Apps Script (tools/nebula9.gs), which keeps the Wall of
+     Humans, and Cloudflare Turnstile's public site key. Both are public on purpose (a browser has to know them); the
+     secret stays inside the script. Empty = staging: hanging a cover pretends. */
+  const NEBULA9_URL = "";
+  const TURNSTILE_SITEKEY = "";
+
+  /* THE THANK-YOU (Kathi's Buy Me a Coffee): the Wings and the Crown are free. The custom touches,
+     a Colour, Pose, Hair or Grooming other than the look's own, come with a thank-you: one per portrait.
+     There's no moat, on purpose: it's "support me if you like what I'm doing, and come join the party". So the page
+     takes the guest's word for it, with no payment check and no keys:
+       1. "Unlock with a thank-you" saves the look on the guest's phone (KEEP) and opens the Buy Me a Coffee shop
+          item in a new tab, so Nebula 9 stays open behind it.
+       2. After paying, Buy Me a Coffee sends them to Nebula 9's address with ?thanks on the end (the shop item's
+          "Redirect to a URL after purchase").
+       3. Nebula 9 sees ?thanks (see ARRIVING WITH THANKS, at the end), brings back the saved look and unlocks it.
+     ONE PORTRAIT = ONE LOOK: the thank-you covers the look as it was (its LOOK CODE). Change a custom touch and the
+     new look needs its own; change it back and it's unlocked again.
+     Locked, the prompt keeps the look's own colour, pose and hair (dflt), so the free look is still a whole look:
+     take() is the one gate, and buildPrompt asks it for every custom touch.
+     THE PADLOCKS show it in the panels: a gold padlock beside each paid tab's name, on every option but the look's own,
+     on the custom touches in YOUR LOOK and the review card, and one line under the tiles ("Free with these wings: ...").
+     Once this look is unlocked, its padlocks open.
+     To make a category free or paid, add or remove its name in PAID. */
+  const PAID = ["colour", "pose", "hair", "groom"];
+  const BMC_ITEM = STAGING ? "" : "https://buymeacoffee.com/thisisnotrising/extras";   // Kathi's shop (staging: the button pretends)
+  const val = k => S[Q[k].key] ?? dflt(Q[k].key);                                            // the answer's number
+  const touches = () => PAID.filter(k => ALL[S.style].includes(k) && val(k) !== dflt(Q[k].key));  // the custom touches
+  const lookCode = () => [S.style, S.look ?? 0, ...ALL[S.style].map(val)].join("-");         // e.g. "0-2-4-3-1-2"
+  /* KEEP: the guest's phone remembers two things (if the browser lets it; some private windows don't, then the
+     page simply carries on): the look they're unlocking, and which look the thank-you covers */
+  const KEEP = {
+    get: n => { try { return localStorage.getItem("nebula9-" + n); } catch (e) { return null; } },
+    set: (n, v) => { try { localStorage.setItem("nebula9-" + n, v); } catch (e) {} } };
+  let thanked = KEEP.get("thanks");          // a LOOK CODE, or "*" = the next look they copy (if the saved look was lost)
+  const unlocked = () => thanked === "*" || thanked === lookCode();
+  /* THE REVIEW CARD'S TOGGLE (only when the look has custom touches): Free look = the wings' own colour, pose and
+     hair, with the guest's crown, ready to copy; Custom look = theirs: locked, the thank-you button; unlocked, the
+     steps and the prompt. RV remembers which one is showing; asFree draws the free look by blanking the custom
+     touches for a moment (a blank answer means the look's own, see dflt) and putting them straight back. */
+  let RV = "custom";
+  const asFree = fn => {
+    const keep = { ...S };
+    PAID.filter(k => ALL[S.style].includes(k)).forEach(k => { S[Q[k].key] = null; });
+    try { return fn(); } finally { Object.assign(S, keep); }
+  };
+  const take = k => PAID.includes(k) && (RV === "free" || !unlocked()) ? Q[k].list()[dflt(Q[k].key)] : ans(Q[k]);   // THE GATE
+  const thankFor = code => { thanked = code; KEEP.set("thanks", code); };
+  const LOCK = open => `<svg class="lk" aria-hidden="true"><use href="#${open ? "unlock" : "lock"}"/></svg>`;   // the gold padlock
+  /* the thank-you box on the review card: nothing when the look has no custom touches */
+  const paintThanks = () => {
+    const t = touches(), names = t.map(k => ans(Q[k]).name).join(" · ");
+    const locked = t.length > 0 && RV === "custom" && !unlocked();
+    $("thanks").hidden = !t.length;
+    $("thanks-go").hidden = !locked;                                    // locked: the thank-you comes first,
+    $("g-own").hidden = locked;                                         // then the steps and the prompt
+    $("thanks-say").innerHTML = !t.length ? ""
+      : RV === "free" ? `<b>The free look</b><br>Your wings in their own ${S.style === 1 ? "colour and pose, with your crown, as you are" : "colour, pose and hair, with your crown"}.`
+      : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One small coffee unlocks them for one portrait. Then your prompt is right here.`
+      : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your custom look is unlocked.`;
+    $("copy-prompt").textContent = !t.length ? "Copy your look" : RV === "free" ? "Copy the free look" : "Copy your custom look";
+  };
+  $("thank-btn").addEventListener("click", e => {
+    KEEP.set("look", JSON.stringify({ style: S.style, look: S.look, colour: S.colour, hair: S.hair, face: S.face, crown: S.crown, pose: S.pose }));
+    if (BMC_ITEM) return void (e.currentTarget.href = BMC_ITEM);                        // (the link opens the shop)
+    e.preventDefault(); thankFor(lookCode()); renderReview("custom");                   // staging: pretend it came back
+    $("thanks-say").insertAdjacentHTML("beforeend", "<br>(Staging: nothing was paid. Live, this opens Buy Me a Coffee.)");
+  });
+
+  /* THE GLAM CHAIR: the same makeover as the Dressing Room in the vanity's mirror, for the finishing touches (crown,
+     then hair for gowns, grooming for suits), every gown shown up close.
+     THE REVIEW CARD (Your look): the whole look in one place: its picture (the closest one, honestly captioned), one
+     line per choice (tap a line to change it, in whichever place it belongs), Update look, Surprise me (the whole look)
+     and I'm ready to soar, which opens the one way to a portrait: the guest's own AI. Copy the look (see THE PROMPT), make the
+     portrait there, come back and bring it to the Photobooth. */
+  const renderReview = (mode = "custom") => {
+    if (S.style === null) Object.assign(S, fresh(0));
+    const custom = touches().length > 0;                                 // (no custom touches: there's only one look)
+    RV = custom ? mode : "custom";
+    $("rv-mode").hidden = !custom;
+    $("rv-mode").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === RV)));
+    RV === "free" ? asFree(drawReview) : drawReview();
+    $("copied").hidden = true; $("prompt-box").hidden = true;            // (a changed look: copy it afresh)
+    paintThanks();
+  };
+  /* the picture, its caption and the list, for the look in S (asFree swaps in the free look for a moment) */
+  const drawReview = () => {
+    const { p, w } = reviewOf();
+    $("rv-img").src = p.src; $("rv-img").style.objectPosition = `${(p.fx ?? .5) * 100}% 0%`;
+    $("rv-img").alt = summary();
+    const off = p.real ? WANTS.filter(c => w[c] !== null && has(p, c) !== null && has(p, c) !== w[c]) : [];
+    const yours = off.map(c => c === "colour" ? DREAM.colour[w.colour].name : c === "crown" ? `${GLAM.crowns[w.crown].name} crown` : c === "face" ? GLAM.groom[w.face].name : Q[c].list()[w[c]].name);
+    $("rv-cap").textContent = !p.real ? `A sketch until ${MODEL[S.style]}'s picture is made. Your portrait will be you.` : [`Worn by ${MODEL[S.style]}.`, yours.length ? `Closest picture shown. Yours: ${yours.join(" · ")}.` : "", "Your portrait will be you."].filter(Boolean).join(" ");
+    const t = touches();
+    $("rv-list").innerHTML = ALL[S.style].map(k => `<button type="button" data-edit="${k}"><span>${LABEL[k](S)}${t.includes(k) ? LOCK(unlocked()) : ""}</span><b>${ans(Q[k]).name}</b></button>`).join("");
+  };
+  $("rv-mode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) renderReview(b.dataset.mode); });
+  $("rv-list").addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) goTo(b.dataset.edit); });
+  $("rv-shuffle").addEventListener("click", () => { if (S.style === null) Object.assign(S, fresh(0)); surprise(ALL[S.style]); renderReview(); });
+  $("rv-ready").addEventListener("click", () => { $("r-ready").hidden = false; $("r-ready").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  /* a picture file, shrunk to at most `max` pixels on its longest side, as a JPEG (data URL) */
+  const shrink = (f, max) => new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg", .9));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.src = url;
+  });
+  const showIn = (box, src, alt) => { box.innerHTML = ""; const m = new Image(); m.alt = alt; m.src = src; box.appendChild(m); };
+
+  /* THE PROMPT: the words guests copy into their own AI in the Glam Chair, built from their choices.
+     It is written so ANY image AI aims for the look in the mirror:
+       - ONE picture only: the visitor's photo. Everything else is words: the look's own design, its colour as a line
+         of its own, and nothing generic that could drown the design (Kathi's Dec 6 test: "lots of sheer layers" turned
+         the Boho's crochet lace into mesh). Kathi chose words only over attaching the look's picture, so no guest's AI
+         ever sees her face. (In testing, Gemini drew the booth's walls and ceiling lights from a picture of the room;
+         the set is described in words for that reason too.)
+       - SPIRIT: people at their most alive and most themselves, with every line, scar and real shape kept: the glamour
+         comes from the light, the styling and the clothes, never from changing them. (The old "sculpted waist" and
+         "most flattering version of the figure" fought the likeness rule, and the AIs slimmed people.)
+       - LIKENESS first, because it matters most, with every feature named, tattoos included (Gemini dropped a
+         tattoo sleeve that ChatGPT kept), and the 5% margin Kathi set. An AI can't measure that margin; it tells it
+         how strict to be. The real check is the guest's own eye, and "Try another look".
+       - STYLE describes ChatGPT's finish in plain words, from measuring both test pictures: ChatGPT's darkest
+         parts stayed a soft charcoal (low contrast, airy) where Gemini's went deep black and crisp.
+       - every piece is told to be as whimsical as the outfit: the gown or suit, the crown, even the hair. Gowns hide the feet. */
+  /* THE REVIEW CARD'S PICTURE: the closest picture of the look, weighing what shows most: the colour, then the pose,
+     then the hair, crown and grooming. (A look with no picture yet: its sketch.) */
+  const reviewOf = () => {
+    const look = S.look ?? 0, own = k => S[Q[k].key] ?? dflt(Q[k].key);
+    const w = { colour: own("colour"), hair: S.style ? null : own("hair"), crown: own("crown"), pose: own("pose"), face: S.style ? own("groom") : null };
+    const W = { colour: 8, pose: 4, hair: 2, crown: 2, face: 2 };
+    let best = null, most = -Infinity;
+    for (const q of PICS) {
+      if (q.look !== look || (q.st ?? 0) !== S.style) continue;
+      let pts = q.lead ? .5 : 0;
+      for (const k of WANTS) { if (w[k] === null || has(q, k) === null) continue; pts += has(q, k) === w[k] ? W[k] : -W[k] / 4; }
+      if (pts > most) { most = pts; best = q; }
+    }
+    const p = best ? { ...best, real: true } : { ...lookPic(S.style, look, w.colour, true), fx: .5 };
+    return { p, w };
+  };
+  const buildPrompt = () => {
+    const suit = S.style === 1, look = DREAM.looks[S.style][S.look ?? 0], c = take("colour");   // (take: THE THANK-YOU's gate)
+    const hair = suit ? GLAM.hair[0] : take("hair");           // Suits don't choose hair: it stays as in the photo
+    const face = suit ? take("groom") : GLAM.makeup[1];   // gowns: soft glam
+    const crown = ans(Q.crown), pose = take("pose");
+    return [
+      "Make one couture fashion portrait of the person in the attached photo, for the NOT RISING Winter Ball. They are the only person in the portrait.",
+      `LIKENESS (the most important rule): The portrait must be unmistakably the person in the photo, within a 5% margin, so anyone who knows them recognises them at a glance. Keep exactly: face shape, eyes, eyebrows, nose, lips, smile, jawline, hairline, skin tone and texture, freckles, moles, lines and scars, every tattoo (same design, same place; none added, none removed), ${face.beard ? "" : "facial hair, "}hair colour and texture, age, and body shape.${face.beard ? " (Only the facial hair changes: see GROOMING.)" : ""} Never blend in anyone else's face.`,
+      "SPIRIT: Show them at their most alive and most themselves: present, warm, confident, with a spark of mischief and the light in their eyes. Keep everything that makes them human (lines, scars, freckles, tattoos, asymmetries and their real shape), because those are part of their story: the glamour comes from the light, the styling and the clothes, never from changing them. The outfit is cut and fitted to their real body.",
+      `THE LOOK: ${look.ai}.`,
+      `COLOUR: ${suit ? "the outfit's fabrics" : "the gown's fabrics (its tulle, organza, lace and fabric flowers) and the wings' shimmer"} in ${c.ai}; the gold, pearls and crystals stay gold, pearl and crystal.`,
+      suit ? "" : ALLURE,
+      `CROWN: ${crown.ai}, ${suit ? "worn on the head, as couture as the outfit" : "sitting in the hair"}.`,
+      suit ? "HAIR: exactly as in the photo, freshly styled." : `HAIR: ${hair.ai}, always in their own hair colour and texture.`,
+      `${suit ? "GROOMING" : "MAKEUP"}: ${face.ai}.`,
+      `POSE: ${pose.ai}. Their face is clearly lit, in sharp focus, and turned toward the camera.`,
+      "MOVEMENT: A soft breeze lifts and floats the light layers. The body is natural and graceful: head, shoulders and hips turn together, never twisted against each other; two arms and two hands, each joined naturally at the shoulder, with softly bent elbows and relaxed, elegant fingers.",
+      FEET[S.style],
+      "MOOD: " + WHIMSY[S.style],
+      `SET: A pure white seamless studio, like a high-end fashion photobooth: the floor and the back wall melt into one smooth white, with no edges, corners, ceiling, lights or props in view${pose.prop ? ` apart from ${pose.prop}` : ""}, and a faint, soft shadow on the floor.`,
+      "STYLE (match this closely): A soft, dreamy luxury fashion photoshoot. Bright, airy, high-key light, soft and diffused from the front, with no harsh shadows. Gentle, low contrast: the darkest parts stay a soft charcoal, never deep black. Clean, slightly creamy whites, soft natural colour, and a delicate glow on the fabric. A real photograph with a light retouch: about 80% photograph, 20% polish, the skin keeping its real texture. Never a drawing, painting, 3D render or cartoon.",
+      (pose.frame === "waist" ? "FORMAT: One vertical 3:4 image, framed close from the top of the head to just below the waist, centred, with a little space above the head."
+        : `FORMAT: One vertical 3:4 image, full length, head to ${suit ? "toe" : "hem"}, centred, with clear space above the head and below the ${suit ? "feet" : "hem"}.`)
+        + " No text, logos, watermarks or frames anywhere: the magazine cover adds the lettering."
+    ].filter(Boolean).join("\n\n");
+  };
+
+
+  /* THE PHOTOBOOTH: opening it shows
+       - the guest's look, with "Update my look" (back to the Dressing Room), once they have one
+       - no portrait yet: the way to one: choose a look in the Dressing Room (if they haven't), then copy it in the
+         Glam Chair and make the portrait in their own AI
+       - the place to add the portrait their AI made, and the 18+ promise
+       - once the portrait is in: their name for the cover, and the camera
+     Then the print develops. */
+  const print = $("print");
+  /* OPENING DAY: the Photobooth's NOT RISING covers and the Wall of Humans open on Dec 20, 2026 (by the guest's own
+     calendar) and stay open. Until then the Photobooth keeps it simple: the Polaroid only, no name, no hanging, and no
+     word yet about covers; the Wall shows its opening day. Staging: the "Day" switch at the top shows either side. */
+  const OPENS = new Date(2026, 11, 20);           // midnight, Dec 20 (months count from 0, so 11 = December)
+  let dayShown = null;                             // staging only: the switch's choice (null = the real date)
+  const isOpen = () => dayShown ?? Date.now() >= OPENS.getTime();
+  const canHang = () => isOpen() && (!!NEBULA9_URL || STAGING);     // hanging needs the Wall's script (staging pretends)
+  const renderBooth = () => {
+    $("b-ready").hidden = !$("b-print").hidden;
+    $("b-todo").hidden = !!S.portrait;
+    $("b-go").hidden = !S.portrait;
+    $("b-name").hidden = !isOpen();                                   // the name is for the cover: from opening day
+    $("b-fine").textContent = canHang() ? "Your portrait stays on your device unless you hang your Polaroid on the Wall." : "Your portrait stays on your device.";
+    gateShoot();
+  };
+  const gateShoot = () => { $("shoot").disabled = !(S.portrait && S.okOwn); };
+  $("portrait").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    shrink(f, 1600).then(src => { S.portrait = src; showIn($("b-mirror"), src, "Your portrait"); renderBooth(); },
+                         () => { $("b-mirror").innerHTML = "<span>That file didn't open. Try a JPG or PNG.</span>"; });
+  });
+  $("ok-own").addEventListener("change", e => { S.okOwn = e.target.checked; gateShoot(); });
+
+  /* THE HUMAN CHECK (Cloudflare Turnstile): before the Wall is asked anything, the guest's phone
+     gets a one-time pass, usually without them doing a thing; the script asks Cloudflare whether it's genuine.
+     key = where the pass is kept in S (tsWall). No site key = staging: skipped. */
+  let tsLoaded = null;
+  const humanCheck = (boxId, key) => {
+    if (!TURNSTILE_SITEKEY) return;
+    const box = $(boxId); if (box.dataset.on) return; box.dataset.on = "1";
+    tsLoaded = tsLoaded || new Promise(ok => { const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; s.onload = ok; document.head.appendChild(s); });
+    tsLoaded.then(() => window.turnstile.render(box, { sitekey: TURNSTILE_SITEKEY, theme: "dark",
+      callback: tok => { S[key] = tok; gateShoot(); }, "expired-callback": () => { S[key] = null; gateShoot(); } }));
+  };
+  const passUsed = (boxId, key) => { S[key] = null; if (TURNSTILE_SITEKEY && window.turnstile) try { window.turnstile.reset($(boxId)); } catch (e) {} };   // a pass works once
+  /* talking to the Nebula 9 script: always plain text in and JSON out (like the Word Jar), never an error thrown */
+  const ask = body => fetch(NEBULA9_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+    .then(r => r.json()).catch(() => ({ ok: false, reason: "offline" }));
+  let fmt = "cover";   // which print is showing: cover, colourcover or colour
+  const setFmt = f => {
+    fmt = f;
+    print.classList.toggle("cover", f !== "colour");   // both covers use the cover's shape
+    print.classList.toggle("polaroid", f === "colour");                // the photo is a Polaroid card
+    document.querySelectorAll("[data-fmt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fmt === f)));
+  };
+  document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => setFmt(b.dataset.fmt)));
+
+  /* THE NEBULA 9 FILM FILTER: the same small adjustment for every portrait, so they all share one tone:
+     a matte lift in the shadows, a little less saturation, and a warm sand tint. It's a fixed recipe (three
+     look-up tables, one per colour channel, plus a gentle mix toward grey), never a correction toward a
+     target, so it doesn't pull anyone's skin lighter or darker than their photo. */
+  const LUT = [0, 1, 2].map(ch => Array.from({ length: 256 }, (_, v) => {
+    let o = 10 + v * .95;                                          // matte: shadows lifted, whites softened
+    o *= [1.03, 1.0, .93][ch];                                     // warm sand tint
+    return Math.max(0, Math.min(255, Math.round(o)));
+  }));
+  const film = async src => {
+    const pic = await loadImg(src);
+    const W = 1152, H = 1536, c = document.createElement("canvas"); c.width = W; c.height = H;   // 3:4, the AI's own size
+    const x = c.getContext("2d"), k = Math.max(W / pic.width, H / pic.height);
+    x.drawImage(pic, (W - pic.width * k) / 2, (H - pic.height * k) / 2, pic.width * k, pic.height * k);
+    const d = x.getImageData(0, 0, W, H), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      const r = LUT[0][p[i]], g = LUT[1][p[i + 1]], b = LUT[2][p[i + 2]], y = .3 * r + .59 * g + .11 * b;
+      p[i] = r + (y - r) * .12; p[i + 1] = g + (y - g) * .12; p[i + 2] = b + (y - b) * .12;   // 12% softer colour
+    }
+    x.putImageData(d, 0, 0);
+    return c.toDataURL("image/jpeg", .9);
+  };
+
+  /* THE WINTER BALL COVER: exactly the NOT RISING magazine cover, in reverse: black on white instead of white on black.
+     Every number below was measured from the real covers (assets/img/flip/issueNN-cover.webp, scaled to the
+     816 x 1056 page, US Letter):
+       - the page: pure white (the magazine's is pure black)
+       - NOT RISING: Inter Black (weight 900), the covers' own font. Its letters run from 26px to 792px across and
+         stand 97px tall, starting 47px from the top. Near-black (the magazine's is near-white).
+       - the issue line: Inter Bold, 19.3px, a hair of extra spacing, its baseline at 201px, a thin upright line between parts.
+         The magazine's says "ISSUE 1 | MARCH 2026"; this one says "WINTER BALL | 2026".
+       - the photo: a plain rectangle from (32, 232) to (787, 1012)
+       - the name: Inter Black, 56px, starting 69px from the left; one word per line, about 50px apart,
+         the last line's baseline 53px above the photo's bottom edge. Near-black (the magazine's is white).
+     Both covers keep the white page and black lettering above, and the photo runs clean to its edges (no fade).
+     Black and white: the photo with a touch of noir, halfway between plain grey and Kathi's printed covers (see
+     NOIR below). Colour: the photo as it is.
+     coverOf(photo, name) = black and white; coverOf(photo, name, true) = colour.
+     All lettering is drawn by the code, so it's always crisp and spelled right. */
+  const INK = "#161616", PAGE = "#ffffff";
+  /* lettering with extra space between the letters, placed letter by letter (so it works in every browser) */
+  const spaced = (x, text, left, base, gap) => {
+    for (let i = 0; i < text.length; i++) x.fillText(text[i], left + x.measureText(text.slice(0, i)).width + i * gap, base);
+  };
+  /* UPPER BODY: a real cover is a portrait from the head to about the waist, not the whole figure. Portraits are made
+     on a plain white set, so the code finds the guest by what isn't backdrop. On a small copy of the picture it takes
+     the backdrop's colour from the top rows, finds the first row where the guest begins (the top of the head, or the
+     hat), and the middle of the head and shoulders; then it cuts a window 48% of the picture's height, starting a
+     little above the head and centred on them. (If it can't tell, it falls back to the top centre.) */
+  const upperBody = (pic, aspect) => {
+    const w = 120, h = Math.round(120 * pic.height / pic.width);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"); x.drawImage(pic, 0, 0, w, h);
+    const p = x.getImageData(0, 0, w, h).data, at = (i, j) => (j * w + i) * 4;
+    let br = 0, bg = 0, bb = 0, n = 0;                     // the backdrop's colour: the average of the top 4% of rows
+    for (let j = 0; j < Math.max(1, Math.round(h * .04)); j++) for (let i = 0; i < w; i++) { const k = at(i, j); br += p[k]; bg += p[k + 1]; bb += p[k + 2]; n++; }
+    br /= n; bg /= n; bb /= n;
+    const guest = (i, j) => { const k = at(i, j); return Math.hypot(p[k] - br, p[k + 1] - bg, p[k + 2] - bb) > 40; };
+    let top = 0;                                           // the first row where the guest begins (looking at the middle 70%)
+    for (let j = 0; j < h; j++) { let cnt = 0; for (let i = Math.round(w * .15); i < w * .85; i++) if (guest(i, j)) cnt++; if (cnt > w * .02) { top = j; break; } }
+    let sum = 0, cnt = 0;                                  // the middle of the head and shoulders
+    for (let j = top; j < Math.min(h, top + h * .2); j++) for (let i = 0; i < w; i++) if (guest(i, j)) { sum += i; cnt++; }
+    const cx = cnt ? sum / cnt / w : .5;
+    const sh = pic.height * .48, sw = Math.min(pic.width, sh * aspect);
+    const sy = Math.max(0, Math.min(pic.height - sw / aspect, top / h * pic.height - pic.height * .035));
+    const sx = Math.max(0, Math.min(pic.width - sw, cx * pic.width - sw / 2));
+    return { sx, sy, sw, sh: sw / aspect };
+  };
+  const coverOf = async (filmUrl, name, colour) => {
+    const pic = await loadImg(filmUrl);
+    try { await Promise.all([document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter")]); } catch (e) {}
+    const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
+    // the photo, filling its window
+    const px = 32, py = 232, pw = 755, ph = 780;
+    const f = upperBody(pic, pw / ph);
+    x.drawImage(pic, f.sx, f.sy, f.sw, f.sh, px, py, pw, ph);      // the head-to-waist window, filling the photo
+    /* NOIR (a touch of it): every pixel of the photo, one by one (j = row, k = column):
+         1. grey, mixed the way portrait photographers do with a red filter (more red, less blue), so skin glows
+         2. the mid-tones pushed a little deeper (power 1.3), then the contrast raised (x 1.5 around middle grey)
+         3. the light: full on the face (the window is centred on the head, about a quarter of the way down) and
+            easing off toward the edges, like a spotlight; the corners keep about a third of their light
+         4. a little film grain, and a faint silver-blue cast in the mid-tones, like the printed covers
+       The knobs: bigger numbers in step 2 = moodier; a smaller .35 in step 3 = darker edges. */
+    if (!colour) {
+      const d = x.getImageData(px, py, pw, ph), p = d.data;
+      for (let j = 0, i = 0; j < ph; j++) for (let k = 0; k < pw; k++, i += 4) {
+        let g = (.4 * p[i] + .5 * p[i + 1] + .1 * p[i + 2]) / 255;
+        g = Math.min(1, Math.max(0, (Math.pow(g, 1.3) - .5) * 1.5 + .5));
+        const dx = (k / pw - .5) / .75, dy = (j / ph - .28) / 1.25;
+        g *= .35 + .65 * Math.max(0, 1 - dx * dx - dy * dy);
+        g = Math.min(1, Math.max(0, g + (Math.random() - .5) * .025));
+        const cool = .1 * g * (1 - g);
+        p[i] = 255 * (g - cool * .8); p[i + 1] = 255 * g; p[i + 2] = 255 * Math.min(1, g + cool);
+      }
+      x.putImageData(d, px, py);
+    }
+    x.fillStyle = INK; x.textBaseline = "alphabetic";
+    // NOT RISING: sized so its letters span 26px to 792px, set 47px from the top
+    x.font = "900 200px Inter, 'Arial Black', sans-serif";
+    let m = x.measureText("NOT RISING");
+    const fs = 200 * 766 / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
+    x.font = `900 ${fs}px Inter, 'Arial Black', sans-serif`;
+    m = x.measureText("NOT RISING"); const cap = x.measureText("N").actualBoundingBoxAscent;
+    x.fillText("NOT RISING", 26 + m.actualBoundingBoxLeft, 47 + cap);
+    // the issue line
+    // the issue line: small bold capitals a hair apart, with a thin upright line between the parts, like the magazine's
+    x.font = "700 19.3px Inter, Arimo, Helvetica, Arial, sans-serif";
+    let ix = 33; const icap = x.measureText("W").actualBoundingBoxAscent, sp = 10;   // 10px either side of the line, as measured
+    ["WINTER BALL", "2026"].forEach((part, n) => {
+      if (n) { ix += sp; x.fillRect(ix, 201 - icap, 1.6, icap); ix += 1.6 + sp; }   // the thin line, as tall as the capitals
+      spaced(x, part, ix, 201, .78); ix += x.measureText(part).width + part.length * .78;
+    });
+    // the side line: small capitals running down the white margin right of the photo, like a magazine's spine text.
+    // The canvas is turned a quarter turn clockwise around the margin's middle, so the words read top to bottom.
+    const SIDE = "VISIT THE POST ON CHRISTMAS EVE";
+    x.save(); x.font = "700 12px Inter, Arimo, Helvetica, Arial, sans-serif";
+    const sw = x.measureText(SIDE).width + SIDE.length * 1.6, scap = x.measureText("V").actualBoundingBoxAscent;
+    x.translate(px + pw + (W - px - pw) / 2, py + ph / 2); x.rotate(Math.PI / 2);
+    spaced(x, SIDE, -sw / 2, scap / 2, 1.6);
+    x.restore();
+    // the name, bottom left over the photo, one word per line (at most three lines), black on the fade, with a white
+    // halo round each letter for anything darker underneath
+    const words = (name || "").trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 3);
+    if (words.length) {
+      let ns = 56; x.font = `900 ${ns}px Inter, 'Arial Black', sans-serif`;
+      const wide = w => x.measureText(w).width;
+      const widest = Math.max(...words.map(wide)); if (widest > pw - 80) { ns = Math.floor(ns * (pw - 80) / widest); x.font = `900 ${ns}px Inter, 'Arial Black', sans-serif`; }
+      x.save(); x.fillStyle = INK; x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 14;
+      words.forEach((w, i) => x.fillText(w, 69, py + ph - 53 - (words.length - 1 - i) * ns * .9));
+      x.restore();
+    }
+    return c.toDataURL("image/jpeg", .92);
+  };
+  /* THE POLAROID: the colour photo on a white instant-print card: the picture (3:4) with a thin border on three sides
+     and a deep one at the bottom, where two lines are scribbled in felt-tip, centred and a little askew:
+     "I'm Ready to Soar." and "NRM Winter Ball '26". Printed like the edge marks on a roll of film (amber-brown Oswald
+     capitals, a little spaced, see filmLabel): "NOT RISING MAGAZINE" centred in the top border, and "GET YOUR WINGS AT
+     NEBULARISING.MEDIA" up the right-hand border. 1020 x 1550 pixels.
+     The scribble: a thin, slanted handwriting font (Nothing You Could Do), written one letter at a time, each letter a
+     little off (a touch bigger or smaller, higher or lower, tilted, the ink a little lighter or darker) and drawn twice,
+     a hair apart, for the weight of a felt pen. The wobble comes from a fixed seed, so every Polaroid's writing matches.
+     The picture gets a vintage instant-film look that stays colourful, pixel by pixel (j = row, k = column):
+       1. the colour a touch richer (x 1.15), and a little punch (contrast x 1.12)
+       2. faded: milky blacks and soft whites (everything squeezed into 12% to 97%)
+       3. teal in the shadows and a warm cream in the highlights, the way instant film shifts colour
+       4. a warm light leak glowing in from the top-left corner
+       5. darker toward the corners, and film grain
+     The knobs: 1.15 = colour strength; .12 = how milky the blacks are; .14 = how strong the light leak is. */
+  const polaroidOf = async filmUrl => {
+    const pic = await loadImg(filmUrl);
+    try { await Promise.all([document.fonts.load("400 70px 'Nothing You Could Do'"), document.fonts.load("400 27px Oswald")]); } catch (e) {}
+    const IW = 900, IH = 1200, M = 60, W = IW + 2 * M, H = M + IH + 290;
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d");
+    x.fillStyle = "#f7f5f0"; x.fillRect(0, 0, W, H);                     // the white card
+    x.drawImage(pic, M, M, IW, IH);                                       // the picture
+    const d = x.getImageData(M, M, IW, IH), p = d.data;                   // the instant-film look
+    const pop = v => Math.min(1, Math.max(0, (v - .5) * 1.12 + .5));
+    for (let j = 0, i = 0; j < IH; j++) for (let k = 0; k < IW; k++, i += 4) {
+      let r = p[i] / 255, g = p[i + 1] / 255, b = p[i + 2] / 255, l = .3 * r + .59 * g + .11 * b;
+      r = pop(l + (r - l) * 1.15); g = pop(l + (g - l) * 1.15); b = pop(l + (b - l) * 1.15);   // 1
+      r = .12 + .85 * r; g = .12 + .85 * g; b = .12 + .85 * b;                                // 2
+      l = .3 * r + .59 * g + .11 * b; const sh = (1 - l) * (1 - l), hi = l * l;
+      r += -.06 * sh + .08 * hi; g += .035 * sh + .045 * hi; b += .08 * sh - .1 * hi;          // 3
+      const lk = Math.max(0, 1 - Math.hypot(k / IW, j / IH) / .7) ** 2;
+      r += .14 * lk; g += .05 * lk; b -= .03 * lk;                                             // 4
+      const dx = k / IW - .5, dy = j / IH - .5, v = 1 - .8 * (dx * dx + dy * dy), n = (Math.random() - .5) * .05;   // 5
+      p[i] = 255 * (r * v + n); p[i + 1] = 255 * (g * v + n); p[i + 2] = 255 * (b * v + n);
+    }
+    x.putImageData(d, M, M);
+    x.strokeStyle = "rgba(0,0,0,.08)"; x.lineWidth = 2; x.strokeRect(M, M, IW, IH);   // where picture meets card
+    /* a film label: centred on (cx, cy), turned by `turn`, letter by letter, a little spaced */
+    const filmLabel = (text, cx, cy, turn) => {
+      const GAP = 4;
+      x.save(); x.translate(cx, cy); x.rotate(turn);
+      x.font = "400 27px Oswald, 'Arial Narrow', sans-serif"; x.fillStyle = "#94591a"; x.textBaseline = "middle";
+      let fx = -([...text].reduce((t, ch) => t + x.measureText(ch).width, 0) + GAP * (text.length - 1)) / 2;
+      [...text].forEach(ch => { x.fillText(ch, fx, 0); fx += x.measureText(ch).width + GAP; });
+      x.restore();
+    };
+    filmLabel("NOT RISING MAGAZINE", W / 2, M / 2, 0);                                  // the top border
+    filmLabel("GET YOUR WINGS AT NEBULARISING.MEDIA", W - M / 2, M + IH / 2, Math.PI / 2);   // up the right border, reading downward
+    const HAND = "'Nothing You Could Do', cursive";
+    let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;   // a fixed wobble, -0.5 to 0.5
+    x.save(); x.translate(W / 2, M + IH + 140); x.rotate(-.025);           // the label, centred, a little askew
+    x.fillStyle = "#1f1b19"; x.textBaseline = "middle";                     // the felt-tip's ink
+    const LINES = ["I\u2019m Ready to Soar.", "NRM Winter Ball \u201926"];      // (\u2019 = the apostrophe in I'm and '26)
+    let fs = 72; x.font = `400 ${fs}px ${HAND}`;
+    const tw = Math.max(...LINES.map(t => x.measureText(t).width)); if (tw > W - 200) fs = Math.floor(fs * (W - 200) / tw);
+    LINES.forEach((t, n) => {                                              // two lines, one above the middle, one below
+      x.font = `400 ${fs}px ${HAND}`;
+      const left = -x.measureText(t).width / 2 + (n ? 14 : -8), y = (n - .5) * fs * 1.1;   // (the second line starts a touch to the right)
+      [...t].forEach((ch, i) => {
+        x.save(); x.translate(left + x.measureText(t.slice(0, i)).width, y + rnd() * 6);
+        x.rotate(rnd() * .08); const k = 1 + rnd() * .08; x.scale(k, k);
+        x.globalAlpha = .86 + rnd() * .2;
+        x.fillText(ch, 0, 0); x.fillText(ch, .8, .5);                     // twice, a hair apart: the felt pen
+        x.restore();
+      });
+    });
+    x.restore();
+    return c.toDataURL("image/jpeg", .92);
+  };
+  let urls = {};
+  const showFmt = f => { if (urls[f]) $("print-img").src = urls[f]; };
+  document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => showFmt(b.dataset.fmt)));
+
+  /* THE SHOOT: the portrait the guest brought from their own AI gets the film filter and becomes the covers and the
+     Polaroid, while the print develops in the dark. */
+  $("shoot").addEventListener("click", async () => {
+    $("b-say").hidden = true;
+    $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false;
+    $("say").hidden = true; $("wallform").hidden = true; setFmt(isOpen() ? "cover" : "colour");   // (see OPENING DAY)
+    document.querySelector("#b-after .fmt").hidden = !isOpen();
+    $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
+    print.classList.remove("developed", "done"); $("print-img").removeAttribute("src");
+    $("print-cap").textContent = "Winter Ball";
+    const src = S.portrait; if (!src) return;
+    film(src).then(async url => {
+      const name = isOpen() ? $("c-name").value : "";
+      urls = isOpen() ? { colour: await polaroidOf(url), cover: await coverOf(url, name), colourcover: await coverOf(url, name, true) }
+                      : { colour: await polaroidOf(url) };
+      $("print-img").src = urls[fmt];
+      void print.offsetWidth;                                      // let the dark print show before it develops
+      print.classList.add("developed");
+      setTimeout(() => { $("dev").hidden = true; $("b-after").hidden = false; print.classList.add("done"); }, 4000);
+    }, () => { $("dev").textContent = "The print didn't come out. Try again."; });
+  });
+
+  /* COPY YOUR LOOK: the prompt for the guest's own AI (if copying isn't allowed, show it to select) */
+  $("copy-prompt").addEventListener("click", async () => {
+    if (thanked === "*" && touches().length && RV === "custom") thankFor(lookCode());  // (see THE THANK-YOU)
+    const t = buildPrompt(), box = $("prompt-box");
+    box.value = t;
+    try { await navigator.clipboard.writeText(t); box.hidden = true; $("copied").textContent = "Copied. Open ChatGPT, add a photo of yourself, paste your look, and send."; }
+    catch (e) { box.hidden = false; box.select(); $("copied").textContent = "Select the text below and copy it."; }
+    $("copied").hidden = false;
+  });
+  const say = t => { $("say").textContent = t; $("say").hidden = false; };
+  /* DOWNLOAD: saves whichever print is showing. (Some phones open the picture instead: then press and hold it to save.) */
+  $("dl").addEventListener("click", () => {
+    const a = document.createElement("a"); a.href = urls[fmt];
+    a.download = `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
+    document.body.appendChild(a); a.click(); a.remove();
+    say("Saved. If nothing downloaded, press and hold your print to save it.");
+  });
+  /* HANG IT: the Polaroid goes to the Sheet's Wall tab, to wait for Kathi's Show tick */
+  $("hang").addEventListener("click", () => { $("wallform").hidden = false; $("say").hidden = true; humanCheck("ts-wall", "tsWall"); if (!$("w-name").value) $("w-name").value = $("c-name").value; $("w-name").focus(); });
+  $("wallform").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!NEBULA9_URL) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; return say("Thank you. It goes up on the Wall once Kathi gives it the OK. (Staging: nothing was sent.)"); }
+    if (TURNSTILE_SITEKEY && !S.tsWall) return say("One moment: checking you're human.");
+    $("hang-it").disabled = true; say("Hanging it . . .");
+    const res = await ask({ kind: "wall", name: $("w-name").value, substack: $("w-ss").value, cover: urls.colour, turnstile: S.tsWall, website: $("hp").value });   // (the Polaroid: the field is still called cover)
+    passUsed("ts-wall", "tsWall"); $("hang-it").disabled = false;
+    if (res.ok) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; say("Thank you. It goes up on the Wall once Kathi gives it the OK."); }
+    else say(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
+  });
+  /* SHARE ON SUBSTACK: Substack has no "share to Substack" link, so the phone's own share menu opens with the print
+     that's showing (Substack is in it when its app is on the phone). Where a browser can't share pictures (most
+     computers), the print is saved and Substack Notes opens in a new tab, ready for it to be attached. */
+  $("share").addEventListener("click", async () => {
+    const name = `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
+    const text = "My portrait from the NOT RISING Winter Ball" + (STAGING ? "" : ": " + location.origin + location.pathname);
+    try {
+      const file = new File([await (await fetch(urls[fmt])).blob()], name, { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
+    } catch (e) { if (e && e.name === "AbortError") return; }           // (they closed the share menu)
+    $("dl").click(); window.open("https://substack.com/notes", "_blank", "noopener");
+    say("Saved. In Substack Notes, start a new note and attach your print.");
+  });
+
+  /* THE WALL OF HUMANS: the Polaroids Kathi has ticked Show (asked once per visit), each opening its guest's Substack.
+     Names and links come from guests, so they're escaped (shown as plain text, never run as code). */
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let wallAsked = null;
+  const renderWall = () => {
+    const g = $("wall-grid");
+    const mine = S.hung && urls.colour ? `<figure class="wall-card"><img src="${urls.colour}" alt="Your Polaroid"><figcaption>Yours, waiting for Kathi's OK</figcaption></figure>` : "";
+    $("wall-soon").textContent = isOpen() ? "First Polaroids soon" : "Opens Dec 20";
+    if (!isOpen()) { g.innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
+    if (!NEBULA9_URL) { g.innerHTML = mine; return; }
+    wallAsked = wallAsked || fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false }));
+    wallAsked.then(d => {
+      const list = d.ok && Array.isArray(d.wall) ? d.wall : [];
+      g.innerHTML = mine + list.map(w => {
+        const img = `<img src="${esc(w.img)}" alt="${esc(w.name)}'s cover" loading="lazy">`;
+        const link = /^https:\/\//.test(w.substack) ? `<a href="${esc(w.substack)}" target="_blank" rel="noopener">${img}</a>` : img;
+        return `<figure class="wall-card">${link}<figcaption>${esc(w.name)}</figcaption></figure>`;
+      }).join("");
+      $("wall-soon").hidden = list.length > 0;
+    });
+  };
+  document.querySelectorAll("dialog.pop").forEach(d => {
+    d.addEventListener("close", () => { if (!document.querySelector("dialog.pop[open]")) document.body.classList.remove("away"); });
+    d.querySelector(".close").addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });   // tapping the dark around the card closes it
+  });
+
+  /* THE NAME TAG: follows the mouse over a spot (not on touch screens) */
+  document.querySelectorAll(".spot").forEach(s => {
+    s.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; tag.textContent = s.dataset.name; tag.hidden = false; tag.style.left = e.clientX + "px"; tag.style.top = e.clientY + "px"; });
+    s.addEventListener("pointerleave", () => { tag.hidden = true; });
+  });
+  window.addEventListener("scroll", () => { tag.hidden = true; }, { passive: true });
+
+  /* GUARD: no press-and-hold or right-click menu ("Save image") and no dragging on the model pictures (see GUARDING
+     THE MODEL PICTURES in the styles). */
+  const GUARD = ".mk-mirror, .mk-tray, dialog.zoom, .rv-pic";
+  ["contextmenu", "dragstart"].forEach(ev => document.addEventListener(ev, e => { if (e.target instanceof Element && e.target.closest(GUARD)) e.preventDefault(); }));
+
+  /* ARRIVING WITH THANKS: Buy Me a Coffee sends a guest back as https://nebularising.media/?thanks (see THE THANK-YOU). Bring back
+     the look they saved, unlock it, tidy the address (so a refresh or a shared link starts clean) and open their
+     review card at the portrait steps. */
+  if (new URLSearchParams(location.search).has("thanks")) {
+    let saved = null; try { saved = JSON.parse(KEEP.get("look")); } catch (e) {}
+    /* only a sensible look comes back: Gowns or Suits, and every answer a whole number inside its own list (a phone
+       could hold something old or garbled); anything else counts as lost */
+    const lists = st => ({ look: DREAM.looks[st], colour: DREAM.colour, hair: GLAM.hair, face: st ? GLAM.groom : GLAM.makeup, crown: GLAM.crowns, pose: POSES[st] });
+    const sound = v => v && (v.style === 0 || v.style === 1) && !DREAM.soon[v.style] && Object.entries(lists(v.style)).every(([k, l]) => v[k] == null || (Number.isInteger(v[k]) && v[k] >= 0 && v[k] < l.length));
+    if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); thankFor(lookCode()); }
+    else thankFor("*");                                                                // (the look was lost: the next one they copy)
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    open("review"); $("r-ready").hidden = false;
+  }
+
+  /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
+  const sd = () => { $("stg-d").textContent = isOpen() ? "From Dec 20" : "Before Dec 20"; };
+  $("stg-day").hidden = !STAGING; sd();
+  $("stg-day").addEventListener("click", () => { dayShown = !isOpen(); sd(); });
+}
+</script>
+</body>
+</html>
