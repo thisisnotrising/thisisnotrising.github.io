@@ -132,7 +132,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .flash .wash { position: absolute; background: rgba(255,255,255,.75); opacity: 0; border-radius: 2px; }
 .lit .flash i { animation: flash 9s ease-out 4s infinite; }
 @keyframes flash { 0%, 90%, 100% { opacity: 0; } 91% { opacity: .9; } 92% { opacity: .15; } 93.5% { opacity: 1; } 97% { opacity: 0; } }
-/* ---- THE WELCOME: "Ready to Soar?" in ice-blue neon script, hanging from the full moon on two fine gold chains
+/* ---- THE WELCOME: "Get Ready (To soar) With Me" in ice-blue neon script (Kathi, Dec 8: the small middle line in brackets), hanging from the full moon on two fine gold chains
    (between the moon and the bar, see the MAPS) and swaying a little; it flickers on as the lights come up. Then two
    crystal invitations float gently, each pointing down at its place.
    THE ICE-BLUE NEON (Dec 7, after a "You + Me" sign Kathi liked): a white-hot tube with a pale ice-blue glow, the one
@@ -150,7 +150,10 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .sign::before, .sign::after { content: ""; position: absolute; bottom: 100%; width: 1px; height: 7cqw; background: linear-gradient(rgba(230,200,140,0), rgba(230,200,140,.9)); }
 .sign::before { left: 22%; } .sign::after { right: 22%; }
 .sign span { font-size: clamp(24px, 6.2cqw, 84px); }
-.sign small { font-size: clamp(15px, 3.6cqw, 48px); margin: -.1em 0 .05em; color: #ffe9c4; }
+/* "(TO SOAR)": added in, like a note squeezed between the lines (Kathi, Dec 8): plain capitals in Oswald, not script,
+   so it reads at a glance, tilted a touch, in a warm champagne neon beside the ice-blue */
+.sign small { font: 400 clamp(10px, 2.3cqw, 30px)/1 var(--display); text-transform: uppercase; letter-spacing: .24em; margin: .3em 0 .25em .24em; rotate: -4deg;
+  color: #fff7ea; text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,228,176,.95), 0 0 12px rgba(255,204,130,.8), 0 0 22px rgba(255,190,110,.5); }
 .sign span + span { margin-top: -.05em; }
 .sign .spark { position: absolute; right: 6%; top: 10%; font-style: normal; font-size: clamp(10px, 2.2cqw, 26px); color: #fff; text-shadow: 0 0 8px #fff, 0 0 14px rgba(255,214,150,.9); }
 .lit .sign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
@@ -252,7 +255,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .sign { top: 21.3%; padding: .56cqw 1.36cqw .64cqw; min-width: 10.4cqw; }
   .sign::before, .sign::after { height: 2.8cqw; }
   .sign span { font-size: clamp(18px, 2.5cqw, 52px); }
-  .sign small { font-size: clamp(12px, 1.45cqw, 30px); }
+  .sign small { font-size: clamp(9px, .95cqw, 20px); }
   .sign .spark { font-size: clamp(8px, .9cqw, 18px); }
   .flash .bloom { left: 41.5%; top: 63.3%; width: 6%; }
   .flash .wash  { left: 43.5%; top: 54%; width: 9.5%; height: 19.5%; }
@@ -300,7 +303,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
     <div class="hall-snow" aria-hidden="true"><i style="left:8%;width:4px;height:4px;animation-duration:17s;animation-delay:-0s;--drift:10px"></i><i style="left:17%;width:3px;height:3px;animation-duration:21s;animation-delay:-6s;--drift:-8px"></i><i style="left:26%;width:5px;height:5px;animation-duration:15s;animation-delay:-11s;--drift:12px"></i><i style="left:35%;width:3px;height:3px;animation-duration:19s;animation-delay:-3s;--drift:-5px"></i><i style="left:44%;width:4px;height:4px;animation-duration:23s;animation-delay:-9s;--drift:7px"></i><i style="left:53%;width:3px;height:3px;animation-duration:16s;animation-delay:-1s;--drift:-10px"></i><i style="left:62%;width:5px;height:5px;animation-duration:20s;animation-delay:-7s;--drift:8px"></i><i style="left:71%;width:3px;height:3px;animation-duration:18s;animation-delay:-12s;--drift:-6px"></i><i style="left:80%;width:4px;height:4px;animation-duration:22s;animation-delay:-4s;--drift:5px"></i><i style="left:89%;width:3px;height:3px;animation-duration:17s;animation-delay:-10s;--drift:-9px"></i><i style="left:13%;width:3px;height:3px;animation-duration:24s;animation-delay:-15s;--drift:6px"></i><i style="left:58%;width:4px;height:4px;animation-duration:19s;animation-delay:-14s;--drift:-4px"></i><i style="left:39%;width:3px;height:3px;animation-duration:21s;animation-delay:-17s;--drift:9px"></i><i style="left:76%;width:5px;height:5px;animation-duration:16s;animation-delay:-18s;--drift:-7px"></i></div>
     <div class="flash" aria-hidden="true"><i class="bloom"></i><i class="wash"></i></div>
     <!-- THE WELCOME: the sign hanging under the blossoms, and two floating invitations (see THE WELCOME in the styles) -->
-    <p class="sign" aria-label="Ready to Soar?"><span>Ready</span><span>to Soar?</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></p>
+    <p class="sign" aria-label="Get Ready (To soar) With Me"><span>Get Ready</span><small>(To soar)</small><span>With Me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></p>
     <button class="float crystal r" type="button" data-pop="dressing">Get your wings<svg class="arw"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
     <button class="float crystal c" type="button" data-pop="glam">Get your crown<svg class="arw" style="rotate:90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
