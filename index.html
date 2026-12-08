@@ -412,6 +412,8 @@ dialog.pop::backdrop { background: transparent; }
 .note p { margin: 0 auto; max-width: 30em; font: 400 15px/1.5 var(--body); text-wrap: pretty; }
 .soon { display: inline-block; margin-top: 16px; padding: 7px 10px; border: 1px solid rgba(217,180,95,.6); font: 600 10px/1 var(--display); letter-spacing: .28em; text-transform: uppercase; color: var(--gold); }
 .go-panel { display: inline-block; padding: 5px; border-radius: 6px; }
+#thanks-go { display: inline-grid; gap: 5px; }                   /* the thank-you, and under it Try Free Look */
+#thanks-go > .go { justify-content: center; }
 .go { display: inline-flex; align-items: center; gap: .9em; padding: 13px 18px; border-radius: 3px; white-space: nowrap; text-decoration: none; font: 700 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; }
 </style>
 
@@ -686,7 +688,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
       <div id="thanks" hidden>
         <p class="say" id="thanks-say"></p>
-        <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div>
+        <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
       </div>
       <!-- copy the look, make it in your own AI, bring the portrait back to the Photobooth -->
       <div id="g-own">
@@ -1519,6 +1521,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("rv-list").innerHTML = ALL[S.style].map(k => `<button type="button" data-edit="${k}"><span>${LABEL[k](S)}${t.includes(k) ? LOCK(unlocked()) : ""}</span><b>${ans(Q[k]).name}</b></button>`).join("");
   };
   $("rv-mode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) renderReview(b.dataset.mode); });
+  /* TRY FREE LOOK: under the thank-you button, the same as tapping Free look on the toggle: the look with the wings'
+     own colour, pose and hair (or grooming), ready to copy */
+  $("try-free").addEventListener("click", () => renderReview("free"));
   $("rv-list").addEventListener("click", e => { const b = e.target.closest("[data-edit]"); if (b) goTo(b.dataset.edit); });
   $("rv-shuffle").addEventListener("click", () => { if (S.style === null) Object.assign(S, fresh(0)); surprise(ALL[S.style]); renderReview(); });
   $("rv-ready").addEventListener("click", () => { $("r-ready").hidden = false; $("r-ready").scrollIntoView({ behavior: "smooth", block: "start" }); });
