@@ -93,14 +93,14 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    of the picture): see THE TALL MAP and THE WIDE MAP below.
      --pw, --ph  the picture's size in pixels, so the page knows its shape
      --w         how wide the picture is drawn: the screen's width, or wider if that's what it takes to fill its height
-     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.535, a little toward
-                 the vanity and the rack, so the whole On NEBULA 9 neon, its 9 included, stays on the screen: Dec 8)
+     --cx        the point of the picture at the middle of the screen (0.5 = the centre; phones 0.52, a little toward
+                 the vanity and the rack)
      --fall      how far the snow falls: the picture's height, in cqw (1cqw = 1% of the picture's width) ---- */
 .room { position: relative; overflow: hidden; background: var(--night); }   /* overflow: the trimmed edges never widen the page */
 .art { --pw: 1086; --ph: 1448; --fall: 133.4cqw; --cx: .5; --w: max(100vw, calc(100svh * var(--pw) / var(--ph)));
   position: relative; width: var(--w); margin-left: calc(50vw - var(--w) * var(--cx)); aspect-ratio: var(--pw) / var(--ph); container-type: inline-size; }
 @supports not (height: 100svh) { .art { --w: max(100vw, calc(100vh * var(--pw) / var(--ph))); } }
-@media (max-aspect-ratio: 3/4) { .art { --cx: .535; } }
+@media (max-aspect-ratio: 3/4) { .art { --cx: .52; } }
 @media (min-aspect-ratio: 7/6) { .art { --pw: 1672; --ph: 941; --fall: 56.3cqw; } }
 .wide-only { display: none !important; }                                  /* (things drawn for one picture only) */
 @media (min-aspect-ratio: 7/6) { .wide-only { display: block !important; } .tall-only { display: none !important; } }
@@ -227,7 +227,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .float.r { top: 44.5%; translate: 0 -50%; right: max(5%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
 .float.r .arw { rotate: 90deg; }
 /* Get your crown, its arrow pointing down at the second glam station's lit mirror (its middle is 76.3% across), from
-   just above the On NEBULA 9 neon that hangs over the glam stations (its clouds from 44% down, its words from 47%). The sign is held by its bottom right
+   just above the NEBULA 9 neon that hangs over the glam stations (from 46% down). The sign is held by its bottom right
    corner, which sits 18.5px right of the mirror's middle: that's where the arrow's middle is (the 13px padding + half
    the 11px arrow). */
 .float.c { left: calc(76.3% + 18.5px); top: 45.6%; translate: -100% -100%; }
@@ -261,12 +261,8 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   .float.c { left: calc(72.2% + 18.5px); top: 49.5%; }
 }
 /* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
-   balcony's edge, Get your wings drops to the top of the rack, tucked against the screen's right edge (12px in) so
-   it never covers the On NEBULA 9 neon (its words run from 64% to 74.4% across, Dec 8) */
-@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; right: max(12px, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); } }
-/* the smallest phones on their side (an iPhone SE, 375px tall): Get your wings drops just below the neon's words, onto
-   the rack's shoulders, so it clears both the neon and Get your crown */
-@media (max-height: 380px) and (min-aspect-ratio: 7/6) { .float.r { top: 59%; } }
+   balcony's edge, Get your wings drops to the top of the rack */
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } }
 
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
@@ -278,7 +274,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 </style>
 
 <main class="room" id="room">
-  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under marquee signs ringed with glowing bulbs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads On Nebula 9, glowing on a bank of soft clouds, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp">
       <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp">
@@ -904,22 +900,29 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Sage", code: "SA", sw: "#a9b59a", ai: "muted sage tones", only: 0 },
       { name: "Midnight", code: "MI", sw: "#1f2840", ai: "midnight blue tones", only: 0 },
       { name: "White Knight", code: "WK", sw: "#eeebe3", ai: "ivory white and pale silver", only: 1 },
-      { name: "Midnight Prince", code: "MP", sw: "#161c30", ai: "deep midnight navy, almost black, with silver", only: 1 } ],
+      { name: "Midnight Prince", code: "MP", sw: "#161c30", ai: "deep midnight navy, almost black, with silver", only: 1 },
+      { name: "Amber", code: "AM", sw: "#c48a4a", ai: "soft, glowing amber and honey tones with warm copper, never deep red or orange, with gold", only: 1 } ],
     style: ["Feminine", "Masculine"],
     /* soon: a style that isn't open yet. Its button says "Coming soon" and can't be pressed (Masculine, Dec 7: its
        looks, colours, poses, crowns and grooming are all written below, waiting for their pictures). To open it,
        change its true to false. */
     soon: [false, true],
     /* the looks, one list per style: looks[0] = Gowns, looks[1] = Suits.
-       Suits run from the most masculine (the winter warrior) to the most androgynous (the elf mage).
+       Suits (Kathi, Dec 8), each the partner of a gown: the Winter Hunter (androgynous; the Winter Pixie's), the Ice King
+       (balanced; the Ice Queen's) and the Fire Keeper (masculine; the Woodland Fairy's).
+       animal (optional): the live creature that comes with the look (the Hunter's falcon, the King's wolf, the Keeper's
+         phoenix), let into the white studio by the SET line. Every fur is faux.
+       boots (suits): the leather of the look's riding boots, as in its picture.
+       (Dec 8: each suit's words were matched to Kathi's own pictures of it.)
        Crowns are left out of the looks' words: visitors choose those in the Glam Chair. There are no shoes to choose:
        the gowns flow to the floor (see WHIMSY and FEET), and the suits always wear riding boots.
        hair, crown, pose = the hair, crown and pose of its base picture: what Hair, Crown and Pose mean until the
-         guest picks one, so the prompt asks for what the mirror shows. (Suits: their pose is Runway, 0.)
+         guest picks one, so the prompt asks for what the mirror shows. (Suits: Hunter Runway, King Throne, Keeper Hero; crowns Oak leaves, Royal, Lightning.)
        sig = the look's signature colour (its place in the colour list): the colour its picture is made in, so the
        flip-through shows a range of colours, like a lookbook.
-       dyed, keep (optional): which parts take the chosen colour, and which stay gold, for the prompt's COLOUR line
-         (no look uses them now: in every look the lace takes the colour too, as in the pictures).
+       dyed, keep (optional): which parts take the chosen colour, and which stay as they are, for the prompt's COLOUR
+         line (the gowns don't use them: their lace takes the colour too, as in the pictures; the suits use keep, so
+         the animals, furs and wings never take the colour).
        (Dec 7: the Boho's words were rewritten to match her own pictures: delicate filigree lace, floating tiers, and
        organic branching wings, never the spirals an earlier version gave.) */
     looks: [
@@ -927,9 +930,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         { name: "Catalyst Ice Queen", sig: 2, hair: 3, pose: 0, crown: 1, note: "Glass and crystal", ai: "a sleek, figure-hugging haute couture ice-queen gown: an asymmetric one-shoulder neckline, with a single strap of sculpted organza and crystal flowers sweeping over one shoulder and the other shoulder bare; a fitted bodice densely embroidered with branching vines of crystal beading and tiny star-shaped sparkles over a soft nude-tone lining, so it reads as couture, never see-through; it follows every curve through the hips, opens in a slit to mid-thigh, then flares into cascading, rippling tiers of sheer frosted organza scattered with more crystal flowers, tiny stars and fine strands of crystal drops; and great sweeping wings of long, layered, frosted feathers, beaded with crystal and hung with strands of crystal drops" },
         { name: "Brazen Boho Wanderer", sig: 4, hair: 2, pose: 2, note: "Wildflowers and lace", ai: "a black-tie couture take on the bohemian free spirit, airy and light: a sleeveless bodice of the most delicate crocheted lace, fine as filigree and touched with golden thread, with a high lace collar that opens into a slender keyhole, lined beneath the lace; a full, swirling skirt of many tiers of floating tulle and organza that ripple and lift in the breeze, each tier edged in delicate scalloped lace and scattered with tiny 3D wildflowers, daisies and small pink blossoms; braided gold cords strung with beads and pearls falling from the waist down the skirt, ending in long silk tassels that swing with every step; and large, iridescent fairy wings, an upper and a lower wing on each side, veined with fine branching gold vines that glow softly, budding with tiny leaves, daisies and pink blossoms and hung with dewdrop crystals (organic branches, never spirals or scrolls)" },
         { name: "Intuitive Woodland Fairy", sig: 0, hair: 1, pose: 2, crown: 3, note: "Golden vines and stars", ai: "an enchanted woodland-fairy couture gown glowing in golden winter light: criss-cross halter straps of braided gold vines that wrap the neck and frame a softly plunging V, lined in nude-tone tulle and embroidered so the bust is fully covered, leaving the shoulders and back bare; a fitted bodice wrapped in gold vines, pine sprigs, little berries, daisies and tiny lilac flowers; many floating tiers of sheer, gleaming organza edged in scalloped lace and tiny lace snowflakes, with a slit to mid-thigh, climbed all over by gold vines, pine sprigs, berries, daisies, lilac flowers and tiny gold stars; and four iridescent, dragonfly-like wings veined in gold, scattered with daisies, lilac flowers and stars and hung with crystal drops and little gold star charms" } ],
-      [ { name: "Fearless Winter Warrior", sig: 3, crown: 4, note: "Armour & falcon wings", ai: "a couture winter-warrior look: sculpted plate armour over a long brocade tunic, a faux-fur-trimmed cape thrown over one shoulder, a wide belt with a gold buckle, fitted trousers, and great falcon wings of barred feathers spread wide behind the shoulders" },
-        { name: "Wise Ice King", sig: 3, crown: 4, note: "Brocade & archangel wings", ai: "a couture ice-king look: a long royal frock coat of embroidered brocade with a high collar, a floor-length cape trimmed in white faux fur, a sash and a jewelled chain of office, and vast archangel wings of layered white feathers" },
-        { name: "Watchful Elf Mage", sig: 3, crown: 5, note: "Silk & lightning wings", ai: "an androgynous elven prince-mage look: a long, slim, high-collared silk coat with flowing open sleeves, fine embroidery of runes and leaves, a sheer layered tunic beneath, slim trousers, and wings like branching lightning, made of glowing translucent crystal" } ] ]
+      [ { name: "Watchful Winter Hunter", sig: 7, crown: 4, pose: 0, animal: "the falcon", boots: "dark brown", note: "Armour & a falcon", ai: "an androgynous couture winter-hunter look, sleek and elegant: a long, slim coat of soft brushed wool with a high stand collar, cut close to the body and falling to the calf, open down the front and split for riding, its edges embroidered with fine silver vines and its lining a patterned silver-grey brocade that shows as it swings; over it, a fitted cuirass of antique-silver armour engraved all over with swirling filigree, with layered, sculpted plates on both shoulders fastened by round silver medallions, and a short mantle of layered falcon feathers beneath them; an engraved silver bracer on one forearm; two wide leather belts with buckles, and a silver plate at the waist; slim trousers; a falconer's long leather gauntlet on the other forearm, where a real, live gyrfalcon perches, the great white falcon of the north, speckled white and slate, alert, its talons gripping the glove; and great falcon wings of the same speckled white-and-slate feathers, spread wide behind the shoulders", keep: "the armour stays engraved antique silver, and the falcon, the feather mantle and the wings keep the falcon's own speckled white and slate" },
+        { name: "Wise Ice King", sig: 6, crown: 6, pose: 1, animal: "the wolf", boots: "ivory", note: "Wolf fur & archangel wings", ai: "a couture ice-king look in the spirit of a white alpha wolf, regal and balanced: a long royal frock coat of brocade woven with a silver frost pattern of vines and leaves, with a high collar, fitted at the waist and flaring to the calf, over a matching waistcoat embroidered in silver with a row of small silver buttons, a shirt open at the collar, and slim trousers; a vast royal mantle of thick, silvered white faux wolf fur over the shoulders, sweeping to the floor; a heavy silver chain of office across the chest with a silver wolf's-head medallion; vast archangel wings of layered white feathers tipped in silver, rising high behind them; and beside them, a real, live white Arctic wolf, calm and loyal, standing close at their side and gazing straight at the camera with golden eyes, one of their hands resting gently on its head", keep: "the faux wolf fur and the archangel wings stay snow white, the silver stays silver, and the wolf stays a real white wolf" },
+        { name: "Fearless Fire Keeper", sig: 8, crown: 5, pose: 2, animal: "the phoenix", boots: "warm brown", note: "Lion fur & fire wings", ai: "a rugged, masculine couture mountain-man look with the spirit of a lion: a fitted, high-collared doublet of velvet brocade, embroidered all over in gold oak leaves, acorns and pine sprigs, ending at the hip, with its sleeves pushed up to the elbow; a gold lion's-head brooch on each shoulder, joined by draped gold chains across the chest; a wide leather belt with an ornate gold buckle, and a long, narrow embroidered panel hanging from it to below the knee; slim trousers of soft brown wool; a vast, floor-sweeping velvet cloak lined in gold oak-leaf brocade and bordered all round in thick faux lion fur, with a great, shaggy faux lion's-mane collar over the shoulders; great feathered wings of living golden fire, every feather glowing soft gold and amber and laced with fine, crackling veins of lightning, with sparks drifting from the tips; and a small phoenix of living golden fire, its wings spread, hovering just above their open palm", keep: "the faux lion fur keeps a lion's own tawny gold, the wings and the phoenix stay living golden fire and lightning, and the gold stays gold" } ] ]
   };
   const GLAM = {
     hair: [
@@ -943,8 +946,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Crystals", ai: "a delicate tiara of crystal stars and tiny crystal flowers on fine gold wire, catching the light", only: 0 },
       { name: "Floral & crystal", ai: "a wildly whimsical crown of silk flowers and tiny pearls, set with clear crystal points that catch the light", only: 0 },
       { name: "Forest", ai: "a wildly whimsical woodland crown of slender golden branches and vines, pine sprigs, little berries, daisies and tiny lilac flowers", only: 0 },
-      { name: "Gold", ai: "a slim gold crown of oak leaves", only: 1 },
-      { name: "Lightning", ai: "a crown of jagged gold lightning bolts set with clear crystal", only: 1 } ],
+      { name: "Oak leaves", ai: "a slim gold circlet of oak leaves", only: 1 },                        // the Hunter's
+      { name: "Lightning", ai: "a crown of jagged gold lightning bolts set with clear crystal", only: 1 },   // the Fire Keeper's
+      { name: "Royal", ai: "a tall gold royal crown, its engraved band rising into points shaped like gold leaves", only: 1 } ],   // the Ice King's
     makeup: [
       { name: "Bare & glowing", ai: "barely there, with glowing skin" },
       { name: "Soft glam", ai: "soft glam, warm and luminous" },
@@ -959,7 +963,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* THE WHIMSY, one paragraph per style (WHIMSY[0] = Gowns, WHIMSY[1] = Suits). The guest's prompt and the render
      list both use these words, so the models wear exactly what the guests will. */
   /* THE FEET: no shoes to choose. Gowns: all fabric, the feet hidden; if a toe shows, it's pointed Swarovski glass.
-     Suits: riding boots, the same in Garrett's pictures and the guests' portraits. */
+     Suits: riding boots, the same in the model's pictures and the guests' portraits. */
   const FEET = [
     "FEET: hidden under the gown's floor-length hem: it's all fabric, barely any shoes. If a toe peeks out at all, it is the pointed tip of a dreamy, wildly whimsical slipper of clear faceted Swarovski crystal glass, catching tiny rainbow glints.",
     "SHOES (as couture as the outfit): tall polished leather riding boots with antique gold buckles." ];
@@ -970,7 +974,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      guests' AIs added them all, drowning each look's own design; now each look's description carries its details. */
   const WHIMSY = [
     "Soft boho and wildly whimsical, like a fairytale couture runway: lush, rich and layered. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear.",
-    "Wildly whimsical in a princely way, like a fairytale prince arriving at a Winter Ball: regal and masculine, with no bows, ribbons or flowers. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear." ];
+    "Wildly whimsical in a princely way, like a fairytale prince arriving at a Winter Ball: regal, with no bows, ribbons or flowers. Add nothing that isn't part of this look. Fantastical, but a real garment someone could wear." ];
   /* THE QUESTIONS: each one has a title (what the screen says), a list (its answers) and a key (the slot in S
      where the answer is kept). Makeup and Grooming share one slot, "face", because a visitor only ever sees one. */
   const Q = {
@@ -1007,9 +1011,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     /* prop: something the pose needs in the white studio (the SET line lets it in);
        move: the pose's own first sentence for the MOVEMENT line (otherwise the soft breeze)
        chair: the same pose done seated in their own wheelchair, for guests who tick "I use a wheelchair" */
-    [ { chair: "seated tall in their wheelchair, gliding toward the camera as if down a runway, cape and wings flowing behind the chair, chin up, face in sharp focus", name: "Runway", ai: "striding toward the camera as if down a runway, cape and wings flowing behind, chin up, face in sharp focus" },
-      { chair: "seated like a king in their wheelchair, dressed up as a throne in white and gold, one forearm on the armrest, leaning slightly forward with a steady, warm gaze, the wings rising behind", name: "Throne", prop: "the throne", ai: "seated like a king on a carved white-and-gold throne, one forearm on the armrest, leaning slightly forward with a steady, warm gaze, the wings rising behind the throne" },
-      { chair: "seated tall in their wheelchair, shoulders square to the camera, one hand over the heart, chin lifted, wings spread wide", name: "Hero", ai: "feet planted apart, shoulders square to the camera, one hand over the heart, chin lifted, wings spread wide" } ] ];
+    [ { chair: "seated tall in their wheelchair, gliding toward the camera as if down a runway, the long layers and wings flowing behind the chair, chin up, face in sharp focus", name: "Runway", ai: "striding toward the camera as if down a runway, the long layers and wings flowing behind, chin up, face in sharp focus" },
+      { chair: "seated like a king in their wheelchair, dressed up as an ice throne in clear, faceted crystal flecked with gold, with white faux fur over the seat, one forearm on the armrest and the other hand on the knee, sitting tall and at ease with a steady, warm gaze, the wings rising behind", name: "Throne", prop: "the throne", ai: "seated like a king on a grand throne carved from clear, faceted ice crystal flecked with gold, its tall back rising in jagged crystal spires and its seat heaped with white faux fur, one forearm on the armrest and the other hand on the knee, sitting tall and at ease with a steady, warm gaze, the wings rising behind the throne" },
+      { chair: "seated tall in their wheelchair, one hand resting on the armrest and the other arm raised out to the side, the palm open and turned up, chin lifted, wings spread wide", name: "Hero", ai: "standing tall, feet planted apart, chin lifted, one hand resting on the hip and the other arm raised out to the side, the palm open and turned up, wings spread wide" } ] ];
   /* S = everything this visitor has chosen. null = not chosen yet. "at" = which Dressing Room screen is showing
      (0 = Gowns | Suits, 1 to 5 = the questions, 6 = the summary). "full" = they've answered every question once. */
   const S = { style: null, look: null, colour: null, hair: null, face: null, crown: null, cat: 0, touched: {},
@@ -1022,13 +1026,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     [...el.children].forEach((b, i) => b.addEventListener("click", () => { S[key] = i; row(el, list, key, after); if (after) after(); }));
   };
   /* ================= THE FLIP-THROUGH: what the guest sees while choosing =================
-     Like a fashion game: Kathi wears each gown and Garrett each suit in the white booth, always in the same pose, and the guest flips through
+     Like a fashion game: Kathi wears each gown and her masculine twin each suit in the white booth, always in the same pose, and the guest flips through
      the options with the arrows, the dots or a swipe; "Choose this" keeps one and moves on. The pictures come from
      Kathi's designer (see THE RENDER LIST below). Each picture has a code: G1-BL = gown 1 in blush, S2-WK = suit 2
      in White Knight.
      REAL lists the pictures that exist so far; anything missing shows a simple sketch in the chosen colour, so the
      flipping works from day one. Every look is an edit of one master picture per model (G1-BL: Kathi in blush tulle &
-     organza; for suits, Garrett's three base pictures in Royal Blue), so face, pose, light and framing stay the same from look to look and
+     organza; for suits, the twin's three base pictures, each in its look's own colour), so face, pose, light and framing stay the same from look to look and
      only the outfit changes. */
   const REAL = {   // one line per finished picture: its code, then where the picture is (on the site: "assets/img/nebula9/G1-BL.webp")
     "G1-BL": "assets/img/nebula9/G1-BL.webp"    // Kathi as the Winter Pixie, in blush, as a cover girl (Kathi's pick, Dec 6)
@@ -1037,23 +1041,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* THE THUMBNAILS: a small copy of each picture (240 pixels wide, made by build.py), for the little tiles in the tray,
      so the phone never shrinks a full-size picture into a 62-pixel square. One per picture code, like REAL. */
   const THUMB = {};
-  const MODEL = ["Kathi", "Garrett"];   // who wears Gowns (0) and Suits (1)
+  const MODEL = ["Kathi", "Kathi's twin"];   // who wears Gowns (0) and Suits (1)
 
   const codeOf = {
     look: (st, i, c) => `${st ? "S" : "G"}${i + 1}-${DREAM.colour[c].code}`
   };
   /* THE PICTURES: every picture from Kathi's designer, and what each one shows, so the mirror can find the one
      closest to the guest's choices (see mirrorPic below). One line per picture:
-       st     1 = a suit picture (Garrett); no st = a gown picture (Kathi)
+       st     1 = a suit picture (Kathi's twin); no st = a gown picture (Kathi)
        look   gowns: 0 Observant Winter Pixie, 1 Catalyst Ice Queen, 2 Brazen Boho Wanderer, 3 Intuitive Woodland Fairy
-              suits: 0 Fearless Winter Warrior, 1 Wise Ice King, 2 Watchful Elf Mage
+              suits: 0 Watchful Winter Hunter, 1 Wise Ice King, 2 Fearless Fire Keeper
        c      the colour (its place in DREAM.colour): gowns 0 Cream, 1 Blush, 2 Ice, 4 Sage, 5 Midnight;
-              suits 3 Royal Blue, 6 White Knight, 7 Midnight Prince
+              suits 3 Royal Blue, 6 White Knight, 7 Midnight Prince, 8 Amber
        hair   0 Loose, 1 Upswept, 2 Braided, 3 High ponytail     (suits: null, their hair stays as in the photo)
-       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Gold, 5 Lightning
+       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Oak leaves, 5 Lightning, 6 Royal
        pose   gowns 0 Runway, 1 Cover girl (chin in hand), 2 Mid twirl, 3 Come hither (over the shoulder);
               suits 0 Runway, 1 Throne, 2 Hero
-       face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (Garrett's own beard: As I am and Bearded look alike)
+       face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (the twin: clean-shaven as the Hunter, bearded as the King and the Keeper)
               (null = none of these, or can't tell)
        w, h   its size in pixels; fx = where the face is, across (0 = left edge, 1 = right edge), so the mirror centres on it
        t, b   where the top of the head and the bottom of the hem are, down the picture (0 = top edge, 1 = bottom edge),
@@ -1117,7 +1121,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     { src: "assets/img/nebula9/wood-cr-crown-mixed.webp", look: 3, c: 0, hair: 1, crown: 2, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.029, b: 1.0, bg: "#f4f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-crown-mixed.webp" },
     { src: "assets/img/nebula9/wood-cr-loose.webp", look: 3, c: 0, hair: 0, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f3eff7", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-loose.webp" },
     { src: "assets/img/nebula9/wood-cr-braided.webp", look: 3, c: 0, hair: 2, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f5f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-braided.webp" },
-    { src: "assets/img/nebula9/wood-cr-ponytail.webp", look: 3, c: 0, hair: 3, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f4f0f8", fw: 0.123, th: "assets/img/nebula9/thumb-wood-cr-ponytail.webp" }
+    { src: "assets/img/nebula9/wood-cr-ponytail.webp", look: 3, c: 0, hair: 3, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f4f0f8", fw: 0.123, th: "assets/img/nebula9/thumb-wood-cr-ponytail.webp" },
+    { src: "assets/img/nebula9/hunter-mp-base.webp", look: 0, c: 7, hair: null, crown: 4, pose: 0, w: 810, h: 1080, fx: 0.48, t: 0.019, b: 0.994, bg: "#f7f2f3", fw: 0.127, th: "assets/img/nebula9/thumb-hunter-mp-base.webp", st: 1, lead: true },
+    { src: "assets/img/nebula9/hunter-mp-crown-lightning.webp", look: 0, c: 7, hair: null, crown: 5, pose: 0, w: 810, h: 1080, fx: 0.48, t: 0.018, b: 0.994, bg: "#f4eff1", fw: 0.125, th: "assets/img/nebula9/thumb-hunter-mp-crown-lightning.webp", st: 1 },
+    { src: "assets/img/nebula9/king-wk-base.webp", look: 1, c: 6, hair: null, crown: 6, pose: 1, w: 810, h: 1080, fx: 0.5, t: 0.04, b: 0.994, bg: "#f1eef5", fw: 0.114, th: "assets/img/nebula9/thumb-king-wk-base.webp", st: 1, lead: true }
   ];
   // every colour that has a picture also gets a look tile (the first picture listed for it)
   PICS.forEach(p => { const code = codeOf.look(p.st ?? 0, p.look, p.c); REAL[code] ??= p.src; THUMB[code] ??= p.th; });
@@ -1662,6 +1669,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        is its seated version, the feet rest on the footrest, the chair is let into the white set, and the framing shows
        the whole chair. The tick is free and stays ticked for their next visit. */
     const chair = $("chair").checked;
+    /* trim: what their glasses and equipment are dressed up with (the suits have no flowers or pearls) */
+    const trim = suit ? "the same metalwork, crystals and shimmer as their crown and wings" : "the same crystals, pearls, flowers, gold vines and shimmer as their crown and wings";
+    const boots = look.boots ? look.boots + " " : "";   // the suits' boots, in each look's own leather (dark brown, ivory, warm brown)
+    const extra = [chair ? "their wheelchair" : pose.prop, look.animal].filter(Boolean).join(" and ");   // what the white set lets in
     return [
       "Make one couture fashion portrait of the person in the attached photo, for the NOT RISING Winter Ball. They are the only person in the portrait.",
       "Before you start, tell the user exactly: \"This is an intricate prompt. Give it time. I'll ask for finishing touches after.\" Then follow every line below. When the portrait is ready, ask exactly: \"Optional: any finishing touches?\" If they ask for any, change only those details and keep everything else exactly as it is.",   // (Kathi, Dec 8: what the AI says before and after)
@@ -1670,22 +1681,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
          wears or uses in their photo stays, true to the photo and working, and joins the fantasy, dressed in the same
          whimsy as the crown and wings. A head covering takes the place of the hairstyle. (A wheelchair has its own tick
          box, below, because it changes every pose.) */
-      `GLASSES, EQUIPMENT AND HEAD COVERING: Whatever they wear or use in the photo stays in the portrait, exactly theirs, never removed, hidden or swapped. Glasses (the same frames), hearing aids or cochlear implants, a prosthesis, crutches, a cane, a walker, a wheelchair or any other disability or medical equipment: the same piece, the same shape and fit, still clearly working, shown with pride and dressed up to belong to the look: finished in the ${suit ? "outfit" : "gown"}'s own colour (${c.ai}), with the same crystals, pearls, flowers, gold vines and shimmer as their crown and wings. If they walk with crutches, a cane or a walker, they hold it in the pose; if they use a wheelchair, they are seated in it. A head covering (a hijab, turban, headscarf, kippah or any other) keeps its shape and covers just as much as in the photo, but it is re-made in the ${suit ? "outfit" : "gown"}'s own fabric and colour (${c.ai}), never its colour from the photo, trimmed to match, with the crown resting on it: it takes the place of the hairstyle below, and no hair shows that it covers.`,   // (Dec 8 test: a blue hijab and a plain prosthesis on a champagne gown: now they take the look's colour)
-      chair ? "WHEELCHAIR (essential): They use a wheelchair, and in the portrait they are seated in it: their own wheelchair, as in the photo (the same kind, shape and colour), with its frame, both big wheels and the footrests in view. It is part of who they are and part of the look, dressed up to match their crown and wings with the same crystals, pearls, flowers, gold vines and shimmer on the frame and wheels. Never leave it out, and never show them standing or walking." : "",
+      `GLASSES, EQUIPMENT AND HEAD COVERING: Whatever they wear or use in the photo stays in the portrait, exactly theirs, never removed, hidden or swapped. Glasses (the same frames), hearing aids or cochlear implants, a prosthesis, crutches, a cane, a walker, a wheelchair or any other disability or medical equipment: the same piece, the same shape and fit, still clearly working, shown with pride and dressed up to belong to the look: finished in the ${suit ? "outfit" : "gown"}'s own colour (${c.ai}), with ${trim}. If they walk with crutches, a cane or a walker, they hold it in the pose; if they use a wheelchair, they are seated in it. A head covering (a hijab, turban, headscarf, kippah or any other) keeps its shape and covers just as much as in the photo, but it is re-made in the ${suit ? "outfit" : "gown"}'s own fabric and colour (${c.ai}), never its colour from the photo, trimmed to match, with the crown resting on it: it takes the place of the hairstyle below, and no hair shows that it covers.`,   // (Dec 8 test: a blue hijab and a plain prosthesis on a champagne gown: now they take the look's colour)
+      chair ? `WHEELCHAIR (essential): They use a wheelchair, and in the portrait they are seated in it: their own wheelchair, as in the photo (the same kind, shape and colour), with its frame, both big wheels and the footrests in view. It is part of who they are and part of the look, dressed up to match the look, with ${trim} on the frame and wheels. Never leave it out, and never show them standing or walking.` : "",
       "SPIRIT: Show them at their most alive and most themselves: present, warm, confident, with a spark of mischief and the light in their eyes. Keep everything that makes them human (lines, scars, freckles, tattoos, asymmetries and their real shape), because those are part of their story: the glamour comes from the light, the styling and the clothes, never from changing them. The outfit is cut and fitted to their real body.",
       `THE LOOK: ${look.ai}.`,
-      `COLOUR: ${suit ? "the outfit's fabrics" : look.dyed ?? "the gown's fabrics (its tulle, organza, lace and fabric flowers) and the wings' shimmer"} in ${c.ai}; ${look.keep ?? "the gold, pearls and crystals stay gold, pearl and crystal"}.`,   // (dyed, keep: a look whose lace is gold says so)
+      `COLOUR: ${suit ? look.dyed ?? "the outfit's fabrics" : look.dyed ?? "the gown's fabrics (its tulle, organza, lace and fabric flowers) and the wings' shimmer"} in ${c.ai}; ${look.keep ?? "the gold, pearls and crystals stay gold, pearl and crystal"}.`,   // (dyed, keep: a look whose lace is gold says so)
       suit ? "" : ALLURE,
       /* AGE (Dec 8): a guest may make a portrait of a child. The allure is for adults only. */
-      "AGE: If the person is a child or a teenager, everything stays age-appropriate and innocent: leave out the allure entirely, with no slit, nothing low-cut, strapless or figure-hugging, and no makeup beyond a natural glow; the look becomes a fairytale party outfit in the same colours, with the same flowers, crown and wings.",
-      `CROWN: ${crown.ai}, ${suit ? "worn on the head, as couture as the outfit" : "sitting in the hair (or resting on their head covering, if they wear one)"}.`,
+      suit ? "AGE: If the person is a child or a teenager, everything stays age-appropriate and innocent: the look becomes a fairytale party outfit in the same colours, with the same crown and wings."   // (the suits have no allure or flowers to leave out)
+        : "AGE: If the person is a child or a teenager, everything stays age-appropriate and innocent: leave out the allure entirely, with no slit, nothing low-cut, strapless or figure-hugging, and no makeup beyond a natural glow; the look becomes a fairytale party outfit in the same colours, with the same flowers, crown and wings.",
+      `CROWN: ${crown.ai}, ${suit ? "worn on the head, as couture as the outfit" : "sitting in the hair"} (or resting on their head covering, if they wear one).`,
       suit ? "HAIR: exactly as in the photo, freshly styled." : `HAIR: ${hair.ai}, always in their own hair colour and texture.`,
       `${suit ? "GROOMING" : "MAKEUP"}: ${face.ai}.`,
       `POSE: ${chair ? pose.chair ?? `seated in their wheelchair, ${pose.ai}` : pose.ai}. Their face is clearly lit, in sharp focus, and turned toward the camera.`,
       "MOVEMENT: " + (pose.move ?? "A soft breeze lifts and floats the light layers.") + " The body is natural and graceful: shoulders and hips turn together, never twisted against each other, and the head turns only as far as a natural glance; every limb exactly as in the photo (never one added or taken away), arms joined naturally at the shoulder, with softly bent elbows and relaxed, elegant fingers.",
-      chair ? (suit ? "FEET: resting on the wheelchair's footrest, in tall polished leather riding boots with antique gold buckles." : "FEET: resting on the wheelchair's footrest, hidden under the gown, which flows over the lap and down past the footrest, pooling around the wheels.") : pose.frame ? "" : FEET[S.style],   // (a close or mid-thigh picture has no feet in it)
+      suit ? "PROPORTIONS: True to life and elegant, the head in natural proportion to the body, never oversized. Shot like a fashion campaign, with the camera a little low, at about hip height, so the figure stands tall and the legs look long, the waist at its natural height." : "",   // (Kathi, Dec 8: proportional, with long legs)
+      chair ? (suit ? `FEET: resting on the wheelchair's footrest, in tall polished ${boots}leather riding boots with antique gold buckles.` : "FEET: resting on the wheelchair's footrest, hidden under the gown, which flows over the lap and down past the footrest, pooling around the wheels.") : pose.frame ? "" : suit ? FEET[1].replace("polished ", "polished " + boots) : FEET[0],   // (a close or mid-thigh picture has no feet in it)
       "MOOD: " + WHIMSY[S.style],
-      `SET: A pure white seamless studio, like a high-end fashion photobooth: the floor and the back wall melt into one smooth white, with no edges, corners, ceiling, lights or props in view${chair ? " apart from their wheelchair" : pose.prop ? ` apart from ${pose.prop}` : ""}, and a faint, soft shadow on the floor.`,
+      `SET: A pure white seamless studio, like a high-end fashion photobooth: the floor and the back wall melt into one smooth white, with no edges, corners, ceiling, lights or props in view${extra ? ` apart from ${extra}` : ""}, and a faint, soft shadow on the floor.${suit ? " The studio stays pure white, whatever the colours of the look." : ""}`,
       "STYLE (match this closely): A soft, dreamy luxury fashion photoshoot. Bright, airy, high-key light, soft and diffused from the front, with no harsh shadows. Gentle, low contrast: the darkest parts stay a soft charcoal, never deep black. Clean, slightly creamy whites, soft natural colour, and a delicate glow on the fabric. A real photograph with a light retouch: about 80% photograph, 20% polish, the skin keeping its real texture. Never a drawing, painting, 3D render or cartoon.",
       (chair && pose.frame ? "FORMAT: One vertical 3:4 image, framed from the top of the head to below the knees, with a little space above the head, so the wheelchair's frame and wheels show."
         : chair ? "FORMAT: One vertical 3:4 image, full length, from the top of the head to the floor, centred, with clear space above the head and the whole wheelchair and its wheels in view."
