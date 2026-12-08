@@ -1434,10 +1434,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       return `<i style="--x:${Math.round(Math.cos(a) * r)}px;--y:${Math.round(Math.sin(a) * r)}px;animation-delay:${(n % 3) * 60}ms">&#x2726;&#xFE0E;</i>`; }).join("");
     setTimeout(() => { box.innerHTML = ""; }, 1100);
   };
+  /* THE SUITS' PAIRS (Kathi, Dec 8): in Suits, each crown belongs to one suit, so they go together. Choosing a crown
+     dresses the guest in its suit (Fire: the Fearless Fire Keeper, Royal: the Wise Ice King, Oak: the Watchful
+     Winter Hunter), and choosing a suit puts its own crown back on, so the two never mismatch. Which crown is whose
+     comes from each suit's "crown" in DREAM.looks. The gowns mix freely, so nothing happens for them.
+     (k = the category just chosen in) */
+  const pairUp = k => {
+    if (S.style !== 1) return;                                                        // (Suits only)
+    const suits = DREAM.looks[1];
+    if (k === "crown") { const i = suits.findIndex(L => L.crown === S.crown); if (i >= 0) S.look = i; }
+    if (k === "look") S.crown = null;                                                 // (null = the suit's own crown)
+  };
   /* choose option n in the category you're in */
   const choose = n => {
     const k = catKey(), q = Q[k];
-    S[q.key] = n; S.touched[k] = true;
+    S[q.key] = n; S.touched[k] = true; pairUp(k);
     if (!$("mk-zoom").open) burst();                                                  // (no sparkles behind the close-up)
     paint();
   };
@@ -1458,7 +1469,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      colour and pose; the Glam Chair: hair and crown); the review card surprises the whole look. */
   const surprise = keys => {
     const any = k => { const ok = offered(k); return ok[Math.floor(Math.random() * ok.length)]; };   // a random one this style offers
-    keys.forEach(k => { S[Q[k].key] = any(k); S.touched[k] = true; });
+    keys.forEach(k => { S[Q[k].key] = any(k); S.touched[k] = true; pairUp(k); });   // (a surprise crown brings its suit)
   };
   /* one listener for every tap inside the Dressing Room (the buttons are redrawn as you play) */
   dbox.addEventListener("click", e => {
@@ -1490,7 +1501,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      the middle after a swipe (CSS scroll-snap). Which one is showing = how far the strip is scrolled / the screen's width. */
   const zoom = $("mk-zoom"), strip = zoom.querySelector(".zoom-strip");
   /* the picture the mirror would show if the guest chose option n in category k (chosen for a moment, then put back) */
-  const picFor = (k, n) => { const key = Q[k].key, keep = S[key]; S[key] = n; const p = mirrorPic(); S[key] = keep; return p; };
+  const picFor = (k, n) => { const key = Q[k].key, keep = { look: S.look, crown: S.crown, [key]: S[key] };
+    S[key] = n; pairUp(k); const p = mirrorPic(); Object.assign(S, keep); return p; };   // (a suit's crown shows its own suit)
   let zOpts = [];                                                                     // the options in the strip, in order
   const zW = () => (strip.firstElementChild || strip).getBoundingClientRect().width;  // one picture's width
   const zAt = () => Math.round(strip.scrollLeft / zW());                              // which one is showing
@@ -2175,7 +2187,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        could hold something old or garbled); anything else counts as lost */
     const lists = st => ({ look: DREAM.looks[st], colour: DREAM.colour, hair: GLAM.hair, face: st ? GLAM.groom : GLAM.makeup, crown: GLAM.crowns, pose: POSES[st] });
     const sound = v => v && (v.style === 0 || v.style === 1) && !DREAM.soon[v.style] && Object.entries(lists(v.style)).every(([k, l]) => v[k] == null || (Number.isInteger(v[k]) && v[k] >= 0 && v[k] < l.length));
-    if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); }
+    if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); pairUp("crown"); }   // (an older saved suit takes its crown's suit)
     thankFor("*");                                                     // (the coffee waits for the first custom look they copy: see SPENT)
     renderReview("custom"); open("soar");                            // (straight to the steps, unlocked)
   }
