@@ -72,10 +72,13 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 @keyframes dot { 50% { opacity: .15; } }
 .teleport.gone { opacity: 0; pointer-events: none; }
 
-/* ---- THE TOP CORNERS: the way back (left) and, for staging only, the Day switch (right) ---- */
+/* ---- THE TOP CORNERS: the way back (left) and, for staging only, the Day switch and the two coffee switches
+   stacked under it (right) ---- */
 .back, .stg { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 10px); padding: 8px 11px; border-radius: 3px; text-decoration: none; }
 .back { left: max(14px, env(safe-area-inset-left, 0px)); }
 .stg { right: max(14px, env(safe-area-inset-right, 0px)); font-size: 9px; }
+.stg.row2 { top: calc(env(safe-area-inset-top, 0px) + 44px); }
+.stg.row3 { top: calc(env(safe-area-inset-top, 0px) + 78px); }
 .stg b { color: var(--gold); font-weight: 700; }
 </style>
 </head>
@@ -84,6 +87,8 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 <div class="teleport" id="teleport" aria-hidden="true"><p>Teleporting <i>.</i> <i>.</i> <i>.</i></p></div>
 <a class="back crystal label" href="https://nebularising.media/thetradingpost/">&#x2190;&#xFE0E; 777 Daydream St.</a>
 <button class="stg crystal label" id="stg-day" type="button" hidden>Day · <b id="stg-d"></b></button>
+<button class="stg row2 crystal label" id="stg-lost" type="button" hidden>Back from shop · <b>look lost</b></button>
+<button class="stg row3 crystal label" id="stg-clear" type="button" hidden>Coffee · <b>clear</b></button>
 
 <style>
 /* ---- THE ROOM: two pictures of the same hall (Kathi's Dec 7 set), one for each shape of screen:
@@ -653,7 +658,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* I USE A WHEELCHAIR: a plain tick box above Copy prompt (free, never locked) */
 .chair { display: flex; align-items: center; justify-content: flex-start; gap: 9px; margin: 12px 0 2px; font: 400 14px/1.3 var(--body); color: rgba(246,239,226,.92); cursor: pointer; }
 .chair input { width: 18px; height: 18px; margin: 0; accent-color: #c9a96a; cursor: pointer; }
-.steps .go-panel { margin-top: 10px; }
+.steps .go-panel { margin-top: 10px; max-width: 100%; box-sizing: border-box; }
+.steps > li { min-width: 0; }
+.steps .go { white-space: normal; line-height: 1.3; text-align: center; }   /* (a long label, like Copy custom look prompt, wraps on a phone instead of pushing past the card: Dec 8) */
 .steps .patience { color: var(--gold); font-style: italic; }   /* (step 2: the portrait takes a while) */
 .steps .say { margin: 8px 0 0 !important; }
 .link { margin: 0; padding: 6px 4px; border: 0; background: none; font: inherit; color: rgba(246,239,226,.75); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -734,7 +741,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 <!-- THE GENERATE CARD: opens from "I'm ready to soar" on the review card. The guest makes the portrait in their own AI,
      so the card says so plainly, then walks them through it in four numbered steps, each with its button
      (see THE GENERATE CARD in the styles and the script). A custom look that isn't unlocked yet shows the thank-you
-     first (Buy Me A Small Coffee to Unlock, or Try Free Look); then the steps. -->
+     first (Buy Me A Coffee to Unlock, or Try Free Look); then the steps. -->
 <dialog class="pop" id="pop-soar" aria-label="Generate your portrait with AI"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place ice-card">
@@ -745,7 +752,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
     <div id="thanks" hidden>
       <p class="say" id="thanks-say"></p>
-      <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Small Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
+      <div class="go-panel crystal next" id="thanks-go"><a class="go crystal" id="thank-btn" href="#" target="_blank" rel="noopener">Buy Me A Coffee to Unlock <span aria-hidden="true">&#x2197;&#xFE0E;</span></a><button class="go crystal" type="button" id="try-free">Try Free Look</button></div>
     </div>
     <!-- the four steps -->
     <div id="g-own">
@@ -1405,11 +1412,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
                 : k === "hair" ? `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON.hairs[n]}</svg>`
                 : `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
       if (!offered(k).includes(n)) return "";                                       // (not offered in this style)
-      return `<button class="mk-chip" type="button" data-opt="${n}" aria-pressed="${n === shown}"><span class="tile crystal ice-btn">${art}</span>${PAID.includes(k) && n !== dflt(q.key) ? `<span class="lk-badge" role="img" aria-label="${n === shown && unlocked() ? "unlocked" : "unlocks with a small coffee"}">${LOCK(n === shown && unlocked())}</span>` : ""}<b>${opt.name}</b></button>`;
+      return `<button class="mk-chip" type="button" data-opt="${n}" aria-pressed="${n === shown}"><span class="tile crystal ice-btn">${art}</span>${PAID.includes(k) && n !== dflt(q.key) ? `<span class="lk-badge" role="img" aria-label="${n === shown && unlocked() ? "unlocked" : "unlocks with a coffee"}">${LOCK(n === shown && unlocked())}</span>` : ""}<b>${opt.name}</b></button>`;
     }).join("");
     const hint = dbox.querySelector(".mk-hint");                                    // (see THE THANK-YOU)
     hint.hidden = !PAID.includes(k);
-    hint.innerHTML = PAID.includes(k) ? `${LOCK()}Free with these wings: ${list[dflt(q.key)].name}. The rest unlock with a small coffee.` : "";
+    hint.innerHTML = !PAID.includes(k) ? ""
+      : waiting() ? `${LOCK(true)}Your coffee covers one custom look: the one you copy next.`             // (see A COFFEE WAITING)
+      : `${LOCK()}Free with these wings: ${list[dflt(q.key)].name}. The rest unlock with a coffee, one look per coffee.`;
     preload(k);
     const on = dbox.querySelector('.mk-chip[aria-pressed="true"]');
     if (on && !$("mk-zoom").open) on.scrollIntoView({ block: "nearest", inline: "center" });   // (not while the close-up slides)
@@ -1534,13 +1543,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      a Colour, Pose, Hair or Grooming other than the look's own, come with a thank-you: one per portrait.
      There's no moat, on purpose: it's "support me if you like what I'm doing, and come join the party". So the page
      takes the guest's word for it, with no payment check and no keys:
-       1. "Unlock with a thank-you" saves the look on the guest's phone (KEEP) and opens the Buy Me a Coffee shop
-          item in a new tab, so Nebula 9 stays open behind it.
+       1. "Buy Me A Coffee to Unlock" saves the look on the guest's phone (KEEP) and opens the shop item
+          (BMC_ITEM: the One Custom Look item, straight to it, not the whole shop) in a new tab, so Nebula 9 stays
+          open behind it.
        2. After paying, Buy Me a Coffee sends them to Nebula 9's address with ?thanks on the end (the shop item's
-          "Redirect to a URL after purchase").
+          "Redirect to a URL after purchase": https://nebularising.media/?thanks).
        3. Nebula 9 sees ?thanks (see ARRIVING WITH THANKS, at the end), brings back the saved look and unlocks it.
-     ONE PORTRAIT = ONE LOOK: the thank-you covers the look as it was (its LOOK CODE). Change a custom touch and the
-     new look needs its own; change it back and it's unlocked again.
+     ONE COFFEE = ONE LOOK (Kathi's call, Dec 8): the thank-you covers the look as it was (its LOOK CODE). Change a
+     custom touch and the new look needs its own coffee; change it back and it's unlocked again. A new coffee moves
+     the unlock to the new look.
+     A COFFEE WAITING: if the saved look was lost (they bought from the shop page itself, on another phone, or in a
+     private window), the coffee waits ("*") and covers the next custom look they copy. Until then the page says
+     so ("Your coffee covers one custom look"), so it never reads as unlimited.
      Locked, the prompt keeps the look's own colour, pose and hair (dflt), so the free look is still a whole look:
      take() is the one gate, and buildPrompt asks it for every custom touch.
      THE PADLOCKS show it in the panels: a gold padlock beside each paid tab's name, on every option but the look's own,
@@ -1548,7 +1562,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Once this look is unlocked, its padlocks open.
      To make a category free or paid, add or remove its name in PAID. */
   const PAID = ["colour", "pose", "hair", "groom"];
-  const BMC_ITEM = STAGING ? "" : "https://buymeacoffee.com/thisisnotrising/extras";   // Kathi's shop (staging: the button pretends)
+  const BMC_ITEM = STAGING ? "" : "https://buymeacoffee.com/thisisnotrising/e/607397";   // the One Custom Look item in Kathi's shop (staging: the button pretends)
   const val = k => S[Q[k].key] ?? dflt(Q[k].key);                                            // the answer's number
   const touches = () => PAID.filter(k => ALL[S.style].includes(k) && val(k) !== dflt(Q[k].key));  // the custom touches
   const lookCode = () => [S.style, S.look ?? 0, ...ALL[S.style].map(val)].join("-");         // e.g. "0-2-4-3-1-2"
@@ -1558,7 +1572,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     get: n => { try { return localStorage.getItem("nebula9-" + n); } catch (e) { return null; } },
     set: (n, v) => { try { localStorage.setItem("nebula9-" + n, v); } catch (e) {} } };
   let thanked = KEEP.get("thanks");          // a LOOK CODE, or "*" = the next look they copy (if the saved look was lost)
-  const unlocked = () => thanked === "*" || thanked === lookCode();
+  const waiting = () => thanked === "*";                       // A COFFEE WAITING: it covers the next custom look copied
+  const unlocked = () => waiting() || thanked === lookCode();
   /* THE REVIEW CARD'S TOGGLE (only when the look has custom touches): Free look = the wings' own colour, pose and
      hair, with the guest's crown, ready to copy; Custom look = theirs: locked, the thank-you button; unlocked, the
      steps and the prompt. RV remembers which one is showing; asFree draws the free look by blanking the custom
@@ -1572,23 +1587,26 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const take = k => PAID.includes(k) && (RV === "free" || !unlocked()) ? Q[k].list()[dflt(Q[k].key)] : ans(Q[k]);   // THE GATE
   const thankFor = code => { thanked = code; KEEP.set("thanks", code); };
   const LOCK = open => `<svg class="lk" aria-hidden="true"><use href="#${open ? "unlock" : "lock"}"/></svg>`;   // the gold padlock
-  /* the thank-you box on the review card: nothing when the look has no custom touches */
+  /* the thank-you box on the generate card: nothing when the look has no custom touches, unless a coffee is waiting
+     (then it says so, so the guest knows their coffee came through and what it covers) */
   const paintThanks = () => {
     const t = touches(), names = t.map(k => ans(Q[k]).name).join(" · ");
     const locked = t.length > 0 && RV === "custom" && !unlocked();
-    $("thanks").hidden = !t.length;
+    const these = S.style === 1 ? "colour, pose and grooming" : "colour, pose and hair";
+    $("thanks").hidden = !t.length && !waiting();
     $("thanks-go").hidden = !locked;                                    // locked: the thank-you comes first,
     $("g-own").hidden = locked;                                         // then the steps and the prompt
-    $("thanks-say").innerHTML = !t.length ? ""
+    $("thanks-say").innerHTML = !t.length ? (waiting() ? `<b>Your coffee is waiting${LOCK(true)}</b><br>Thank you for joining the party. It covers one custom look: tap Change my look to pick your ${these}, then copy your prompt.` : "")
       : RV === "free" ? `<b>The free look</b><br>Your wings in their own ${S.style === 1 ? "colour and pose, with your crown, as you are" : "colour, pose and hair, with your crown"}.`
-      : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One small coffee unlocks them for one portrait. Then your prompt is right here.`
-      : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your custom look is unlocked.`;
+      : locked ? `<b>Custom touches: ${names}${LOCK()}</b><br>One coffee unlocks this one look for one portrait. Then your prompt is right here.`
+      : waiting() ? `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. Your coffee covers one custom look: copying this prompt makes it this one.`
+      : `<b>${names}${LOCK(true)}</b><br>Thank you for joining the party. This custom look is unlocked. Change a custom touch and it's a new look.`;
     $("copy-prompt").textContent = !t.length ? "Copy prompt" : RV === "free" ? "Copy free look prompt" : "Copy custom look prompt";
   };
   $("thank-btn").addEventListener("click", e => {
     KEEP.set("look", JSON.stringify({ style: S.style, look: S.look, colour: S.colour, hair: S.hair, face: S.face, crown: S.crown, pose: S.pose }));
     if (BMC_ITEM) return void (e.currentTarget.href = BMC_ITEM);                        // (the link opens the shop)
-    e.preventDefault(); thankFor(lookCode()); renderReview("custom");                   // staging: pretend it came back
+    e.preventDefault(); arriveWithThanks();                                             // staging: pretend it came back (the same way in as live)
     $("thanks-say").insertAdjacentHTML("beforeend", "<br>(Staging: nothing was paid. Live, this opens Buy Me a Coffee.)");
   });
 
@@ -2152,8 +2170,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* ARRIVING WITH THANKS: Buy Me a Coffee sends a guest back as https://nebularising.media/?thanks (see THE THANK-YOU). Bring back
      the look they saved, unlock it, tidy the address (so a refresh or a shared link starts clean) and open their
-     review card at the portrait steps. */
-  if (new URLSearchParams(location.search).has("thanks")) {
+     review card at the portrait steps. arriveWithThanks is the one way in: the live ?thanks, staging's pretend
+     thank-you button and staging's "Back from shop · look lost" switch all run it. */
+  function arriveWithThanks() {
     let saved = null; try { saved = JSON.parse(KEEP.get("look")); } catch (e) {}
     /* only a sensible look comes back: Gowns or Suits, and every answer a whole number inside its own list (a phone
        could hold something old or garbled); anything else counts as lost */
@@ -2161,9 +2180,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const sound = v => v && (v.style === 0 || v.style === 1) && !DREAM.soon[v.style] && Object.entries(lists(v.style)).every(([k, l]) => v[k] == null || (Number.isInteger(v[k]) && v[k] >= 0 && v[k] < l.length));
     if (sound(saved)) { Object.assign(S, fresh(saved.style)); Object.keys(lists(saved.style)).forEach(k => { if (saved[k] != null) S[k] = saved[k]; }); thankFor(lookCode()); }
     else thankFor("*");                                                                // (the look was lost: the next one they copy)
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
     renderReview("custom"); open("soar");                            // (straight to the steps, unlocked)
   }
+  if (new URLSearchParams(location.search).has("thanks")) {
+    arriveWithThanks();
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+
+  /* STAGING ONLY: the coffee switches. "Back from shop · look lost" = come back as if bought from the shop page
+     itself (no saved look: the coffee waits). "Coffee · clear" = forget every coffee on this device, to start over. */
+  $("stg-lost").hidden = $("stg-clear").hidden = !STAGING;
+  $("stg-lost").addEventListener("click", () => { KEEP.set("look", ""); arriveWithThanks(); });
+  $("stg-clear").addEventListener("click", () => {
+    thanked = ""; KEEP.set("thanks", ""); KEEP.set("look", "");
+    document.querySelectorAll("dialog.pop[open]").forEach(o => o.close());
+  });
 
   /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
   const sd = () => { $("stg-d").textContent = isOpen() ? "From Dec 20" : "Before Dec 20"; };
