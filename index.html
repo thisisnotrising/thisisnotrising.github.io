@@ -901,12 +901,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Midnight", code: "MI", sw: "#1f2840", ai: "midnight blue tones", only: 0 },
       { name: "White Knight", code: "WK", sw: "#eeebe3", ai: "ivory white and pale silver", only: 1 },
       { name: "Midnight Prince", code: "MP", sw: "#161c30", ai: "deep midnight navy, almost black, with silver", only: 1 },
-      { name: "Amber", code: "AM", sw: "#c48a4a", ai: "soft, glowing amber and honey tones with warm copper, never deep red or orange, with gold", only: 1 } ],
+      { name: "Amber", code: "AM", sw: "#c9a46a", ai: "soft honey gold and pale amber, warm and glowing, never deep red or orange, with gold", only: 1 } ],
     style: ["Feminine", "Masculine"],
-    /* soon: a style that isn't open yet. Its button says "Coming soon" and can't be pressed (Masculine, Dec 7: its
-       looks, colours, poses, crowns and grooming are all written below, waiting for their pictures). To open it,
-       change its true to false. */
-    soon: [false, true],
+    /* soon: a style that isn't open yet. Its button says "Coming soon" and can't be pressed. To close a style again,
+       change its false to true. (Masculine opened Dec 8, with its three base pictures.) */
+    soon: [false, false],
     /* the looks, one list per style: looks[0] = Gowns, looks[1] = Suits.
        Suits (Kathi, Dec 8), each the partner of a gown: the Winter Hunter (androgynous; the Winter Pixie's), the Ice King
        (balanced; the Ice Queen's) and the Fire Keeper (masculine; the Woodland Fairy's).
@@ -917,7 +916,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        Crowns are left out of the looks' words: visitors choose those in the Glam Chair. There are no shoes to choose:
        the gowns flow to the floor (see WHIMSY and FEET), and the suits always wear riding boots.
        hair, crown, pose = the hair, crown and pose of its base picture: what Hair, Crown and Pose mean until the
-         guest picks one, so the prompt asks for what the mirror shows. (Suits: Hunter Runway, King Throne, Keeper Hero; crowns Oak leaves, Royal, Lightning.)
+         guest picks one, so the prompt asks for what the mirror shows. (Suits: Hunter Runway, King Throne, Keeper Hero; crowns Oak leaves, Royal, Fire antlers.
+         The suits don't offer poses: each keeps its own, so its pose is always this one.)
        sig = the look's signature colour (its place in the colour list): the colour its picture is made in, so the
        flip-through shows a range of colours, like a lookbook.
        dyed, keep (optional): which parts take the chosen colour, and which stay as they are, for the prompt's COLOUR
@@ -932,7 +932,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         { name: "Intuitive Woodland Fairy", sig: 0, hair: 1, pose: 2, crown: 3, note: "Golden vines and stars", ai: "an enchanted woodland-fairy couture gown glowing in golden winter light: criss-cross halter straps of braided gold vines that wrap the neck and frame a softly plunging V, lined in nude-tone tulle and embroidered so the bust is fully covered, leaving the shoulders and back bare; a fitted bodice wrapped in gold vines, pine sprigs, little berries, daisies and tiny lilac flowers; many floating tiers of sheer, gleaming organza edged in scalloped lace and tiny lace snowflakes, with a slit to mid-thigh, climbed all over by gold vines, pine sprigs, berries, daisies, lilac flowers and tiny gold stars; and four iridescent, dragonfly-like wings veined in gold, scattered with daisies, lilac flowers and stars and hung with crystal drops and little gold star charms" } ],
       [ { name: "Watchful Winter Hunter", sig: 7, crown: 4, pose: 0, animal: "the falcon", boots: "dark brown", note: "Armour & a falcon", ai: "an androgynous couture winter-hunter look, sleek and elegant: a long, slim coat of soft brushed wool with a high stand collar, cut close to the body and falling to the calf, open down the front and split for riding, its edges embroidered with fine silver vines and its lining a patterned silver-grey brocade that shows as it swings; over it, a fitted cuirass of antique-silver armour engraved all over with swirling filigree, with layered, sculpted plates on both shoulders fastened by round silver medallions, and a short mantle of layered falcon feathers beneath them; an engraved silver bracer on one forearm; two wide leather belts with buckles, and a silver plate at the waist; slim trousers; a falconer's long leather gauntlet on the other forearm, where a real, live gyrfalcon perches, the great white falcon of the north, speckled white and slate, alert, its talons gripping the glove; and great falcon wings of the same speckled white-and-slate feathers, spread wide behind the shoulders", keep: "the armour stays engraved antique silver, and the falcon, the feather mantle and the wings keep the falcon's own speckled white and slate" },
         { name: "Wise Ice King", sig: 6, crown: 6, pose: 1, animal: "the wolf", boots: "ivory", note: "Wolf fur & archangel wings", ai: "a couture ice-king look in the spirit of a white alpha wolf, regal and balanced: a long royal frock coat of brocade woven with a silver frost pattern of vines and leaves, with a high collar, fitted at the waist and flaring to the calf, over a matching waistcoat embroidered in silver with a row of small silver buttons, a shirt open at the collar, and slim trousers; a vast royal mantle of thick, silvered white faux wolf fur over the shoulders, sweeping to the floor; a heavy silver chain of office across the chest with a silver wolf's-head medallion; vast archangel wings of layered white feathers tipped in silver, rising high behind them; and beside them, a real, live white Arctic wolf, calm and loyal, standing close at their side and gazing straight at the camera with golden eyes, one of their hands resting gently on its head", keep: "the faux wolf fur and the archangel wings stay snow white, the silver stays silver, and the wolf stays a real white wolf" },
-        { name: "Fearless Fire Keeper", sig: 8, crown: 5, pose: 2, animal: "the phoenix", boots: "warm brown", note: "Lion fur & fire wings", ai: "a rugged, masculine couture mountain-man look with the spirit of a lion: a fitted, high-collared doublet of velvet brocade, embroidered all over in gold oak leaves, acorns and pine sprigs, ending at the hip, with its sleeves pushed up to the elbow; a gold lion's-head brooch on each shoulder, joined by draped gold chains across the chest; a wide leather belt with an ornate gold buckle, and a long, narrow embroidered panel hanging from it to below the knee; slim trousers of soft brown wool; a vast, floor-sweeping velvet cloak lined in gold oak-leaf brocade and bordered all round in thick faux lion fur, with a great, shaggy faux lion's-mane collar over the shoulders; great feathered wings of living golden fire, every feather glowing soft gold and amber and laced with fine, crackling veins of lightning, with sparks drifting from the tips; and a small phoenix of living golden fire, its wings spread, hovering just above their open palm", keep: "the faux lion fur keeps a lion's own tawny gold, the wings and the phoenix stay living golden fire and lightning, and the gold stays gold" } ] ]
+        { name: "Fearless Fire Keeper", sig: 8, crown: 5, pose: 2, animal: "the phoenix", boots: "warm brown", note: "Lion fur & fire wings", ai: "a rugged, masculine couture mountain-man look with the spirit of a lion: a fitted, high-collared doublet of velvet brocade, embroidered all over in gold oak leaves, acorns and pine sprigs, with a short skirt of layered, pointed panels ending high on the thigh, and its sleeves pushed up to the elbow; a gold lion's-head brooch on each shoulder, joined by draped gold chains across the chest; a wide leather belt with an ornate gold buckle, and a long, narrow embroidered panel hanging from it to below the knee; slim trousers of soft brown wool; a vast, floor-sweeping velvet cloak lined in gold oak-leaf brocade and bordered all round in thick faux lion fur, with a great, shaggy faux lion's-mane collar over the shoulders; great feathered wings of living golden fire, every feather glowing soft gold and amber and laced with fine, crackling veins of lightning, with sparks drifting from the tips; and a small phoenix of living golden fire, its wings spread, hovering just above their open palm", keep: "the faux lion fur keeps a lion's own tawny gold, the wings and the phoenix stay living golden fire and lightning, and the gold stays gold" } ] ]
   };
   const GLAM = {
     hair: [
@@ -947,7 +947,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       { name: "Floral & crystal", ai: "a wildly whimsical crown of silk flowers and tiny pearls, set with clear crystal points that catch the light", only: 0 },
       { name: "Forest", ai: "a wildly whimsical woodland crown of slender golden branches and vines, pine sprigs, little berries, daisies and tiny lilac flowers", only: 0 },
       { name: "Oak leaves", ai: "a slim gold circlet of oak leaves", only: 1 },                        // the Hunter's
-      { name: "Lightning", ai: "a crown of jagged gold lightning bolts set with clear crystal", only: 1 },   // the Fire Keeper's
+      { name: "Fire antlers", ai: "a crown of golden antlers, their tips burning with soft golden flame, on a jewelled gold band", only: 1 },   // the Fire Keeper's
       { name: "Royal", ai: "a tall gold royal crown, its engraved band rising into points shaped like gold leaves", only: 1 } ],   // the Ice King's
     makeup: [
       { name: "Bare & glowing", ai: "barely there, with glowing skin" },
@@ -993,9 +993,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      glam). The Dressing Room dresses you; the Glam Chair does the finishing touches. ALL = every choice of a look, in
      the order the YOUR LOOK row and the review card list them. To move a category, move its name. */
   const PATH = {
-    dressing: [["look", "colour", "pose"], ["look", "colour", "pose"]],
+    dressing: [["look", "colour", "pose"], ["look", "colour"]],
     glam:     [["hair", "crown"],          ["groom", "crown"]] };   // (Kathi, Dec 7: the Glam Chair opens on Hair)
-  const ALL = [["look", "colour", "pose", "crown", "hair"], ["look", "colour", "pose", "crown", "groom"]];
+  const ALL = [["look", "colour", "pose", "crown", "hair"], ["look", "colour", "crown", "groom"]];
+  /* (Kathi, Dec 8: the suits choose their colour, crown and grooming, and no pose: each suit keeps its own pose, as in
+     its picture (the Hunter on the runway, the King on his throne, the Keeper with his open palm), so buildPrompt
+     takes it from the look.) */
   const placeOf = k => PATH.glam.some(l => l.includes(k)) ? "glam" : "dressing";
   /* the answer to a question; a question the visitor skipped counts as its first answer */
   /* THE LOOK'S OWN: what a category means until the guest picks in it. Colour, crown, and for gowns hair and pose,
@@ -1054,7 +1057,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        c      the colour (its place in DREAM.colour): gowns 0 Cream, 1 Blush, 2 Ice, 4 Sage, 5 Midnight;
               suits 3 Royal Blue, 6 White Knight, 7 Midnight Prince, 8 Amber
        hair   0 Loose, 1 Upswept, 2 Braided, 3 High ponytail     (suits: null, their hair stays as in the photo)
-       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Oak leaves, 5 Lightning, 6 Royal
+       crown  0 Flowers, 1 Crystals, 2 Floral & crystal, 3 Forest; suits 4 Oak leaves, 5 Fire antlers, 6 Royal
        pose   gowns 0 Runway, 1 Cover girl (chin in hand), 2 Mid twirl, 3 Come hither (over the shoulder);
               suits 0 Runway, 1 Throne, 2 Hero
        face   suits' grooming: 0 As I am, 1 Clean shaven, 2 Bearded (the twin: clean-shaven as the Hunter, bearded as the King and the Keeper)
@@ -1123,8 +1126,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     { src: "assets/img/nebula9/wood-cr-braided.webp", look: 3, c: 0, hair: 2, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f5f0f8", fw: 0.116, th: "assets/img/nebula9/thumb-wood-cr-braided.webp" },
     { src: "assets/img/nebula9/wood-cr-ponytail.webp", look: 3, c: 0, hair: 3, crown: 3, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.011, b: 1.0, bg: "#f4f0f8", fw: 0.123, th: "assets/img/nebula9/thumb-wood-cr-ponytail.webp" },
     { src: "assets/img/nebula9/hunter-mp-base.webp", look: 0, c: 7, hair: null, crown: 4, pose: 0, w: 810, h: 1080, fx: 0.48, t: 0.019, b: 0.994, bg: "#f7f2f3", fw: 0.127, th: "assets/img/nebula9/thumb-hunter-mp-base.webp", st: 1, lead: true },
-    { src: "assets/img/nebula9/hunter-mp-crown-lightning.webp", look: 0, c: 7, hair: null, crown: 5, pose: 0, w: 810, h: 1080, fx: 0.48, t: 0.018, b: 0.994, bg: "#f4eff1", fw: 0.125, th: "assets/img/nebula9/thumb-hunter-mp-crown-lightning.webp", st: 1 },
-    { src: "assets/img/nebula9/king-wk-base.webp", look: 1, c: 6, hair: null, crown: 6, pose: 1, w: 810, h: 1080, fx: 0.5, t: 0.04, b: 0.994, bg: "#f1eef5", fw: 0.114, th: "assets/img/nebula9/thumb-king-wk-base.webp", st: 1, lead: true }
+    { src: "assets/img/nebula9/king-wk-base.webp", look: 1, c: 6, hair: null, crown: 6, pose: 1, w: 810, h: 1080, fx: 0.5, t: 0.04, b: 0.994, bg: "#f1eef5", fw: 0.114, th: "assets/img/nebula9/thumb-king-wk-base.webp", st: 1, lead: true },
+    { src: "assets/img/nebula9/keeper-am-base.webp", look: 2, c: 8, hair: null, crown: 5, pose: 2, w: 810, h: 1080, fx: 0.47, t: 0.026, b: 0.988, bg: "#f3f3f5", fw: 0.11, th: "assets/img/nebula9/thumb-keeper-am-base.webp", st: 1, lead: true }
   ];
   // every colour that has a picture also gets a look tile (the first picture listed for it)
   PICS.forEach(p => { const code = codeOf.look(p.st ?? 0, p.look, p.c); REAL[code] ??= p.src; THUMB[code] ??= p.th; });
@@ -1663,7 +1666,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const suit = S.style === 1, look = DREAM.looks[S.style][S.look ?? 0], c = take("colour");   // (take: THE THANK-YOU's gate)
     const hair = suit ? GLAM.hair[0] : take("hair");           // Suits don't choose hair: it stays as in the photo
     const face = suit ? take("groom") : GLAM.makeup[1];   // gowns: soft glam
-    const crown = ans(Q.crown), pose = take("pose");
+    const crown = ans(Q.crown), pose = suit ? POSES[1][look.pose ?? 0] : take("pose");   // (a suit's pose is its own)
     /* I USE A WHEELCHAIR (Kathi's Dec 8 test: ChatGPT kept the Runway's stride and left the wheelchair out, even when
        told to adapt the pose): when a guest ticks it, the prompt says so up front and every standing word goes: the pose
        is its seated version, the feet rest on the footrest, the chair is let into the white set, and the framing shows
