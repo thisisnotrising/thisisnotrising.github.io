@@ -424,7 +424,7 @@ dialog.pop::backdrop { background: transparent; }
 dialog.pop { overflow-y: auto; }
 /* the gold line above each place's name says what the place is for. No numbers: guests wander in any order. */
 .note.place { padding-top: 24px; }
-/* the line under a place's title (the Dressing Room's "Which fairy are you?"), in the name plate's italic */
+/* the line under a place's title ("Choose your avatar"), in the name plate's italic */
 .place .sub { margin: -4px auto 10px; font: italic 500 19px/1.2 "Cormorant Garamond", Georgia, serif; color: rgba(246,239,226,.88); text-shadow: 0 0 12px rgba(185,215,255,.5); }
 .kicker { margin: 0 0 6px; font: 600 10px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 /* the choices: crystal tiles; the chosen one gets a gold ring */
@@ -473,6 +473,10 @@ dialog.pop { overflow-y: auto; }
 .fmt .pick:last-child { grid-column: span 2; }   /* three choices: the two covers side by side, the photo underneath */
 .acts { display: grid; gap: 6px; margin-top: 12px; width: 100%; box-sizing: border-box; }
 .acts .go { width: 100%; justify-content: center; box-sizing: border-box; white-space: normal; font-size: 11px; letter-spacing: .14em; }
+/* SHARE ON SOCIALS opens a row of four, two by two: Substack, Instagram, Facebook, X */
+.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.socials[hidden] { display: none; }
+.socials .go { padding: 11px 8px; font-size: 10px; }
 /* once developed, switching between the print and the cover is quick */
 .print.done .ph img { transition: filter .4s; }
 /* the render list's rows: a code on the left, a name on the right */
@@ -570,7 +574,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    760px wide or more, wider than tall and at least 560px tall (laptops, computers, a wide window): two columns, like
    a fashion site, both growing with the screen:
      --mw  the mirror, on the left: as big as the screen's height allows (the height minus room for the card's heading,
-           its "Which fairy are you?" line and edges, turned into a width by the mirror's shape, 880 x 1120), at most 46% of the screen's width, and
+           its "Choose your avatar" line and edges, turned into a width by the mirror's shape, 880 x 1120), at most 46% of the screen's width, and
            never more than 760px
      --rw  everything else, on the right (Feminine | Masculine, the name plate, the orbs, the tiles, YOUR LOOK and the
            buttons): the rest of the screen, between 380px and 640px
@@ -664,7 +668,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <!-- the place is the small gold line; the action is the title (Kathi, Dec 7: "so the action is obvious") -->
     <p class="kicker">Dressing Room</p>
     <h2>Pick your wings</h2>
-    <p class="sub">Which fairy are you?</p>
+    <p class="sub">Choose your avatar</p>
     <!-- The script draws the makeover (the mirror, the orbs, the tray) in here: see THE MAKEOVER in the script -->
     <div id="d-screen"></div>
   </div>
@@ -679,6 +683,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
     <p class="kicker">Glam Chair</p>
     <h2>Pick your crown</h2>
+    <p class="sub">Choose your avatar</p>
     <!-- the makeover (the vanity's mirror, the orbs, the tray) moves in here: see THE ONE DOOR IN in the script -->
     <div id="g-slot"></div>
   </div>
@@ -781,8 +786,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           <button class="pick crystal" type="button" data-fmt="colour" aria-pressed="false">Polaroid</button>
         </div>
         <div class="go-panel crystal acts">
-          <button class="go crystal" type="button" id="dl">Download <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
-          <button class="go crystal" type="button" id="share">Share on Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="dl">Save as image <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="share" aria-expanded="false" aria-controls="socials">Share on socials <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+          <div class="socials" id="socials" role="group" aria-label="Share on" hidden>
+            <button class="go crystal" type="button" data-social="substack">Substack</button>
+            <button class="go crystal" type="button" data-social="instagram">Instagram</button>
+            <button class="go crystal" type="button" data-social="facebook">Facebook</button>
+            <button class="go crystal" type="button" data-social="x">X</button>
+          </div>
           <button class="go crystal" type="button" id="hang">Hang your Polaroid on the Wall of Humans <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
         </div>
         <p class="say" id="say" hidden></p>
@@ -1063,7 +1074,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     { src: "assets/img/nebula9/queen-ib-crown-mixed.webp", look: 1, c: 2, hair: 3, crown: 2, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.006, b: 1.0, bg: "#eee4e5", fw: 0.119, th: "assets/img/nebula9/thumb-queen-ib-crown-mixed.webp" },
     { src: "assets/img/nebula9/queen-ib-crown-forest.webp", look: 1, c: 2, hair: 3, crown: 3, pose: 0, w: 810, h: 1080, fx: 0.52, t: 0.003, b: 1.0, bg: "#eee5e6", fw: 0.117, th: "assets/img/nebula9/thumb-queen-ib-crown-forest.webp" },
     { src: "assets/img/nebula9/boho-sa-base.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.53, t: 0.017, b: 1.0, bg: "#b38c74", fw: 0.121, th: "assets/img/nebula9/thumb-boho-sa-base.webp", lead: true },
-    { src: "assets/img/nebula9/boho-sa-hither.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 3, w: 810, h: 1080, fx: 0.54, t: 0.0, b: 1.0, bg: "#fefefe", fw: 0.327, th: "assets/img/nebula9/thumb-boho-sa-hither.webp" },
     { src: "assets/img/nebula9/boho-sa-runway.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 0, w: 810, h: 1080, fx: 0.51, t: 0.019, b: 1.0, bg: "#b48a70", fw: 0.125, th: "assets/img/nebula9/thumb-boho-sa-runway.webp" },
     { src: "assets/img/nebula9/boho-sa-cover.webp", look: 2, c: 4, hair: 2, crown: 0, pose: 1, w: 810, h: 1080, fx: 0.45, t: 0.031, b: 1.0, bg: "#b68c73", fw: 0.153, th: "assets/img/nebula9/thumb-boho-sa-cover.webp" },
     { src: "assets/img/nebula9/boho-sa-loose.webp", look: 2, c: 4, hair: 0, crown: 0, pose: 2, w: 810, h: 1080, fx: 0.51, t: 0.024, b: 1.0, bg: "#b78f73", fw: 0.235, th: "assets/img/nebula9/thumb-boho-sa-loose.webp" },
@@ -1877,7 +1887,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const HAND = "'Nothing You Could Do', cursive";
     let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;   // a fixed wobble, -0.5 to 0.5
     x.save(); x.translate(W / 2, M + IH + 140); x.rotate(-.025);           // the label, centred, a little askew
-    x.fillStyle = "#1f1b19"; x.textBaseline = "middle";                     // the felt-tip's ink
+    x.fillStyle = x.strokeStyle = "#1f1b19"; x.textBaseline = "middle";   // the felt-tip's ink
+    x.lineJoin = x.lineCap = "round";                                        // (a round, soft nib)
     const LINES = ["I\u2019m Ready to Soar.", "NRM Winter Ball \u201926"];      // (\u2019 = the apostrophe in I'm and '26)
     let fs = 72; x.font = `400 ${fs}px ${HAND}`;
     const tw = Math.max(...LINES.map(t => x.measureText(t).width)); if (tw > W - 200) fs = Math.floor(fs * (W - 200) / tw);
@@ -1888,7 +1899,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         x.save(); x.translate(left + x.measureText(t.slice(0, i)).width, y + rnd() * 6);
         x.rotate(rnd() * .08); const k = 1 + rnd() * .08; x.scale(k, k);
         x.globalAlpha = .86 + rnd() * .2;
-        x.fillText(ch, 0, 0); x.fillText(ch, .8, .5);                     // twice, a hair apart: the felt pen
+        x.lineWidth = fs * .055; x.strokeText(ch, 0, 0);                    // THE THICK FELT PEN (Kathi, Dec 7): every stroke
+        x.fillText(ch, 0, 0); x.fillText(ch, .8, .5);                     //   drawn wide and round, then filled twice, a hair apart
         x.restore();
       });
     });
@@ -1903,7 +1915,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Polaroid, while the print develops in the dark. */
   $("shoot").addEventListener("click", async () => {
     $("b-say").hidden = true;
-    $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false;
+    $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false; $("socials").hidden = true;
     $("say").hidden = true; $("wallform").hidden = true; setFmt(isOpen() ? "cover" : "colour");   // (see OPENING DAY)
     document.querySelector("#b-after .fmt").hidden = !isOpen();
     $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
@@ -1931,12 +1943,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("copied").hidden = false;
   });
   const say = t => { $("say").textContent = t; $("say").hidden = false; };
-  /* DOWNLOAD: saves whichever print is showing. (Some phones open the picture instead: then press and hold it to save.) */
-  $("dl").addEventListener("click", () => {
-    const a = document.createElement("a"); a.href = urls[fmt];
-    a.download = `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
-    document.body.appendChild(a); a.click(); a.remove();
-    say("Saved. If nothing downloaded, press and hold your print to save it.");
+  /* THE PRINT AS A FILE, for saving and sharing: whichever print is showing, as a JPEG. A phone shares it through its own
+     share menu (where Save Image puts it in the photos, and each social app that's installed appears); a computer
+     downloads it. */
+  const printName = () => `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
+  const printFile = async () => new File([await (await fetch(urls[fmt])).blob()], printName(), { type: "image/jpeg" });
+  const phone = () => matchMedia("(pointer: coarse)").matches;                // (a touch screen: a phone or a tablet)
+  const shareSheet = async text => {                                          // true if the phone's share menu opened
+    try { const f = await printFile(); if (phone() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share(text ? { files: [f], text } : { files: [f] }); } else return false; }
+    catch (e) { if (!(e && e.name === "AbortError")) return false; }          // (closing the menu counts as done)
+    return true;
+  };
+  const download = () => { const a = document.createElement("a"); a.href = urls[fmt]; a.download = printName(); document.body.appendChild(a); a.click(); a.remove(); };
+  /* SAVE AS IMAGE: on a phone, the share menu (choose Save Image: it goes to the photos); on a computer, a download.
+     (Some phones open the picture instead: then press and hold it to save.) */
+  $("dl").addEventListener("click", async () => {
+    say("Choose Save Image to put it in your photos.");
+    if (await shareSheet()) return;
+    download(); say("Saved. If nothing downloaded, press and hold your print to save it.");
   });
   /* HANG IT: the Polaroid goes to the Sheet's Wall tab, to wait for Kathi's Show tick */
   $("hang").addEventListener("click", () => { $("wallform").hidden = false; $("say").hidden = true; humanCheck("ts-wall", "tsWall"); if (!$("w-name").value) $("w-name").value = $("c-name").value; $("w-name").focus(); });
@@ -1950,18 +1974,31 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (res.ok) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; say("Thank you. It goes up on the Wall once Kathi gives it the OK."); }
     else say(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
   });
-  /* SHARE ON SUBSTACK: Substack has no "share to Substack" link, so the phone's own share menu opens with the print
-     that's showing (Substack is in it when its app is on the phone). Where a browser can't share pictures (most
-     computers), the print is saved and Substack Notes opens in a new tab, ready for it to be attached. */
-  $("share").addEventListener("click", async () => {
-    const name = `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
-    const text = "My portrait from the NOT RISING Winter Ball" + (STAGING ? "" : ": " + location.origin + location.pathname);
-    try {
-      const file = new File([await (await fetch(urls[fmt])).blob()], name, { type: "image/jpeg" });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text }); return; }
-    } catch (e) { if (e && e.name === "AbortError") return; }           // (they closed the share menu)
-    $("dl").click(); window.open("https://substack.com/notes", "_blank", "noopener");
-    say("Saved. In Substack Notes, start a new note and attach your print.");
+  /* SHARE ON SOCIALS: opens the four choices. None of the four takes a picture through a link, so:
+       - on a phone, each choice opens the phone's share menu with the print and its caption: the guest taps that
+         app's icon in the menu (it's there when the app is on the phone)
+       - on a computer, each choice saves the print, copies the caption, and opens that site in a new tab, ready for a
+         new post (X even starts the post with the caption)
+     CAPTION is what the post says; the link brings their friends to Nebula 9. */
+  const SOCIAL = {
+    substack:  { name: "Substack",  web: () => "https://substack.com/notes" },
+    instagram: { name: "Instagram", web: () => "https://www.instagram.com/" },
+    facebook:  { name: "Facebook",  web: () => "https://www.facebook.com/" },
+    x:         { name: "X",         web: text => "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) } };
+  const caption = () => "I'm Ready to Soar. My portrait for the NOT RISING Winter Ball" + (STAGING ? "" : ": " + location.origin + location.pathname);
+  $("share").addEventListener("click", () => {
+    const show = $("socials").hidden; $("socials").hidden = !show; $("share").setAttribute("aria-expanded", String(show));
+  });
+  $("socials").addEventListener("click", async e => {
+    const b = e.target.closest("[data-social]"); if (!b) return;
+    const s = SOCIAL[b.dataset.social], text = caption();
+    say(`In the share menu, tap ${s.name}.`);
+    if (await shareSheet(text)) return;
+    download();
+    try { await navigator.clipboard.writeText(text); } catch (err) {}
+    window.open(s.web(text), "_blank", "noopener");
+    say(b.dataset.social === "x" ? "Saved. Your post has its caption: attach your print and post."
+      : `Saved, and your caption is copied. In ${s.name}, start a new post, attach your print and paste.`);
   });
 
   /* THE WALL OF HUMANS: the Polaroids Kathi has ticked Show (asked once per visit), each opening its guest's Substack.
