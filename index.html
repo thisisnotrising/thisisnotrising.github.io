@@ -172,7 +172,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
   text-shadow: 0 1px 2px rgba(0,0,0,.65); touch-action: manipulation; }
 /* THE TINTED GLASS, on every navigation sign in Nebula 9, so they all match: the hall's floating signs, the panel, the
    way back to 777 Daydream St., the name tag that follows the mouse over a place, the staging switches, and inside the
-   popups every panel of buttons (Glam Chair / Surprise me / Review look, I'm ready to soar...) and every single button
+   popups every panel of buttons (Choose Hair or Choose Outfit / Surprise Me / Review My Look, I'm ready to soar...) and every single button
    in its little panel (Pick your wings, The Photobooth, Copy your look, Open ChatGPT, Download...), plus the
    Photobooth's "Add the portrait" button. The tint: warm smoke, clear, no frosting.
    Three kinds:
@@ -1334,10 +1334,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="fine mk-hint" hidden></p>
       <div class="mk-sum" aria-label="Your look"></div>
       <div class="mk-acts crystal">
-        ${SET === SETS.dressing ? `<button class="go crystal" type="button" id="to-glam">Glam Chair <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`
-                                : `<button class="go crystal" type="button" id="to-dressing">Dressing Room <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`}
-        <button class="go crystal" type="button" id="shuffle">Surprise me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
-        <button class="go crystal wide" type="button" id="to-review">Review look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+        ${SET === SETS.dressing ? `<button class="go crystal" type="button" id="to-glam">${S.style ? "Choose Grooming" : "Choose Hair"} <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`
+                                : `<button class="go crystal" type="button" id="to-dressing">Choose Outfit <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`}
+        <button class="go crystal" type="button" id="shuffle">Surprise Me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
+        <button class="go crystal wide" type="button" id="to-review">Review My Look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>`;
     paint();
   };
