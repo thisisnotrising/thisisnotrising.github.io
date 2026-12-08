@@ -36,11 +36,16 @@ Kathi: a fuller ceiling, a rack that matches the gowns and suit, the camera aime
 - **Camera.** The lens had been drawn on the camera's side. Now it faces the booth from the far side: the box recedes, and only the brass rim peeks out. The flash in `index.html` moved with it.
 - **Stairs** (wide picture; the tall already had one). The balcony railing above the top step is gone, and a new gold post ends the railing.
 
+## The moonlit link preview (`make_share_moonlit.py`, same day)
+
+Kathi wanted the bar under the link preview (the strip with the title, in Messages) to match the blue-hour hall. Since iOS 18 and macOS 15, Messages picks that bar's colour from the picture itself; no setting on the page controls it. The hall's golds are its most colourful parts, so the bar came out taupe-brown. Of three trials she chose **Moonlit**: the same picture with every red, orange and gold pixel losing 45% of its colour strength (brightness and hue kept), so the golds read as silvery champagne and the moonlit blues lead. It is saved as `share-moonlit.jpg`, and the page's `og:image` points to it. The hall pictures themselves are not changed.
+
 ## Running it
 
 ```
 python3 make_bluehour.py champagne-wide.png champagne-tall.png bluehour-tall.png out/
 python3 make_finish.py out/
+python3 make_share_moonlit.py out/
 ```
 
 The inputs are Kathi's renders of Dec 8 (the champagne pair went live that morning, in commit a599f47). The recipe needs Python with opencv-contrib-python, numpy, scipy, pillow and playwright, plus Google Chrome (set `CHROME=` if Chrome lives somewhere else). Rebuilt from scratch, it matches the published pictures pixel for pixel.
