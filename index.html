@@ -460,6 +460,14 @@ dialog.pop { overflow-y: auto; }
 .file input:focus-visible + label { outline: 2px solid #fff; outline-offset: 3px; }
 .check { display: flex; gap: 10px; align-items: flex-start; margin: 16px auto 0; max-width: 300px; text-align: left; font: 400 14px/1.4 var(--body); cursor: pointer; }
 .check input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--gold); }
+/* THE PHOTOBOOTH'S ORDER: three short steps in a row, each with a gold number, so it's plain the booth comes last */
+.b-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 320px; margin: 16px auto 4px; padding: 0; list-style: none; }
+.b-steps li { display: flex; flex-direction: column; align-items: center; gap: 6px; font: 400 13px/1.3 var(--body); color: rgba(246,239,226,.9); text-wrap: balance; }
+.b-steps b { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--gold); border-radius: 50%; font: 600 12px/1 var(--body); color: var(--gold); }
+/* PRIVATE BY DESIGN: the Photobooth's promise, with a small gold lock, as bright as the 18+ line */
+.safe { margin: 14px auto 0 !important; max-width: 300px !important; text-align: center; font: 400 13px/1.45 var(--body) !important; color: rgba(246,239,226,.9); }   /* centred (Kathi, Dec 10) */
+.safe svg { display: inline-block; width: 13px; height: 13px; margin-right: 6px; vertical-align: -2px; color: var(--gold); }
+.safe b { color: var(--gold); font-weight: 600; }
 .fine { margin: 10px auto 0 !important; font-size: 12px !important; line-height: 1.45 !important; color: rgba(246,239,226,.66); max-width: 300px !important; }
 /* the Photobooth: what's still missing, or the camera button */
 .b-how { margin-top: 14px !important; font-size: 14px !important; }
@@ -735,13 +743,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      so the card says so plainly, then walks them through it in four numbered steps, each with its button
      (see THE GENERATE CARD in the styles and the script). A custom look that isn't unlocked yet shows the thank-you
      first (Buy Me A Coffee to Unlock, or Try Free Look); then the steps. -->
-<dialog class="pop" id="pop-soar" aria-label="Generate your portrait with AI"><div class="box">
+<dialog class="pop" id="pop-soar" aria-label="Make it in your AI"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place ice-card">
     <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
     <p class="kicker">Ready to soar</p>
-    <h2>Generate your portrait with AI</h2>
-    <p class="lead">You make it yourself: copy your look as a prompt, then your own AI turns a photo of you into your portrait.</p>
+    <h2>Make it in your AI</h2>
+    <p class="lead">Your own AI turns your photo into your look.</p>
     <!-- custom touches: unlocked with a thank-you on Buy Me a Coffee (see THE THANK-YOU in the script) -->
     <div id="thanks" hidden>
       <p class="say" id="thanks-say"></p>
@@ -750,18 +758,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <!-- the four steps -->
     <div id="g-own">
       <ol class="steps">
-        <li><b>Copy prompt</b><span>Keep this window open: you'll come back here.</span>
+        <li><b>Copy prompt</b><span>Keep this page open.</span>
           <label class="chair"><input type="checkbox" id="chair"> I use a wheelchair</label>
           <div class="go-panel crystal"><button class="go crystal" type="button" id="copy-prompt">Copy prompt</button></div>
           <p class="say" id="copied" hidden></p>
           <textarea class="prompt-box" id="prompt-box" rows="8" readonly hidden aria-label="Your prompt, for your AI"></textarea></li>
-        <li><b>Paste in AI</b><span>ChatGPT recommended. Add one clear, well-lit photo of yourself, paste the prompt and send.</span><span class="patience">It's an intricate prompt. Give it time to develop.</span>
+        <li><b>Paste in AI</b><span>Add one clear photo of you, paste, send. ChatGPT works best.</span><span class="patience">Give it time to develop.</span>
           <div class="go-panel crystal"><a class="go crystal" id="open-ai" href="https://chatgpt.com/" target="_blank" rel="noopener">Open ChatGPT <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></div></li>
-        <li><b>Save as image</b><span>Save the portrait it makes to your phone or computer.</span></li>
-        <li><b>Upload to the Photobooth</b><span>Come back here and bring your generated portrait to the Photobooth.</span>
+        <li><b>Save it</b><span>Save the portrait to your device.</span></li>
+        <li><b>Add it to the Photobooth</b><span>Come back here.</span>
           <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div></li>
       </ol>
-      <p class="fine">Your photo stays with your own AI. Nebula 9 never sees it.</p>
+      <p class="fine">Your photo stays with your AI. Nebula 9 never sees it.</p>
     </div>
     <p class="fine back-to"><button class="link" type="button" data-next="review">&#x2190;&#xFE0E; Change my look</button></p>
   </div>
@@ -770,23 +778,27 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 <dialog class="pop" id="pop-booth" aria-label="The Photobooth"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place">
-    <p class="kicker">Snap a photo</p>
     <h2>The Photobooth</h2>
     <div id="b-ready">
-      <!-- no portrait yet: one door, to the Dressing Room -->
+      <!-- no portrait yet: the order, so nobody mistakes the booth for a camera that transforms a selfie (Kathi, Dec 10),
+           and one door, to the Dressing Room -->
       <div id="b-todo">
-        <p class="b-how">No portrait yet?</p>
-        <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="dressing" id="todo-look">Pick your wings <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+        <ol class="b-steps"><li><b>1</b>Build your look</li><li><b>2</b>Make it in your AI</li><li><b>3</b>Add it here</li></ol>
+        <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="dressing" id="todo-look">Build your look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
       </div>
       <!-- the portrait the guest's own AI made -->
       <div id="b-own">
-        <div class="mirror" id="b-mirror"><span>Your portrait</span></div>
-        <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal">Add the portrait your AI made</label></div>
-        <label class="check"><input type="checkbox" id="ok-own"><span>I'm 18 or older, and this portrait is of me.</span></label>
-        <p class="fine" id="b-fine">Your portrait stays on your device.</p>
+        <div class="mirror" id="b-mirror"><span>Your AI portrait</span></div>
+        <!-- PRIVATE BY DESIGN (Dec 10): said where guests decide, just above the button. It's true to the code: the portrait
+             is read and the Polaroid made in the guest's own browser; nothing is sent anywhere unless they choose to hang
+             their Polaroid on the Wall (and only once the Wall's script is connected). The words after the lock are set by
+             showBooth(), so they change when the Wall opens. -->
+        <p class="safe"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Private.</b> <span id="b-fine">Made on your device. Never uploaded.</span></span></p>
+        <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal">Add your AI portrait</label></div>
+        <label class="check"><input type="checkbox" id="ok-own"><span>I'm 18+ and this is me.</span></label>
       </div>
       <div id="b-go" hidden>
-        <form class="wallform" id="b-name" onsubmit="return false" hidden><label for="c-name">Your name, for the cover</label><input id="c-name" maxlength="28" autocomplete="name" placeholder="First and last name"></form>
+        <form class="wallform" id="b-name" onsubmit="return false" hidden><label for="c-name">Name for the cover</label><input id="c-name" maxlength="28" autocomplete="name" placeholder="First and last name"></form>
         <input class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="go-panel crystal next"><button class="go crystal" type="button" id="shoot" disabled>Take the photo <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
       </div>
@@ -807,15 +819,15 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           <button class="pick crystal" type="button" data-fmt="colour" aria-pressed="false">Polaroid</button>
         </div>
         <div class="go-panel crystal acts">
-          <button class="go crystal" type="button" id="dl">Save as image <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
-          <button class="go crystal" type="button" id="share" aria-expanded="false" aria-controls="socials">Share on socials <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="dl">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="share" aria-expanded="false" aria-controls="socials">Share <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
           <div class="socials" id="socials" role="group" aria-label="Share on" hidden>
             <button class="go crystal" type="button" data-social="substack">Substack</button>
             <button class="go crystal" type="button" data-social="instagram">Instagram</button>
             <button class="go crystal" type="button" data-social="facebook">Facebook</button>
             <button class="go crystal" type="button" data-social="x">X</button>
           </div>
-          <button class="go crystal" type="button" id="hang">Hang your Polaroid on the Wall of Humans <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="hang">Hang on the Wall <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
         </div>
         <p class="say" id="say" hidden></p>
         <form class="wallform" id="wallform" hidden>
@@ -1773,7 +1785,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("b-todo").hidden = !!S.portrait;
     $("b-go").hidden = !S.portrait;
     $("b-name").hidden = !isOpen();                                   // the name is for the cover: from opening day
-    $("b-fine").textContent = canHang() ? "Your portrait stays on your device unless you hang your Polaroid on the Wall." : "Your portrait stays on your device.";
+    $("b-fine").textContent = canHang()
+      ? "Made on your device. Uploaded only if you hang it on the Wall."
+      : "Made on your device. Never uploaded.";
     gateShoot();
   };
   const gateShoot = () => { $("shoot").disabled = !(S.portrait && S.okOwn); };
@@ -2124,7 +2138,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       document.addEventListener("visibilitychange", went, { once: true }); addEventListener("pagehide", went, { once: true });
       const url = s.app(text);
       if (url.startsWith("https:")) window.open(url, "_blank", "noopener"); else location.href = url;
-      const first = savedPrint === urls[fmt] ? "" : "Tap Save as image first, so your print is in your photos. ";
+      const first = savedPrint === urls[fmt] ? "" : "Tap Save first, so your print is in your photos. ";
       say(first + (b.dataset.social === "x" ? "Your post already has its caption: add your print from your photos."
         : `Your caption is copied: in ${s.name}, add your print from your photos and paste.`));
       setTimeout(() => {                                                       // still here: the app isn't on this phone
