@@ -673,9 +673,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 /* the human check's little widget (only appears once the site has its Turnstile key) */
 .ts-box { display: flex; justify-content: center; margin-top: 12px; } .ts-box:empty { display: none; }
-/* the Wall of Humans: covers two across, each opening its guest's Substack */
-.wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; } .wall-grid:empty { display: none; }
-.wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 1080 / 1350; object-fit: cover; border-radius: 3px; }   /* (the Polaroid's shape) */
+/* the Wall of Humans: its card widens with the screen (Kathi, Dec 11), up to 1600px, and the covers fill it: two across
+   on a phone, then as many as fit at 180px or wider each (about 3 on an iPad, 5 on a laptop, 8 on a big screen) */
+#pop-wall .note { width: min(94vw, 1600px); }
+.wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; width: 100%; } .wall-grid:empty { display: none; }
+@media (min-width: 640px) { .wall-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; } }
+.wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 816 / 1056; object-fit: cover; border-radius: 3px; }   /* (the cover's shape) */
 .wall-card figcaption { margin-top: 5px; font: 600 10px/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.75); }
 .note .stage-cap { margin-top: 6px !important; }
 /* a colour swatch on each colour choice */
@@ -791,8 +794,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <div id="b-own">
         <div class="mirror" id="b-mirror"><span>Your AI portrait</span></div>
         <!-- PRIVATE BY DESIGN (Dec 10): said where guests decide, just above the button. It's true to the code: the portrait
-             is read and the Polaroid made in the guest's own browser; nothing is sent anywhere unless they choose to hang
-             their Polaroid on the Wall (and only once the Wall's script is connected). The words after the lock are set by
+             is read and the prints made in the guest's own browser; nothing is sent anywhere unless they choose to hang
+             their cover on the Wall (and only once the Wall's script is connected). The words after the lock are set by
              showBooth(), so they change when the Wall opens. -->
         <p class="safe"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Private.</b> <span id="b-fine">Made on your device. Never uploaded.</span></span></p>
         <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal">Add your AI portrait</label></div>
@@ -858,10 +861,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
     <h2>The Wall of Humans</h2>
-    <p>The guest book. Every guest's Polaroid hangs here, and each one opens their Substack.</p>
+    <p>The guest book. Every guest's NOT RISING cover hangs here, and each one opens their Substack.</p>
     <p class="say" id="wall-mine" hidden>Yours is waiting for Kathi's OK.</p>
     <div class="wall-grid" id="wall-grid"></div>
-    <span class="soon" id="wall-soon">First Polaroids soon</span>
+    <span class="soon" id="wall-soon">First covers soon</span>
   </div>
   <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
 </div></dialog>
@@ -1569,10 +1572,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   });
   zoom.addEventListener("keydown", e => { if (e.key === "ArrowRight") zGo(1); if (e.key === "ArrowLeft") zGo(-1); });
 
-  /* THE NEBULA 9 SCRIPT: the address of Kathi's Nebula 9 Apps Script (tools/nebula9.gs), which keeps the Wall of
+  /* THE NEBULA 9 SCRIPT: the address of Kathi's Nebula 9 Apps Script (tools/nebula9/nebula9.gs), which keeps the Wall of
      Humans, and Cloudflare Turnstile's public site key. Both are public on purpose (a browser has to know them); the
      secret stays inside the script. Empty = staging: hanging a cover pretends. */
-  const NEBULA9_URL = "";
+  const NEBULA9_URL = "https://script.google.com/macros/s/AKfycbyuPrRbFLBfK2747pUN9Ue9xXaHb854tNDwpZ7QVNkxVjZ-UEUy7kyDSdu5JXyim10c8g/exec";   // (Kathi's "Nebula 9 Wall of Humans" Sheet, deployed Dec 11)
   const TURNSTILE_SITEKEY = "";
 
   /* THE THANK-YOU (Kathi's Buy Me a Coffee): the Wings and the Crown are free. The custom touches,
@@ -1800,7 +1803,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      word yet about covers; the Wall shows its opening day. Staging: the "Day" switch at the top shows either side. */
   const OPENS = new Date(2026, 11, 20);           // midnight, Dec 20 (months count from 0, so 11 = December)
   let dayShown = null;                             // staging only: the switch's choice (null = the real date)
-  const isOpen = () => dayShown ?? Date.now() >= OPENS.getTime();
+  /* BACKSTAGE (Kathi, Dec 11): the hidden address nebularising.media/?backstage opens the covers and the Wall of Humans
+     early, so Kathi can test both before Dec 20. It lasts for that visit (this browser tab), the address bar goes back
+     to plain nebularising.media (so it isn't shared by accident), and a "Backstage" switch at the top flips between
+     before and from Dec 20. Hidden, not locked: anyone who read the page's code could find it, and all it does is open
+     early. A cover hung from backstage really goes to the Sheet (Kathi can delete test rows). */
+  const BACKSTAGE = (() => {
+    const asked = new URLSearchParams(location.search).has("backstage");
+    if (asked && !new URLSearchParams(location.search).has("thanks")) try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    try { if (asked) sessionStorage.setItem("nebula9-backstage", "1"); return sessionStorage.getItem("nebula9-backstage") === "1"; }
+    catch (e) { return asked; }
+  })();
+  const isOpen = () => dayShown ?? (BACKSTAGE || Date.now() >= OPENS.getTime());
   const canHang = () => isOpen() && (!!NEBULA9_URL || STAGING);     // hanging needs the Wall's script (staging pretends)
   const renderBooth = () => {
     $("b-ready").hidden = !$("b-print").hidden;
@@ -1957,9 +1971,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       if (n) { ix += sp; x.fillRect(ix, 201 - icap, 1.6, icap); ix += 1.6 + sp; }   // the thin line, as tall as the capitals
       spaced(x, part, ix, 201, .78); ix += x.measureText(part).width + part.length * .78;
     });
-    // the side line: small capitals running down the white margin right of the photo, like a magazine's spine text.
+    // the side line: small capitals running down the white margin right of the photo, like a magazine's spine text
+    // (Kathi, Dec 11: the same words as the Polaroid's film label, so every cover that travels brings people back).
     // The canvas is turned a quarter turn clockwise around the margin's middle, so the words read top to bottom.
-    const SIDE = "VISIT THE POST ON CHRISTMAS EVE";
+    const SIDE = "GET YOUR WINGS AT NEBULARISING.MEDIA";
     x.save(); x.font = "700 12px Inter, Arimo, Helvetica, Arial, sans-serif";
     const sw = x.measureText(SIDE).width + SIDE.length * 1.6, scap = x.measureText("V").actualBoundingBoxAscent;
     x.translate(px + pw + (W - px - pw) / 2, py + ph / 2); x.rotate(Math.PI / 2);
@@ -2071,7 +2086,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("shoot").addEventListener("click", async () => {
     $("b-say").hidden = true;
     $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false; $("socials").hidden = true;
-    $("say").hidden = true; $("wallform").hidden = true; setFmt(isOpen() ? "cover" : "colour");   // (see OPENING DAY)
+    $("say").hidden = true; $("wallform").hidden = true; setFmt(isOpen() ? WALL_COVER : "colour");   // (see OPENING DAY; from Dec 20 it opens on the cover that hangs on the Wall)
     document.querySelector("#b-after .fmt").hidden = !isOpen();
     $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
     print.classList.remove("developed", "done"); $("print-img").removeAttribute("src");
@@ -2131,14 +2146,30 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (await shareSheet()) { savedPrint = urls[fmt]; return; }
     download(); savedPrint = urls[fmt]; say("Saved. If nothing downloaded, press and hold your print to save it.");
   });
-  /* HANG IT: the Polaroid goes to the Sheet's Wall tab, to wait for Kathi's Show tick */
-  $("hang").addEventListener("click", () => { $("wallform").hidden = false; $("say").hidden = true; humanCheck("ts-wall", "tsWall"); if (!$("w-name").value) $("w-name").value = $("c-name").value; $("w-name").focus(); });
+  /* THE WALL COPY: a smaller copy of the cover for the Wall of Humans, 480 pixels wide (sharp on a phone, and on a
+     laptop's five-across Wall). Pictures travel as text, and the Sheet keeps this one in two cells of at most 49,000
+     characters each, so it must stay under 96,000: if it's bigger, it's saved again a little softer until it fits.
+     (The full cover goes too, to Kathi's Drive folder, for her to look at before she ticks Show.) */
+  const wallCopy = async src => {
+    const pic = await loadImg(src), w = 480, h = Math.round(w * pic.height / pic.width);
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(pic, 0, 0, w, h);
+    let q = .82, out = c.toDataURL("image/jpeg", q);
+    while (out.length > 96000 && q > .4) { q -= .06; out = c.toDataURL("image/jpeg", q); }
+    return out;
+  };
+  /* HANG IT (Kathi, Dec 11): the guest's NOT RISING cover goes to the Sheet's Wall tab, to wait for Kathi's Show tick.
+     The Polaroid is for sharing on socials; the Wall of Humans is a wall of covers. WALL_COVER picks which cover hangs:
+     "colourcover" (colour) or "cover" (black and white), the same for every guest so the Wall looks like one set. */
+  const WALL_COVER = "colourcover";
+  $("hang").addEventListener("click", () => { setFmt(WALL_COVER); showFmt(WALL_COVER);   // (show the cover that will hang)
+    $("wallform").hidden = false; $("say").hidden = true; humanCheck("ts-wall", "tsWall"); if (!$("w-name").value) $("w-name").value = $("c-name").value; $("w-name").focus(); });
   $("wallform").addEventListener("submit", async e => {
     e.preventDefault();
     if (!NEBULA9_URL) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; return say("Thank you. It goes up on the Wall once Kathi gives it the OK. (Staging: nothing was sent.)"); }
     if (TURNSTILE_SITEKEY && !S.tsWall) return say("One moment: checking you're human.");
     $("hang-it").disabled = true; say("Hanging it . . .");
-    const res = await ask({ kind: "wall", name: $("w-name").value, substack: $("w-ss").value, cover: urls.colour, turnstile: S.tsWall, website: $("hp").value });   // (the Polaroid: the field is still called cover)
+    const res = await ask({ kind: "wall", name: $("w-name").value, substack: $("w-ss").value, cover: urls[WALL_COVER], wall: await wallCopy(urls[WALL_COVER]), turnstile: S.tsWall, website: $("hp").value });
     passUsed("ts-wall", "tsWall"); $("hang-it").disabled = false;
     if (res.ok) { S.hung = true; $("wallform").hidden = true; $("wall-mine").hidden = false; say("Thank you. It goes up on the Wall once Kathi gives it the OK."); }
     else say(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
@@ -2188,20 +2219,20 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       : `Saved, and your caption is copied. In ${s.name}, start a new post, attach your print and paste.`);
   });
 
-  /* THE WALL OF HUMANS: the Polaroids Kathi has ticked Show (asked once per visit), each opening its guest's Substack.
+  /* THE WALL OF HUMANS: the covers Kathi has ticked Show (asked once per visit), each opening its guest's Substack.
      Names and links come from guests, so they're escaped (shown as plain text, never run as code). */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   let wallAsked = null;
   const renderWall = () => {
     const g = $("wall-grid");
-    const mine = S.hung && urls.colour ? `<figure class="wall-card"><img src="${urls.colour}" alt="Your Polaroid"><figcaption>Yours, waiting for Kathi's OK</figcaption></figure>` : "";
-    $("wall-soon").textContent = isOpen() ? "First Polaroids soon" : "Opens Dec 20";
+    const mine = S.hung && urls[WALL_COVER] ? `<figure class="wall-card"><img src="${urls[WALL_COVER]}" alt="Your cover"><figcaption>Yours, waiting for Kathi's OK</figcaption></figure>` : "";
+    $("wall-soon").textContent = isOpen() ? "First covers soon" : "Opens Dec 20";
     if (!isOpen()) { g.innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
     if (!NEBULA9_URL) { g.innerHTML = mine; return; }
     wallAsked = wallAsked || fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false }));
     wallAsked.then(d => {
       const list = d.ok && Array.isArray(d.wall) ? d.wall : [];
-      g.innerHTML = mine + list.map(w => {
+      g.innerHTML = mine + list.filter(w => /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(w.img)).map(w => {   // (only real pictures)
         const img = `<img src="${esc(w.img)}" alt="${esc(w.name)}'s cover" loading="lazy">`;
         const link = /^https:\/\//.test(w.substack) ? `<a href="${esc(w.substack)}" target="_blank" rel="noopener">${img}</a>` : img;
         return `<figure class="wall-card">${link}<figcaption>${esc(w.name)}</figcaption></figure>`;
@@ -2257,7 +2288,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
   const sd = () => { $("stg-d").textContent = isOpen() ? "From Dec 20" : "Before Dec 20"; };
-  $("stg-day").hidden = !STAGING; sd();
+  $("stg-day").hidden = !(STAGING || BACKSTAGE); sd();                 // (BACKSTAGE: the same switch, on the live site)
+  if (BACKSTAGE && !STAGING) $("stg-day").firstChild.textContent = "Backstage · ";
   $("stg-day").addEventListener("click", () => { dayShown = !isOpen(); sd(); });
 }
 </script>
