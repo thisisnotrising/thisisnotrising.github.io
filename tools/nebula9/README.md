@@ -1,0 +1,40 @@
+# THE WALL OF HUMANS (Nebula 9, Winter Ball 2026)
+
+Guests make their NOT RISING Winter Ball cover in the Photobooth and tap **Hang on the Wall**. The cover waits in
+Kathi's "Nebula 9 Wall of Humans" Google Sheet until she ticks **Show**, then hangs on the Wall of Humans, where each
+cover opens its guest's Substack. The Polaroid is for sharing on socials; only the colour cover hangs.
+
+## Where things are
+
+- `index.html` (site root): the Photobooth (`#pop-booth`), the hang form (`#wallform`), the Wall (`#pop-wall`), and the
+  script's address (`NEBULA9_URL`). Search for HANG IT, THE WALL COPY, THE WALL OF HUMANS, OPENING DAY and BACKSTAGE:
+  each has a comment explaining its bones.
+- `tools/nebula9/nebula9.gs`: the script behind the Sheet. Its first comment explains how it works.
+
+## Setting it up (once, on a computer)
+
+1. In Google Drive, make a new Google Sheet called **Nebula 9 Wall of Humans**.
+2. In the Sheet: **Extensions > Apps Script**. Delete what's there, paste all of `nebula9.gs`, and press Save.
+3. Next to the Run button, pick **setUp**, then press **Run**. Google asks for your OK: choose your account; if it says
+   "Google hasn't verified this app", tap **Advanced**, then **Go to … (unsafe)** (it's your own script), then **Allow**.
+   It asks for your Sheets and your Drive, because it saves each full cover to a Drive folder. It makes the **Wall**
+   tab and the **Nebula 9 · Wall of Humans covers** folder, and touches nothing else.
+4. **Deploy > New deployment**, gear icon > **Web app**. Execute as: **Me**. Who has access: **Anyone**. Deploy.
+5. Copy the **Web app URL** (it ends in `/exec`) and send it to Claude, who puts it in `NEBULA9_URL`.
+
+## Every day
+
+- **To put a cover up:** in the Wall tab, tap its **Cover** link to see it, then tick **Show**.
+- **To take one down:** untick **Show**. To remove it for good, delete the row and its picture in the Drive folder.
+- The script takes at most 30 new covers an hour (all guests together): raise `HOURLY_MAX` if the Ball gets busy.
+
+## Testing before Dec 20 (BACKSTAGE)
+
+Open **nebularising.media/?backstage**. For that visit (that browser tab), the Photobooth makes covers and the Wall of
+Humans is open, as if it were Dec 20. A **Backstage** switch at the top flips between "Before Dec 20" and "From Dec 20".
+Covers hung from backstage really go to the Sheet: delete test rows (and their pictures) when you're done.
+
+## Changing the script later
+
+Paste the new version into Apps Script, Save, then **Deploy > Manage deployments >** pencil **> Version: New version >
+Deploy**. The address stays the same.
