@@ -490,6 +490,9 @@ dialog.pop { overflow-y: auto; }
 .print.polaroid .cap { display: none; }
 .print .mast { display: none; }
 .fmt { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 16px; padding: 5px; border-radius: 6px; }
+/* THE PHOTOBOOTH'S TWO DOORS: come as you are | build your look, side by side, like the print picker */
+.doors { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 4px; padding: 5px; border-radius: 6px; }
+.doors .pick { min-height: 0; padding: 11px 12px; font-size: 11px; }
 .fmt .pick { min-height: 0; padding: 10px 10px; font-size: 11px; }
 .fmt .pick:last-child { grid-column: span 2; }   /* three choices: the two covers side by side, the photo underneath */
 .acts { display: grid; gap: 6px; margin-top: 12px; width: 100%; box-sizing: border-box; }
@@ -807,21 +810,27 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note place">
     <h2>The Photobooth</h2>
     <div id="b-ready">
-      <!-- no portrait yet: the order, so nobody mistakes the booth for a camera that transforms a selfie (Kathi, Dec 10),
-           and one door, to the Dressing Room -->
+      <!-- TWO DOORS (Kathi, Dec 11): come as you are (any photo of you, just as it is) or build your look (the Dressing
+           Room, then the guest's own AI). Saying which is which keeps the Dec 10 promise: nobody expects a plain selfie
+           to be transformed, because "Come as you are" says it stays as it is. -->
+      <div class="doors crystal" role="group" aria-label="How you're coming">
+        <button class="pick crystal" type="button" data-door="asis" aria-pressed="true">Come as you are</button>
+        <button class="pick crystal" type="button" data-door="look" aria-pressed="false">Build your look</button>
+      </div>
+      <!-- Build your look, no portrait yet: the order, and one door, to the Dressing Room -->
       <div id="b-todo">
         <ol class="b-steps"><li><b>1</b>Build your look</li><li><b>2</b>Make it in your AI</li><li><b>3</b>Add it here</li></ol>
         <div class="go-panel crystal next"><button class="go crystal" type="button" data-next="dressing" id="todo-look">Build your look <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
       </div>
-      <!-- the portrait the guest's own AI made -->
+      <!-- the picture: a photo of the guest as they are, or the portrait their own AI made (the words follow the door) -->
       <div id="b-own">
-        <div class="mirror" id="b-mirror"><span>Your AI portrait</span></div>
+        <div class="mirror" id="b-mirror"><span id="b-mirror-say">Your photo</span></div>
         <!-- PRIVATE BY DESIGN (Dec 10): said where guests decide, just above the button. It's true to the code: the portrait
              is read and the prints made in the guest's own browser; nothing is sent anywhere unless they choose to hang
              their cover on the Wall (and only once the Wall's script is connected). The words after the lock are set by
              showBooth(), so they change when the Wall opens. -->
         <p class="safe"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span><b>Private.</b> <span id="b-fine">Made on your device. Never uploaded.</span></span></p>
-        <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal">Add your AI portrait</label></div>
+        <div class="file"><input type="file" id="portrait" accept="image/*"><label for="portrait" class="crystal" id="b-add">Add a photo of you</label></div>
         <label class="check"><input type="checkbox" id="ok-own"><span id="own-say">I'm 18+ and this is me.</span></label>
       </div>
       <div id="b-go" hidden>
@@ -1828,12 +1837,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
 
   /* THE PHOTOBOOTH: opening it shows
-       - the guest's look, with "Update my look" (back to the Dressing Room), once they have one
-       - no portrait yet: the way to one: choose a look in the Dressing Room (if they haven't), then copy it in the
+       - two doors (Kathi, Dec 11): COME AS YOU ARE (any photo of themselves, just as it is) or BUILD YOUR LOOK
+       - Build your look, no portrait yet: the way to one: choose a look in the Dressing Room, then copy it in the
          Glam Chair and make the portrait in their own AI
-       - the place to add the portrait their AI made, and the 18+ promise
-       - once the portrait is in: their name for the cover, and the camera
-     Then the print develops. */
+       - the place to add the picture (their photo, or the portrait their AI made), and the 18+ promise
+       - once the picture is in: their name for the cover, and the camera
+     Then the print develops. Either door makes the same prints, with the same film filter.
+     Which door opens first: Build your look for a guest who has copied a look's prompt in this browser (or who taps
+     "The Photobooth" at the end of the Glam Chair's steps), Come as you are for everyone else. */
   const print = $("print");
   /* OPENING DAY: the Photobooth's NOT RISING covers and the Wall of Humans open on Dec 20, 2026 (by the guest's own
      calendar) and stay open. Until then the Photobooth keeps it simple: the Polaroid only, no name, no hanging, and no
@@ -1853,10 +1864,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   })();
   const isOpen = () => dayShown ?? (BACKSTAGE || Date.now() >= OPENS.getTime());
   const canHang = () => isOpen() && (!!NEBULA9_URL || STAGING);     // hanging needs the Wall's script (staging pretends)
+  S.door = KEEP.get("pet") === "0" || KEEP.get("pet") === "1" ? "look" : "asis";   // (KEEP "pet" is set when a prompt is copied)
+  const setDoor = door => {
+    if (door === S.door) return;
+    S.door = door;                                                    // a new door starts fresh: no picture, no tick
+    S.portrait = null; S.okOwn = false; $("ok-own").checked = false; $("portrait").value = "";
+    $("b-mirror").innerHTML = '<span id="b-mirror-say"></span>';
+    renderBooth();
+  };
+  document.querySelectorAll("[data-door]").forEach(b => b.addEventListener("click", () => setDoor(b.dataset.door)));
+  document.querySelectorAll('#g-own [data-next="booth"]').forEach(b => b.addEventListener("click", () => setDoor("look"), true));   // (back from the Glam Chair)
   const renderBooth = () => {
-    $("own-say").textContent = KEEP.get("pet") === "1" ? "I'm 18+ and this is my pet." : "I'm 18+ and this is me.";   // (THE PETS BUTTON: their last prompt was a pet's)
+    const asis = S.door === "asis";
+    document.querySelectorAll("[data-door]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.door === S.door)));
+    $("own-say").textContent = !asis && KEEP.get("pet") === "1" ? "I'm 18+ and this is my pet." : "I'm 18+ and this is me.";   // (THE PETS BUTTON: their last prompt was a pet's)
+    $("b-add").textContent = asis ? "Add a photo of you" : "Add your AI portrait";
+    if ($("b-mirror-say")) $("b-mirror-say").textContent = asis ? "Your photo" : "Your AI portrait";
     $("b-ready").hidden = !$("b-print").hidden;
-    $("b-todo").hidden = !!S.portrait;
+    $("b-todo").hidden = asis || !!S.portrait;
     $("b-go").hidden = !S.portrait;
     $("b-name").hidden = !isOpen();                                   // the name is for the cover: from opening day
     $("b-fine").textContent = canHang()
@@ -1971,7 +1996,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     // the photo, filling its window
     const px = 32, py = 232, pw = 755, ph = 780;
-    const f = upperBody(pic, pw / ph);
+    /* COME AS YOU ARE: a photo of the guest as they are (a selfie, a snapshot) isn't on a white set, and it's usually
+       framed already, so it keeps nearly all of itself: it fills the window, and what doesn't fit comes a little off
+       the top (a tenth) and the rest off the bottom, like the Polaroid. A portrait from their AI gets the head-to-waist window. */
+    const whole = (p, aspect) => {
+      const sw = Math.min(p.width, p.height * aspect), sh = sw / aspect;
+      return { sx: (p.width - sw) / 2, sy: (p.height - sh) * .1, sw, sh };
+    };
+    const f = S.door === "asis" ? whole(pic, pw / ph) : upperBody(pic, pw / ph);
     x.drawImage(pic, f.sx, f.sy, f.sw, f.sh, px, py, pw, ph);      // the head-to-waist window, filling the photo
     /* NOIR (a touch of it): every pixel of the photo, one by one (j = row, k = column):
          1. grey, mixed the way portrait photographers do with a red filter (more red, less blue), so skin glows
@@ -2119,8 +2151,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const showFmt = f => { if (urls[f]) $("print-img").src = urls[f]; };
   document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => showFmt(b.dataset.fmt)));
 
-  /* THE SHOOT: the portrait the guest brought from their own AI gets the film filter and becomes the covers and the
-     Polaroid, while the print develops in the dark. */
+  /* THE SHOOT: the guest's picture (their photo as they are, or the portrait from their own AI) gets the film filter
+     and becomes the covers and the Polaroid, while the print develops in the dark. */
   $("shoot").addEventListener("click", async () => {
     $("b-say").hidden = true;
     $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false; $("socials").hidden = true;
