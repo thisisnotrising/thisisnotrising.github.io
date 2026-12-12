@@ -1,8 +1,11 @@
 # THE WALL OF HUMANS (Nebula 9, Winter Ball 2026)
 
-Guests make their NOT RISING Winter Ball cover in the Photobooth and tap **Hang on the Wall**. The cover waits in
-Kathi's "Nebula 9 Wall of Humans" Google Sheet until she ticks **Show**, then hangs on the Wall of Humans, where each
-cover opens its guest's Substack. The Polaroid is for sharing on socials; only the colour cover hangs.
+Guests make their NOT RISING Winter Ball cover in the Photobooth and tap **Hang on the Wall**. They pick their top five
+(up to seven) words for "Who do you want to be when things get difficult?" (they go on the front, like rave reviews), may write what
+they're letting go of on the back ("I let go of my fear of being seen." in felt-tip, signed), and hang it. It goes up
+on the Wall of Humans straight away (Kathi's "Nebula 9 Wall of Humans" Google Sheet keeps it, ticked **Show**). On the
+Wall, a cover opens up close: front, back (if they chose to show it) and their Substack. The Polaroid is for sharing
+on socials; only the colour cover hangs.
 
 ## Where things are
 
@@ -24,8 +27,9 @@ cover opens its guest's Substack. The Polaroid is for sharing on socials; only t
 
 ## Every day
 
-- **To put a cover up:** in the Wall tab, tap its **Cover** link to see it, then tick **Show**.
-- **To take one down:** untick **Show**. To remove it for good, delete the row and its picture in the Drive folder.
+- **Covers go up on their own**, ticked **Show**. Tap a row's **Cover** link to see the full picture.
+- **To take one down:** untick **Show**. To take down only its back cover, untick **Back on Wall**. To remove it for
+  good, delete the row and its picture in the Drive folder.
 - The script takes at most 30 new covers an hour (all guests together): raise `HOURLY_MAX` if the Ball gets busy.
 
 ## Testing before Dec 20 (BACKSTAGE)
