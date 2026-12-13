@@ -712,6 +712,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 #pop-hang .note { width: min(92vw, 460px); }
 @media (min-width: 600px) and (min-height: 500px) { #pop-hang .note { width: min(88vw, 600px); } }
 #pop-hang section[hidden] { display: none; }
+#pop-hang h2 { text-wrap: balance; }   /* (the long questions break into even lines, no word alone on the last; Dec 12) */
 /* the word buttons: two across on a phone, three beyond; a picked word shows its place (1 to 5) in gold, and once five
    are picked the rest dim */
 .hwords { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 16px; padding: 5px; border-radius: 8px; }
@@ -723,6 +724,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 @media (min-width: 600px) { .hwords .pick[data-w="*"] { grid-column: auto; } }   /* (three across, it already ends a full row) */
 .hwords .blank { display: inline-block; min-width: 5.5em; padding: 0 .2em; border-bottom: 1px solid currentColor; text-transform: none; letter-spacing: .02em; text-align: left; }
 #h-heavy { grid-template-columns: 1fr 1fr; }
+@media (max-width: 439px) { .kicker .k-dot { display: none; } .kicker .k-opt { display: block; margin-top: 5px; } }   /* (too long for a phone: "Optional" takes its own line, no dot) */
+#h-heavy .pick[data-heavy="*"] { grid-column: 1 / -1; }               /* Other: ____ spans the row, like the front's (Dec 12) */
 @media (min-width: 600px) { #h-heavy { grid-template-columns: repeat(4, 1fr); } #h-heavy .pick { font-size: 11px; letter-spacing: .04em; } }
 .count { margin-top: 12px !important; font: 600 11px/1 var(--display) !important; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); }
 #h-see, #h-next { margin-top: 4px; }
@@ -744,6 +747,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* A COVER UP CLOSE */
 #pop-cover .note { width: min(92vw, 460px); }
 #pop-cover #cv-sides[hidden] { display: none; }
+/* THE FLIP: a cover with a back turns edge-on (a quarter turn), changes side, and turns back to face you */
+.h-cover.flips { cursor: pointer; transition: transform .18s ease-in; -webkit-tap-highlight-color: transparent; }
+.h-cover.turning { transform: perspective(900px) rotateY(90deg); }
+#cv-hint { margin-top: 10px !important; text-align: center; }
 .cv-acts { width: min(92vw, 460px); }
 .wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .wallform input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #fff; font: 400 16px/1.2 var(--body); }
@@ -869,6 +876,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <!-- the picture: a photo of the guest as they are, or the portrait their own AI made (the words follow the door) -->
       <div id="b-own">
         <div class="mirror" id="b-mirror"><span id="b-mirror-say">Your photo</span></div>
+        <!-- THE TIP (Kathi, Dec 12): Come as you are only; the photo stays as it is, so a light background suits the cover -->
+        <p class="safe" id="b-tip"><b>Looks best:</b> a portrait against a light background.</p>
         <!-- PRIVATE BY DESIGN (Dec 10): said where guests decide, just above the button. It's true to the code: the portrait
              is read and the prints made in the guest's own browser; nothing is sent anywhere unless they choose to hang
              their cover on the Wall (and only once the Wall's script is connected). The words after the lock are set by
@@ -920,19 +929,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        front   their cover with the five words on it, like rave reviews (see THE RAVES), before the next question
        letgo   optional: what they're releasing, finished in their own words if they wish, written on the back of the
                cover in felt-tip and signed (see THE BACK COVER); private unless they tick "Show it on the Wall"
-       review  front and back, their name and Substack, then Hang it; done: it's on the Wall -->
+       review  front and back, their name and Substack, then Hang it; done: it's on the Wall
+     BACK (Kathi, Dec 12: "Always add a back button to the cards"): every step has a way back to the one before it
+     (words: the Photobooth; front: Change words; let go: your cover; review: the back cover; done: Photobooth). -->
 <dialog class="pop" id="pop-hang" aria-label="Hang your cover"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
     <section data-step="words">
-      <p class="kicker">The front cover</p>
-      <h2>If you met your highest self, would you know it&rsquo;s them?</h2>
-      <p>Define your highest self. When things get difficult, who do you want to be?</p>
-      <p class="count">Pick your top 5, or up to 7</p>
+      <p class="kicker">See Yourself Soar</p>
+      <p>If you met your highest self, would you know it&rsquo;s them?</p>
+      <h2>Define your highest self. When things get tough, who do you want to be?</h2>
+      <p class="count">Pick up to 7</p>
       <div class="hwords crystal" id="h-words" role="group" aria-label="Your top five"></div>
       <div class="wallform" id="h-other-row" hidden><label for="h-other">Your own word</label><input id="h-other" maxlength="16" autocomplete="off" placeholder="One word"></div>
       <p class="count" id="h-count" aria-live="polite">0 of 5</p>
       <div class="go-panel crystal next"><button class="go crystal" type="button" id="h-see" disabled>See your cover <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      <p class="fine back-to"><button class="link" type="button" data-next="booth">&#x2190;&#xFE0E; Back to the Photobooth</button></p>
     </section>
     <section data-step="front" hidden>
       <p class="kicker">The front cover</p>
@@ -944,10 +956,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       </div>
     </section>
     <section data-step="letgo" hidden>
-      <p class="kicker">The back cover &middot; Optional</p>
-      <h2>To soar, release what&rsquo;s heavy.</h2>
-      <p>What are you setting down just for tonight?</p>
+      <p class="kicker">Pre-Flight Check<span class="k-dot"> &middot;</span> <span class="k-opt">Optional</span></p>
+      <p>To soar, release what&rsquo;s weighing you down.</p>
+      <h2>What are you setting down tonight?</h2>
+      <p class="count">Choose the heaviest one.</p>
       <div class="hwords crystal" id="h-heavy" role="group" aria-label="What you're setting down"></div>
+      <div class="wallform" id="h-heavy-other-row" hidden><label for="h-heavy-other">Your own word</label><input id="h-heavy-other" maxlength="16" autocomplete="off" placeholder="One word"></div>
       <div class="backcard" id="h-backcard" hidden>
         <p>I let go of my <span id="h-heavy-word"></span></p>
         <label class="vh" for="h-more">Finish the sentence, if you wish</label>
@@ -959,6 +973,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <button class="go crystal" type="button" id="h-skip">Skip</button>
         <button class="go crystal" type="button" id="h-next" disabled>Next <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>
+      <p class="fine back-to"><button class="link" type="button" data-step-to="front">&#x2190;&#xFE0E; Back to your cover</button></p>
     </section>
     <section data-step="review" hidden>
       <p class="kicker">Ready to hang</p>
@@ -979,6 +994,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         </div>
       </form>
       <p class="say" id="h-say" hidden></p>
+      <p class="fine back-to"><button class="link" type="button" data-step-to="letgo">&#x2190;&#xFE0E; Back to the back cover</button></p>
     </section>
     <section data-step="done" hidden>
       <p class="kicker">The Wall of Humans</p>
@@ -1027,6 +1043,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="pick crystal" type="button" data-side="back" aria-pressed="false">Back</button>
     </div>
     <img class="h-cover" id="cv-img" alt="">
+    <p class="fine" id="cv-hint" hidden>Tap the cover to turn it over.</p>
   </div>
   <div class="go-panel crystal acts two cv-acts">
     <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Wall</button>
@@ -2013,6 +2030,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("own-say").textContent = !asis && KEEP.get("pet") === "1" ? "I'm 18+ and this is my pet." : "I'm 18+ and this is me.";   // (THE PETS BUTTON: their last prompt was a pet's)
     $("b-add").textContent = asis ? "Add a photo of you" : "Add your AI portrait";
     if ($("b-mirror-say")) $("b-mirror-say").textContent = asis ? "Your photo" : "Your AI portrait";
+    $("b-tip").hidden = !asis;                                         // (THE TIP: Come as you are only)
     $("b-ready").hidden = !$("b-print").hidden;
     $("b-todo").hidden = asis || !!S.portrait;
     $("b-go").hidden = !S.portrait;
@@ -2088,7 +2106,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
        - the photo: a plain rectangle from (32, 232) to (787, 1012)
        - the name: Inter Black, 56px, starting 69px from the left; one word per line, about 50px apart,
          the last line's baseline 53px above the photo's bottom edge. Near-black (the magazine's is white).
-     Both covers keep the white page and black lettering above, and the photo runs clean to its edges (no fade).
+     Both covers keep the white page and black lettering above, and the photo runs clean to its edges, with a soft
+     shade over its lower part (see THE BOTTOM SHADE). The name and the words on the photo share one ink, black or
+     white, whichever suits what's under them (see THE ONE INK).
      Black and white: the photo with a touch of noir, halfway between plain grey and Kathi's printed covers (see
      NOIR below). Colour: the photo as it is.
      coverOf(photo, name) = black and white; coverOf(photo, name, true) = colour.
@@ -2177,6 +2197,38 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* PICTURE TO FILE: a canvas becomes a JPEG (as text), then the canvas is emptied straight away, because iPhones only
      allow a little canvas memory in all and stop drawing when it runs out */
   const jpegOf = (c, q) => { const u = c.toDataURL("image/jpeg", q); c.width = c.height = 0; return u; };
+  /* THE BOTTOM SHADE (Kathi, Dec 12): a soft gradient over the lower part of the photo, like the shade magazines lay
+     under their cover lines, so the name has a steadier ground. It's clear at FADE.from (.5 = halfway down the photo),
+     nearly half its full strength halfway to the bottom, and strongest at the bottom edge. On a cover in white ink it
+     darkens (FADE.dark: .6 = 60% black at the bottom); on a cover in black ink a darker bottom would bury the black name,
+     so it lightens instead (FADE.light: .45 = 45% white). Bigger numbers = deeper. */
+  const FADE = { from: .5, dark: .6, light: .45 };
+  /* THE ONE INK (Kathi, Dec 12: "if it's dark, text becomes white and vice versa", and "it should be consistent: if
+     the name is white, the rest is white"): the name and all the words on the photo share one ink, black or white.
+     Before any of them is written, the photo under all of them together (the name's box and every word's box) is
+     measured: every fourth pixel's brightness as the eye sees it (relative luminance, the measure the web's
+     readability rules use: 0 is black, 1 is white). If most of it is darker than .2 (where black and white stand out
+     equally by those rules' contrast sum, (lighter + .05) / (darker + .05)), the ink is white; otherwise black. Then
+     THE BOTTOM SHADE is laid to suit it.
+     A word that sits partly on the opposite (the worst 15% of what's under it gives the ink a contrast under 2, like
+     black letters whose tail runs onto dark hair) gets a soft halo in the other colour so none of its letters
+     disappear. The name never has one (Kathi, Dec 12). */
+  const LUM = Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); });
+  const INK_LUM = .0080;                                               // (#161616's brightness, measured the same way)
+  // the brightness of every fourth pixel in a box (r: x0, y0, x1, y1), darkest first
+  const tonesIn = (x, r) => {
+    const x0 = Math.max(0, Math.floor(r.x0)), y0 = Math.max(0, Math.floor(r.y0));
+    const w = Math.min(x.canvas.width, Math.ceil(r.x1)) - x0, h = Math.min(x.canvas.height, Math.ceil(r.y1)) - y0, L = [];
+    if (w < 1 || h < 1) return L;
+    const d = x.getImageData(x0, y0, w, h).data;
+    for (let i = 0; i < d.length; i += 16) L.push(.2126 * LUM[d[i]] + .7152 * LUM[d[i + 1]] + .0722 * LUM[d[i + 2]]);
+    return L.sort((a, b) => a - b);
+  };
+  // the one ink for all these boxes: white if most of what's under them is dark
+  const oneInk = (x, boxes) => { let dark = 0, all = 0; boxes.forEach(r => tonesIn(x, r).forEach(v => { all++; if (v < .2) dark++; })); return dark > all / 2 ? PAGE : INK; };
+  // is this box partly on the opposite of the ink? (its worst 15% gives the ink a contrast under 2)
+  const mixedUnder = (x, r, ink) => { const L = tonesIn(x, r); if (!L.length) return false;
+    return ink === PAGE ? 1.05 / (L[Math.floor(L.length * .85)] + .05) < 2 : (L[Math.floor(L.length * .15)] + .05) / (INK_LUM + .05) < 2; };
   const coverOf = async (filmUrl, name, colour, raves) => {
     const pic = await loadImg(filmUrl);
     try { await Promise.all([document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
@@ -2239,23 +2291,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     x.translate(px + pw + (W - px - pw) / 2, py + ph / 2); x.rotate(Math.PI / 2);
     spaced(x, SIDE, -sw / 2, scap / 2, 1.6);
     x.restore();
-    // the name, bottom left over the photo, one word per line (at most three lines), black on the fade, with a white
-    // halo round each letter for anything darker underneath
+    // the name, bottom left over the photo, one word per line (at most three lines), in THE ONE INK, with no halo
+    // (Kathi, Dec 12). Laid out here; written at the end, once the ink is known.
     const words = (name || "").trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 3);
-    let ns = 56;                                                        // (the name's size: the raves stay well under it)
+    let ns = 56, nameBox = null;                                        // (ns: the name's size: the raves stay well under it)
+    const nameFont = () => `900 ${ns}px Inter, 'Arial Black', sans-serif`, base = i => py + ph - 53 - (words.length - 1 - i) * ns * .9;
     if (words.length) {
-      x.font = `900 ${ns}px Inter, 'Arial Black', sans-serif`;
+      x.font = nameFont();
       const wide = w => x.measureText(w).width;
-      const widest = Math.max(...words.map(wide)); if (widest > pw - 80) { ns = Math.floor(ns * (pw - 80) / widest); x.font = `900 ${ns}px Inter, 'Arial Black', sans-serif`; }
-      x.save(); x.fillStyle = INK; x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 14;
-      words.forEach((w, i) => x.fillText(w, 69, py + ph - 53 - (words.length - 1 - i) * ns * .9));
-      x.restore();
+      const widest = Math.max(...words.map(wide)); if (widest > pw - 80) { ns = Math.floor(ns * (pw - 80) / widest); x.font = nameFont(); }
+      nameBox = { x0: 69, y0: base(0) - x.measureText("H").actualBoundingBoxAscent, x1: 69 + Math.max(...words.map(wide)), y1: base(words.length - 1) + 2 };
     }
+    let placed = [], drawRave = null;                                   // (THE RAVES' words and their places, written at the end too)
     /* THE RAVES (Kathi, Dec 12): the guest's words (five, or up to seven), set like a magazine's cover lines and in
        quotes like rave reviews (\u201cBOLD.\u201d), after her Vanity Fair and Vogue references, in NOT RISING's own colours:
        - ONE INK, LIKE THE MASTHEAD: the references set their cover lines in their masthead's colour (Vanity Fair's white,
-         Vogue's red), so ours are the cover's black ink, plus white on a black LABEL for one word (Vanity Fair's
-         INCLUDING / PLUS tags). Separation from the name comes from size and style, not colour.
+         Vogue's red), so ours are in the name's ink (black, or white over a dark photo: see THE ONE INK), plus a LABEL
+         for one word (Vanity Fair's INCLUDING / PLUS tags). Separation from the name comes from size and style.
        - HIERARCHY: each place in the order picked has its own style and size (STYLE below): a big capital headline, an
          elegant italic (Cormorant Garamond), the black label, a smaller capital, another italic. Capitals stay well
          under the name (BIG is 82% of it at most, MID 58%), so the name always leads. A word too wide for its COL-wide
@@ -2267,7 +2319,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
          column starts at the top and moves down, 6px at a time, until none of its words touch a face (and the left
          words, level with its last word, touch no face and stay above the name). If no spot keeps both level, the
          right column takes its first clear spot and the left words their lowest clear spot above the name.
-       - A white halo round the letters keeps them readable on any photo (the labels need none). Nothing else moves. */
+       - THE ONE INK (Kathi, Dec 12): the words are in the same ink as the name, black or white (a label flips too: a
+         white box with black letters). No halo, except a soft one for a word that's partly over the opposite. Nothing
+         else moves. */
     if (raves && raves.length) {
       const BIG = Math.min(46, Math.round(ns * .82)), MID = Math.min(32, Math.round(ns * .58)), COL = 250, LINE_GAP = 14;
       const STYLE = [                                                   // by place in the order picked: how the word is set
@@ -2287,12 +2341,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         const w2 = widthAt(sz), m = x.measureText(k === "label" ? "H" : t), pad = Math.round(sz * .5);
         return { t, k, sz, w: w2, up: m.actualBoundingBoxAscent + (k === "label" ? pad : 0), down: k === "label" ? pad : m.actualBoundingBoxDescent };
       };
-      const draw = (L, left, y) => {
+      // (ink: THE ONE INK; a label is a box of that ink with the word in the other)
+      const draw = (L, left, y, ink) => {
         x.font = fontOf(L.k, L.sz); x.textAlign = "left";
         if (L.k === "label") {
-          x.save(); x.shadowColor = "transparent"; x.fillStyle = INK; x.fillRect(left, y - L.up, L.w, L.up + L.down);
-          x.fillStyle = PAGE; spaced(x, L.t, left + L.sz * .8, y, L.sz * .2); x.restore();
-        } else { x.fillStyle = INK; x.fillText(L.t, left, y); }
+          x.save(); x.fillStyle = ink; x.fillRect(left, y - L.up, L.w, L.up + L.down);
+          x.fillStyle = ink === INK ? PAGE : INK; spaced(x, L.t, left + L.sz * .8, y, L.sz * .2); x.restore();
+        } else { x.fillStyle = ink; x.fillText(L.t, left, y); }
       };
       const lines = raves.slice(0, 7).map(lineOf), right = lines.slice(0, 5), leftCol = lines.slice(5);
       const mid = px + pw - 30 - COL / 2;                               // the right column's centre line
@@ -2323,11 +2378,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           if (!Lw.length) Lw = leftAt(B0);
         }
       }
-      x.save(); x.shadowColor = "rgba(255,255,255,.95)"; x.shadowBlur = 12;
-      R.forEach(r => draw(r.L, r.x0, r.y));
-      Lw.forEach(r => draw(r.L, r.x0, r.y));
-      x.restore();
+      placed = [...R, ...Lw]; drawRave = draw;
     }
+    // THE ONE INK: measured under the name and every word together, before the shade
+    const ink = oneInk(x, [...(nameBox ? [nameBox] : []), ...placed]);
+    // THE BOTTOM SHADE: darker under white ink, lighter under black
+    const shadeTop = py + ph * FADE.from, sg = x.createLinearGradient(0, shadeTop, 0, py + ph);
+    const tone = ink === PAGE ? "0,0,0" : "255,255,255", most = ink === PAGE ? FADE.dark : FADE.light;
+    sg.addColorStop(0, `rgba(${tone},0)`); sg.addColorStop(.5, `rgba(${tone},${most * .45})`); sg.addColorStop(1, `rgba(${tone},${most})`);
+    x.fillStyle = sg; x.fillRect(px, shadeTop, pw, py + ph - shadeTop);
+    // the name and the words, all in the one ink (a word partly on the opposite: a soft halo in the other colour)
+    if (nameBox) { x.save(); x.font = nameFont(); x.fillStyle = ink; words.forEach((w, i) => x.fillText(w, 69, base(i))); x.restore(); }
+    const halos = placed.map(r => r.L.k !== "label" && mixedUnder(x, r, ink));
+    placed.forEach((r, n) => {
+      x.save();
+      if (halos[n]) { x.shadowColor = ink === INK ? "rgba(255,255,255,.9)" : "rgba(0,0,0,.6)"; x.shadowBlur = 10; }
+      drawRave(r.L, r.x0, r.y, ink); x.restore();
+    });
     return jpegOf(c, .92);
   };
   /* THE FELT-TIP PEN: writes a line in the Polaroid's handwriting (Nothing You Could Do), one letter at a time, each
@@ -2357,13 +2424,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      78px letters for a short sentence, down to 40px for the longest), the signature below on the right, and the
      cover's side line along the bottom. heavy = the word they chose; more = the rest of the sentence (may be empty). */
   const backOf = async (heavy, more, first) => {
-    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Inter"), document.fonts.load("700 13px Inter")]); } catch (e) {}
+    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Inter"), document.fonts.load("700 13px Inter"),
+                             document.fonts.load("italic 500 30px 'Cormorant Garamond'")]); } catch (e) {}
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     x.fillStyle = INK; x.textBaseline = "alphabetic";
     const centred = (t, font, y, gap) => { x.font = font; const w = x.measureText(t).width + t.length * gap; spaced(x, t, (W - w) / 2, y, gap); };
     centred("NOT RISING", "900 46px Inter, 'Arial Black', sans-serif", 104, 0);
     centred("WINTER BALL  |  2026", "700 13px Inter, Arimo, Helvetica, Arial, sans-serif", 134, 1.2);
+    // the back cover's line (Kathi, Dec 12), in the front cover's italic (THE RAVES' Cormorant Garamond)
+    centred("To soar, release what\u2019s heavy.", "italic 500 30px 'Cormorant Garamond', Georgia, serif", 182, 0);
     centred("GET YOUR WINGS AT NEBULARISING.MEDIA", "700 12px Inter, Arimo, Helvetica, Arial, sans-serif", 1000, 1.6);
     // the sentence, wrapped (a full stop added if it has no ending of its own)
     let line = `I let go of my ${heavy} ${more || ""}`.replace(/\s+/g, " ").trim();
@@ -2572,14 +2642,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      It goes up on the Wall straight away (Kathi, Dec 12: no waiting for her OK; she takes one down by unticking Show). */
   const RAVE_WORDS = ["grounded", "steady", "curious", "discerning", "balanced", "forthcoming", "honorable", "bold", "valiant", "wise",
     "compassionate", "generous", "resourceful", "adaptable", "strategic", "intuitive", "thoughtful", "encouraging", "delightful", "empowering"];
-  const HEAVY = ["doubt", "fear", "guilt", "regret", "expectation", "disappointment", "grudge", "anger"];
+  const HEAVY = ["doubt", "fear", "guilt", "regret", "shame", "disappointment", "hurt", "anger"];   // (Dec 12: hurt took grudge's place, shame took expectation's)
   /* the back card's example ending for each word (Kathi, Dec 12): shown greyed in the card's white space until they
      write their own; it's only an example, so it never goes on the cover by itself */
   const LET_GO_EXAMPLE = { doubt: "that I\u2019m enough", fear: "of being left behind", guilt: "for putting myself first",
-    regret: "over words I didn\u2019t say", expectation: "that I have to do it all",
-    disappointment: "in how this year turned out", grudge: "against my younger self", anger: "at what I can\u2019t control" };
+    regret: "over words I didn\u2019t say", shame: "over needing help",
+    disappointment: "in how this year turned out", hurt: "from being overlooked", anger: "at what I can\u2019t control",
+    "*": "that I\u2019ve carried too long" };                         // ("*": their own word, from Other: ____)
   const OWN_WORD = /^[\p{L}][\p{L}' -]{0,15}$/u;                          // their own word: letters (any language), 16 at most
-  const HG = { picks: [], other: "", made: false, heavy: null, more: "", show: false, side: "front", back: null };
+  const HG = { picks: [], other: "", made: false, heavy: null, heavyOther: "", more: "", show: false, side: "front", back: null };
+  // the word they're letting go of: one of HEAVY, or their own (Other: ____), as it goes on the back cover
+  const heavyWord = () => HG.heavy === "*" ? HG.heavyOther.replace(/\s+/g, " ").trim().toLowerCase() : HG.heavy || "";
+  const heavyOK = () => !!HG.heavy && (HG.heavy !== "*" || OWN_WORD.test(HG.heavyOther.trim()));
   const fiveWords = () => HG.picks.map(k => k === "*" ? HG.other.replace(/\s+/g, " ").trim().toLowerCase() : k);
   const firstName = name => String(name || "").trim().split(/\s+/)[0] || "";
   const signer = () => firstName($("w-name").value || $("c-name").value);
@@ -2602,10 +2676,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("h-other-word").textContent = HG.other.replace(/\s+/g, " ").trim().toLowerCase();
     const n = HG.picks.length;
     $("h-count").textContent = `${n} of ${n < MIN_WORDS ? MIN_WORDS : MAX_WORDS}`;
-    $("h-see").disabled = !(n >= MIN_WORDS && n <= MAX_WORDS && (!HG.picks.includes("*") || OWN_WORD.test(HG.other.trim())));
+    $("h-see").disabled = !!HG.busy || !(n >= MIN_WORDS && n <= MAX_WORDS && (!HG.picks.includes("*") || OWN_WORD.test(HG.other.trim())));
   };
   $("h-words").addEventListener("click", e => {
-    const b = e.target.closest("[data-w]"); if (!b) return;
+    const b = e.target.closest("[data-w]"); if (!b || HG.busy) return;
     const w = b.dataset.w, n = HG.picks.indexOf(w);
     if (n >= 0) HG.picks.splice(n, 1); else if (HG.picks.length < MAX_WORDS) HG.picks.push(w);
     paintWords();
@@ -2613,24 +2687,45 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   });
   $("h-other").addEventListener("input", e => { HG.other = e.target.value; paintWords(); });
   // 2. FRONT: both covers are drawn again with the five words (so the Photobooth's Save and Share carry them too)
+  /* (Kathi, Dec 12: after ticking a 7th word and unticking it, the button froze.) The button now always comes back:
+     while the covers are set, taps on it (or on words) can't start a second go (HG.busy); the phone gets a moment to show
+     "Setting your cover" before the work starts; if anything goes wrong or it takes over 45 seconds, it says so under
+     the words and the button works again. */
   $("h-see").addEventListener("click", async () => {
-    $("h-see").disabled = true; const label = $("h-see").innerHTML; $("h-see").textContent = "Setting your cover . . .";
-    const name = $("c-name").value, w = fiveWords();
-    [urls.colourcover, urls.cover] = await Promise.all([coverOf(S.film, name, true, w), coverOf(S.film, name, false, w)]);
-    $("h-see").innerHTML = label;
-    HG.made = true; $("h-front").src = urls[WALL_COVER]; showFmt(fmt);
-    paintWords(); showStep("front");
+    if (HG.busy) return;
+    const btn = $("h-see"), label = btn.innerHTML; let oops = "";
+    HG.busy = true; btn.disabled = true; btn.textContent = "Setting your cover . . .";
+    try {
+      await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30)));   // (lets the new words on the button show first)
+      const name = $("c-name").value, w = fiveWords();
+      const made = await within(Promise.all([coverOf(S.film, name, true, w), coverOf(S.film, name, false, w)]), 45000);
+      if (!made) throw new Error("slow");
+      [urls.colourcover, urls.cover] = made;
+      HG.made = true; $("h-front").src = urls[WALL_COVER]; showFmt(fmt);
+      showStep("front");
+    } catch (e) { oops = "Your cover didn\u2019t set. Tap again."; }
+    HG.busy = false; btn.innerHTML = label; paintWords();
+    if (oops) $("h-count").textContent = oops;
   });
   document.querySelectorAll("[data-step-to]").forEach(b => b.addEventListener("click", () => { if (b.dataset.stepTo === "letgo") paintHeavy(); showStep(b.dataset.stepTo); }));
   // 3. LET GO (optional): one word, the back cover's card to finish the sentence on, and whether it shows on the Wall
-  $("h-heavy").innerHTML = HEAVY.map(w => `<button class="pick crystal" type="button" data-heavy="${w}" aria-pressed="false">${w}</button>`).join("");
+  //    (eight words and a wide "Other: ____" for their own, like the front's; Kathi, Dec 12)
+  $("h-heavy").innerHTML = [...HEAVY, "*"].map(w => `<button class="pick crystal" type="button" data-heavy="${w}" aria-pressed="false">`
+    + (w === "*" ? 'Other: <span class="blank" id="h-heavy-other-word"></span>' : w) + `</button>`).join("");
   const paintHeavy = () => {
     document.querySelectorAll("#h-heavy [data-heavy]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.heavy === HG.heavy)));
+    $("h-heavy-other-row").hidden = HG.heavy !== "*";
+    $("h-heavy-other-word").textContent = HG.heavyOther.replace(/\s+/g, " ").trim().toLowerCase();
     $("h-backcard").hidden = $("h-show-row").hidden = !HG.heavy;
-    $("h-next").disabled = !HG.heavy;
-    if (HG.heavy) { $("h-heavy-word").textContent = HG.heavy; $("h-more").placeholder = LET_GO_EXAMPLE[HG.heavy]; $("h-sig").textContent = signer() || "you"; }
+    $("h-next").disabled = !heavyOK();
+    if (HG.heavy) { $("h-heavy-word").textContent = heavyWord() || "____"; $("h-more").placeholder = LET_GO_EXAMPLE[HG.heavy]; $("h-sig").textContent = signer() || "you"; }
   };
-  $("h-heavy").addEventListener("click", e => { const b = e.target.closest("[data-heavy]"); if (b) { HG.heavy = HG.heavy === b.dataset.heavy ? null : b.dataset.heavy; paintHeavy(); } });
+  $("h-heavy").addEventListener("click", e => {
+    const b = e.target.closest("[data-heavy]"); if (!b) return;
+    HG.heavy = HG.heavy === b.dataset.heavy ? null : b.dataset.heavy; paintHeavy();
+    if (HG.heavy === "*") $("h-heavy-other").focus();
+  });
+  $("h-heavy-other").addEventListener("input", e => { HG.heavyOther = e.target.value; paintHeavy(); });
   $("h-more").addEventListener("input", e => {                       // (one line: a Return becomes a space)
     if (/\n/.test(e.target.value)) e.target.value = e.target.value.replace(/\s*\n\s*/g, " ");
     HG.more = e.target.value;
@@ -2638,7 +2733,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("h-show").addEventListener("change", e => { HG.show = e.target.checked; });
   // 4. REVIEW: front and back (the back is drawn now, signed with their first name), then their name, Substack, Hang it
   const paintReview = () => {
-    $("h-sides").hidden = !HG.back;
+    $("h-sides").hidden = !HG.back; canFlip($("h-review"), !!HG.back);   // (THE FLIP)
     document.querySelectorAll("#h-sides [data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === HG.side)));
     const back = HG.side === "back" && HG.back;
     $("h-review").src = back ? HG.back : urls[WALL_COVER];
@@ -2647,12 +2742,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       : HG.show ? "Both sides go up on the Wall as soon as you hang it."
       : "Your cover goes up on the Wall as soon as you hang it. The back stays private: only you see it.";
   };
-  const drawBack = async () => { HG.back = HG.heavy ? await backOf(HG.heavy, HG.more, signer()) : null; };
+  const drawBack = async () => { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; };
   const toReview = async () => {
     if (!$("w-name").value) $("w-name").value = $("c-name").value;
     await drawBack(); HG.side = "front"; paintReview(); hsay(""); showStep("review");
   };
-  $("h-skip").addEventListener("click", () => { HG.heavy = null; HG.more = ""; $("h-more").value = ""; paintHeavy(); toReview(); });
+  $("h-skip").addEventListener("click", () => { HG.heavy = null; HG.heavyOther = ""; $("h-heavy-other").value = ""; HG.more = ""; $("h-more").value = ""; paintHeavy(); toReview(); });
   $("h-next").addEventListener("click", () => toReview());
   $("h-sides").addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (b) { HG.side = b.dataset.side; paintReview(); } });
   $("w-name").addEventListener("change", async () => { if (HG.heavy) { await drawBack(); paintReview(); } });   // (the signature follows their name)
@@ -2665,12 +2760,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("wallform").addEventListener("submit", async e => {
     e.preventDefault();
     const entry = { name: $("w-name").value.trim(), substack: $("w-ss").value.trim(), img: await wallCopy(urls[WALL_COVER]),
-                    back: HG.heavy && HG.show ? { heavy: HG.heavy, more: HG.more.trim() } : null };
+                    back: heavyOK() && HG.show ? { heavy: heavyWord(), more: HG.more.trim() } : null };
     if (NEBULA9_URL) {
       if (TURNSTILE_SITEKEY && !S.tsWall) return hsay("One moment: checking you're human.");
       $("hang-it").disabled = true; hsay("Hanging it . . .");
       const res = await ask({ kind: "wall", name: entry.name, substack: entry.substack, cover: urls[WALL_COVER], wall: entry.img, words: fiveWords(),
-                              heavy: HG.heavy || "", more: HG.more.trim(), show: !!entry.back, turnstile: S.tsWall, website: $("hp").value });
+                              heavy: heavyOK() ? heavyWord() : "", more: HG.more.trim(), show: !!entry.back, turnstile: S.tsWall, website: $("hp").value });
       passUsed("ts-wall", "tsWall"); $("hang-it").disabled = false;
       if (!res.ok) return hsay(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
     }
@@ -2752,8 +2847,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       $("wall-soon").hidden = wallItems.length > 0;
     });
   };
-  /* A COVER UP CLOSE: the cover; Front | Back if they shared the back (drawn here from their words, see THE BACK COVER);
-     and Their Substack, the way out (only a plain https:// link) */
+  /* A COVER UP CLOSE: the cover; Front | Back if they shared the back (drawn here from their words, see THE BACK COVER),
+     and tapping the cover turns it over (see THE FLIP); and Their Substack, the way out (only a plain https:// link) */
   let cv = null; const backs = new Map();
   const paintCover = async () => {
     document.querySelectorAll("#cv-sides [data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === cv.side)));
@@ -2767,11 +2862,33 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const b = e.target.closest("[data-i]"); if (!b) return;
     cv = { w: wallItems[Number(b.dataset.i)], side: "front" }; if (!cv.w) return;
     $("cv-name").textContent = cv.w.name;
-    $("cv-sides").hidden = !cv.w.back;
+    $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back);   // (THE FLIP)
     const ss = /^https:\/\/[^\s"'<>]+$/.test(cv.w.substack || ""); $("cv-ss").hidden = !ss; if (ss) $("cv-ss").href = cv.w.substack;
     paintCover(); open("cover");
   });
   $("cv-sides").addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (b && cv) { cv.side = b.dataset.side; paintCover(); } });
+  /* THE FLIP (Kathi, Dec 12: "clicking on the cover page flips it (if available)"): tapping a cover that has a back
+     turns it over, like a magazine in your hands: it turns edge-on (a quarter turn in .18s, see .turning), the other
+     side is put in while it's edge-on, and it turns back to face you. It works on the Wall's cover up close and on the
+     Hang card's review; Front | Back stay too. Only a cover with a back can be tapped (class "flips"); a keyboard can
+     turn it with Enter or the space bar. canFlip(img, yes) switches that on or off. */
+  const canFlip = (img, yes) => {
+    img.classList.toggle("flips", yes);
+    if (yes) { img.tabIndex = 0; img.setAttribute("role", "button"); img.title = "Turn it over"; }
+    else { img.removeAttribute("tabindex"); img.removeAttribute("role"); img.removeAttribute("title"); }
+  };
+  const turnCover = async (img, change) => {
+    if (img.dataset.turning) return; img.dataset.turning = "1";
+    img.classList.add("turning"); await new Promise(ok => setTimeout(ok, 180));    // edge-on
+    try { await change(); await img.decode(); } catch (e) {}                       // the other side, ready to show
+    img.classList.remove("turning"); delete img.dataset.turning;                  // and back to face you
+  };
+  const onTap = (img, go) => {
+    img.addEventListener("click", () => { if (img.classList.contains("flips")) go(); });
+    img.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && img.classList.contains("flips")) { e.preventDefault(); go(); } });
+  };
+  onTap($("cv-img"), () => turnCover($("cv-img"), async () => { cv.side = cv.side === "back" ? "front" : "back"; await paintCover(); }));
+  onTap($("h-review"), () => turnCover($("h-review"), async () => { HG.side = HG.side === "back" ? "front" : "back"; paintReview(); }));
   document.querySelectorAll("dialog.pop").forEach(d => {
     d.addEventListener("close", () => { if (!document.querySelector("dialog.pop[open]")) document.body.classList.remove("away"); });
     d.querySelector(".close").addEventListener("click", () => d.close());
