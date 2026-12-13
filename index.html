@@ -2169,6 +2169,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     return faceapi;
   })().catch(() => null);
   const FACE_PAD = { side: .15, top: .3, bottom: .15 };            // how much bigger than the face each box is (of its size)
+  // COME AS YOU ARE (Kathi, Dec 12: "reduce the off-limits space"): a selfie fills the frame, so only the face itself is
+  // kept clear (CLOSE_PAD: a little past the cheeks and chin, and up over the forehead), not the hair or shoulders
+  const CLOSE_PAD = { side: .05, top: .2, bottom: .05 };
   const faceMemo = new Map();                                       // (one look per photo: both covers use the same answer)
   const facesOn = (pic, f, px, py, pw, ph) => {
     const key = pic.src.length + "|" + pic.src.slice(-64) + "|" + f.sx + "|" + f.sy;
@@ -2200,9 +2203,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* THE FACE CROP (Kathi, Dec 12, a mockup: "crop to the face, have the text anchor from the top and fill the open
      spaces around the subject"). COVER_LAYOUT = "face" turns it on; "classic" is the layout before it.
-     - FACES IN THE WHOLE PICTURE (facesIn): the face finder looks at the whole picture (640px at most) before the
-       cover is framed, and keeps the faces it's at least 50% sure of, in the picture's own pixels. None: the classic
-       framing and words.
+     - FACES IN THE WHOLE PICTURE (facesIn): the face finder looks at the whole picture (1024px at most, at its finer
+       608 setting, so the small face in a full-length portrait is still found) before the cover is framed, and keeps
+       the faces it's at least 50% sure of, in the picture's own pixels. None: the classic framing and words.
      - THE CROP (faceCrop): the window is framed on the faces: the face FACE_CROP.face of the photo's height (.2 = a
        fifth: head, shoulders and chest), its top FACE_CROP.top of the way down (.24: room for hair, crown and the first
        words), centred across. Never past the picture's edges, never wider than it, and never blown up more than about
@@ -2227,13 +2230,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const facesIn = pic => {
     const key = pic.src.length + "|" + pic.src.slice(-64);
     if (!facesInMemo.has(key)) facesInMemo.set(key, (async () => {
-      const k = Math.min(1, 640 / Math.max(pic.width, pic.height)), c = document.createElement("canvas");
+      const k = Math.min(1, 1024 / Math.max(pic.width, pic.height)), c = document.createElement("canvas");   // (1024px: small faces in full-length portraits)
       c.width = Math.round(pic.width * k); c.height = Math.round(pic.height * k);
       c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
       let out = null;
       const kit = await within(loadFaceKit(), 20000);
       if (kit) { try {
-        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: .3 })), 20000);
+        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: .3 })), 20000);
         if (r) out = r.filter(d => d.score >= .5).map(d => ({ x: d.box.x / k, y: d.box.y / k, w: d.box.width / k, h: d.box.height / k }));
       } catch (e) {} }
       c.width = c.height = 0;
@@ -2314,8 +2317,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const heads = found ? found.map(b => ({ x0: px + (b.x - f.sx) * pw / f.sw, x1: px + (b.x + b.w - f.sx) * pw / f.sw,
                                             y0: py + (b.y - f.sy) * ph / f.sh, y1: py + (b.y + b.h - f.sy) * ph / f.sh }))
                                  .filter(b => b.x1 > px && b.x0 < px + pw && b.y1 > py && b.y0 < py + ph) : null;
+    const close = S.door === "asis", pad = close ? CLOSE_PAD : FACE_PAD;   // (COME AS YOU ARE: only the face kept clear)
     const faces = heads ? heads.map(b => { const w = b.x1 - b.x0, h = b.y1 - b.y0;
-        return { x0: b.x0 - w * FACE_PAD.side, x1: b.x1 + w * FACE_PAD.side, y0: b.y0 - h * FACE_PAD.top, y1: b.y1 + h * FACE_PAD.bottom }; })
+        return { x0: b.x0 - w * pad.side, x1: b.x1 + w * pad.side, y0: b.y0 - h * pad.top, y1: b.y1 + h * pad.bottom }; })
       : raves && raves.length ? await facesOn(pic, f, px, py, pw, ph) : [];   // (see FACES: for THE RAVES)
     /* NOIR (a touch of it): every pixel of the photo, one by one (j = row, k = column):
          1. grey, mixed the way portrait photographers do with a red filter (more red, less blue), so skin glows
@@ -2487,7 +2491,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           const out = []; let level = START - 16, side = null;
           for (const g of groups) {
             let got = null;
-            for (const [shape, least] of [[edge, .7], [faceEdge, .55]]) {   // (beside the guest; if no room, beside the faces)
+            for (const [shape, least] of close ? [[faceEdge, .7], [faceEdge, .55]] : [[edge, .7], [faceEdge, .55]]) {   // (beside the guest; if no room, beside the faces; COME AS YOU ARE: beside the face only)
               if (!side) { const r = stack(g, "right", level, k, shape, least), l = stack(g, "left", level, k, shape, least);
                            got = r && (!l || r.out[0].y0 <= l.out[0].y0 + 40) ? r : l; }   // (top right, unless only the left has room up top)
               else got = stack(g, side === "right" ? "left" : "right", level, k, shape, least) || stack(g, side, level, k, shape, least);
