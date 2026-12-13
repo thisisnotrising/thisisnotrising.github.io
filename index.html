@@ -2203,9 +2203,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* THE FACE CROP (Kathi, Dec 12, a mockup: "crop to the face, have the text anchor from the top and fill the open
      spaces around the subject"). COVER_LAYOUT = "face" turns it on; "classic" is the layout before it.
-     - FACES IN THE WHOLE PICTURE (facesIn): the face finder looks at the whole picture (1024px at most, at its finer
-       608 setting, so the small face in a full-length portrait is still found) before the cover is framed, and keeps
-       the faces it's at least 50% sure of, in the picture's own pixels. None: the classic framing and words.
+     - FACES IN THE WHOLE PICTURE (facesIn): the face finder looks at the whole picture before the cover is framed,
+       twice if it must (1024px at its finer 608 setting, so the small face in a full-length portrait is found; then
+       640px at 416), and keeps the faces it's at least 50% sure of, in the picture's own pixels. None: the classic
+       framing and words.
      - THE CROP (faceCrop): the window is framed on the faces: the face FACE_CROP.face of the photo's height (.2 = a
        fifth: head, shoulders and chest), its top FACE_CROP.top of the way down (.24: room for hair, crown and the first
        words), centred across. Never past the picture's edges, never wider than it, and never blown up more than about
@@ -2230,17 +2231,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const facesIn = pic => {
     const key = pic.src.length + "|" + pic.src.slice(-64);
     if (!facesInMemo.has(key)) facesInMemo.set(key, (async () => {
-      const k = Math.min(1, 1024 / Math.max(pic.width, pic.height)), c = document.createElement("canvas");   // (1024px: small faces in full-length portraits)
-      c.width = Math.round(pic.width * k); c.height = Math.round(pic.height * k);
-      c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
-      let out = null;
-      const kit = await within(loadFaceKit(), 20000);
-      if (kit) { try {
-        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 608, scoreThreshold: .3 })), 20000);
-        if (r) out = r.filter(d => d.score >= .5).map(d => ({ x: d.box.x / k, y: d.box.y / k, w: d.box.width / k, h: d.box.height / k }));
-      } catch (e) {} }
-      c.width = c.height = 0;
-      return out && out.length ? out : null;
+      const kit = await within(loadFaceKit(), 20000); if (!kit) return null;
+      // two looks (Dec 12: a photo can score just under 50% in one and well over in the other): 1024px at the finer 608
+      // setting first (small faces in full-length portraits), then 640px at 416 if the first found none
+      for (const [size, input] of [[1024, 608], [640, 416]]) {
+        const k = Math.min(1, size / Math.max(pic.width, pic.height)), c = document.createElement("canvas");
+        c.width = Math.round(pic.width * k); c.height = Math.round(pic.height * k);
+        c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
+        let out = null;
+        try {
+          const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: input, scoreThreshold: .3 })), 20000);
+          if (r) out = r.filter(d => d.score >= .5).map(d => ({ x: d.box.x / k, y: d.box.y / k, w: d.box.width / k, h: d.box.height / k }));
+        } catch (e) {}
+        c.width = c.height = 0;
+        if (out && out.length) return out;
+      }
+      return null;
     })());
     return facesInMemo.get(key);
   };
