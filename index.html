@@ -2197,6 +2197,66 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     })());
     return faceMemo.get(key);
   };
+
+  /* THE FACE CROP (Kathi, Dec 12, a mockup: "crop to the face, have the text anchor from the top and fill the open
+     spaces around the subject"). COVER_LAYOUT = "face" turns it on; "classic" is the layout before it.
+     - FACES IN THE WHOLE PICTURE (facesIn): the face finder looks at the whole picture (640px at most) before the
+       cover is framed, and keeps the faces it's at least 50% sure of, in the picture's own pixels. None: the classic
+       framing and words.
+     - THE CROP (faceCrop): the window is framed on the faces: the face FACE_CROP.face of the photo's height (.2 = a
+       fifth: head, shoulders and chest), its top FACE_CROP.top of the way down (.24: room for hair, crown and the first
+       words), centred across. Never past the picture's edges, never wider than it, and never blown up more than about
+       1.8 times (at least 420 of the picture's pixels across). With more than one face, all of them fit.
+     - THE GUEST'S SHAPE (guestAt): from each face, a simple outline of a person: the head with its hair and crown
+       (from 1.2 face-heights above the face to a quarter below the chin, 1.8 face-widths across), then the neck
+       widening to the shoulders over one face-height, to 3.8 face-widths across, and on down to the bottom.
+     - THE CLUSTERS (Kathi, Dec 12: "anchored to top right ... one level down when it alternates side", then "cluster
+       3-4 lines together, but the clusters alternate in placement"): the words in two stacked groups, the first three
+       (four, when there are seven) and the rest. The first group goes at the top right (or the top left, if the right
+       has no room up there); the second goes one level down, just below the first, on the other side. Each group
+       sits in the open space beside the guest (22px clear of the guest, 30px in from the photo's edge), its words
+       centred one under another on the middle of that space. A word keeps its own size if it fits, or shrinks to 70%
+       of it; a group with no room at its level moves down until there is (or takes the other side). In a close-up
+       with no room beside the guest, a group may cross hair or shoulders, never a face (shrinking to 55% if it must).
+       If they don't all fit, all the words get a little smaller together, so none is left off. All of it stays above
+       the name. GUEST_SHOULDERS says how wide the guest is below the head (0: only the head is kept clear). */
+  const COVER_LAYOUT = "face";
+  const GUEST_SHOULDERS = 1;                                        // (how far the shoulders spread past the head, in face-widths each side; 0 = only the head is kept clear)
+  const FACE_CROP = { face: .2, top: .24 };
+  const facesInMemo = new Map();
+  const facesIn = pic => {
+    const key = pic.src.length + "|" + pic.src.slice(-64);
+    if (!facesInMemo.has(key)) facesInMemo.set(key, (async () => {
+      const k = Math.min(1, 640 / Math.max(pic.width, pic.height)), c = document.createElement("canvas");
+      c.width = Math.round(pic.width * k); c.height = Math.round(pic.height * k);
+      c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
+      let out = null;
+      const kit = await within(loadFaceKit(), 20000);
+      if (kit) { try {
+        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: .3 })), 20000);
+        if (r) out = r.filter(d => d.score >= .5).map(d => ({ x: d.box.x / k, y: d.box.y / k, w: d.box.width / k, h: d.box.height / k }));
+      } catch (e) {} }
+      c.width = c.height = 0;
+      return out && out.length ? out : null;
+    })());
+    return facesInMemo.get(key);
+  };
+  const faceCrop = (p, fs, aspect) => {
+    const x0 = Math.min(...fs.map(b => b.x)), x1 = Math.max(...fs.map(b => b.x + b.w)), y0 = Math.min(...fs.map(b => b.y)), fh = Math.max(...fs.map(b => b.h));
+    let sw = fh / FACE_CROP.face * aspect;
+    sw = Math.max(sw, (x1 - x0) * 1.6, 420);                       // (all the faces fit; never blown up much)
+    sw = Math.min(sw, p.width, p.height * aspect);                  // (never past the picture)
+    const sh = sw / aspect;
+    const sx = Math.max(0, Math.min(p.width - sw, (x0 + x1) / 2 - sw / 2)), sy = Math.max(0, Math.min(p.height - sh, y0 - sh * FACE_CROP.top));
+    return { sx, sy, sw, sh };
+  };
+  // the guest's half-width at height y, from one face (b: its box on the cover, not padded); 0 above the head
+  const guestAt = (b, y) => {
+    const fw = b.x1 - b.x0, fh = b.y1 - b.y0, top = b.y0 - 1.2 * fh, chin = b.y1 + .25 * fh;
+    if (y < top) return 0;
+    if (y < chin) return .9 * fw;
+    return .9 * fw + Math.min(1, (y - chin) / fh) * GUEST_SHOULDERS * fw;
+  };
   /* PICTURE TO FILE: a canvas becomes a JPEG (as text), then the canvas is emptied straight away, because iPhones only
      allow a little canvas memory in all and stop drawing when it runs out */
   const jpegOf = (c, q) => { const u = c.toDataURL("image/jpeg", q); c.width = c.height = 0; return u; };
@@ -2246,9 +2306,17 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       const sw = Math.min(p.width, p.height * aspect), sh = sw / aspect;
       return { sx: (p.width - sw) / 2, sy: (p.height - sh) * .1, sw, sh };
     };
-    const f = S.door === "asis" ? whole(pic, pw / ph) : upperBody(pic, pw / ph);
-    x.drawImage(pic, f.sx, f.sy, f.sw, f.sh, px, py, pw, ph);      // the head-to-waist window, filling the photo
-    const faces = raves && raves.length ? await facesOn(pic, f, px, py, pw, ph) : [];   // (see FACES: for THE RAVES)
+    // THE FACE CROP: framed on the faces, if the face finder found any; otherwise as before
+    const found = COVER_LAYOUT === "face" ? await facesIn(pic) : null;
+    const f = found ? faceCrop(pic, found, pw / ph) : S.door === "asis" ? whole(pic, pw / ph) : upperBody(pic, pw / ph);
+    x.drawImage(pic, f.sx, f.sy, f.sw, f.sh, px, py, pw, ph);      // the window, filling the photo
+    // the faces on the cover: unpadded (heads, for THE FLOW) and padded (faces, for NEVER OVER A FACE)
+    const heads = found ? found.map(b => ({ x0: px + (b.x - f.sx) * pw / f.sw, x1: px + (b.x + b.w - f.sx) * pw / f.sw,
+                                            y0: py + (b.y - f.sy) * ph / f.sh, y1: py + (b.y + b.h - f.sy) * ph / f.sh }))
+                                 .filter(b => b.x1 > px && b.x0 < px + pw && b.y1 > py && b.y0 < py + ph) : null;
+    const faces = heads ? heads.map(b => { const w = b.x1 - b.x0, h = b.y1 - b.y0;
+        return { x0: b.x0 - w * FACE_PAD.side, x1: b.x1 + w * FACE_PAD.side, y0: b.y0 - h * FACE_PAD.top, y1: b.y1 + h * FACE_PAD.bottom }; })
+      : raves && raves.length ? await facesOn(pic, f, px, py, pw, ph) : [];   // (see FACES: for THE RAVES)
     /* NOIR (a touch of it): every pixel of the photo, one by one (j = row, k = column):
          1. grey, mixed the way portrait photographers do with a red filter (more red, less blue), so skin glows
          2. the mid-tones pushed a little deeper (power 1.3), then the contrast raised (x 1.5 around middle grey)
@@ -2294,29 +2362,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     x.translate(px + pw + (W - px - pw) / 2, py + ph / 2); x.rotate(Math.PI / 2);
     spaced(x, SIDE, -sw / 2, scap / 2, 1.6);
     x.restore();
-    /* the name, bottom left over the photo, in THE ONE INK, with no halo. TWO LINES AT MOST (Kathi, Dec 12): one name
-       stays on one line; two or more are shared between two lines as evenly as they go, with the longer line at the
-       bottom (Kathi, Dec 12: CHIEF / ABSURDIST OFFICER; of those splits, the one whose longer line is shortest; the longer
-       line goes on top only when nothing else works, as in ALEXANDRIA / JO). The size starts at NAME_SIZE.most (56px) and shrinks until the longer
-       line fits the photo's width (less 80px), but never below NAME_SIZE.least (38px); a line still too wide at that size
-       (one very long word) is narrowed sideways to fit, never cut. The name box holds 28 letters at most (#c-name).
-       Laid out here; written at the end, once the ink is known. */
-    const NAME_SIZE = { most: 56, least: 38 }, room = pw - 80;
-    const parts = (name || "").trim().toUpperCase().split(/\s+/).filter(Boolean);
-    let words = parts.length ? [parts.join(" ")] : [];                  // (the name's lines)
-    let ns = NAME_SIZE.most, nameBox = null;                            // (ns: the name's size: the raves stay well under it)
+    // the name, bottom left over the photo, one word per line (at most three lines), in THE ONE INK, with no halo
+    // (Kathi, Dec 12). Laid out here; written at the end, once the ink is known.
+    const words = (name || "").trim().toUpperCase().split(/\s+/).filter(Boolean).slice(0, 3);
+    let ns = 56, nameBox = null;                                        // (ns: the name's size: the raves stay well under it)
     const nameFont = () => `900 ${ns}px Inter, 'Arial Black', sans-serif`, base = i => py + ph - 53 - (words.length - 1 - i) * ns * .9;
-    const wide = w => x.measureText(w).width, squeeze = w => Math.min(1, room / wide(w));   // (squeeze: 1 = as it is)
-    if (parts.length) {
+    if (words.length) {
       x.font = nameFont();
-      if (parts.length > 1) { let best = Infinity;
-        for (let k = 1; k < parts.length; k++) {
-          const two = [parts.slice(0, k).join(" "), parts.slice(k).join(" ")], bottomLonger = wide(two[1]) >= wide(two[0]);
-          const score = Math.max(...two.map(wide)) + (bottomLonger ? 0 : 1e6);   // (a split with the longer line on top only if there's no other)
-          if (score < best) { best = score; words = two; } } }
-      const widest = Math.max(...words.map(wide));
-      if (widest > room) { ns = Math.max(NAME_SIZE.least, Math.floor(ns * room / widest)); x.font = nameFont(); }
-      nameBox = { x0: 69, y0: base(0) - x.measureText("H").actualBoundingBoxAscent, x1: 69 + Math.min(room, Math.max(...words.map(wide))), y1: base(words.length - 1) + 2 };
+      const wide = w => x.measureText(w).width;
+      const widest = Math.max(...words.map(wide)); if (widest > pw - 80) { ns = Math.floor(ns * (pw - 80) / widest); x.font = nameFont(); }
+      nameBox = { x0: 69, y0: base(0) - x.measureText("H").actualBoundingBoxAscent, x1: 69 + Math.max(...words.map(wide)), y1: base(words.length - 1) + 2 };
     }
     let placed = [], drawRave = null;                                   // (THE RAVES' words and their places, written at the end too)
     /* THE RAVES (Kathi, Dec 12): the guest's words (five, or up to seven), set like a magazine's cover lines and in
@@ -2351,10 +2406,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         { k: "caps", size: MID } ];                                     // 7th (left, level with the 5th)
       const fontOf = (k, sz) => k === "italic" ? `italic 500 ${sz}px 'Cormorant Garamond', Georgia, serif`
         : k === "label" ? `800 ${sz}px Inter, Arimo, Helvetica, Arial, sans-serif` : `900 ${sz}px Inter, 'Arial Black', sans-serif`;
-      const lineOf = (w, i) => {
+      const lineOf = (w, i, room = COL, scale = 1) => {
         const k = STYLE[i].k, t = k === "italic" ? `\u201C${w.charAt(0).toUpperCase()}${w.slice(1)}.\u201D` : `\u201C${w.toUpperCase()}.\u201D`;
         const widthAt = sz => { x.font = fontOf(k, sz); return k === "label" ? x.measureText(t).width + (t.length - 1) * sz * .2 + sz * 1.6 : x.measureText(t).width; };
-        let sz = STYLE[i].size; if (widthAt(sz) > COL) sz = Math.floor(sz * COL / widthAt(sz));
+        let sz = Math.round(STYLE[i].size * scale); if (widthAt(sz) > room) sz = Math.floor(sz * room / widthAt(sz));
         const w2 = widthAt(sz), m = x.measureText(k === "label" ? "H" : t), pad = Math.round(sz * .5);
         return { t, k, sz, w: w2, up: m.actualBoundingBoxAscent + (k === "label" ? pad : 0), down: k === "label" ? pad : m.actualBoundingBoxDescent };
       };
@@ -2366,7 +2421,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           x.fillStyle = ink === INK ? PAGE : INK; spaced(x, L.t, left + L.sz * .8, y, L.sz * .2); x.restore();
         } else { x.fillStyle = ink; x.fillText(L.t, left, y); }
       };
-      const lines = raves.slice(0, 7).map(lineOf), right = lines.slice(0, 5), leftCol = lines.slice(5);
+      const lines = raves.slice(0, 7).map((w, i) => lineOf(w, i)), right = lines.slice(0, 5), leftCol = lines.slice(5);
       const mid = px + pw - 30 - COL / 2;                               // the right column's centre line
       // each word's outline, for a column starting at top T (right) or ending on baseline B (left)
       const rightAt = T => { let y = T; return right.map(L => { y += L.up; const r = { L, y, x0: mid - L.w / 2, x1: mid + L.w / 2, y0: y - L.up, y1: y + L.down }; y += L.down + LINE_GAP; return r; }); };
@@ -2394,6 +2449,59 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         if (!Lw.length) Lw = leftAt(B0);
       }
       placed = [...R, ...Lw]; drawRave = draw;
+      // THE FLOW (see THE FACE CROP): instead, when faces were found, the words fill the spaces either side of the guest
+      if (heads && heads.length) {
+        const M = 30, GAP = 22, edge = (y0, y1) => {               // the guest's left and right edge between y0 and y1
+          let lo = Infinity, hi = -Infinity;
+          for (let y = y0; y <= y1; y += 6) heads.forEach(b => { const h = guestAt(b, y); if (h > 0) { const cx = (b.x0 + b.x1) / 2; lo = Math.min(lo, cx - h); hi = Math.max(hi, cx + h); } });
+          return { lo, hi };
+        };
+        // the faces' left and right edge between y0 and y1 (padded, as NEVER OVER A FACE), for close-ups
+        const faceEdge = (y0, y1) => { let lo = Infinity, hi = -Infinity;
+          faces.forEach(b => { if (b.y0 < y1 && b.y1 > y0) { lo = Math.min(lo, b.x0); hi = Math.max(hi, b.x1); } }); return { lo, hi }; };
+        // THE CLUSTERS (Kathi, Dec 12: "cluster 3-4 lines together, but the clusters alternate in placement"): the words
+        // in two stacked groups, the first (3 words, or 4 of 7) at the top right (the top left only if the right has no
+        // room up there), the second one level down, below the first, on the other side
+        //   room: the open space on one side between y0 and y1, beside the guest (shape = edge) or, for a close-up,
+        //   beside the faces (faceEdge); with no one at that height, its own half of the photo (never the middle)
+        const roomAt = (side, y0, y1, shape) => { const e = shape(y0, y1);
+          const r = side === "left" ? Math.min(e.lo, px + pw / 2) - GAP - (px + M) : (px + pw - M) - (Math.max(e.hi, px + pw / 2) + GAP);
+          return { room: r, from: side === "left" ? px + M : px + pw - M - r }; };
+        //   stack: a group's highest spot on one side, from y = from down: every word at size k (shrunk to fit the
+        //   room, but not below `least` of it), centred one under another on the middle of the room
+        const stack = (idx, side, from, k, shape, least) => {
+          for (let y = from; y < nameTop - 16; y += 6) {
+            const tall = idx.map(i => lineOf(raves[i], i, 9999, k)).reduce((h, L) => h + L.up + L.down + LINE_GAP, -LINE_GAP);
+            if (y + tall > nameTop - 16) return null;
+            const { room, from: x } = roomAt(side, y, y + tall, shape); if (room < 60) continue;
+            const Ls = idx.map(i => lineOf(raves[i], i, room, k));
+            if (Ls.some((L, n) => L.sz < STYLE[idx[n]].size * k * least)) continue;
+            let t = y; const mid = x + room / 2;
+            return { side, out: Ls.map(L => { const r = { L, y: t + L.up, x0: Math.round(mid - L.w / 2), x1: Math.round(mid + L.w / 2), y0: t, y1: t + L.up + L.down }; t += L.up + L.down + LINE_GAP; return r; }), bottom: t - LINE_GAP };
+          }
+          return null;
+        };
+        const n = Math.min(7, raves.length), first = n >= 7 ? 4 : 3;
+        const groups = [[...Array(first).keys()], [...Array(n - first).keys()].map(m => m + first)].filter(g => g.length);
+        const clusters = k => {                                    // both groups at size k, or null if one won't fit
+          const out = []; let level = START - 16, side = null;
+          for (const g of groups) {
+            let got = null;
+            for (const [shape, least] of [[edge, .7], [faceEdge, .55]]) {   // (beside the guest; if no room, beside the faces)
+              if (!side) { const r = stack(g, "right", level, k, shape, least), l = stack(g, "left", level, k, shape, least);
+                           got = r && (!l || r.out[0].y0 <= l.out[0].y0 + 40) ? r : l; }   // (top right, unless only the left has room up top)
+              else got = stack(g, side === "right" ? "left" : "right", level, k, shape, least) || stack(g, side, level, k, shape, least);
+              if (got) break;
+            }
+            if (!got) return null;
+            out.push(...got.out); side = got.side; level = got.bottom + LINE_GAP * 2;   // (the next group: one level down, the other side)
+          }
+          return out;
+        };
+        // if they don't all fit, all of them a little smaller (88%, 76%, 65%), so none is ever left off
+        let zz = null; for (const k of [1, .88, .76, .65]) { zz = clusters(k); if (zz) break; }
+        if (zz) placed = zz;                                       // (if even that fails: the classic places, above)
+      }
     }
     // THE ONE INK: measured under the name and every word together, before the shade
     const ink = oneInk(x, [...(nameBox ? [nameBox] : []), ...placed]);
@@ -2403,9 +2511,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     sg.addColorStop(0, `rgba(${tone},0)`); sg.addColorStop(.5, `rgba(${tone},${most * .45})`); sg.addColorStop(1, `rgba(${tone},${most})`);
     x.fillStyle = sg; x.fillRect(px, shadeTop, pw, py + ph - shadeTop);
     // the name and the words, all in the one ink (a word partly on the opposite: a soft halo in the other colour)
-    if (nameBox) { x.save(); x.font = nameFont(); x.fillStyle = ink;
-      words.forEach((w, i) => { const k = squeeze(w); x.save(); x.translate(69, base(i)); x.scale(k, 1); x.fillText(w, 0, 0); x.restore(); });
-      x.restore(); }
+    if (nameBox) { x.save(); x.font = nameFont(); x.fillStyle = ink; words.forEach((w, i) => x.fillText(w, 69, base(i))); x.restore(); }
     const halos = placed.map(r => r.L.k !== "label" && mixedUnder(x, r, ink));
     placed.forEach((r, n) => {
       x.save();
