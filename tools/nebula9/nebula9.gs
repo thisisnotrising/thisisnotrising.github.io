@@ -15,7 +15,8 @@
    - The "Wall" tab has eleven columns:
        When | Name | Substack | Cover | Show | Wall copy 1 | Wall copy 2 | Words | Letting go | ...continued | Back on Wall
      Words = their top words, five to seven, in the order they picked them (they're on the cover). Letting go = what
-     they're releasing (doubt, fear, guilt, regret, expectation, disappointment, grudge or anger), and ...continued =
+     they're releasing (doubt, fear, guilt, regret, shame, disappointment, hurt or anger, or their own word from
+     Other: ____), and ...continued =
      the rest of their sentence:
      together they're the back of the cover ("I let go of my fear of being seen." signed with their first name).
      The back is only a sentence here, never a picture: the Wall writes it out again. Back on Wall = they chose to show
@@ -38,8 +39,9 @@ const CELL = 49000;             // characters per wall-copy cell (a cell holds a
 const MAX_COVER = 1500000;      // the full cover's largest size, as text (a real one is about 270,000)
 const MAX_NAME = 60, MAX_LINK = 200;
 const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
-const HEAVY = ["doubt", "fear", "guilt", "regret", "expectation", "disappointment", "grudge", "anger"];   // the back cover's words
-const OWN_WORD = /^[\p{L}][\p{L}' -]{0,15}$/u;   // a word on the front: letters (any language), 16 at most
+const HEAVY = ["doubt", "fear", "guilt", "regret", "shame", "disappointment", "hurt", "anger"];   // the back cover's words (Dec 12: hurt took grudge's place, shame took expectation's)
+const OWN_WORD = /^[\p{L}][\p{L}' -]{0,15}$/u;   // their own word (front, or Other on the back): letters (any language), 16 at most
+const heavyOK_ = w => HEAVY.indexOf(w) >= 0 || OWN_WORD.test(w);   // one of HEAVY, or their own word
 const MAX_MORE = 80;                             // the rest of the back cover's sentence, in characters
 
 /* RUN THIS ONCE from the editor (pick setUp next to the Run button, then Run): Google asks for your OK, and it makes
@@ -94,7 +96,7 @@ function doGet() {
     .filter(r => r[4] === true)
     .reverse()
     .map(r => ({ name: unplain_(r[1]), substack: unplain_(r[2]), img: unplain_(r[5]) + unplain_(r[6]),
-                 back: r[10] === true && HEAVY.indexOf(r[8]) >= 0 ? { heavy: r[8], more: unplain_(r[9]) } : null }))
+                 back: r[10] === true && heavyOK_(String(r[8])) ? { heavy: String(r[8]), more: unplain_(r[9]) } : null }))
     .filter(w => JPEG.test(w.img));
   return json_({ ok: true, wall: wall });
 }
@@ -110,7 +112,8 @@ function doPost(e) {
   if (!/^https:\/\/[^\s"'<>]+$/.test(link)) link = "";          // only a plain https:// address, or nothing
   const cover = String(d.cover || ""), copy = String(d.wall || "");
   const words = (Array.isArray(d.words) ? d.words : []).slice(0, 7).map(w => String(w).replace(/\s+/g, " ").trim()).filter(w => OWN_WORD.test(w));
-  const heavy = HEAVY.indexOf(d.heavy) >= 0 ? d.heavy : "";
+  const said = String(d.heavy || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const heavy = heavyOK_(said) ? said : "";                    // (their own word starts with a letter, so it's never a formula)
   const more = heavy ? String(d.more || "").replace(/\s+/g, " ").trim().slice(0, MAX_MORE) : "";
   const show = !!heavy && d.show === true;
   if (!name || cover.length > MAX_COVER || copy.length > 2 * CELL || !JPEG.test(cover) || !JPEG.test(copy)) return json_({ ok: false });
