@@ -1046,12 +1046,23 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    - After they hang: "Your photo strip" (THE PHOTO STRIP), and the one offer
      at the Ball: Vol. 1's cover and "Meet the 20 humans who were on it first", opening the Vol. 1 card.
    - The Vol. 1 card (#pop-vol1): the cover, a line about the book, a button for every way to buy it whose link is
-     filled in (VOL1 in the script: none shows until its link is there, and none before Dec 20), and "Read it free" (the
-     Newsstand). (No gift card: Kathi, Dec 14.) */
+     filled in (VOL1 in the script: none shows until its link is there, and none before Dec 20), Preview (once Vol. 1's
+     preview is on the Newsstand), the price in four more currencies; its Paperback opens THE PAPERBACK (Lulu's own buy button). (No gift card, no "Read it free": Kathi,
+     Dec 14.) */
 .v1-offer { display: grid; justify-items: center; gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(217,180,95,.3); }
 .v1-offer img { width: 96px; aspect-ratio: 800 / 1035; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
 .v1-offer p { font: 400 15px/1.45 var(--body); max-width: 22em; }
 #pop-vol1 .note { width: min(92vw, 420px); }
+/* SUPPORT HUMAN CURATION on one line (Kathi, Dec 14): narrower letter-spacing than other kickers, and a size that shrinks
+   with the screen, so it fits even a small phone */
+#pop-vol1 .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); }
+#v1-buy:empty { display: none; }
+#v1-fx .fx { display: block; font-size: 11px; opacity: .9; }
+/* THE PAPERBACK: Lulu's button, stacked up to 600 px wide; side by side (780 px) on a computer */
+.lulu-slot { width: 100%; max-width: 600px; margin: 4px auto 0; }
+.lulu-slot:empty { display: none; }
+#pop-lulu .note { width: min(92vw, 440px); padding-left: 16px; padding-right: 16px; }
+@media (min-width: 900px) { #pop-lulu .note { width: 820px; } #pop-lulu .lulu-slot { max-width: 780px; } }
 /* ---- SENTIENT BEINGS, YOURS and BACK (Kathi, Dec 14) ----
    - Who's coming, under the Photobooth's two doors: Human | Sentient Being (a persona, like Machine Poet or Mustard).
      It only changes words: what to add, and the promise they tick.
@@ -1080,16 +1091,30 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 <dialog class="pop" id="pop-vol1" aria-label="NOT RISING Vol. 1"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
-    <p class="kicker">The 20 humans of 2026</p>
+    <p class="kicker">Support Human Curation</p>
     <h2>NOT RISING Vol. 1</h2>
     <img class="v1-cover" src="assets/img/nebula9/vol1-cover.webp" alt="The cover of NOT RISING Vol. 1: Jennifer Houle, in black and white" loading="lazy" decoding="async">
-    <p>All 20 issues of 2026 in one book: every cover, every human, and the Wishing Wall.</p>
-    <p class="say" id="v1-soon">On sale Dec 20.</p>
     <div class="go-panel crystal acts" id="v1-buy"></div>
-    <p class="fine" id="v1-ship" hidden>The PDF arrives right away. Print ships in about two weeks.</p>
-    <div class="go-panel crystal acts">
-      <a class="go crystal" href="https://nebularising.media/thetradingpost/newsstand/" target="_blank" rel="noopener">Read it free <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
-    </div>
+    <p class="say" id="v1-soon">On sale Dec 20.</p>
+    <p class="fine" id="v1-fx" hidden></p>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
+  </div>
+</div></dialog>
+
+<!-- THE PAPERBACK (Kathi, Dec 14: "can the next card show this instead?", sending Lulu's own buy button, its "product
+     showcase", whose description now carries the printing note: B Corp, printed on demand). The Vol. 1 card's Paperback
+     button opens this card (a sign opens its card first; the card's own button is the way out). In it, Lulu's button
+     draws the cover, the title, Kathi's description (Show More), the price and Add to Cart; Add to Cart opens Lulu's
+     checkout over the page, above every card, so buyers never leave Nebula 9. Lulu's button is about 860 px tall when
+     stacked (phones and tablets) and sits side by side from about 760 px wide, so on a computer the card is wide enough
+     for that (see the styles). The script is in THE PAPERBACK CARD. -->
+<dialog class="pop" id="pop-lulu" aria-label="NOT RISING Vol. 1, the paperback"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note">
+    <p class="kicker">The Paperback</p>
+    <div class="lulu-slot" id="lulu-slot"></div>
+    <p class="fine" id="lulu-wait">Opening the shop . . .</p>
+    <p class="fine" id="lulu-plain" hidden></p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -1293,7 +1318,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      "Change my photo": back to the photo and the tick, to take it again. */
   const TRAIL = []; let here = null;
   const PLACE = { booth: "the Photobooth", dressing: "the Dressing Room", glam: "the Glam Chair", review: "your look", wall: "the Wall",
-                  hang: "your cover", vol1: "Vol. 1", cover: "the Wall", theater: "the theater", soar: "your AI steps", pets: "Pets" };
+                  hang: "your cover", vol1: "Vol. 1", lulu: "the paperback", cover: "the Wall", theater: "the theater", soar: "your AI steps", pets: "Pets" };
   const printShowing = () => here === "booth" && !$("b-print").hidden;
   const paintBacks = () => {
     const d = $("pop-" + here); if (!d) return;
@@ -3362,19 +3387,97 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* VOL. 1 FOR SALE (Kathi's launch meeting, Dec 13; sales open Dec 20 with the Ball). One line per way to buy it:
      put each link between the quotes when it's live. A button shows only once its link is filled in, only from Dec 20
      (isOpen: backstage sees them early), and only until its "until" date, if it has one (the PDF bundle closes when
-     the Ball ends). With no button showing, the card says "On sale Dec 20." */
+     the Ball ends). With no button showing, the card says "On sale Dec 20." kind says what it is (pdf or print), so
+     the line under the buttons only speaks of what's for sale (SHIP).
+     (Dec 14) Paperback: Kathi's Lulu checkout for the paperback, $35 (Lulu: "usually printed in 3 - 5 business days";
+     shipping and taxes are added at checkout). usd: its price, for THE PRICE IN YOUR CURRENCY.
+     SUPPORT HUMAN CURATION (Kathi, Dec 14; later that day: "this is toooo wordy"): the card is only the kicker, the
+     title, the cover, Preview, the buy buttons, the price in four more currencies and one line about it. The note on
+     printing is in the paperback's description on Lulu, which THE PAPERBACK card shows.
+     lulu: a Lulu buy button's id. A line with one opens THE PAPERBACK card (Lulu's own buy button) instead of leaving
+     the site; its href is kept as the way out if Lulu's button can't load.
+     VOL1_PREVIEW: Vol. 1's preview on the Newsstand (Kathi is adding it); its Preview button shows as soon as the link
+     is filled in, any day (not only from Dec 20). */
+  const VOL1_PREVIEW = "";
   const VOL1 = [
-    { label: "PDF \u00b7 instant", href: "" },                        // Buy Me a Coffee extras
-    { label: "Paperback", href: "" },                                  // Lulu's own bookstore (keeps the most per copy)
-    { label: "Hardcover", href: "" },                                  // Lulu's own bookstore
-    { label: "Amazon", href: "" },                                     // for readers outside the US
-    { label: "Vol. 1 + To Be Human \u00b7 PDF bundle", href: "", until: new Date(2027, 0, 3) },   // Buy Me a Coffee; closes after Jan 2
+    { label: "PDF \u00b7 instant", kind: "pdf", href: "" },            // Buy Me a Coffee extras
+    { label: "Paperback \u00b7 $35 USD", kind: "print", usd: 35, lulu: "2942866d-3ffd-4cc9-8037-d8f15714923e",
+      href: "https://svc.lulu.com/?items=2942866d-3ffd-4cc9-8037-d8f15714923e" },   // Lulu's own checkout (keeps the most per copy)
+    { label: "Hardcover", kind: "print", href: "" },                   // Lulu's own checkout
+    { label: "Amazon", kind: "print", href: "" },                      // for readers outside the US
+    { label: "Vol. 1 + To Be Human \u00b7 PDF bundle", kind: "pdf", href: "", until: new Date(2027, 0, 3) },   // Buy Me a Coffee; closes after Jan 2
   ];
+  /* THE PRICE IN YOUR CURRENCY (Kathi, Dec 14: "Lulu's price is only showing USD. can we show international prices based
+     on my top audience locations?"). Lulu charges in US dollars, so under the buttons the card shows what that is, roughly,
+     in the currencies of her biggest Substack audiences after the US (Dec 14: UK 9%, Canada 6%, Australia 4%; India's
+     rupees left out at Kathi's word, Dec 14).
+     The rates: today's, from frankfurter.dev (a free service that passes on the European Central Bank's daily rates),
+     asked once per visit when the card opens; until they arrive, or if that service can't be reached, FX_FALLBACK (the
+     rates on Dec 14, 2026) stand in. To show another currency, add its three-letter code to FX. */
+  const FX = ["GBP", "CAD", "AUD"];
+  const FX_FALLBACK = { GBP: 0.77681, CAD: 1.442, AUD: 1.542, INR: 92.19 };    // (1 US dollar, Dec 14, 2026)
+  let fxRates = FX_FALLBACK, fxAsked = false;
+  const money = (n, c) => new Intl.NumberFormat("en", { style: "currency", currency: c, minimumFractionDigits: 0, maximumFractionDigits: 0 })
+    .format(c === "INR" ? Math.round(n / 10) * 10 : Math.round(n));        // (rupees to the nearest ten)
+  const paintFx = live => {                                            // the prices (smaller), then one line about them
+    const priced = live.filter(v => v.usd);
+    $("v1-fx").hidden = !priced.length;
+    $("v1-fx").innerHTML = priced.map(v => `<span class="fx">${esc((priced.length > 1 ? v.label.split(" \u00b7")[0] + ": " : "")
+      + FX.filter(c => fxRates[c]).map(c => money(v.usd * fxRates[c], c)).join(" \u00b7 "))}</span>`).join("")
+      + (priced.length ? "Lulu charges in US dollars and your bank converts." : "");
+  };
+  const askFx = live => {
+    if (fxAsked || !live.some(v => v.usd)) return; fxAsked = true;
+    const stop = new AbortController(); setTimeout(() => stop.abort(), 5000);
+    fetch("https://api.frankfurter.dev/v1/latest?base=USD&symbols=" + FX.join(","), { signal: stop.signal })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { if (d && d.rates && FX.every(c => typeof d.rates[c] === "number" && d.rates[c] > 0)) { fxRates = d.rates; paintFx(live); } })
+      .catch(() => {});                                                       // (no answer: the Dec 14 rates stay)
+  };
   const paintVol1 = () => {
     const live = VOL1.filter(v => /^https:\/\/[^\s"'<>]+$/.test(v.href) && isOpen() && !(v.until && Date.now() >= v.until.getTime()));
-    $("v1-buy").innerHTML = live.map(v => `<a class="go crystal" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.label)} <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>`).join("");
-    $("v1-soon").hidden = live.length > 0; $("v1-ship").hidden = !live.length;
+    const link = (href, label) => `<a class="go crystal" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>`;
+    const card = v => `<button class="go crystal" type="button" data-lulu="${VOL1.indexOf(v)}">${esc(v.label)} <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`;   // (THE PAPERBACK)
+    $("v1-buy").innerHTML = (/^https:\/\/[^\s"'<>]+$/.test(VOL1_PREVIEW) ? link(VOL1_PREVIEW, "Preview") : "") + live.map(v => v.lulu ? card(v) : link(v.href, v.label)).join("");
+    $("v1-soon").hidden = live.length > 0;
+    paintFx(live); askFx(live);
   };
+  /* THE PAPERBACK CARD: Lulu's buy button (its script, lulu-buy.js, from Lulu) loads the first time the card opens, not
+     with the hall, so visitors who never open it never download it. The button then fetches the book's details from
+     Lulu and draws itself; "Opening the shop" shows until it has. If it hasn't within 10 seconds (Lulu down, or blocked),
+     the card offers Lulu's plain checkout link instead (the line's href); if the script can't load at all, at once. Once someone adds a copy to their cart, Lulu
+     keeps a small cart tab at the page's right edge while it's in there. */
+  const LULU_JS = "https://js.lulu.com/lulu-buy.js";
+  let luluLoad = null;
+  const luluScript = () => luluLoad || (luluLoad = new Promise((ok, no) => {
+    const s = document.createElement("script"); s.src = LULU_JS; s.defer = true; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+  }));
+  const showLulu = v => {
+    const slot = $("lulu-slot");
+    if (slot.dataset.id !== v.lulu) {                                 // (Lulu's button for this book, made once)
+      slot.dataset.id = v.lulu; slot.innerHTML = "";
+      const b = document.createElement("lulu-buy-button");
+      b.setAttribute("buy-button-id", v.lulu); b.setAttribute("variant", "product-showcase"); slot.appendChild(b);
+    }
+    $("lulu-plain").innerHTML = `<a href="${esc(v.href)}" target="_blank" rel="noopener">Open Lulu&rsquo;s checkout &#x2197;&#xFE0E;</a>`;
+    const drawn = () => { const b = slot.firstElementChild; return !!(b && b.shadowRoot && b.shadowRoot.querySelector("button")); };
+    let gaveUp = false, tries = 0;
+    const plain = () => { gaveUp = true; $("lulu-wait").hidden = true; $("lulu-plain").hidden = false; };
+    $("lulu-plain").hidden = true; $("lulu-wait").hidden = drawn();
+    luluScript().catch(plain);                                         // (Lulu's script didn't load: the plain link at once)
+    const look = () => {                                               // (every quarter second, 40 times: 10 seconds)
+      if (gaveUp) return;
+      if (drawn()) { $("lulu-wait").hidden = true; return; }
+      if (++tries > 40) return plain();
+      setTimeout(look, 250);
+    };
+    look();
+  };
+  $("v1-buy").addEventListener("click", e => {
+    const b = e.target.closest("[data-lulu]"); if (!b) return;
+    const v = VOL1[+b.dataset.lulu]; if (!v || !v.lulu) return;
+    open("lulu"); showLulu(v);
+  });
   /* THE PHOTO STRIP (Kathi, Dec 14): Vol. 1's 20 humans, just their faces, on four retro film strips (two each side),
      and the guest's own strip in the middle: their B&W cover, colour cover and Polaroid, all on white. (Not "Class of
      2026" yet: the Yearbook is a surprise for New Year's.) The white, the type and the 20 faces are one ready-made
