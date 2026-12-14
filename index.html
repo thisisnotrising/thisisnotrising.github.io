@@ -495,6 +495,7 @@ dialog.pop { overflow-y: auto; }
 .doors .pick { min-height: 0; padding: 11px 12px; font-size: 11px; }
 .fmt .pick { min-height: 0; padding: 10px 10px; font-size: 11px; }
 .fmt .pick:last-child { grid-column: span 2; }   /* three choices: the two covers side by side, the photo underneath */
+.fmt.four .pick:last-child { grid-column: auto; }   /* (the Photobooth's four prints, Dec 14: two by two) */
 #h-sides .pick:last-child, #cv-sides .pick:last-child { grid-column: auto; }   /* Front | Back: two, side by side */
 #h-sides .pick, #cv-sides .pick { min-width: 92px; }
 .acts { display: grid; gap: 6px; margin-top: 12px; width: 100%; box-sizing: border-box; }
@@ -768,6 +769,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="sub">Choose your avatar</p>
     <!-- The script draws the makeover (the mirror, the orbs, the tray) in here: see THE MAKEOVER in the script -->
     <div id="d-screen"></div>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -783,6 +785,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="sub">Choose your avatar</p>
     <!-- the makeover (the vanity's mirror, the orbs, the tray) moves in here: see THE ONE DOOR IN in the script -->
     <div id="g-slot"></div>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -805,6 +808,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="go crystal" type="button" id="rv-shuffle">Surprise me <span aria-hidden="true">&#x2726;&#xFE0E;</span></button>
       <button class="go crystal wide" type="button" id="rv-ready">I'm ready to soar <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
     </div>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -870,6 +874,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <button class="pick crystal" type="button" data-door="asis" aria-pressed="true">Come as you are</button>
         <button class="pick crystal" type="button" data-door="look" aria-pressed="false">Build your look</button>
       </div>
+      <!-- WHO'S COMING (Kathi, Dec 14): a person, or a persona they write as (see SENTIENT BEINGS in the styles) -->
+      <div class="who crystal" role="group" aria-label="Who's coming">
+        <button class="pick crystal" type="button" data-who="human" aria-pressed="true">Human</button>
+        <button class="pick crystal" type="button" data-who="being" aria-pressed="false">Sentient Being</button>
+      </div>
+      <p class="fine" id="b-swap" hidden>Changing your cover: the new one takes its place on the Wall.</p>
       <!-- Build your look, no portrait yet: the order, and one door, to the Dressing Room -->
       <div id="b-todo">
         <ol class="b-steps"><li><b>1</b>Build your look</li><li><b>2</b>Make it in your AI</li><li><b>3</b>Add it here</li></ol>
@@ -904,10 +914,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       </div>
       <p class="dev" id="dev">Developing <i>.</i> <i>.</i> <i>.</i></p>
       <div id="b-after" hidden>
-        <div class="fmt crystal" role="group" aria-label="Your print">
+        <div class="fmt four crystal" role="group" aria-label="Your print">
           <button class="pick crystal" type="button" data-fmt="cover" aria-pressed="true">B&amp;W cover</button>
           <button class="pick crystal" type="button" data-fmt="colourcover" aria-pressed="false">Colour cover</button>
           <button class="pick crystal" type="button" data-fmt="colour" aria-pressed="false">Polaroid</button>
+          <button class="pick crystal" type="button" data-fmt="strip" aria-pressed="false">Photo strip</button>
         </div>
         <div class="go-panel crystal acts">
           <button class="go crystal" type="button" id="dl">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
@@ -923,6 +934,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <p class="say" id="say" hidden></p>
       </div>
     </div>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -1001,13 +1013,64 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     </section>
     <section data-step="done" hidden>
       <p class="kicker">The Wall of Humans</p>
-      <h2>You&rsquo;re on the Wall.</h2>
+      <h2 id="h-done-say">You&rsquo;re on the Wall.</h2>
       <img class="h-cover" id="h-done" alt="Your cover">
       <div class="go-panel crystal acts two">
         <button class="go crystal" type="button" data-next="booth"><span aria-hidden="true">&#x2190;&#xFE0E;</span> Photobooth</button>
         <button class="go crystal" type="button" data-next="wall">See the Wall <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>
+      <p class="fine" id="h-mine" hidden>Changed your mind? <button class="link" type="button" id="h-mine-go">Change it or take it down</button> from this phone or computer. Anywhere else, message Kathi on Substack.</p>
+      <div class="go-panel crystal acts"><button class="go crystal" type="button" id="h-class">Your photo strip <span aria-hidden="true">&#x2193;&#xFE0E;</span></button></div>
+      <!-- THE OFFER (Kathi's meeting, Dec 13): the one ask at the Ball, after the guest has their cover (never on it) -->
+      <div class="v1-offer">
+        <img src="assets/img/nebula9/vol1-cover.webp" alt="The cover of NOT RISING Vol. 1" loading="lazy" decoding="async">
+        <p>You&rsquo;re on the cover. Meet the 20 humans who were on it first.</p>
+        <div class="go-panel crystal acts"><button class="go crystal" type="button" data-next="vol1">NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      </div>
     </section>
+  </div>
+</div></dialog>
+
+<style>
+/* ---- THE OFFER and THE VOL. 1 CARD (Kathi's launch meeting, Dec 13; the Yearbook waits for New Year's, Dec 14) ----
+   - After they hang: "Your photo strip" (THE PHOTO STRIP), and the one offer
+     at the Ball: Vol. 1's cover and "Meet the 20 humans who were on it first", opening the Vol. 1 card.
+   - The Vol. 1 card (#pop-vol1): the cover, a line about the book, a button for every way to buy it whose link is
+     filled in (VOL1 in the script: none shows until its link is there, and none before Dec 20), and "Read it free" (the
+     Newsstand). (No gift card: Kathi, Dec 14.) */
+.v1-offer { display: grid; justify-items: center; gap: 10px; margin-top: 22px; padding-top: 20px; border-top: 1px solid rgba(217,180,95,.3); }
+.v1-offer img { width: 96px; aspect-ratio: 800 / 1035; box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.v1-offer p { font: 400 15px/1.45 var(--body); max-width: 22em; }
+#pop-vol1 .note { width: min(92vw, 420px); }
+/* ---- SENTIENT BEINGS, YOURS and BACK (Kathi, Dec 14) ----
+   - Who's coming, under the Photobooth's two doors: Human | Sentient Being (a persona, like Machine Poet or Mustard).
+     It only changes words: what to add, and the promise they tick.
+   - Yours: on the phone or computer a guest hung from, their own cover on the Wall says "Yours", and its card offers
+     their photo strip, Change it and Take it down (see YOURS in the script).
+   - Back: every Photobooth card ends with a Back link to the card the guest came from (see BACK in the script). */
+.who { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; padding: 4px; border-radius: 6px; }
+.who .pick { min-height: 0; padding: 8px 12px; font-size: 10px; }
+.wall-card.mine figcaption { color: var(--gold); }
+.wall-card.mine figcaption::after { content: " \00b7  Yours"; }
+#cv-mine { margin-top: 14px; }
+.v1-cover { display: block; width: min(58vw, 230px); aspect-ratio: 800 / 1035; margin: 14px auto 16px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
+#v1-buy:empty, #v1-buy[hidden] { display: none; }
+</style>
+<!-- THE VOL. 1 CARD: see the styles above -->
+<dialog class="pop" id="pop-vol1" aria-label="NOT RISING Vol. 1"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note">
+    <p class="kicker">The 20 humans of 2026</p>
+    <h2>NOT RISING Vol. 1</h2>
+    <img class="v1-cover" src="assets/img/nebula9/vol1-cover.webp" alt="The cover of NOT RISING Vol. 1: Jennifer Houle, in black and white" loading="lazy" decoding="async">
+    <p>All 20 issues of 2026 in one book: every cover, every human, and the Wishing Wall.</p>
+    <p class="say" id="v1-soon">On sale Dec 20.</p>
+    <div class="go-panel crystal acts" id="v1-buy"></div>
+    <p class="fine" id="v1-ship" hidden>The PDF arrives right away. Print ships in about two weeks.</p>
+    <div class="go-panel crystal acts">
+      <a class="go crystal" href="https://nebularising.media/thetradingpost/newsstand/" target="_blank" rel="noopener">Read it free <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+    </div>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -1020,7 +1083,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="kicker">Upstairs</p>
     <h2>Nebula Theater</h2>
     <p>The halls where humans gather.</p>
-    <span class="soon">Coming soon</span>
+    <span class="soon">Opens Dec 20</span>
   </div>
 </div></dialog>
 <style>
@@ -1086,6 +1149,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .th-acts { display: flex; gap: 5px; }
 .th-acts .go { justify-content: center; min-width: 48px; }
 #pop-theater .arw { pointer-events: none; }   /* (a tap on an arrow lands on its button) */
+/* ---- THE CREDITS (Kathi's launch meeting, Dec 13): from Jan 2, the Ball's last day, the screen rolls every guest's
+   name instead of the covers, from the bottom up, again and again, like the end of a film. ---- */
+.th-big .th-reel { container-type: inline-size; background: #fbfaf7; }   /* (solid under the crossfade, so the theater never shows through) */
+.th-credits { position: absolute; inset: 0; display: none; overflow: hidden; background: #0b0b0b; color: #f4f1ea; container-type: size; }
+.th-credits ol { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; text-align: center; animation: th-roll var(--t, 40s) linear infinite; }
+.th-credits li { font: 900 clamp(8px, 4cqw, 26px)/1.5 Inter, 'Arial Black', sans-serif; }
+.th-credits li.hd { margin-top: 1.4em; font: 700 clamp(6px, 2.4cqw, 13px)/2.4 Inter, Arimo, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold, #d9b45f); }
+.th-credits li.end { margin: 1.6em 0 2em; font: 700 clamp(6px, 2.2cqw, 12px)/1 Inter, Arimo, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+@keyframes th-roll { to { transform: translateY(calc(-100% - 100cqh)); } }
+@media (prefers-reduced-motion: reduce) { .th-credits ol { position: static; animation: none; } .th-credits { overflow-y: auto; } }
+#pop-theater.th-roll-on .th-screen .th-credits { display: block; }
+#pop-theater.th-roll-on .th-screen .th-reel, #pop-theater.th-roll-on .th-screen .th-card { display: none; }
+.th-credits-big { position: relative; inset: auto; height: min(70svh, calc((100vw - 32px) * 621 / 480)); aspect-ratio: 480 / 621; box-shadow: 0 0 0 1px rgba(217,180,95,.35), 0 20px 60px rgba(0,0,0,.6); }
+#pop-theater:not(.th-roll-on) .th-credits-big, #pop-theater.th-roll-on .th-big .th-reel, #pop-theater.th-roll-on .th-acts { display: none; }
+#pop-theater.th-roll-on .th-credits-big { display: block; }
 </style>
 <!-- NEBULA THEATER (Dec 12): the theater, its screen playing the Wall of Humans (see the styles above and THE SLIDESHOW
      in the script). Every image in it starts empty: the script puts the covers in. -->
@@ -1100,6 +1178,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <button class="th-screen" id="th-screen" type="button" aria-label="The Wall of Humans on the screen. Watch it big" disabled>
       <span class="th-reel" id="th-reel"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></span>
       <span class="th-card" id="th-card"><b>The Wall of Humans</b><span id="th-say">Opens Dec 20</span></span>
+      <span class="th-credits" aria-hidden="true"><ol></ol></span>
     </button>
     <button class="float crystal th-hint" id="th-hint" type="button" hidden>Watch it big<svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
@@ -1107,6 +1186,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="th-big" id="th-big" hidden>
     <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
     <div class="th-reel" id="th-reel-big" aria-live="polite"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></div>
+    <div class="th-credits th-credits-big"><ol></ol></div>
     <div class="go-panel crystal th-acts">
       <button class="go crystal" id="th-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
       <a class="go crystal" id="th-ss" target="_blank" rel="noopener" hidden>Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
@@ -1122,6 +1202,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p>The guest book. Tap a cover to see it up close.</p>
     <div class="wall-grid" id="wall-grid"></div>
     <span class="soon" id="wall-soon">First covers soon</span>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
   <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
 </div></dialog>
@@ -1139,6 +1220,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     </div>
     <img class="h-cover" id="cv-img" alt="">
     <p class="fine" id="cv-hint" hidden>Tap the cover to turn it over.</p>
+    <p class="say" id="cv-say" hidden></p>
+    <!-- YOURS (Kathi, Dec 14): only on the phone or computer this cover was hung from (see YOURS in the script) -->
+    <div id="cv-mine" hidden>
+      <div class="go-panel crystal acts">
+        <button class="go crystal" type="button" id="cv-strip" hidden>Your photo strip <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+        <button class="go crystal" type="button" id="cv-change">Change it <span aria-hidden="true">&#x21BA;&#xFE0E;</span></button>
+        <button class="go crystal" type="button" id="cv-down">Take it down</button>
+      </div>
+      <div id="cv-sure" hidden>
+        <p class="say">Take your cover off the Wall? It comes down for everyone, and its picture is deleted.</p>
+        <div class="go-panel crystal acts two">
+          <button class="go crystal" type="button" id="cv-keep">Keep it up</button>
+          <button class="go crystal" type="button" id="cv-yes">Take it down</button>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="go-panel crystal acts two cv-acts">
     <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Wall</button>
@@ -1172,11 +1269,31 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
   /* THE ONE DOOR IN: every spot, every panel button and every "Next" opens its popup through open()
      (it closes whichever popup is open first, so only one is ever up) */
-  const open = name => {
-    /* BACKSTAGE GETS THE THEATER (Kathi, Dec 13): the Nebula Theater opens only backstage (nebularising.media/?backstage)
-       and in staging; everyone else gets its "Coming soon" card. To open it to everyone, delete this one line. */
-    if (name === "theater" && !(BACKSTAGE || STAGING)) name = "theater-soon";
+  /* BACK (Kathi, Dec 14: "always a Back option on the photobooth cards"): open() remembers the cards a guest came
+     through (TRAIL). Every Back link ([data-back]) returns to the last one, and from the first card back to Nebula 9.
+     Opening a card from the hall starts a new trail; opening a card that's already on the trail goes back to that
+     point (so Photobooth > Wall > Photobooth never loops). The Photobooth's own Back, once a print is made, is
+     "Change my photo": back to the photo and the tick, to take it again. */
+  const TRAIL = []; let here = null;
+  const PLACE = { booth: "the Photobooth", dressing: "the Dressing Room", glam: "the Glam Chair", review: "your look", wall: "the Wall",
+                  hang: "your cover", vol1: "Vol. 1", cover: "the Wall", theater: "the theater", soar: "your AI steps", pets: "Pets" };
+  const printShowing = () => here === "booth" && !$("b-print").hidden;
+  const paintBacks = () => {
+    const d = $("pop-" + here); if (!d) return;
+    d.querySelectorAll("[data-back]").forEach(b => { b.innerHTML = "&#x2190;&#xFE0E; " + (printShowing() ? "Change my photo" : "Back to " + (PLACE[TRAIL[TRAIL.length - 1]] || "Nebula 9")); });
+  };
+  const open = (name, back) => {
+    /* THE THEATER OPENS WITH THE BALL (Kathi, Dec 13): backstage (nebularising.media/?backstage) and staging can walk in
+       now; everyone else gets its "Opens Dec 20" card until Dec 20, when it opens by itself (OPENING DAY). */
+    if (name === "theater" && !(BACKSTAGE || STAGING || isOpen())) name = "theater-soon";
     const d = $("pop-" + name); if (!d || d.open) return;
+    const from = (document.querySelector("dialog.pop[open]") || { id: "" }).id.slice(4) || null;   // (the card they're on, if any)
+    if (!back) {
+      const at = TRAIL.indexOf(name);
+      if (at >= 0) TRAIL.length = at; else if (from) TRAIL.push(from); else TRAIL.length = 0;
+    }
+    if (name === "booth" && !from) S.replace = null;                 // (from the hall: a new cover, not a change; see YOURS)
+    here = name;
     document.querySelectorAll("dialog.pop[open]").forEach(o => o.close());
     if (name === "dressing" || name === "glam") toMirror(name);   // the makeover moves into this place, then is drawn
     if (name === "booth") renderBooth();
@@ -1185,10 +1302,17 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     document.body.classList.add("away");                            // (see RESTING)
     if (name === "wall") renderWall();
     if (name === "theater") renderTheater();
+    if (name === "vol1") paintVol1();
+    paintBacks();
     d.showModal();
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
+  document.querySelectorAll("[data-back]").forEach(b => b.addEventListener("click", () => {
+    if (printShowing()) { $("b-print").hidden = true; renderBooth(); paintBacks(); return; }   // (Change my photo)
+    const to = TRAIL.pop();
+    if (to) open(to, true); else { const d = b.closest("dialog"); if (d) d.close(); }       // (the first card: back to Nebula 9)
+  }));
 
   /* ================= THE VISITOR'S NIGHT: NEBULA 9 DREAM =================
      One vibe for everyone: soft, dreamy materials. Visitors shape their own look inside it.
@@ -2100,6 +2224,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      word yet about covers; the Wall shows its opening day. Staging: the "Day" switch at the top shows either side. */
   const OPENS = new Date(2026, 11, 20);           // midnight, Dec 20 (months count from 0, so 11 = December)
   let dayShown = null;                             // staging only: the switch's choice (null = the real date)
+  /* CLOSING NIGHT (Kathi's launch meeting, Dec 13): from Jan 2, 2027, the Ball's last day, the theater's screen rolls the
+     closing credits. Backstage, the switch's third choice, "Closing night", shows them early. */
+  const CREDITS_FROM = new Date(2027, 0, 2);
+  let creditsShown = null;                         // backstage/staging only (null = the real date)
+  const credits = () => creditsShown ?? Date.now() >= CREDITS_FROM.getTime();
   /* BACKSTAGE (Kathi, Dec 11): the hidden address nebularising.media/?backstage opens the covers and the Wall of Humans
      early, so Kathi can test both before Dec 20. It lasts for that visit (this browser tab), the address bar goes back
      to plain nebularising.media (so it isn't shared by accident), and a "Backstage" switch at the top flips between
@@ -2122,13 +2251,28 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     renderBooth();
   };
   document.querySelectorAll("[data-door]").forEach(b => b.addEventListener("click", () => setDoor(b.dataset.door)));
+  /* SENTIENT BEINGS (Kathi, Dec 14: "accommodate personas like Machine Poet and Mustard"): Human | Sentient Being.
+     A Sentient Being is a persona someone writes as. The choice only changes words (what to add, the promise, the
+     name), and it's kept for next time (KEEP "who"). A new choice means a new promise, so the tick clears. */
+  S.who = KEEP.get("who") === "being" ? "being" : "human";
+  document.querySelectorAll("[data-who]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.who === S.who) return;
+    S.who = b.dataset.who; KEEP.set("who", S.who);
+    S.okOwn = false; $("ok-own").checked = false;
+    renderBooth();
+  }));
   document.querySelectorAll('#g-own [data-next="booth"]').forEach(b => b.addEventListener("click", () => setDoor("look"), true));   // (back from the Glam Chair)
   const renderBooth = () => {
     const asis = S.door === "asis";
     document.querySelectorAll("[data-door]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.door === S.door)));
-    $("own-say").textContent = !asis && KEEP.get("pet") === "1" ? "I'm 18+ and this is my pet." : "I'm 18+ and this is me.";   // (THE PETS BUTTON: their last prompt was a pet's)
-    $("b-add").textContent = asis ? "Add a photo of you" : "Add your AI portrait";
-    if ($("b-mirror-say")) $("b-mirror-say").textContent = asis ? "Your photo" : "Your AI portrait";
+    const being = S.who === "being";                                   // (SENTIENT BEINGS)
+    document.querySelectorAll("[data-who]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.who === S.who)));
+    $("own-say").textContent = being ? "I'm 18+ and this persona is mine."
+      : !asis && KEEP.get("pet") === "1" ? "I'm 18+ and this is my pet." : "I'm 18+ and this is me.";   // (THE PETS BUTTON: their last prompt was a pet's)
+    $("b-add").textContent = asis ? (being ? "Add your persona\u2019s picture" : "Add a photo of you") : (being ? "Add your persona\u2019s AI portrait" : "Add your AI portrait");
+    if ($("b-mirror-say")) $("b-mirror-say").textContent = asis ? (being ? "Your persona" : "Your photo") : "Your AI portrait";
+    $("c-name").placeholder = being ? "Your persona\u2019s name" : "First and last name";
+    $("b-swap").hidden = !S.replace;                                   // (YOURS: changing a cover)
     $("b-tip").hidden = !asis;                                         // (THE TIP: Come as you are only)
     $("b-ready").hidden = !$("b-print").hidden;
     $("b-todo").hidden = asis || !!S.portrait;
@@ -2165,8 +2309,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   let fmt = "cover";   // which print is showing: cover, colourcover or colour
   const setFmt = f => {
     fmt = f;
-    print.classList.toggle("cover", f !== "colour");   // both covers use the cover's shape
-    print.classList.toggle("polaroid", f === "colour");                // the photo is a Polaroid card
+    print.classList.toggle("cover", f === "cover" || f === "colourcover");   // both covers use the cover's shape
+    print.classList.toggle("polaroid", f === "colour" || f === "strip");     // the Polaroid card and the photo strip are the picture itself (both 1080 x 1350)
     document.querySelectorAll("[data-fmt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fmt === f)));
   };
   document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => setFmt(b.dataset.fmt)));
@@ -2780,7 +2924,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("shoot").addEventListener("click", async () => {
     $("b-say").hidden = true;
     $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false; $("socials").hidden = true;
-    $("say").hidden = true; setFmt(isOpen() ? WALL_COVER : "colour");   // (see OPENING DAY; from Dec 20 it opens on the cover that hangs on the Wall)
+    $("say").hidden = true; setFmt(isOpen() ? WALL_COVER : "colour"); paintBacks();   // (see OPENING DAY; from Dec 20 it opens on the cover that hangs on the Wall)
     document.querySelector("#b-after .fmt").hidden = !isOpen();
     $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
     print.classList.remove("developed", "done"); $("print-img").removeAttribute("src");
@@ -2791,6 +2935,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       const name = isOpen() ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
       urls = isOpen() ? { colour: await polaroidOf(url), cover: await coverOf(url, name, false, w), colourcover: await coverOf(url, name, true, w) }
                       : { colour: await polaroidOf(url) };
+      if (isOpen()) urls.strip = await makeStrip(urls).catch(() => urls.colour);   // (THE PHOTO STRIP, from their three prints)
       $("print-img").src = urls[fmt];
       void print.offsetWidth;                                      // let the dark print show before it develops
       print.classList.add("developed");
@@ -2827,7 +2972,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* THE PRINT AS A FILE, for saving and sharing: whichever print is showing, as a JPEG. A phone shares it through its own
      share menu (where Save Image puts it in the photos, and each social app that's installed appears); a computer
      downloads it. */
-  const printName = () => `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid" }[fmt]}.jpg`;
+  const printName = () => `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid", strip: "photo strip" }[fmt]}.jpg`;
   const printFile = async () => new File([await (await fetch(urls[fmt])).blob()], printName(), { type: "image/jpeg" });
   const phone = () => matchMedia("(pointer: coarse)").matches;                // (a touch screen: a phone or a tablet)
   const shareSheet = async text => {                                          // true if the phone's share menu opened
@@ -2861,10 +3006,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      (black and white), the same for every guest so the Wall looks like one set. The Polaroid is for sharing on socials. */
   const WALL_COVER = "colourcover";
   /* SAVE ANY PICTURE: on a phone, the share menu (Save Image puts it in the photos); on a computer, a download */
-  const saveImage = async (url, name) => {
+  const saveImage = async (url, name, text) => {                     // (text: a caption for the share menu, if any)
     try {
       const f = new File([await (await fetch(url)).blob()], name, { type: "image/jpeg" });
-      if (phone() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; }
+      if (phone() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share(text ? { files: [f], text } : { files: [f] }); return; }
     } catch (e) { if (e && e.name === "AbortError") return; }
     const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
   };
@@ -2938,6 +3083,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       const made = await within(Promise.all([coverOf(S.film, name, true, w), coverOf(S.film, name, false, w)]), 45000);
       if (!made) throw new Error("slow");
       [urls.colourcover, urls.cover] = made;
+      urls.strip = await makeStrip(urls).catch(() => urls.strip);    // (the photo strip carries the words too)
       HG.made = true; $("h-front").src = urls[WALL_COVER]; showFmt(fmt);
       showStep("front");
     } catch (e) { oops = "Your cover didn\u2019t set. Tap again."; }
@@ -3001,13 +3147,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (NEBULA9_URL) {
       if (TURNSTILE_SITEKEY && !S.tsWall) return hsay("One moment: checking you're human.");
       $("hang-it").disabled = true; hsay("Hanging it . . .");
+      const swap = S.replace;                                          // (YOURS: Change it)
       const res = await ask({ kind: "wall", name: entry.name, substack: entry.substack, cover: urls[WALL_COVER], wall: entry.img, words: fiveWords(),
-                              heavy: heavyOK() ? heavyWord() : "", more: HG.more.trim(), show: !!entry.back, turnstile: S.tsWall, website: $("hp").value });
+                              replace: swap ? { id: swap.id, key: swap.key } : null,
+                              heavy: heavyOK() ? heavyWord() : "", more: HG.more.trim(), show: !!entry.back,
+                              turnstile: S.tsWall, website: $("hp").value });
       passUsed("ts-wall", "tsWall"); $("hang-it").disabled = false;
+      if (!res.ok && res.reason === "gone") { S.replace = null; dropMine(swap.id); return hsay("Your old cover was already down. Tap Hang it to hang this one."); }
       if (!res.ok) return hsay(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
+      if (typeof res.id === "string" && typeof res.key === "string" && /^[\w-]{8,64}$/.test(res.id)) {
+        entry.id = res.id; keepMine({ id: res.id, key: res.key });
+        PRINTS.put(res.id, { cover: urls.cover, colourcover: urls.colourcover, colour: urls.colour });
+      }
     }
+    const changed = !!S.replace; S.replace = null;
     S.hung = true; S.mine = entry; wallAsked = null;                    // (the Wall asks again, so theirs is in it)
-    $("hang").hidden = true; say("You're on the Wall of Humans.");
+    $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're on the Wall of Humans.");
+    $("h-done-say").textContent = changed ? "Your new cover is up." : "You\u2019re on the Wall.";
+    $("h-mine").hidden = !mineOf(entry.id);
     $("h-done").src = urls[WALL_COVER]; showStep("done");
   });
   // the Photobooth's Hang on the Wall: the Hang card, at the words (or the cover, if they've chosen them already)
@@ -3016,6 +3173,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     paintWords(); paintHeavy(); humanCheck("ts-wall", "tsWall");
     loadFaceKit();                                                      // (see FACES: ready by the time they've picked)
     if (HG.made) $("h-front").src = urls[WALL_COVER];
+    document.querySelector('label[for="w-name"]').textContent = S.who === "being" ? "Your persona\u2019s name" : "Your name";   // (SENTIENT BEINGS)
     open("hang"); showStep(HG.made ? "front" : "words");
   });
   /* SHARE ON SOCIALS: opens the four choices. No app takes a picture through a link, so:
@@ -3077,7 +3235,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     wallAsked = wallAsked || (NEBULA9_URL ? fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false })) : Promise.resolve({ ok: true, wall: [] }));
     return wallAsked.then(d => {
       const list = (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img)).map(w => ({ ...w, back: backOK(w.back) ? w.back : null }));
-      return wallItems = S.mine ? [S.mine, ...list.filter(w => w.img !== S.mine.img)] : list;
+      list.forEach(w => { w.id = typeof w.id === "string" ? w.id : ""; });
+      const all = S.mine ? [S.mine, ...list.filter(w => w.img !== S.mine.img && !(S.mine.id && w.id === S.mine.id))] : list;
+      return wallItems = all.map(w => ({ ...w, mine: !!mineOf(w.id) }));   // (YOURS: covers hung from this phone or computer)
     });
   };
   const renderWall = () => {
@@ -3085,7 +3245,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("wall-soon").textContent = isOpen() ? "First covers soon" : "Opens Dec 20";
     if (!isOpen()) { g.innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
     loadWall().then(() => {
-      g.innerHTML = wallItems.map((w, i) => `<figure class="wall-card"><button type="button" data-i="${i}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
+      g.innerHTML = wallItems.map((w, i) => `<figure class="wall-card${w.mine ? " mine" : ""}"><button type="button" data-i="${i}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
         + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
         + `<figcaption>${esc(w.name)}</figcaption></figure>`).join("");
       $("wall-soon").hidden = wallItems.length > 0;
@@ -3102,13 +3262,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       $("cv-img").src = backs.get(k); $("cv-img").alt = `The back of ${cv.w.name}'s cover`;
     } else { $("cv-img").src = cv.w.img; $("cv-img").alt = `${cv.w.name}'s cover`; }
   };
-  $("wall-grid").addEventListener("click", e => {
-    const b = e.target.closest("[data-i]"); if (!b) return;
-    cv = { w: wallItems[Number(b.dataset.i)], side: "front" }; if (!cv.w) return;
+  const showCover = w => {
+    cv = { w, side: "front" }; $("cv-img").hidden = false; cvsay("");
     $("cv-name").textContent = cv.w.name;
     $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back);   // (THE FLIP)
     const ss = /^https:\/\/[^\s"'<>]+$/.test(cv.w.substack || ""); $("cv-ss").hidden = !ss; if (ss) $("cv-ss").href = cv.w.substack;
-    paintCover(); open("cover");
+    paintCover(); paintMine(); open("cover");
+  };
+  $("wall-grid").addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"); if (!b) return;
+    const w = wallItems[Number(b.dataset.i)]; if (w) showCover(w);
   });
   $("cv-sides").addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (b && cv) { cv.side = b.dataset.side; paintCover(); } });
   /* THE FLIP (Kathi, Dec 12: "clicking on the cover page flips it (if available)"): tapping a cover that has a back
@@ -3133,6 +3296,109 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   };
   onTap($("cv-img"), () => turnCover($("cv-img"), async () => { cv.side = cv.side === "back" ? "front" : "back"; await paintCover(); }));
   onTap($("h-review"), () => turnCover($("h-review"), async () => { HG.side = HG.side === "back" ? "front" : "back"; paintReview(); }));
+  /* VOL. 1 FOR SALE (Kathi's launch meeting, Dec 13; sales open Dec 20 with the Ball). One line per way to buy it:
+     put each link between the quotes when it's live. A button shows only once its link is filled in, only from Dec 20
+     (isOpen: backstage sees them early), and only until its "until" date, if it has one (the PDF bundle closes when
+     the Ball ends). With no button showing, the card says "On sale Dec 20." */
+  const VOL1 = [
+    { label: "PDF \u00b7 instant", href: "" },                        // Buy Me a Coffee extras
+    { label: "Paperback", href: "" },                                  // Lulu's own bookstore (keeps the most per copy)
+    { label: "Hardcover", href: "" },                                  // Lulu's own bookstore
+    { label: "Amazon", href: "" },                                     // for readers outside the US
+    { label: "Vol. 1 + To Be Human \u00b7 PDF bundle", href: "", until: new Date(2027, 0, 3) },   // Buy Me a Coffee; closes after Jan 2
+  ];
+  const paintVol1 = () => {
+    const live = VOL1.filter(v => /^https:\/\/[^\s"'<>]+$/.test(v.href) && isOpen() && !(v.until && Date.now() >= v.until.getTime()));
+    $("v1-buy").innerHTML = live.map(v => `<a class="go crystal" href="${esc(v.href)}" target="_blank" rel="noopener">${esc(v.label)} <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>`).join("");
+    $("v1-soon").hidden = live.length > 0; $("v1-ship").hidden = !live.length;
+  };
+  /* THE PHOTO STRIP (Kathi, Dec 14): Vol. 1's 20 humans, just their faces, on four retro film strips (two each side),
+     and the guest's own strip in the middle: their B&W cover, colour cover and Polaroid, all on white. (Not "Class of
+     2026" yet: the Yearbook is a surprise for New Year's.) The white, the type and the 20 faces are one ready-made
+     picture, strip-frame.webp (1080 x 1350, a 4:5 post); the guest's three prints go into its three empty windows
+     (STRIP_WIN, measured when the picture was made), each filling its window with the film's rounded corners. It's
+     made in their browser from their own prints, as soon as the print develops: it's the Photobooth's fourth print
+     (Photo strip), and it's on the last step after hanging and on their own cover on the Wall too (see YOURS). A
+     saved one opens the share menu on a phone with a caption ready (STRIP_SAY); on a computer it downloads. */
+  const STRIP_WIN = [{ x: 431.5, y: 284, w: 203, h: 261 }, { x: 431.5, y: 559, w: 203, h: 261 }, { x: 431.5, y: 833.9, w: 203, h: 252.1 }];
+  const STRIP_SAY = "I'm on the cover at the NOT RISING Winter Ball, with the 20 humans of Vol. 1. Get your wings at nebularising.media";
+  const makeStrip = async p => {
+    const [frame, ...prints] = await Promise.all(["assets/img/nebula9/strip-frame.webp", p.cover, p.colourcover, p.colour].map(loadImg));
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+    x.drawImage(frame, 0, 0, 1080, 1350);
+    prints.forEach((im, i) => {
+      const r = STRIP_WIN[i], k = Math.max(r.w / im.naturalWidth, r.h / im.naturalHeight), sw = r.w / k, sh = r.h / k;   // (fills the window; a sliver trimmed if shapes differ)
+      x.save(); x.beginPath(); if (x.roundRect) x.roundRect(r.x, r.y, r.w, r.h, 9); else x.rect(r.x, r.y, r.w, r.h); x.clip();
+      x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, r.x, r.y, r.w, r.h);
+      x.restore();
+    });
+    const url = c.toDataURL("image/jpeg", .9); c.width = c.height = 0; return url;
+  };
+  const saveStrip = async (b, p) => {
+    const label = b.innerHTML; b.disabled = true; b.textContent = "Making your card . . .";
+    try { await saveImage(await makeStrip(p), "NOT RISING Winter Ball photo strip.jpg", STRIP_SAY); } catch (e) {}
+    b.disabled = false; b.innerHTML = label;
+  };
+  $("h-class").addEventListener("click", () => saveStrip($("h-class"), urls));
+
+  /* YOURS (Kathi, Dec 14: "when they hang it up on the wall, they have an option to remove or change it"). When the
+     Wall's script takes a cover, it answers with the cover's id and a private key. The page keeps both on the guest's
+     own phone or computer (KEEP "mine", up to 10 covers, so a guest and their pet can both hang), and their three prints
+     (PRINTS), so from there their cover on the Wall says "Yours" and its card offers their photo strip, Change it
+     and Take it down. The key never shows anywhere, and without it nobody else can change or take down their cover.
+     From any other phone or computer, they message Kathi and she unticks Show.
+       Change it: the Photobooth, saying "Changing your cover"; the new cover they hang takes the old one's place
+         (S.replace, sent with Hang it).
+       Take it down: asks once, then the script unticks Show and deletes the picture. */
+  const mineList = () => { try { const v = JSON.parse(KEEP.get("mine") || "[]"); return Array.isArray(v) ? v.filter(m => m && typeof m.id === "string" && typeof m.key === "string") : []; } catch (e) { return []; } };
+  const mineOf = id => (id && mineList().find(m => m.id === id)) || null;
+  const keepMine = rec => KEEP.set("mine", JSON.stringify([rec, ...mineList().filter(m => m.id !== rec.id)].slice(0, 10)));
+  const dropMine = id => KEEP.set("mine", JSON.stringify(mineList().filter(m => m.id !== id)));
+  /* PRINTS: the guest's B&W cover, colour cover and Polaroid, kept only in their own browser (IndexedDB, the browser's
+     storage for bigger things) under their cover's id, so their photo strip can be made again on a later visit.
+     Never sent anywhere. If the browser won't keep them (private browsing), the card is offered only on the night. */
+  const PRINTS = (() => {
+    let db = null;
+    const base = () => db = db || new Promise((ok, no) => {
+      try { const r = indexedDB.open("nebula9", 1); r.onupgradeneeded = () => r.result.createObjectStore("prints"); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); }
+      catch (e) { no(e); }
+    });
+    const run = (mode, job) => base().then(d => new Promise((ok, no) => {
+      const t = d.transaction("prints", mode), q = job(t.objectStore("prints"));
+      t.oncomplete = () => ok(q.result); t.onerror = t.onabort = () => no(t.error);
+    }));
+    return { put: (id, p) => run("readwrite", st => st.put(p, id)).then(() => true, () => false),
+             get: id => run("readonly", st => st.get(id)).then(v => v || null, () => null),
+             del: id => run("readwrite", st => st.delete(id)).catch(() => {}) };
+  })();
+  const cvsay = t => { $("cv-say").textContent = t; $("cv-say").hidden = !t; };
+  const paintMine = () => {
+    const rec = cv && mineOf(cv.w.id);
+    $("cv-mine").hidden = !rec; $("cv-sure").hidden = true; $("cv-strip").hidden = true;
+    if (rec) PRINTS.get(rec.id).then(p => { if (cv && cv.w.id === rec.id) { cv.prints = p; $("cv-strip").hidden = !p; } });
+  };
+  $("cv-strip").addEventListener("click", () => { if (cv && cv.prints) saveStrip($("cv-strip"), cv.prints); });
+  $("cv-change").addEventListener("click", () => {
+    const rec = cv && mineOf(cv.w.id); if (!rec) return;
+    $("b-print").hidden = true; open("booth"); S.replace = rec; renderBooth();
+  });
+  $("cv-down").addEventListener("click", () => { $("cv-sure").hidden = false; });
+  $("cv-keep").addEventListener("click", () => { $("cv-sure").hidden = true; });
+  $("cv-yes").addEventListener("click", async () => {
+    const rec = cv && mineOf(cv.w.id); if (!rec) return;
+    const b = $("cv-yes"); b.disabled = true; cvsay("Taking it down . . .");
+    const res = NEBULA9_URL ? await ask({ kind: "remove", id: rec.id, key: rec.key }) : { ok: true };
+    b.disabled = false;
+    if (!res.ok && res.reason !== "gone") return cvsay("It didn\u2019t come down. Try again.");
+    dropMine(rec.id); PRINTS.del(rec.id);
+    if (S.mine && S.mine.id === rec.id) S.mine = null;
+    wallAsked = null;                                                  // (the Wall asks again, without it)
+    $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
+    cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the Wall for everyone.");
+  });
+  $("h-mine-go").addEventListener("click", () => { if (S.mine && mineOf(S.mine.id)) showCover(S.mine); });
+
   /* THE SLIDESHOW (Nebula Theater, Kathi, Dec 12): the theater's screen plays the Wall of Humans, one cover at a time,
      a new one every 5 seconds with a 1.2-second crossfade. The covers come from loadWall(), the Wall's own list (ONE
      LIST, TWO PLACES). Before Dec 20, or while the Wall is still empty, the screen shows a title card instead, in the
@@ -3157,6 +3423,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     });
     const ss = /^https:\/\/[^\s"'<>]+$/.test(w.substack || ""); $("th-ss").hidden = !ss; if (ss) $("th-ss").href = w.substack;
   };
+  /* THE CREDITS: every guest's name once (in the order they hung), written into both reels' lists as plain text;
+     the roll takes about two seconds a line */
+  const thCredits = items => {
+    const names = [...new Set(items.slice().reverse().map(w => String(w.name || "").trim()).filter(Boolean))];
+    const block = (head, list) => `<li class="hd">${esc(head)}</li>` + list.map(n => `<li>${esc(n)}</li>`).join("");
+    const html = block("Starring", names.length ? names : ["Every human who came"])   // (not "Class of 2026" yet: Dec 14)
+      + `<li class="hd">Thank you for soaring</li><li class="end">NOT RISING \u00b7 Winter Ball 2026</li>`;
+    theater.querySelectorAll(".th-credits ol").forEach(ol => { ol.innerHTML = html; ol.style.setProperty("--t", Math.max(24, 2 * (names.length + 6)) + "s"); });
+    thScreen.disabled = $("th-hint").hidden = false;
+  };
   const thPlay = () => {                                              // (re)start the turning, from now
     clearInterval(TH.timer);
     if (TH.items.length > 1 && !still.matches && theater.open) TH.timer = setInterval(() => thStep(1), 5000);
@@ -3169,9 +3445,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     thPlay();
   };
   const renderTheater = () => {                                       // (from open(), as the theater opens)
-    theater.classList.remove("up"); thBig.hidden = true;
+    theater.classList.remove("up"); thClose(true);
+    const roll = isOpen() && credits(); theater.classList.toggle("th-roll-on", roll);
     thSet([], isOpen() ? "First covers soon" : "Opens Dec 20");
-    if (isOpen()) loadWall().then(items => { if (theater.open) thSet(items, "First covers soon"); });
+    if (isOpen()) loadWall().then(items => { if (!theater.open) return; if (roll) thCredits(items); else thSet(items, "First covers soon"); });
     /* the theater's pictures load the first time someone walks in, not with the hall (data-srcset and data-src hold
        them until then), so a visitor who never goes upstairs never downloads them */
     theater.querySelectorAll("[data-srcset]").forEach(el => { el.srcset = el.dataset.srcset; el.removeAttribute("data-srcset"); });
@@ -3181,16 +3458,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       (pic.decode ? pic.decode() : Promise.resolve()).then(up, up); setTimeout(up, 4000);
     });
   };
-  const thLarge = () => { if (!TH.items.length) return; thBig.hidden = false; thPlay(); $("th-x").focus(); };
-  const thSmall = () => { thBig.hidden = true; thScreen.focus(); };
+  /* THE BIG VIEW lies over the dimmed theater; the x, Esc or a tap on the dark around it closes it (thClose) and brings
+     the theater back. (overs is a list so the New Year's Yearbook cards can join it.) */
+  const overs = [thBig];
+  const thOver = el => { overs.forEach(o => { o.hidden = o !== el; }); thPlay(); const x = el.querySelector(".th-x"); if (x) x.focus(); };
+  const thClose = quiet => { overs.forEach(o => { o.hidden = true; }); if (!quiet) thScreen.focus(); };
+  const thLarge = () => { if (!TH.items.length && !theater.classList.contains("th-roll-on")) return; thOver(thBig); };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
-  $("th-x").addEventListener("click", thSmall);
-  thBig.addEventListener("click", e => { if (e.target === thBig) thSmall(); });     // tapping the dark goes back to the theater
+  theater.querySelectorAll(".th-x").forEach(b => b.addEventListener("click", () => thClose()));
+  overs.forEach(o => o.addEventListener("click", e => { if (e.target === o) thClose(); }));   // tapping the dark goes back to the theater
   $("th-reel-big").addEventListener("click", () => thStep(1));
   $("th-prev").addEventListener("click", () => thStep(-1)); $("th-next").addEventListener("click", () => thStep(1));
   theater.addEventListener("keydown", e => { if (!thBig.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) thStep(e.key === "ArrowLeft" ? -1 : 1); });
-  theater.addEventListener("cancel", e => { if (!thBig.hidden) { e.preventDefault(); thSmall(); } });   // Esc: out of the big view first
-  theater.addEventListener("close", () => { clearInterval(TH.timer); thBig.hidden = true; });
+  // Esc: out of a card first (stopped at the key itself, so the browser never treats it as "close the theater")
+  theater.addEventListener("keydown", e => { if (e.key === "Escape" && overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
+  theater.addEventListener("cancel", e => { if (overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
+  theater.addEventListener("close", () => { clearInterval(TH.timer); thClose(true); });
 
   document.querySelectorAll("dialog.pop").forEach(d => {
     d.addEventListener("close", () => { if (!document.querySelector("dialog.pop[open]")) document.body.classList.remove("away"); });
@@ -3239,10 +3522,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   });
 
   /* STAGING ONLY: the Day switch: before or from opening day (see OPENING DAY) */
-  const sd = () => { $("stg-d").textContent = isOpen() ? "From Dec 20" : "Before Dec 20"; };
+  const sd = () => { $("stg-d").textContent = isOpen() && credits() ? "Closing night" : isOpen() ? "From Dec 20" : "Before Dec 20"; };
   $("stg-day").hidden = !(STAGING || BACKSTAGE); sd();                 // (BACKSTAGE: the same switch, on the live site)
   if (BACKSTAGE && !STAGING) $("stg-day").firstChild.textContent = "Backstage · ";
-  $("stg-day").addEventListener("click", () => { dayShown = !isOpen(); sd(); });
+  $("stg-day").addEventListener("click", () => {                      // Before Dec 20 > From Dec 20 > Closing night > Before
+    if (!isOpen()) { dayShown = true; creditsShown = false; } else if (!credits()) { creditsShown = true; } else { dayShown = false; creditsShown = false; }
+    sd();
+  });
 }
 </script>
 </body>
