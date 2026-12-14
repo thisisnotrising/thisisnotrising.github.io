@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Poppins:wght@900&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
 <style>
 /* ======================================================================
    NOT RISING · NEBULA 9, behind door 9 at 777 Daydream St. (STAGING)
@@ -1011,9 +1011,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   </div>
 </div></dialog>
 
-<!-- NEBULA THEATER: the halls upstairs, where humans will gather. Coming soon: for now its doors (on the new stage's
-     balcony) open this sign. -->
-<dialog class="pop" id="pop-theater" aria-label="Nebula Theater"><div class="box">
+<!-- NEBULA THEATER, COMING SOON (Dec 13): what everyone but backstage still sees when they tap the theater's doors.
+     The theater itself (below) opens only from nebularising.media/?backstage until Kathi opens it to all: see
+     BACKSTAGE GETS THE THEATER in open(). -->
+<dialog class="pop" id="pop-theater-soon" aria-label="Nebula Theater"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note place">
     <p class="kicker">Upstairs</p>
@@ -1022,6 +1023,97 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <span class="soon">Coming soon</span>
   </div>
 </div></dialog>
+<style>
+/* ---- NEBULA THEATER (Kathi, Dec 12): the halls upstairs, where humans gather. The spots on the hall's balcony, its
+   bar and the spiral stairs all open it (data-pop="theater").
+   THE ROOM: built like the hall, so it fills the screen exactly as the hall does. Two pictures of the same theater, the
+     same sizes as the hall's two (tall 1086 x 1448 for phones, wide 1672 x 941 for laptops), picked by the same 7:6
+     rule and drawn by the same .art rules. It starts dark and the lights come up as you walk in (.up), like the hall.
+     Centred on phones (--cx .5), where the hall leans a little toward its rack.
+   On the picture, in % of the picture (to move one, change its numbers here: the tall picture first, then the wide):
+     .th-screen  the cinema screen, measured on the pictures: the Wall of Humans slideshow plays on it (THE SLIDESHOW,
+                 in the script). Tapping it opens WATCH IT BIG.
+     .th-hint    a floating crystal sign on the stage under the screen, "Watch it big", inviting the tap
+   The way back: "Nebula 9" in the top left corner, where the hall has its way back to 777 Daydream St. ---- */
+#pop-theater { padding: 0; background: var(--night); -webkit-backdrop-filter: none; backdrop-filter: none; overflow-x: hidden; overflow-y: auto; }
+#pop-theater[open] { display: block; place-items: normal; }   /* (normal: the popups centre their card; the theater fills the screen) */
+/* (.th-room trims the picture's overhang at the sides, like the hall's .room; clip, so nothing can scroll it sideways) */
+.th-room { position: relative; overflow: hidden; overflow: clip; }
+#pop-theater .art { --cx: .5; }
+#pop-theater .art > picture > img { filter: brightness(.06); transition: filter 1.6s cubic-bezier(.3,.6,.2,1); }
+#pop-theater.up .art > picture > img { filter: none; }
+#pop-theater > .close { position: fixed; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 10px); left: max(14px, env(safe-area-inset-left, 0px)); right: auto;
+  width: auto; height: auto; display: block; padding: 8px 11px; border: 0; border-radius: 3px; color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase;
+  background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
+#pop-theater > .close:hover, #pop-theater > .close:focus-visible { color: #fff; background: linear-gradient(170deg, rgba(110,84,56,.7), rgba(62,46,30,.72)); }
+/* THE SCREEN. Under the slideshow it stays the white of the picture's screen, so the room's light still matches it. */
+.th-screen { position: absolute; left: 25.05%; top: 37.5%; width: 50%; height: 17.96%; margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: #fbfaf7; color: #111; cursor: pointer; container-type: size; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+  opacity: 0; transition: opacity 1.2s .8s; }
+#pop-theater.up .th-screen { opacity: 1; }
+.th-screen:disabled { cursor: default; }
+.th-hint { left: 50%; top: 59.6%; }
+@media (min-aspect-ratio: 7/6) {
+  .th-screen { left: 39.35%; top: 38.68%; width: 21.71%; height: 18.49%; }
+  .th-hint { top: 60.6%; }
+}
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .th-hint { top: 63.5%; } }   /* a phone on its side: the sign is big for so short a picture, so it steps down off the screen's edge */
+#pop-theater .th-hint { opacity: 0; transition: opacity .8s 2s; }
+#pop-theater.up .th-hint { opacity: 1; }
+#pop-theater .float, #pop-theater .float .glint { animation-play-state: running !important; }   /* (RESTING pauses the hall's signs while a place is open; this one is in the place) */
+/* the title card, before Dec 20 or while the Wall is still empty: black on white, lettered like a NOT RISING cover */
+.th-card { position: absolute; inset: 0; display: grid; place-content: center; gap: 5cqh; text-align: center; background: #fbfaf7; }
+.th-card b { font: 900 clamp(12px, 6.4cqw, 44px)/1 Inter, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
+.th-card span { font: 700 clamp(8px, 2.9cqw, 20px)/1 Inter, Arimo, sans-serif; text-transform: uppercase; letter-spacing: .14em; }
+/* THE REELS: two frames each (see THE SLIDESHOW); the one showing is .on. On the screen, the cover stands in the
+   middle, and the rest of the wide screen glows with a soft blur of the same cover. */
+.th-reel { position: absolute; inset: 0; display: block; }
+.th-reel > span { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1.2s ease; }
+.th-reel > span.on { opacity: 1; }
+.th-reel .bl { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(12px) saturate(1.1); }
+.th-reel .cv { position: absolute; left: 50%; top: 50%; height: 90%; width: auto; translate: -50% -50%; box-shadow: 0 3px 14px rgba(0,0,0,.3); }
+.th-reel img:not([src]) { display: none; }
+/* WATCH IT BIG: the slideshow, cover-sized, over the dimmed theater. The x (or Esc, or a tap on the dark) goes back to
+   the theater; tapping the cover turns to the next; the panel turns back and forth and opens the guest's Substack. */
+.th-big { position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px); background: rgba(6,6,8,.9); animation: fade .35s ease-out; }
+.th-big .th-reel { position: relative; inset: auto; height: min(70svh, calc((100vw - 32px) * 621 / 480)); aspect-ratio: 480 / 621; cursor: pointer; }
+.th-big .bl { display: none; }
+.th-big .cv { height: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.th-x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(14px, env(safe-area-inset-right, 0px)); width: 36px; height: 36px; padding: 0;
+  border-radius: 50%; border: 1px solid #555; background: #111; color: #f4f1ea; font: 400 24px/1 var(--body); display: grid; place-items: center; cursor: pointer; }
+.th-x:hover, .th-x:focus-visible { background: #f4f1ea; color: #111; outline: none; }
+.th-acts { display: flex; gap: 5px; }
+.th-acts .go { justify-content: center; min-width: 48px; }
+#pop-theater .arw { pointer-events: none; }   /* (a tap on an arrow lands on its button) */
+</style>
+<!-- NEBULA THEATER (Dec 12): the theater, its screen playing the Wall of Humans (see the styles above and THE SLIDESHOW
+     in the script). Every image in it starts empty: the script puts the covers in. -->
+<dialog class="pop" id="pop-theater" aria-label="Nebula Theater">
+  <button class="close crystal" type="button" aria-label="Back to Nebula 9">&#x2190;&#xFE0E; Nebula 9</button>
+  <div class="th-room">
+  <div class="art" role="img" aria-label="The Nebula Theater: rows of ice-blue velvet seats, posies of roses and daisies on the aisle seats, and a starry Milky Way runner down the aisle to a small stage. On the stage, a cinema screen between sheer lace-edged drapes, under a row of little spotlights. Two blossom trees hung with fairy lights and crystal drops arch over the seats from either side of the stage, against white panelled walls with gold sconces, and across the deep blue ceiling runs the Milky Way.">
+    <picture>
+      <source media="(min-aspect-ratio: 7/6)" data-srcset="assets/img/nebula9/theater-wide.webp">
+      <img alt="" decoding="async" data-src="assets/img/nebula9/theater-tall.webp">
+    </picture>
+    <button class="th-screen" id="th-screen" type="button" aria-label="The Wall of Humans on the screen. Watch it big" disabled>
+      <span class="th-reel" id="th-reel"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></span>
+      <span class="th-card" id="th-card"><b>The Wall of Humans</b><span id="th-say">Opens Dec 20</span></span>
+    </button>
+    <button class="float crystal th-hint" id="th-hint" type="button" hidden>Watch it big<svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
+  </div>
+  </div>
+  <div class="th-big" id="th-big" hidden>
+    <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
+    <div class="th-reel" id="th-reel-big" aria-live="polite"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></div>
+    <div class="go-panel crystal th-acts">
+      <button class="go crystal" id="th-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
+      <a class="go crystal" id="th-ss" target="_blank" rel="noopener" hidden>Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+      <button class="go crystal" id="th-next" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <dialog class="pop" id="pop-wall" aria-label="The Wall of Humans"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
@@ -1081,6 +1173,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* THE ONE DOOR IN: every spot, every panel button and every "Next" opens its popup through open()
      (it closes whichever popup is open first, so only one is ever up) */
   const open = name => {
+    /* BACKSTAGE GETS THE THEATER (Kathi, Dec 13): the Nebula Theater opens only backstage (nebularising.media/?backstage)
+       and in staging; everyone else gets its "Coming soon" card. To open it to everyone, delete this one line. */
+    if (name === "theater" && !(BACKSTAGE || STAGING)) name = "theater-soon";
     const d = $("pop-" + name); if (!d || d.open) return;
     document.querySelectorAll("dialog.pop[open]").forEach(o => o.close());
     if (name === "dressing" || name === "glam") toMirror(name);   // the makeover moves into this place, then is drawn
@@ -1089,6 +1184,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (name === "soar") { paintThanks(); paintPet(); $("copied").hidden = true; $("prompt-box").hidden = true; }   // (the look as the review card left it: free or custom)
     document.body.classList.add("away");                            // (see RESTING)
     if (name === "wall") renderWall();
+    if (name === "theater") renderTheater();
     d.showModal();
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
@@ -2102,10 +2198,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Every number below was measured from the real covers (assets/img/flip/issueNN-cover.webp, scaled to the
      816 x 1056 page, US Letter):
        - the page: pure white (the magazine's is pure black)
-       - NOT RISING: Poppins Black (weight 900), the covers' own font (Kathi, Dec 13: the masthead had drifted thin
-         because it was set in Inter Black; laid over Issue 20's real cover, Poppins Black matches it letter for
-         letter, heavier and wider). Its letters run from 26px to 792px across and stand 97px tall, starting 47px
-         from the top. Near-black (the magazine's is near-white). Inter Black stands in only if Poppins can't load.
+       - NOT RISING: Inter Black (weight 900), the covers' own font. Its letters run from 26px to 792px across and
+         stand 97px tall, starting 47px from the top. Near-black (the magazine's is near-white).
        - the issue line: Inter Bold, 19.3px, a hair of extra spacing, its baseline at 201px, a thin upright line between parts.
          The magazine's says "ISSUE 1 | MARCH 2026"; this one says "WINTER BALL | 2026".
        - the photo: a plain rectangle from (32, 232) to (787, 1012)
@@ -2305,7 +2399,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     return ink === PAGE ? 1.05 / (L[Math.floor(L.length * .85)] + .05) < 2 : (L[Math.floor(L.length * .15)] + .05) / (INK_LUM + .05) < 2; };
   const coverOf = async (filmUrl, name, colour, raves) => {
     const pic = await loadImg(filmUrl);
-    try { await Promise.all([document.fonts.load("900 120px Poppins"), document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
+    try { await Promise.all([document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     // the photo, filling its window
@@ -2350,11 +2444,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       x.putImageData(d, px, py);
     }
     x.fillStyle = INK; x.textBaseline = "alphabetic";
-    // NOT RISING: Poppins Black, sized so its letters span 26px to 792px, set 47px from the top
-    x.font = "900 200px Poppins, Inter, 'Arial Black', sans-serif";
+    // NOT RISING: sized so its letters span 26px to 792px, set 47px from the top
+    x.font = "900 200px Inter, 'Arial Black', sans-serif";
     let m = x.measureText("NOT RISING");
     const fs = 200 * 766 / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-    x.font = `900 ${fs}px Poppins, Inter, 'Arial Black', sans-serif`;
+    x.font = `900 ${fs}px Inter, 'Arial Black', sans-serif`;
     m = x.measureText("NOT RISING"); const cap = x.measureText("N").actualBoundingBoxAscent;
     x.fillText("NOT RISING", 26 + m.actualBoundingBoxLeft, 47 + cap);
     // the issue line
@@ -2559,13 +2653,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      78px letters for a short sentence, down to 40px for the longest), the signature below on the right, and the
      cover's side line along the bottom. heavy = the word they chose; more = the rest of the sentence (may be empty). */
   const backOf = async (heavy, more, first) => {
-    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Poppins"), document.fonts.load("700 13px Inter"),
+    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Inter"), document.fonts.load("700 13px Inter"),
                              document.fonts.load("600 16px Oswald")]); } catch (e) {}
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     x.fillStyle = INK; x.textBaseline = "alphabetic";
     const centred = (t, font, y, gap) => { x.font = font; const w = x.measureText(t).width + t.length * gap; spaced(x, t, (W - w) / 2, y, gap); };
-    centred("NOT RISING", "900 46px Poppins, Inter, 'Arial Black', sans-serif", 104, 0);   // the masthead's own font, as on the front
+    centred("NOT RISING", "900 46px Inter, 'Arial Black', sans-serif", 104, 0);
     centred("WINTER BALL  |  2026", "700 13px Inter, Arimo, Helvetica, Arial, sans-serif", 134, 1.2);
     // the back cover's line (Kathi, Dec 12), set like the Hang card's kickers ("PRE-FLIGHT CHECK"): Oswald capitals,
     // spaced .3 of their size apart; in the cover's black ink, since the cards' gold is too pale on a white page
@@ -2974,14 +3068,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const JPEG_DATA = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
   const backOK = b => b && HEAVY.includes(b.heavy) && typeof b.more === "string" && b.more.length <= 80;
   let wallAsked = null, wallItems = [];
+  /* ONE LIST, TWO PLACES (Dec 12): the Wall and the Nebula Theater's screen both get their covers from loadWall(), so
+     a cover that goes up on the Wall plays in the theater too, with no extra step. It asks the Sheet once per visit
+     (and again after the guest hangs theirs: wallAsked = null), and puts the guest's own cover first. */
+  const loadWall = () => {
+    wallAsked = wallAsked || (NEBULA9_URL ? fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false })) : Promise.resolve({ ok: true, wall: [] }));
+    return wallAsked.then(d => {
+      const list = (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img)).map(w => ({ ...w, back: backOK(w.back) ? w.back : null }));
+      return wallItems = S.mine ? [S.mine, ...list.filter(w => w.img !== S.mine.img)] : list;
+    });
+  };
   const renderWall = () => {
     const g = $("wall-grid");
     $("wall-soon").textContent = isOpen() ? "First covers soon" : "Opens Dec 20";
     if (!isOpen()) { g.innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
-    wallAsked = wallAsked || (NEBULA9_URL ? fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false })) : Promise.resolve({ ok: true, wall: [] }));
-    wallAsked.then(d => {
-      const list = (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img)).map(w => ({ ...w, back: backOK(w.back) ? w.back : null }));
-      wallItems = S.mine ? [S.mine, ...list.filter(w => w.img !== S.mine.img)] : list;
+    loadWall().then(() => {
       g.innerHTML = wallItems.map((w, i) => `<figure class="wall-card"><button type="button" data-i="${i}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
         + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
         + `<figcaption>${esc(w.name)}</figcaption></figure>`).join("");
@@ -3030,6 +3131,65 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   };
   onTap($("cv-img"), () => turnCover($("cv-img"), async () => { cv.side = cv.side === "back" ? "front" : "back"; await paintCover(); }));
   onTap($("h-review"), () => turnCover($("h-review"), async () => { HG.side = HG.side === "back" ? "front" : "back"; paintReview(); }));
+  /* THE SLIDESHOW (Nebula Theater, Kathi, Dec 12): the theater's screen plays the Wall of Humans, one cover at a time,
+     a new one every 5 seconds with a 1.2-second crossfade. The covers come from loadWall(), the Wall's own list (ONE
+     LIST, TWO PLACES). Before Dec 20, or while the Wall is still empty, the screen shows a title card instead, in the
+     Wall's own words: "Opens Dec 20" or "First covers soon" (see OPENING DAY).
+     Tapping the screen (or "Watch it big") opens WATCH IT BIG: the same slideshow, cover-sized.
+     How it turns without loading every cover at once: each reel (the screen's, and the big one's) has just two frames.
+     The next cover goes into the hidden frame, then the two swap: the old one fades out as the new one fades in.
+     Visitors who ask for less motion get no automatic turning: they turn the covers themselves in the big view.
+     Names and links come from guests, so they go in as plain text and a plain https:// link (as on the Wall). */
+  const TH = { items: [], i: 0, timer: 0 };
+  const theater = $("pop-theater"), thScreen = $("th-screen"), thBig = $("th-big");
+  const reels = ["th-reel", "th-reel-big"].map(id => ({ frames: [...$(id).children], on: 0 }));
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const thPaint = () => {                                             // the cover TH.i, into both reels
+    const w = TH.items[TH.i]; if (!w) return;
+    reels.forEach(r => {
+      const now = r.frames[r.on], next = r.frames[1 - r.on];
+      next.querySelectorAll("img").forEach(im => { im.src = w.img; });
+      next.querySelector(".cv").alt = `${w.name}'s cover`;
+      now.classList.remove("on"); now.setAttribute("aria-hidden", "true");
+      next.classList.add("on"); next.removeAttribute("aria-hidden"); r.on = 1 - r.on;
+    });
+    const ss = /^https:\/\/[^\s"'<>]+$/.test(w.substack || ""); $("th-ss").hidden = !ss; if (ss) $("th-ss").href = w.substack;
+  };
+  const thPlay = () => {                                              // (re)start the turning, from now
+    clearInterval(TH.timer);
+    if (TH.items.length > 1 && !still.matches && theater.open) TH.timer = setInterval(() => thStep(1), 5000);
+  };
+  const thStep = by => { if (TH.items.length < 2) return; TH.i = (TH.i + by + TH.items.length) % TH.items.length; thPaint(); thPlay(); };
+  const thSet = (items, say) => {                                     // the covers the screen plays (none: the title card)
+    TH.items = items; TH.i = 0; $("th-say").textContent = say;
+    $("th-card").hidden = items.length > 0; thScreen.disabled = $("th-hint").hidden = !items.length;
+    if (items.length) thPaint();
+    thPlay();
+  };
+  const renderTheater = () => {                                       // (from open(), as the theater opens)
+    theater.classList.remove("up"); thBig.hidden = true;
+    thSet([], isOpen() ? "First covers soon" : "Opens Dec 20");
+    if (isOpen()) loadWall().then(items => { if (theater.open) thSet(items, "First covers soon"); });
+    /* the theater's pictures load the first time someone walks in, not with the hall (data-srcset and data-src hold
+       them until then), so a visitor who never goes upstairs never downloads them */
+    theater.querySelectorAll("[data-srcset]").forEach(el => { el.srcset = el.dataset.srcset; el.removeAttribute("data-srcset"); });
+    theater.querySelectorAll("img[data-src]").forEach(el => { el.src = el.dataset.src; el.removeAttribute("data-src"); });
+    requestAnimationFrame(() => {                                     // the lights come up once its picture is ready
+      const pic = theater.querySelector(".art img"), up = () => theater.classList.add("up");
+      (pic.decode ? pic.decode() : Promise.resolve()).then(up, up); setTimeout(up, 4000);
+    });
+  };
+  const thLarge = () => { if (!TH.items.length) return; thBig.hidden = false; thPlay(); $("th-x").focus(); };
+  const thSmall = () => { thBig.hidden = true; thScreen.focus(); };
+  thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
+  $("th-x").addEventListener("click", thSmall);
+  thBig.addEventListener("click", e => { if (e.target === thBig) thSmall(); });     // tapping the dark goes back to the theater
+  $("th-reel-big").addEventListener("click", () => thStep(1));
+  $("th-prev").addEventListener("click", () => thStep(-1)); $("th-next").addEventListener("click", () => thStep(1));
+  theater.addEventListener("keydown", e => { if (!thBig.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) thStep(e.key === "ArrowLeft" ? -1 : 1); });
+  theater.addEventListener("cancel", e => { if (!thBig.hidden) { e.preventDefault(); thSmall(); } });   // Esc: out of the big view first
+  theater.addEventListener("close", () => { clearInterval(TH.timer); thBig.hidden = true; });
+
   document.querySelectorAll("dialog.pop").forEach(d => {
     d.addEventListener("close", () => { if (!document.querySelector("dialog.pop[open]")) document.body.classList.remove("away"); });
     d.querySelector(".close").addEventListener("click", () => d.close());
