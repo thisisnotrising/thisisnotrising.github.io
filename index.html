@@ -21,7 +21,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Poppins:wght@900&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
 <style>
 /* ======================================================================
    NOT RISING · NEBULA 9, behind door 9 at 777 Daydream St. (STAGING)
@@ -2102,8 +2102,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Every number below was measured from the real covers (assets/img/flip/issueNN-cover.webp, scaled to the
      816 x 1056 page, US Letter):
        - the page: pure white (the magazine's is pure black)
-       - NOT RISING: Inter Black (weight 900), the covers' own font. Its letters run from 26px to 792px across and
-         stand 97px tall, starting 47px from the top. Near-black (the magazine's is near-white).
+       - NOT RISING: Poppins Black (weight 900), the covers' own font (Kathi, Dec 13: the masthead had drifted thin
+         because it was set in Inter Black; laid over Issue 20's real cover, Poppins Black matches it letter for
+         letter, heavier and wider). Its letters run from 26px to 792px across and stand 97px tall, starting 47px
+         from the top. Near-black (the magazine's is near-white). Inter Black stands in only if Poppins can't load.
        - the issue line: Inter Bold, 19.3px, a hair of extra spacing, its baseline at 201px, a thin upright line between parts.
          The magazine's says "ISSUE 1 | MARCH 2026"; this one says "WINTER BALL | 2026".
        - the photo: a plain rectangle from (32, 232) to (787, 1012)
@@ -2303,7 +2305,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     return ink === PAGE ? 1.05 / (L[Math.floor(L.length * .85)] + .05) < 2 : (L[Math.floor(L.length * .15)] + .05) / (INK_LUM + .05) < 2; };
   const coverOf = async (filmUrl, name, colour, raves) => {
     const pic = await loadImg(filmUrl);
-    try { await Promise.all([document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
+    try { await Promise.all([document.fonts.load("900 120px Poppins"), document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     // the photo, filling its window
@@ -2348,11 +2350,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       x.putImageData(d, px, py);
     }
     x.fillStyle = INK; x.textBaseline = "alphabetic";
-    // NOT RISING: sized so its letters span 26px to 792px, set 47px from the top
-    x.font = "900 200px Inter, 'Arial Black', sans-serif";
+    // NOT RISING: Poppins Black, sized so its letters span 26px to 792px, set 47px from the top
+    x.font = "900 200px Poppins, Inter, 'Arial Black', sans-serif";
     let m = x.measureText("NOT RISING");
     const fs = 200 * 766 / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight);
-    x.font = `900 ${fs}px Inter, 'Arial Black', sans-serif`;
+    x.font = `900 ${fs}px Poppins, Inter, 'Arial Black', sans-serif`;
     m = x.measureText("NOT RISING"); const cap = x.measureText("N").actualBoundingBoxAscent;
     x.fillText("NOT RISING", 26 + m.actualBoundingBoxLeft, 47 + cap);
     // the issue line
@@ -2557,13 +2559,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      78px letters for a short sentence, down to 40px for the longest), the signature below on the right, and the
      cover's side line along the bottom. heavy = the word they chose; more = the rest of the sentence (may be empty). */
   const backOf = async (heavy, more, first) => {
-    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Inter"), document.fonts.load("700 13px Inter"),
+    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Poppins"), document.fonts.load("700 13px Inter"),
                              document.fonts.load("600 16px Oswald")]); } catch (e) {}
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     x.fillStyle = INK; x.textBaseline = "alphabetic";
     const centred = (t, font, y, gap) => { x.font = font; const w = x.measureText(t).width + t.length * gap; spaced(x, t, (W - w) / 2, y, gap); };
-    centred("NOT RISING", "900 46px Inter, 'Arial Black', sans-serif", 104, 0);
+    centred("NOT RISING", "900 46px Poppins, Inter, 'Arial Black', sans-serif", 104, 0);   // the masthead's own font, as on the front
     centred("WINTER BALL  |  2026", "700 13px Inter, Arimo, Helvetica, Arial, sans-serif", 134, 1.2);
     // the back cover's line (Kathi, Dec 12), set like the Hang card's kickers ("PRE-FLIGHT CHECK"): Oswald capitals,
     // spaced .3 of their size apart; in the cover's black ink, since the cards' gold is too pale on a white page
