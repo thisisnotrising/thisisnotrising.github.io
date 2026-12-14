@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-nr-sound-class="crystal">   <!-- (Dec 14) the Music and Sound buttons wear this page's own crystal (see SOUND & MUSIC at the end) -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -79,12 +79,18 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 .stg.row2 { top: calc(env(safe-area-inset-top, 0px) + 44px); }
 .stg.row3 { top: calc(env(safe-area-inset-top, 0px) + 78px); }
 .stg b { color: var(--gold); font-weight: 700; }
+/* (Dec 14) SOUND & MUSIC: the two buttons in the top-right corner, in this page's crystal with its 3px corners; when the
+   staging switches are up in that corner, the buttons sit under them */
+:root { --nr-sound-radius: 3px; }
+html:has(#stg-day:not([hidden])) { --nr-sound-top: 36px; }      /* under the Day switch */
+html:has(#stg-lost:not([hidden])) { --nr-sound-top: 70px; }     /* under the second row */
+html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the third row */
 </style>
 </head>
 <body>
 
 <div class="teleport" id="teleport" aria-hidden="true"><p>Teleporting <i>.</i> <i>.</i> <i>.</i></p></div>
-<a class="back crystal label" href="https://nebularising.media/thetradingpost/">&#x2190;&#xFE0E; 777 Daydream St.</a>
+<a class="back crystal label" data-sound="door" href="https://nebularising.media/thetradingpost/">&#x2190;&#xFE0E; 777 Daydream St.</a>
 <button class="stg crystal label" id="stg-day" type="button" hidden>Day · <b id="stg-d"></b></button>
 <button class="stg row2 crystal label" id="stg-lost" type="button" hidden>Back from shop · <b>look lost</b></button>
 <button class="stg row3 crystal label" id="stg-clear" type="button" hidden>Coffee · <b>clear</b></button>
@@ -289,9 +295,9 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
     </picture>
     <!-- THE SPOTS: invisible buttons on the picture; where each one sits is in THE MAPS (in the styles).
          data-pop = the popup it opens, data-name = its name tag. -->
-    <button class="spot at-up-l"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs"></button>
+    <button class="spot at-up-l"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs" data-sound="door"></button>
     <button class="spot at-bar"    data-pop="theater"  data-name="Nebula Theater"     aria-label="The bar upstairs, Nebula Theater"></button>
-    <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs"></button>
+    <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs" data-sound="door"></button>
     <button class="spot at-stairs" data-pop="theater"  data-name="Up to Nebula Theater" aria-label="The stairs up to Nebula Theater"></button>
     <button class="spot at-wall"   data-pop="wall"     data-name="The Photo Wall" aria-label="The Photo Wall"></button>
     <button class="spot at-booth"  data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth"></button>
@@ -3982,5 +3988,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   });
 }
 </script>
+<!-- (Dec 14) SOUND & MUSIC: the same two buttons as the Trading Post (Music and Sound), a click on every button, the door
+     on the way back to Daydream St. and on the theater's doors, and the holiday music, which carries on from the Trading Post
+     where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
+     only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
+<script src="/thetradingpost/assets/sound.js?v=4" defer></script>
 </body>
 </html>
