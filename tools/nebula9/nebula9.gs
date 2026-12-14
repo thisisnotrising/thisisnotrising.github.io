@@ -12,8 +12,9 @@
        the WALL COPY (480 wide, under 98,000 characters) is what the Wall shows. A Sheet cell holds at most 50,000
          characters, so it's kept in two cells side by side (columns F and G, hidden, since they're just long text)
      The Wall never uses Drive links, because Google doesn't officially support Drive files as website pictures.
-   - The "Wall" tab has eleven columns:
+   - The "Wall" tab has fourteen columns:
        When | Name | Substack | Cover | Show | Wall copy 1 | Wall copy 2 | Words | Letting go | ...continued | Back on Wall
+       | Id | Key | Guest's changes      (Id, Key and Guest's changes: see YOURS below; Key is hidden)
      Words = their top words, five to seven, in the order they picked them (they're on the cover). Letting go = what
      they're releasing (doubt, fear, guilt, regret, shame, disappointment, hurt or anger, or their own word from
      Other: ____), and ...continued =
@@ -21,13 +22,21 @@
      together they're the back of the cover ("I let go of my fear of being seen." signed with their first name).
      The back is only a sentence here, never a picture: the Wall writes it out again. Back on Wall = they chose to show
      it (unticked, only they ever saw it, and the Wall doesn't show it).
-     The tab and the Drive folder make themselves the first time the script runs, and the four newer headings
-     (Words to Back on Wall) add themselves to a tab made before Dec 12.
+     The tab and the Drive folder make themselves the first time the script runs, and the newer headings (Words to
+     Back on Wall, Dec 12; Id to Guest's changes, Dec 14) add themselves to an older tab.
    - TO TAKE ONE DOWN: untick its Show box (it leaves the Wall the next time anyone opens it). To take down only the
      back, untick Back on Wall. (To remove one for good, delete the row and the picture in the folder.)
    - Its address is not a key or a password. The website has to show it (a browser needs to know where to send a
      cover), so anyone who reads the site's code can see it. That's fine: the address can only do those two things.
      It can't read the rest of the Sheet or your Drive, change or delete anything, or touch your Google account.
+   - YOURS (Kathi, Dec 14: guests can change or take down their own cover). Each new cover gets an Id (shown to the
+     Wall) and a Key (secret, kept in a hidden column). The script sends both back to the guest's own phone or computer,
+     which keeps them. With both, that phone or computer can:
+       change it   (Hang it, with "replace"): the new cover takes the old one's row; the old picture goes to Drive's bin
+       take it down ("remove"): Show unticked, the picture goes to Drive's bin, the wall copies, words and back are
+                   cleared, the Key is cleared (so it can't be used again), and "Guest's changes" says when
+     "Guest's changes" notes every change, so Kathi can see what happened. From any other phone or computer, guests
+     message Kathi, and she unticks Show as before.
    - FLOOD GUARD: because the address is public, someone could try to send covers straight to it, skipping the page.
      So the script takes at most HOURLY_MAX new covers an hour (all guests together), only takes JPEG pictures of
      the right sizes, and a bot that fills the page's hidden box gets a polite "OK" and nothing is saved.
@@ -65,6 +74,10 @@ function sheet_() {
   if (sh.getRange(1, 8).getValue() !== "Words") {              // (a tab made before Dec 12 gets the four newer headings)
     sh.getRange(1, 8, 1, 4).setValues([["Words", "Letting go", "...continued", "Back on Wall"]]).setFontWeight("bold");
   }
+  if (sh.getRange(1, 12).getValue() !== "Id") {                 // (and before Dec 14, the three for YOURS)
+    sh.getRange(1, 12, 1, 3).setValues([["Id", "Key", "Guest's changes"]]).setFontWeight("bold");
+    sh.hideColumns(13);                                          // the Keys: secret, nothing to read
+  }
   return sh;
 }
 
@@ -96,16 +109,36 @@ function doGet() {
     .filter(r => r[4] === true)
     .reverse()
     .map(r => ({ name: unplain_(r[1]), substack: unplain_(r[2]), img: unplain_(r[5]) + unplain_(r[6]),
-                 back: r[10] === true && heavyOK_(String(r[8])) ? { heavy: String(r[8]), more: unplain_(r[9]) } : null }))
+                 back: r[10] === true && heavyOK_(String(r[8])) ? { heavy: String(r[8]), more: unplain_(r[9]) } : null,
+                 id: String(r[11] || "") }))
     .filter(w => JPEG.test(w.img));
   return json_({ ok: true, wall: wall });
 }
 
-/* THE WAY IN: a guest hangs their cover */
+/* YOURS: the row whose Id and Key both match (row numbers count from 1, with the headings in row 1), or 0 */
+const ID = /^[0-9a-f-]{36}$/;
+function rowOf_(sh, id, key) {
+  if (!ID.test(String(id || "")) || !ID.test(String(key || ""))) return 0;
+  const last = sh.getLastRow(); if (last < 2) return 0;
+  const ids = sh.getRange(2, 12, last - 1, 2).getValues();
+  for (let i = 0; i < ids.length; i++) if (ids[i][0] === id && ids[i][1] === key) return i + 2;
+  return 0;
+}
+// the full cover's picture in Drive, to the bin (its address is in the Cover column)
+function binCover_(url) {
+  const m = /\/d\/([\w-]+)/.exec(String(url || ""));
+  if (m) { try { DriveApp.getFileById(m[1]).setTrashed(true); } catch (e) {} }
+}
+function when_() {
+  return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MMM d, h:mm a");
+}
+
+/* THE WAY IN: a guest hangs their cover (or, with their Id and Key, changes it or takes it down) */
 function doPost(e) {
   let d = {};
   try { d = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false }); }
   if (d.website) return json_({ ok: true });                   // the bot trap: a person never fills that box
+  if (d.kind === "remove") return remove_(d);
   if (d.kind !== "wall") return json_({ ok: false });
   const name = String(d.name || "").replace(/\s+/g, " ").trim().slice(0, MAX_NAME);
   let link = String(d.substack || "").trim().slice(0, MAX_LINK);
@@ -127,15 +160,52 @@ function doPost(e) {
     if (thisHour >= HOURLY_MAX) return json_({ ok: false, reason: "busy" });
     const at = new Date();
     const stamp = Utilities.formatDate(at, Session.getScriptTimeZone(), "yyyy-MM-dd HH.mm");
+    const sh = sheet_();
+    // CHANGE IT: their Id and Key must match a row that's still theirs, or nothing changes
+    const swap = d.replace && typeof d.replace === "object" ? d.replace : null;
+    const old = swap ? rowOf_(sh, swap.id, swap.key) : 0;
+    if (swap && !old) return json_({ ok: false, reason: "gone" });
     const file = folder_().createFile(Utilities.newBlob(
       Utilities.base64Decode(cover.slice(cover.indexOf(",") + 1)), "image/jpeg", "Winter Ball cover · " + name + " · " + stamp + ".jpg"));
-    const sh = sheet_();
-    sh.appendRow([at, plain_(name), plain_(link), file.getUrl(), true, plain_(copy.slice(0, CELL)), plain_(copy.slice(CELL)),
-                  words.join(", "), heavy, plain_(more), show]);
-    const row = sh.getLastRow();                                // (a new tick box starts unticked, so each is set after)
-    sh.getRange(row, 5).insertCheckboxes().setValue(true);      // Show: up straight away
+    const fields = [plain_(name), plain_(link), file.getUrl(), true, plain_(copy.slice(0, CELL)), plain_(copy.slice(CELL)),
+                    words.join(", "), heavy, plain_(more), show];
+    let row, id, key;
+    if (old) {
+      binCover_(sh.getRange(old, 4).getValue());                 // the old picture to the bin
+      sh.getRange(old, 2, 1, 10).setValues([fields]);            // (When stays: the night they first hung)
+      row = old; id = swap.id; key = swap.key;
+      const was = String(sh.getRange(row, 14).getValue() || "");
+      sh.getRange(row, 14).setValue((was ? was + "; " : "") + "Changed " + when_());
+    } else {
+      id = Utilities.getUuid(); key = Utilities.getUuid();
+      sh.appendRow([at].concat(fields, [id, key, ""]));
+      row = sh.getLastRow();
+    }
+    sh.getRange(row, 5).insertCheckboxes().setValue(true);      // Show: up straight away (a new tick box starts unticked)
     sh.getRange(row, 11).insertCheckboxes().setValue(show);     // Back on Wall: as they chose
     cache.put(hour, String(thisHour + 1), 3700);
+    return json_({ ok: true, id: id, key: key });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/* TAKE IT DOWN: with their Id and Key, the cover leaves the Wall and its picture goes to Drive's bin. The row stays
+   (When, Name, Substack and "Taken down" in Guest's changes) so Kathi can see what happened; everything else is cleared,
+   the Key too, so it can't be used again. */
+function remove_(d) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(15000)) return json_({ ok: false, reason: "busy" });
+  try {
+    const sh = sheet_(), row = rowOf_(sh, d.id, d.key);
+    if (!row) return json_({ ok: false, reason: "gone" });
+    binCover_(sh.getRange(row, 4).getValue());
+    sh.getRange(row, 5).setValue(false); sh.getRange(row, 11).setValue(false);   // Show and Back on Wall, unticked
+    sh.getRange(row, 4).setValue("");
+    sh.getRange(row, 6, 1, 5).setValues([["", "", "", "", ""]]);                // the wall copies, words and back
+    sh.getRange(row, 13).setValue("");                                            // the Key
+    const was = String(sh.getRange(row, 14).getValue() || "");
+    sh.getRange(row, 14).setValue((was ? was + "; " : "") + "Taken down " + when_());
     return json_({ ok: true });
   } finally {
     lock.releaseLock();

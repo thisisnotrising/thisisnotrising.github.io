@@ -31,6 +31,13 @@ on socials; only the colour cover hangs.
 - **To take one down:** untick **Show**. To take down only its back cover, untick **Back on Wall**. To remove it for
   good, delete the row and its picture in the Drive folder.
 - The script takes at most 30 new covers an hour (all guests together): raise `HOURLY_MAX` if the Ball gets busy.
+- **Guests can change or take down their own cover** (Dec 14), from the phone or computer they hung it from. Their
+  cover on the Wall says "Yours", and its card has **Change it** and **Take it down**. The Sheet shows what happened
+  in **Guest's changes** ("Changed Dec 21, 3:04 PM", "Taken down Dec 22, 9:15 AM"). A taken-down row keeps its When,
+  Name and Substack; its picture goes to Drive's bin. Guests on another phone or computer message you, and you untick
+  **Show** as before.
+- The **Id** column is each cover's name tag. The **Key** column is hidden: it's each guest's private key for changing
+  their own cover. Never share or edit it.
 
 ## Testing before Dec 20 (BACKSTAGE)
 
@@ -42,3 +49,13 @@ Covers hung from backstage really go to the Sheet: delete test rows (and their p
 
 Paste the new version into Apps Script, Save, then **Deploy > Manage deployments >** pencil **> Version: New version >
 Deploy**. The address stays the same.
+
+### The Dec 14 update (Change it and Take it down)
+
+1. On GitHub, open `tools/nebula9/nebula9.gs` and press **Copy raw file** (the two-squares button above the code).
+2. In the Sheet: **Extensions > Apps Script**. Select everything in the editor, paste, and press **Save**.
+3. **Deploy > Manage deployments >** pencil **> Version: New version > Deploy**.
+
+The Wall tab gets three new headings (Id, Key, Guest's changes) the next time anyone opens the Wall. Covers hung
+before the update keep working; they just can't be changed by their guest (you can still untick Show).
+
