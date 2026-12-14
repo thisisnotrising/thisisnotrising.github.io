@@ -1,7 +1,8 @@
 # THE WALL OF HUMANS (Nebula 9, Winter Ball 2026)
 
 Guests make their NOT RISING Winter Ball cover in the Photobooth and tap **Hang on the Wall**. They pick their top five
-(up to seven) words for "Who do you want to be when things get difficult?" (they go on the front, like rave reviews), may write what
+(up to seven) words for "Who do you want to be when things get difficult?" (they go on the front, like rave reviews;
+or they tap **Skip**, Dec 14, and their cover has no words), may write what
 they're letting go of on the back ("I let go of my fear of being seen." in felt-tip, signed), and hang it. It goes up
 on the Wall of Humans straight away (Kathi's "Nebula 9 Wall of Humans" Google Sheet keeps it, ticked **Show**). On the
 Wall, a cover opens up close: front, back (if they chose to show it) and their Substack. The Polaroid is for sharing
@@ -55,6 +56,9 @@ Deploy**. The address stays the same.
 1. On GitHub, open `tools/nebula9/nebula9.gs` and press **Copy raw file** (the two-squares button above the code).
 2. In the Sheet: **Extensions > Apps Script**. Select everything in the editor, paste, and press **Save**.
 3. **Deploy > Manage deployments >** pencil **> Version: New version > Deploy**.
+
+Done Dec 14, 2:28 PM: the Wall's deployment is now **Version 4** ("Wall of Humans v4: Change it, Take it down, Skip
+words"), at the same address.
 
 The Wall tab gets three new headings (Id, Key, Guest's changes) the next time anyone opens the Wall. Covers hung
 before the update keep working; they just can't be changed by their guest (you can still untick Show).

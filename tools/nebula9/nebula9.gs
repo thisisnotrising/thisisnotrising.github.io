@@ -15,9 +15,9 @@
    - The "Wall" tab has fourteen columns:
        When | Name | Substack | Cover | Show | Wall copy 1 | Wall copy 2 | Words | Letting go | ...continued | Back on Wall
        | Id | Key | Guest's changes      (Id, Key and Guest's changes: see YOURS below; Key is hidden)
-     Words = their top words, five to seven, in the order they picked them (they're on the cover). Letting go = what
-     they're releasing (doubt, fear, guilt, regret, shame, disappointment, hurt or anger, or their own word from
-     Other: ____), and ...continued =
+     Words = their top words, five to seven, in the order they picked them (they're on the cover), or empty if they
+     skipped them (Dec 14: the Photobooth's Skip). Letting go = what they're releasing (doubt, fear, guilt, regret,
+     shame, disappointment, hurt or anger, or their own word from Other: ____), and ...continued =
      the rest of their sentence:
      together they're the back of the cover ("I let go of my fear of being seen." signed with their first name).
      The back is only a sentence here, never a picture: the Wall writes it out again. Back on Wall = they chose to show
