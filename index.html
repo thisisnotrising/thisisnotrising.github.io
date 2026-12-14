@@ -1051,6 +1051,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .who { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 0 0 12px; padding: 4px; border-radius: 6px; }
 .who .pick { min-height: 0; padding: 8px 12px; font-size: 10px; }
 .wall-card.mine figcaption { color: var(--gold); }
+/* THE WALL'S SLIDESHOW (Kathi, Dec 14): a cover up close has an arrow either side, and a swipe sideways (or a trackpad's
+   sideways scroll, or the arrow keys) turns to the next cover on the Wall; "3 of 12" under it */
+.cv-stage { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cv-stage .h-cover { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.cv-step { flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(217,180,95,.5);
+  background: rgba(20,16,12,.7); color: #f4f1ea; cursor: pointer; }
+.cv-step .arw { width: 12px; height: 12px; pointer-events: none; }
+.cv-step:hover, .cv-step:focus-visible { background: rgba(217,180,95,.25); outline: none; }
+.cv-step[hidden] { display: none; }
+.cv-count { margin-top: 6px !important; letter-spacing: .12em; }
 .wall-card.mine figcaption::after { content: " \00b7  Yours"; }
 #cv-mine { margin-top: 14px; }
 .v1-cover { display: block; width: min(58vw, 230px); aspect-ratio: 800 / 1035; margin: 14px auto 16px; box-shadow: 0 18px 40px rgba(0,0,0,.55); }
@@ -1109,7 +1119,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   width: auto; height: auto; display: block; padding: 8px 11px; border: 0; border-radius: 3px; color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase;
   background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
 #pop-theater > .close:hover, #pop-theater > .close:focus-visible { color: #fff; background: linear-gradient(170deg, rgba(110,84,56,.7), rgba(62,46,30,.72)); }
-/* THE SCREEN. Under the slideshow it stays the white of the picture's screen, so the room's light still matches it. */
+/* THE SCREEN: the film plays on it (THE FILM, in the script). Under it, the white of the picture's screen. */
 .th-screen { position: absolute; left: 25.05%; top: 37.5%; width: 50%; height: 17.96%; margin: 0; padding: 0; border: 0; overflow: hidden;
   background: #fbfaf7; color: #111; cursor: pointer; container-type: size; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
   opacity: 0; transition: opacity 1.2s .8s; }
@@ -1128,42 +1138,33 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .th-card { position: absolute; inset: 0; display: grid; place-content: center; gap: 5cqh; text-align: center; background: #fbfaf7; }
 .th-card b { font: 900 clamp(12px, 6.4cqw, 44px)/1 Inter, "Arial Black", sans-serif; text-transform: uppercase; letter-spacing: -.01em; }
 .th-card span { font: 700 clamp(8px, 2.9cqw, 20px)/1 Inter, Arimo, sans-serif; text-transform: uppercase; letter-spacing: .14em; }
-/* THE REELS: two frames each (see THE SLIDESHOW); the one showing is .on. On the screen, the cover stands in the
-   middle, and the rest of the wide screen glows with a soft blur of the same cover. */
-.th-reel { position: absolute; inset: 0; display: block; }
-.th-reel > span { position: absolute; inset: 0; overflow: hidden; opacity: 0; transition: opacity 1.2s ease; }
-.th-reel > span.on { opacity: 1; }
-.th-reel .bl { position: absolute; left: -8%; top: -8%; width: 116%; height: 116%; object-fit: cover; filter: blur(12px) saturate(1.1); }
-.th-reel .cv { position: absolute; left: 50%; top: 50%; height: 90%; width: auto; translate: -50% -50%; box-shadow: 0 3px 14px rgba(0,0,0,.3); }
-.th-reel img:not([src]) { display: none; }
-/* WATCH IT BIG: the slideshow, cover-sized, over the dimmed theater. The x (or Esc, or a tap on the dark) goes back to
-   the theater; tapping the cover turns to the next; the panel turns back and forth and opens the guest's Substack. */
-.th-big { position: fixed; inset: 0; z-index: 4; display: grid; place-content: center; justify-items: center; gap: 16px;
-  padding: calc(env(safe-area-inset-top, 0px) + 56px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px); background: rgba(6,6,8,.9); animation: fade .35s ease-out; }
-.th-big .th-reel { position: relative; inset: auto; height: min(70svh, calc((100vw - 32px) * 621 / 480)); aspect-ratio: 480 / 621; cursor: pointer; }
-.th-big .bl { display: none; }
-.th-big .cv { height: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
-.th-x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(14px, env(safe-area-inset-right, 0px)); width: 36px; height: 36px; padding: 0;
+/* THE FILM's canvas fills the screen, and in WATCH IT BIG the whole window */
+.th-film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* WATCH IT BIG: the film, filling the window, with the music; the x (or Esc) goes back to the theater. "Sound on/off"
+   (only when there's music) sits in the bottom left, the music's credit in the bottom right. */
+.th-big { position: fixed; inset: 0; z-index: 4; background: #0b0907; animation: fade .35s ease-out; }
+.th-x { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(14px, env(safe-area-inset-right, 0px)); width: 36px; height: 36px; padding: 0;
   border-radius: 50%; border: 1px solid #555; background: #111; color: #f4f1ea; font: 400 24px/1 var(--body); display: grid; place-items: center; cursor: pointer; }
 .th-x:hover, .th-x:focus-visible { background: #f4f1ea; color: #111; outline: none; }
-.th-acts { display: flex; gap: 5px; }
-.th-acts .go { justify-content: center; min-width: 48px; }
+.th-sound { position: fixed; z-index: 2; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 9px 12px; border: 0; border-radius: 3px;
+  color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+.th-music a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.th-music { position: fixed; z-index: 2; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; max-width: min(60vw, 420px);
+  text-align: right; font: 400 11px/1.35 var(--body); color: rgba(255,242,224,.8); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 #pop-theater .arw { pointer-events: none; }   /* (a tap on an arrow lands on its button) */
-/* ---- THE CREDITS (Kathi's launch meeting, Dec 13): from Jan 2, the Ball's last day, the screen rolls every guest's
-   name instead of the covers, from the bottom up, again and again, like the end of a film. ---- */
-.th-big .th-reel { container-type: inline-size; background: #fbfaf7; }   /* (solid under the crossfade, so the theater never shows through) */
-.th-credits { position: absolute; inset: 0; display: none; overflow: hidden; background: #0b0b0b; color: #f4f1ea; container-type: size; }
-.th-credits ol { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; text-align: center; animation: th-roll var(--t, 40s) linear infinite; }
+/* ---- THE CREDITS (Kathi's launch meeting, Dec 13): from Jan 2, the Ball's last day, the names roll once after each
+   showing of the film, from the bottom up, like the end of a film (the film sets th-roll-on while they roll), and then
+   the film starts again. ---- */
+.th-credits { position: absolute; inset: 0; z-index: 1; display: none; overflow: hidden; background: #0b0b0b; color: #f4f1ea; container-type: size; }
+.th-credits ol { position: absolute; left: 0; right: 0; top: 100%; margin: 0; padding: 0; list-style: none; text-align: center; animation: th-roll var(--t, 40s) linear 1 both; }
 .th-credits li { font: 900 clamp(8px, 4cqw, 26px)/1.5 Inter, 'Arial Black', sans-serif; }
 .th-credits li.hd { margin-top: 1.4em; font: 700 clamp(6px, 2.4cqw, 13px)/2.4 Inter, Arimo, sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold, #d9b45f); }
 .th-credits li.end { margin: 1.6em 0 2em; font: 700 clamp(6px, 2.2cqw, 12px)/1 Inter, Arimo, sans-serif; letter-spacing: .3em; text-transform: uppercase; }
+.th-credits-big li { font-size: clamp(16px, 4.4cqw, 34px); }
+.th-credits-big li.hd { font-size: clamp(10px, 2.4cqw, 15px); }
 @keyframes th-roll { to { transform: translateY(calc(-100% - 100cqh)); } }
 @media (prefers-reduced-motion: reduce) { .th-credits ol { position: static; animation: none; } .th-credits { overflow-y: auto; } }
-#pop-theater.th-roll-on .th-screen .th-credits { display: block; }
-#pop-theater.th-roll-on .th-screen .th-reel, #pop-theater.th-roll-on .th-screen .th-card { display: none; }
-.th-credits-big { position: relative; inset: auto; height: min(70svh, calc((100vw - 32px) * 621 / 480)); aspect-ratio: 480 / 621; box-shadow: 0 0 0 1px rgba(217,180,95,.35), 0 20px 60px rgba(0,0,0,.6); }
-#pop-theater:not(.th-roll-on) .th-credits-big, #pop-theater.th-roll-on .th-big .th-reel, #pop-theater.th-roll-on .th-acts { display: none; }
-#pop-theater.th-roll-on .th-credits-big { display: block; }
+#pop-theater.th-roll-on .th-credits { display: block; }
 </style>
 <!-- NEBULA THEATER (Dec 12): the theater, its screen playing the Wall of Humans (see the styles above and THE SLIDESHOW
      in the script). Every image in it starts empty: the script puts the covers in. -->
@@ -1175,23 +1176,21 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <source media="(min-aspect-ratio: 7/6)" data-srcset="assets/img/nebula9/theater-wide.webp">
       <img alt="" decoding="async" data-src="assets/img/nebula9/theater-tall.webp">
     </picture>
-    <button class="th-screen" id="th-screen" type="button" aria-label="The Wall of Humans on the screen. Watch it big" disabled>
-      <span class="th-reel" id="th-reel"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></span>
-      <span class="th-card" id="th-card"><b>The Wall of Humans</b><span id="th-say">Opens Dec 20</span></span>
+    <button class="th-screen" id="th-screen" type="button" aria-label="Human-Curated Voices of 2026, a film of NOT RISING's covers. Watch it big" disabled>
+      <canvas class="th-film" id="th-film-s" aria-hidden="true"></canvas>
+      <span class="th-card" id="th-card"><b>Human-Curated<br>Voices of 2026</b><span id="th-say">Opens Dec 20</span></span>
       <span class="th-credits" aria-hidden="true"><ol></ol></span>
     </button>
     <button class="float crystal th-hint" id="th-hint" type="button" hidden>Watch it big<svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
   </div>
   <div class="th-big" id="th-big" hidden>
-    <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
-    <div class="th-reel" id="th-reel-big" aria-live="polite"><span><img class="bl" alt=""><img class="cv" alt=""></span><span><img class="bl" alt=""><img class="cv" alt=""></span></div>
+    <canvas class="th-film" id="th-film-b" role="img" aria-label="Human-Curated Voices of 2026: NOT RISING's covers on strips of vintage film, to World Wings by Yoke Lore"></canvas>
     <div class="th-credits th-credits-big"><ol></ol></div>
-    <div class="go-panel crystal th-acts">
-      <button class="go crystal" id="th-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
-      <a class="go crystal" id="th-ss" target="_blank" rel="noopener" hidden>Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
-      <button class="go crystal" id="th-next" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
-    </div>
+    <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
+    <button class="crystal th-sound" id="th-sound" type="button" aria-pressed="true" hidden>Sound on</button>
+    <p class="th-music" id="th-music" hidden>Music: World Wings | Yoke Lore | <a href="https://shop.yokelore.com/collections/music" target="_blank" rel="noopener">Shop Their Music <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></p>
+    <audio id="th-audio" preload="none" loop></audio>
   </div>
 </dialog>
 
@@ -1218,7 +1217,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="pick crystal" type="button" data-side="front" aria-pressed="true">Front</button>
       <button class="pick crystal" type="button" data-side="back" aria-pressed="false">Back</button>
     </div>
-    <img class="h-cover" id="cv-img" alt="">
+    <!-- THE WALL'S SLIDESHOW (Kathi, Dec 14: "when they see the covers big, they can scroll to see the rest") -->
+    <div class="cv-stage">
+      <button class="cv-step" id="cv-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
+      <img class="h-cover" id="cv-img" alt="" draggable="false">
+      <button class="cv-step" id="cv-next" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
+    </div>
+    <p class="fine cv-count" id="cv-count" aria-live="polite"></p>
     <p class="fine" id="cv-hint" hidden>Tap the cover to turn it over.</p>
     <p class="say" id="cv-say" hidden></p>
     <!-- YOURS (Kathi, Dec 14): only on the phone or computer this cover was hung from (see YOURS in the script) -->
@@ -3263,7 +3268,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     } else { $("cv-img").src = cv.w.img; $("cv-img").alt = `${cv.w.name}'s cover`; }
   };
   const showCover = w => {
-    cv = { w, side: "front" }; $("cv-img").hidden = false; cvsay("");
+    cv = { w, side: "front", at: wallItems.indexOf(w) }; $("cv-img").hidden = false; cvsay("");
+    const many = wallItems.length > 1 && cv.at >= 0;                  // (THE WALL'S SLIDESHOW: arrows and "3 of 12")
+    $("cv-prev").hidden = $("cv-next").hidden = !many; $("cv-count").textContent = many ? `${cv.at + 1} of ${wallItems.length}` : "";
     $("cv-name").textContent = cv.w.name;
     $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back);   // (THE FLIP)
     const ss = /^https:\/\/[^\s"'<>]+$/.test(cv.w.substack || ""); $("cv-ss").hidden = !ss; if (ss) $("cv-ss").href = cv.w.substack;
@@ -3272,6 +3279,41 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   $("wall-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-i]"); if (!b) return;
     const w = wallItems[Number(b.dataset.i)]; if (w) showCover(w);
+  });
+  /* THE WALL'S SLIDESHOW (Kathi, Dec 14: "keep the slideshow and move it to the wall. When they see the covers big, they
+     can scroll to see the rest"): in a cover up close, the arrows, a swipe sideways, a trackpad's sideways scroll or the
+     arrow keys turn to the next cover on the Wall (and round again after the last). The cover slides out and the next
+     slides in. A swipe on a cover that turns over never also turns it over (cvSwiped). */
+  let cvBusy = false, cvSwiped = 0, swipe = null, wheelAt = 0;
+  const slide = (img, from, to, ms) => {                              // (finishes on time even if the animation never reports back)
+    const late = new Promise(ok => setTimeout(ok, ms + 80));
+    try { return Promise.race([img.animate([{ transform: `translateX(${from}px)`, opacity: from ? 0 : 1 }, { transform: `translateX(${to}px)`, opacity: to ? 0 : 1 }], { duration: ms, easing: "ease-out" }).finished.catch(() => {}), late]); }
+    catch (e) { return late; }
+  };
+  const cvStep = async by => {
+    if (cvBusy || !cv || cv.at < 0 || wallItems.length < 2) return;
+    cvBusy = true;
+    const img = $("cv-img"), next = wallItems[(cv.at + by + wallItems.length) % wallItems.length];
+    await slide(img, 0, -by * 36, 130);
+    showCover(next);
+    try { await img.decode(); } catch (e) {}
+    await slide(img, by * 36, 0, 170);
+    cvBusy = false;
+  };
+  $("cv-prev").addEventListener("click", () => cvStep(-1)); $("cv-next").addEventListener("click", () => cvStep(1));
+  $("cv-img").addEventListener("pointerdown", e => { swipe = { x: e.clientX, y: e.clientY }; });
+  $("cv-img").addEventListener("pointerup", e => {
+    if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) { cvSwiped = Date.now(); cvStep(dx < 0 ? 1 : -1); }
+  });
+  $("cv-img").addEventListener("pointercancel", () => { swipe = null; });
+  $("cv-img").addEventListener("dragstart", e => e.preventDefault());   // (a mouse drag is a swipe, not picking the picture up)
+  $("cv-img").parentElement.addEventListener("click", e => { if (e.target === $("cv-img") && Date.now() - cvSwiped < 500) e.stopPropagation(); }, true);
+  $("pop-cover").addEventListener("wheel", e => {
+    if (Math.abs(e.deltaX) > 24 && Math.abs(e.deltaX) > Math.abs(e.deltaY) && Date.now() - wheelAt > 450) { wheelAt = Date.now(); cvStep(e.deltaX > 0 ? 1 : -1); }
+  }, { passive: true });
+  $("pop-cover").addEventListener("keydown", e => {
+    if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) { e.preventDefault(); cvStep(e.key === "ArrowLeft" ? -1 : 1); }
   });
   $("cv-sides").addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (b && cv) { cv.side = b.dataset.side; paintCover(); } });
   /* THE FLIP (Kathi, Dec 12: "clicking on the cover page flips it (if available)"): tapping a cover that has a back
@@ -3399,56 +3441,450 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   });
   $("h-mine-go").addEventListener("click", () => { if (S.mine && mineOf(S.mine.id)) showCover(S.mine); });
 
-  /* THE SLIDESHOW (Nebula Theater, Kathi, Dec 12): the theater's screen plays the Wall of Humans, one cover at a time,
-     a new one every 5 seconds with a 1.2-second crossfade. The covers come from loadWall(), the Wall's own list (ONE
-     LIST, TWO PLACES). Before Dec 20, or while the Wall is still empty, the screen shows a title card instead, in the
-     Wall's own words: "Opens Dec 20" or "First covers soon" (see OPENING DAY).
-     Tapping the screen (or "Watch it big") opens WATCH IT BIG: the same slideshow, cover-sized.
-     How it turns without loading every cover at once: each reel (the screen's, and the big one's) has just two frames.
-     The next cover goes into the hidden frame, then the two swap: the old one fades out as the new one fades in.
-     Visitors who ask for less motion get no automatic turning: they turn the covers themselves in the big view.
-     Names and links come from guests, so they go in as plain text and a plain https:// link (as on the Wall). */
-  const TH = { items: [], i: 0, timer: 0 };
-  const theater = $("pop-theater"), thScreen = $("th-screen"), thBig = $("th-big");
-  const reels = ["th-reel", "th-reel-big"].map(id => ({ frames: [...$(id).children], on: 0 }));
+  /* THE FILM (Kathi, Dec 14: "for the Theater, I want it to be turned into a video like this. Film strips scrolling
+     through photos", after the "Photo Film Slideshow" preview she sent). The theater's screen plays a film of NOT
+     RISING's year in covers on vintage 35mm strips, drawn live on a canvas (a drawing surface in the page). The bones:
+       THE PROGRAMME (FILM_COVERS, Kathi, Dec 14: "remove the staff covers and just do the NOT RISING Issue Covers and
+         TO BE HUMAN"; then "make sure every single one gets their moment ... Once you've cycled through the 20 faces,
+         add the TBH. then we can reset the cycle again"): the title card, then THE CYCLE (the 20 issues, then the four
+         TO BE HUMAN covers) round and round, each cover resting about MOMENT bars, and the end card.
+       THE BEAT (Kathi, Dec 14: "match the movements to the tempo"): the song, World Wings, is a steady 143 beats a
+         minute, and its first downbeat (the first beat of a bar) is 1.135 seconds in (measured from the song file).
+         While the song plays in WATCH IT BIG, the song itself is the clock (FILM.t follows audio.currentTime), so the
+         film can never drift off the beat. Each beat gives the light a soft pulse. One showing lasts the whole song.
+       THE SONG'S MAP (SCENES, Kathi, Dec 14: "in the beginning, have it scroll right fast then back to NOT RISING
+         Magazine card when the first verse comes on. Switch to vertical during stanza, then switch back to horizontal
+         during the chorus. And so on and so forth"): the film follows the song's parts, each starting on a bar: the
+         intro (the title card, a fast run to the right, and back to the title as the first verse starts), then up and
+         down for the verses, sideways for the choruses; THE CYCLE carries on across them. The parts' bars were
+         measured from the song's loudness (Dec 14); move a part by changing its bar.
+       THE MOVES (Kathi, Dec 14: "The examples I sent you scroll through them at varying speeds and varying
+         directions"; "keep the film strips straight"): each part is shot on a reel of straight film, sideways or up
+         and down. On a reel, each cover has its own place along the strip (its "slot"), and the places between are
+         filled with other issue covers, as on a real reel. The camera rests on a cover, never quite still (it creeps,
+         CREEP), then moves to the next cover's slot: forwards or backwards, one frame along or several (STEPS), quick
+         or slow (PACE). Every move ends on a downbeat. From one part to the next, the camera flies off one reel and onto
+         the other, and the two dissolve in the blur. On the small screen in the room the film keeps the same timing.
+       THE LOOK (filmDraw): the strip (dark film, sprocket holes, and edge print with each name and frame number) over a
+         soft, out-of-focus wall of more strips, which slide with the camera but slower, each at its own speed, like
+         strips further away; then THE OLD FILM over it all: old colour, flicker, grain, dust and scratches.
+       THE CREDITS: from Jan 2, after each showing the names roll (th-roll-on, in the styles), then the film starts over.
+     The screen and WATCH IT BIG are two canvases playing the same film; only the one in view is drawn, and nothing at
+     all while the theater is closed. WATCH IT BIG starts the film from its title card, with the music (THE MUSIC).
+     Visitors who ask for less motion get gentle crossfades instead of whips and drift. */
+  const BEAT = 60 / 143;                                              // one beat of World Wings, in seconds
+  const FILM = { DOWN: 1.135, CREEP: .18, items: null, t: 0, raf: 0, last: 0, bg: [null, null], bgDirty: true,
+                 rolling: false, rollMs: 30000, muted: false, base: 0, cur: 0 };   // (CREEP: how far, in frames, the camera creeps while it rests)
+  /* THE MUSIC (Kathi, Dec 14): World Wings (Blackbird Blackbird Remix) by Yoke Lore. Kathi bought it and has their OK to
+     use it here; in return the film sends people to their shop: the credit in WATCH IT BIG links there ("Shop Their
+     Music"), and the end card and the closing credits name it. MUSIC is the song's file (a lighter copy, 96 kbps, for
+     phones); empty it and the film is silent, with no Sound button and no credit. */
+  const MUSIC = "assets/audio/world-wings.m4a";
+  /* Vol. 1's 20, in issue order (their names go on the film's edge, and into the closing credits) */
+  const V1 = ["Jennifer Houle", "Jennifer Hong", "Farida Khalaf", "Sam Illingworth", "Paolo Nardi", "Neela Kavita Ragbirsingh", "Ben Linford",
+              "Casey Keen", "Mustard", "Mia Kiraki", "Anna Levitt", "Rebecca Watson", "Andrew Barban", "Joel L", "Constantinos Tachtsidis",
+              "Rebecca Wicker", "Marlana", "Pragya", "Dan Korus", "Machine Poet"];
+  /* THE PROGRAMME: each cover's picture (in assets/img/nebula9/film/, 400 wide) and the words printed on the film's edge
+     beside it. To add a cover, add a line; the film makes room for it. */
+  const FILM_DIR = "assets/img/nebula9/film/";
+  const FILM_COVERS = [
+    ...V1.map((n, i) => ({ src: `issue${String(i + 1).padStart(2, "0")}.webp`, name: `Issue ${String(i + 1).padStart(2, "0")} \u00b7 ${n}` })),
+    { src: "tbh-s1.webp", tbh: true, name: "To Be Human \u00b7 Season 1 \u00b7 Kathi Eric Dalguntas" },
+    { src: "tbh-s2.webp", tbh: true, name: "To Be Human \u00b7 Garrett Rees" },
+    { src: "tbh-s3.webp", tbh: true, name: "To Be Human \u00b7 Season 3 \u00b7 Amanda Jane Lee" },
+    { src: "tbh-holiday.webp", tbh: true, name: "To Be Human \u00b7 Holiday Special \u00b7 Kathi Eric Dalguntas" },
+  ];
+  /* THE SONG'S MAP. bar: where the part starts, counted in bars from the song's first downbeat (a bar is 4 beats, about
+     1.68 seconds; bar 16 is 0:28 into the song). way: "sideways" or "upright". show: what it shows: the title, the end
+     card, or "cycle": the next covers of THE CYCLE. Two parts in a row with the same way stay on the same reel. */
+  const ISSUES = (a, b) => Array.from({ length: b - a + 1 }, (_, k) => a + k - 1);   // (their places in FILM_COVERS)
+  const TBH = [20, 21, 22, 23];
+  /* THE CYCLE: the 20 issues, then To Be Human, then again. The film fits in as many whole cycles as it can with each
+     cover resting about MOMENT bars, and shares them out among the "cycle" parts by length; so every cover gets the
+     same moment, give or take a bar, and the last cycle finishes before the end card. */
+  const CYCLE = [...ISSUES(1, 20), ...TBH], MOMENT = 3;
+  const SONG_LONG = 284.396;                                          // the song, in seconds (one showing)
+  const SCENES = [
+    { bar: 0,   part: "intro",    way: "sideways", show: "run" },       // 0:01  the title, a fast run right, and back
+    { bar: 16,  part: "verse 1",  way: "sideways", show: ["title"] },   // 0:28  the title again as the first verse starts
+    { bar: 20,  part: "verse 1",  way: "upright",  show: "cycle" },     // 0:35
+    { bar: 24,  part: "chorus 1", way: "sideways", show: "cycle" },     // 0:41
+    { bar: 68,  part: "verse 2",  way: "upright",  show: "cycle" },     // 1:55
+    { bar: 99,  part: "chorus 2", way: "sideways", show: "cycle" },     // 2:47
+    { bar: 156, part: "outro",    way: "sideways", show: ["end"] },     // 4:23
+  ];
+  /* THE RUN at the start: [slot, beats there, beats of the move out]. The title is slot 0; slots -1, -2, ... to its left
+     hold issues 1, 2, ...; going to lower slots, the strip runs right. The last move brings it back to the title. */
+  const RUN = [[0, 10, 6], [-8, 12, 6], [-10, 12, 6], [-17, 30, 18]];
+  /* STEPS: how many slots each move goes, in turn (+ forwards, - backwards; on a sideways reel forwards is to the
+     left, upright it is up). PACE: how quick each move is, in turn (1 is usual, under 1 quicker, over 1 slower). */
+  const STEPS = [1, 2, -1, 3, 1, -2, 2, 1, -3, 1, 4, -1, 2, -2];
+  const PACE = [1, .7, 1.3, .9, 1.2, .6];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const thPaint = () => {                                             // the cover TH.i, into both reels
-    const w = TH.items[TH.i]; if (!w) return;
-    reels.forEach(r => {
-      const now = r.frames[r.on], next = r.frames[1 - r.on];
-      next.querySelectorAll("img").forEach(im => { im.src = w.img; });
-      next.querySelector(".cv").alt = `${w.name}'s cover`;
-      now.classList.remove("on"); now.setAttribute("aria-hidden", "true");
-      next.classList.add("on"); next.removeAttribute("aria-hidden"); r.on = 1 - r.on;
-    });
-    const ss = /^https:\/\/[^\s"'<>]+$/.test(w.substack || ""); $("th-ss").hidden = !ss; if (ss) $("th-ss").href = w.substack;
+  const theater = $("pop-theater"), thScreen = $("th-screen"), thBig = $("th-big"), audio = $("th-audio");
+  const pics = new Map();                                             // every picture the film uses, loaded once
+  const pic = src => {
+    let e = pics.get(src);
+    if (!e) { e = { img: new Image(), ok: false }; e.img.onload = () => { e.ok = true; FILM.bgDirty = true; }; e.img.src = src; pics.set(src, e); }
+    return e;
   };
-  /* THE CREDITS: every guest's name once (in the order they hung), written into both reels' lists as plain text;
-     the roll takes about two seconds a line */
+  const filmSet = () => {                                             // THE PROGRAMME, on THE SONG'S MAP
+    const list = [{ kind: "title" }, ...FILM_COVERS.map(c => ({ kind: "cover", src: FILM_DIR + c.src, name: c.name, tbh: !!c.tbh })), { kind: "end" }];
+    FILM.items = list; FILM.t = 0; FILM.bgDirty = true; FILM.len = SONG_LONG - FILM.DOWN;
+    const item = w => w === "title" ? 0 : w === "end" ? list.length - 1 : w + 1;   // (an item: its place in the list)
+    /* THE PLAN: the stops, in order. Each has a reel, a slot, and a time (its beats); the move out of it takes the end
+       of that time. */
+    const BAR = 4 * BEAT; FILM.reels = []; FILM.plan = [];
+    let reel = null, step = 0;
+    // THE CYCLE, shared out: how many covers each "cycle" part gets (by its bars), taken in turn from the cycle
+    const barsOf = j => (j + 1 < SCENES.length ? SCENES[j + 1].bar : FILM.len / BAR) - SCENES[j].bar;
+    const parts = SCENES.map((sc, j) => sc.show === "cycle" ? j : -1).filter(j => j >= 0), cycleBars = parts.reduce((a, j) => a + barsOf(j), 0);
+    const covers = CYCLE.length * Math.max(1, Math.round(cycleBars / (MOMENT * CYCLE.length)));
+    const fairN = parts.map(j => covers * barsOf(j) / cycleBars), howMany = fairN.map(f => Math.max(1, Math.floor(f)));
+    for (let left = covers - howMany.reduce((a, b) => a + b, 0), k = 0, order = fairN.map((f, n) => n).sort((a, b) => (fairN[b] - howMany[b]) - (fairN[a] - howMany[a])); left > 0; left--, k++) howMany[order[k % order.length]]++;
+    let next = 0;
+    const put = (it, slot) => { reel.at.set(slot, it); reel.slotOf.set(it, slot); };
+    const go = (it, slot, beats, move) => FILM.plan.push({ reel, slot, item: it, beats4: beats, move });
+    SCENES.forEach((sc, j) => {
+      const bars = (j + 1 < SCENES.length ? SCENES[j + 1].bar : FILM.len / BAR) - sc.bar;
+      if (!reel || reel.o !== (sc.way === "upright" ? 1 : 0)) {
+        reel = { b: FILM.reels.length, o: sc.way === "upright" ? 1 : 0, at: new Map(), slotOf: new Map(), others: null };
+        FILM.reels.push(reel); step = reel.b * 3;                    // (each reel starts at a different place in STEPS)
+      }
+      if (sc.show === "run") {                                       // THE RUN: the title, issues to its left
+        put(0, 0); for (let k = 1; k <= 20; k++) put(item(k - 1), -k);
+        RUN.forEach(([slot, beats, move]) => go(slot === 0 ? 0 : null, slot, beats, move));
+        return;
+      }
+      const its = sc.show === "cycle" ? Array.from({ length: howMany[parts.indexOf(j)] }, () => item(CYCLE[next++ % CYCLE.length])) : sc.show.map(item);
+      const w = its.map(() => 1), sum = its.length;
+      /* each cover's share of the part's bars, in whole bars: first the whole bars of its fair share, then the bars left
+         over go one each to those whose fair share was cut most (and a part ending mid-bar gives its last cover the rest) */
+      const fair = w.map(x => bars * x / sum), share = fair.map(f => Math.max(1, Math.floor(f)));
+      let left = Math.floor(bars - share.reduce((a, b) => a + b, 0));
+      const spread = n => ((n + .5) * .618034) % 1;                    // (ties go to covers spread through the part, not bunched at its end)
+      const order = fair.map((f, n) => n).sort((a, b) => (fair[b] - share[b]) - (fair[a] - share[a]) || spread(a) - spread(b));
+      for (let k = 0; left > 0; k++, left--) share[order[k % order.length]]++;
+      share[share.length - 1] += bars - share.reduce((a, b) => a + b, 0);
+      its.forEach((it, n) => {
+        let slot;
+        if (reel.slotOf.has(it)) slot = reel.slotOf.get(it);         // (already on this reel: back to it)
+        else if (!reel.at.size) slot = 0;
+        else {                                                       // the next slot along STEPS, skipping taken ones
+          const from = FILM.plan[FILM.plan.length - 1].slot, d = STEPS[step++ % STEPS.length], dir = Math.sign(d);
+          slot = from + d; while (reel.at.has(slot)) slot += dir;
+          if (Math.abs(slot - from) > 6) { slot = from - d; while (reel.at.has(slot)) slot -= dir; }
+        }
+        put(it, slot); go(it, slot, share[n] * 4, null);
+      });
+    });
+    // the times, and the move out of each stop
+    let at = 0, pace = 0; FILM.ends = [];
+    FILM.plan.forEach((h, i) => { h.start = at; at += h.beats4 * BEAT; h.end = at; FILM.ends.push(at); });
+    FILM.plan.forEach((h, i) => {
+      const nx = FILM.plan[(i + 1) % FILM.plan.length], same = i + 1 < FILM.plan.length && nx.reel === h.reel, far = same ? Math.abs(nx.slot - h.slot) : 2;
+      let beats = h.move || (same ? Math.round(2 * (.9 + .5 * far) * PACE[pace++ % PACE.length]) / 2 : 2);
+      if (!h.move) beats = Math.max(1, Math.min(beats, h.beats4 * .4, h.beats4 - 6));   // (every cover's moment: it rests at least 6 beats and 60% of its time; THE RUN keeps its own)
+      h.same = same; h.dir = same ? Math.sign(nx.slot - h.slot) || 1 : 1; h.far = far; h.beats = beats;
+      h.hold = h.end - h.start - beats * BEAT; h.v = h.dir * FILM.CREEP / h.hold;
+    });
+    list.forEach(it => { if (it.src) pic(it.src); });
+  };
+  /* THE CAMERA: where it is at time t: on which reel, at what place along it (X, in slots), moving how fast (v,
+     slots a second). Between reels there are two layers, the one leaving and the one arriving. */
+  const nItems = () => FILM.items.length, wrap = k => ((k % nItems()) + nItems()) % nItems();
+  const ease = w => w < .5 ? 4 * w * w * w : 1 - Math.pow(-2 * w + 2, 3) / 2;   // slow, fast, slow
+  const filmAt = t => {
+    const P = FILM.plan, n = P.length;
+    let i = FILM.ends.findIndex(e => t < e); if (i < 0) i = n - 1;
+    const h = P[i], nx = P[(i + 1) % n], into = t - h.start;
+    const rest = (f, s) => f.slot + f.v * (s - f.hold / 2);           // where the camera is, s seconds into a frame's rest
+    if (into < h.hold) return { layers: [{ reel: h.reel, X: rest(h, into), v: h.v, a: 1 }], flash: 0 };
+    const T = h.beats * BEAT, u = Math.min(1, (into - h.hold) / T), X0 = rest(h, h.hold), X1 = rest(nx, 0);
+    const flash = Math.sin(Math.PI * u) * Math.min(1, .35 + .15 * h.far);   // (the light flares as it moves, more on a long move)
+    const speed = (f, w) => (f(Math.min(1, w + .01)) - f(Math.max(0, w - .01))) / ((Math.min(1, w + .01) - Math.max(0, w - .01)) * T);
+    if (h.same) {
+      /* the move: the creep carries on, turning from this rest's creep to the next one's, while the rest of the way
+         is covered slow, fast, slow */
+      const creep = w => X0 + T * (h.v * (w - w * w / 2) + nx.v * w * w / 2);
+      const at = w => creep(w) + ease(w) * (X1 - creep(1));
+      return { layers: [{ reel: h.reel, X: at(u), v: speed(at, u), a: 1 }], flash };
+    }
+    // to the next reel: flying off this one, onto that one, the new one fading in
+    const off = w => X0 + h.v * T * w + 2.5 * w * w * w, on = w => X1 + nx.v * T * (w - 1) - 2.5 * Math.pow(1 - w, 3);
+    return { layers: [{ reel: h.reel, X: off(u), v: speed(off, u), a: 1 }, { reel: nx.reel, X: on(u), v: speed(on, u), a: ease(u) }], flash };
+  };
+  /* THE LOOK. Sizes come from the canvas: a frame is the cover's shape (0.773 wide for 1 tall); sideways, it's 60% of
+     the height; up and down, 56% (and never more than 62% of the width). The band of film either side of a frame holds
+     the sprocket holes and the edge print. */
+  const geo = (o, W, H) => {
+    const fw = o ? Math.min(.62 * W, .56 * H * .773) : Math.min(.6 * H * .773, .62 * W), fh = fw / .773;
+    const along = o ? fh : fw, across = o ? fw : fh;
+    return { fw, fh, along, across, band: .16 * across, pitch: along * 1.07, r: .035 * fw };
+  };
+  const round = (x, X, Y, w, h, r) => { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); };
+  const coverFit = (x, img, sx, sy, sw, sh, X, Y, w, h) => {          // fills the window, trimming a sliver if the shapes differ
+    const k = Math.max(w / sw, h / sh), cw = w / k, chh = h / k;
+    x.drawImage(img, sx + (sw - cw) / 2, sy + (sh - chh) / 2, cw, chh, X, Y, w, h);
+  };
+  const text = (x, s, font, size, X, Y, colour, align, most) => {   // (most: the widest it may be; longer lines are narrowed to fit)
+    x.font = font.replace("#", Math.max(1, size).toFixed(1) + "px"); x.fillStyle = colour; x.textAlign = align || "center"; x.textBaseline = "middle";
+    if (most) x.fillText(s, X, Y, most); else x.fillText(s, X, Y);
+  };
+  /* THE TITLE CARD (Kathi, Dec 14: "let's have it say NOT RISING Magazine / presents / Human-Curated Voices of 2026 /
+     Featuring Writers on Substack") and THE END CARD: black on cream, like a NOT RISING cover */
+  const card = (x, it, X, Y, w, h) => {
+    x.fillStyle = "#efe7d8"; x.fillRect(X, Y, w, h);
+    const c = X + w / 2, ink = "#141110", serif = "italic 500 # 'Cormorant Garamond', Georgia, serif", bold = "900 # Inter, 'Arial Black', sans-serif";
+    if (it.kind === "title") {
+      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .22, ink);
+      text(x, "MAGAZINE", "700 # Inter, Arimo, sans-serif", w * .05, c, Y + h * .3, ink);
+      text(x, "presents", serif, w * .09, c, Y + h * .42, ink);
+      text(x, "HUMAN-CURATED", bold, w * .085, c, Y + h * .54, ink, "center", w * .86);
+      text(x, "VOICES OF 2026", bold, w * .085, c, Y + h * .63, ink, "center", w * .86);
+      text(x, "Featuring Writers on Substack", serif, w * .075, c, Y + h * .78, ink, "center", w * .88);
+    } else {
+      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .26, ink);
+      text(x, "Get your wings at", serif, w * .085, c, Y + h * .43, ink);
+      text(x, "NEBULARISING.MEDIA", bold, w * .072, c, Y + h * .52, ink);
+      if (MUSIC) { text(x, "MUSIC: WORLD WINGS  |  YOKE LORE", "700 # Inter, Arimo, sans-serif", w * .036, c, Y + h * .69, ink); text(x, "SHOP THEIR MUSIC: SHOP.YOKELORE.COM", "700 # Inter, Arimo, sans-serif", w * .032, c, Y + h * .74, ink); }
+      text(x, "WINTER BALL  |  2026", "700 # Inter, Arimo, sans-serif", w * .045, c, Y + h * .86, ink);
+    }
+  };
+  const frameIn = (x, it, X, Y, w, h, r) => {                         // what's in one frame's window
+    x.save(); round(x, X, Y, w, h, r); x.clip();
+    if (it.kind === "title" || it.kind === "end") card(x, it, X, Y, w, h);
+    else {
+      const e = pic(it.src);
+      if (!e.ok) { x.fillStyle = "#3a2e25"; x.fillRect(X, Y, w, h); }
+      else coverFit(x, e.img, 0, 0, e.img.naturalWidth, e.img.naturalHeight, X, Y, w, h);
+    }
+    x.restore();
+  };
+  /* THE STRIP, straight, drawn along its own length (the x axis here; turned upright for "up and down"), with the place X
+     in the middle. Each slot shows its frame of the programme, or another cover from the year (filler). */
+  const filler = (reel, q) => {                                       // (issues only: TO BE HUMAN shows only in its own moments)
+    if (!reel.others) {
+      const mine = new Set(reel.at.values()), issues = FILM.items.map((it, i) => i).filter(i => FILM.items[i].kind === "cover" && !FILM.items[i].tbh);
+      reel.others = issues.filter(i => !mine.has(i)); if (reel.others.length < 6) reel.others = issues;   // (few left over? any issue will do)
+    }
+    const o = reel.others; if (!o.length) return 0;
+    const near = new Set([-3, -2, -1, 1, 2, 3].map(d => reel.at.get(q + d)));   // (never the same cover as a frame close by)
+    let k = ((q * 7 + reel.b * 5) % o.length + o.length) % o.length;
+    for (let tries = 0; tries < o.length && near.has(o[k]); tries++) k = (k + 1) % o.length;
+    return o[k];
+  };
+  const filmStrip = (x, W, H, reel, X) => {
+    const o = reel.o, g = geo(o, W, H), n = Math.ceil((o ? H : W) / 2 / g.pitch) + 2, base = Math.floor(X);
+    x.save(); x.translate(W / 2, H / 2); x.rotate((o ? 2.8 : -2.4) * Math.PI / 180); if (o) x.rotate(Math.PI / 2);
+    const T = g.across + 2 * g.band, ink = "rgba(236,196,128,.9)", holeW = g.pitch / 6 * .46, holeH = g.band * .34;
+    for (let q = base - n; q <= base + n; q++) {
+      const k = reel.at.has(q) ? reel.at.get(q) : filler(reel, q), it = FILM.items[k], a = (q - X) * g.pitch;
+      const grd = x.createLinearGradient(0, -T / 2, 0, T / 2); grd.addColorStop(0, "#1d1511"); grd.addColorStop(.5, "#2a1f18"); grd.addColorStop(1, "#1a130f");
+      x.fillStyle = grd; x.fillRect(a - g.pitch / 2 - .5, -T / 2, g.pitch + 1, T);
+      x.fillStyle = "rgba(250,236,212,.9)";                              // the sprocket holes, six a frame, both edges
+      for (let j = 0; j < 6; j++) {
+        const hx = a - g.pitch / 2 + (j + .5) * g.pitch / 6 - holeW / 2;
+        round(x, hx, -T / 2 + g.band * .3, holeW, holeH, holeH * .25); x.fill();
+        round(x, hx, T / 2 - g.band * .3 - holeH, holeW, holeH, holeH * .25); x.fill();
+      }
+      const fs = g.band * .2, edge = "600 # Oswald, 'Arial Narrow', sans-serif";   // the edge print
+      text(x, "NOT RISING 2026", edge, fs, a - g.pitch * .42, -T / 2 + g.band * .13, ink, "left");
+      text(x, "\u25b8 " + (k + 1) + "A", edge, fs, a + g.pitch * .3, -T / 2 + g.band * .13, ink, "left");
+      if (it.name) text(x, it.name.toUpperCase(), edge, fs, a - g.pitch * .42, T / 2 - g.band * .13, ink, "left", g.pitch * .84);
+      x.save(); x.translate(a, 0); if (o) x.rotate(-Math.PI / 2);       // the window, upright whichever way the strip runs
+      frameIn(x, it, -g.fw / 2, -g.fh / 2, g.fw, g.fh, g.r);
+      x.restore();
+    }
+    x.restore();
+  };
+  /* THE WALL OF STRIPS behind: drawn small (a sixth of the size) and three times as long as the canvas, then stretched,
+     which blurs it like a lens out of focus; it drifts a little with the camera. Made again when pictures arrive. */
+  const filmBg = (o, W, H) => {
+    const b = FILM.bg[o], now = performance.now();
+    if (b && b.W === W && b.H === H && !(FILM.bgDirty && now - b.at > 1200)) return b;
+    if (FILM.bgDirty && b && b.W === W && b.H === H) FILM.bg[1 - o] = null;
+    FILM.bgDirty = false;
+    const s = 6, w = Math.ceil(W / s), h = Math.ceil(H / s), c = document.createElement("canvas");
+    c.width = o ? w : w * 3; c.height = o ? h * 3 : h;
+    const y = c.getContext("2d"); y.fillStyle = "#ddcfb8"; y.fillRect(0, 0, c.width, c.height);
+    const g = geo(o, w * .7, h * .7), T = g.across + 2 * g.band, rows = Math.ceil((o ? w : h) / (T * 1.1)) + 1;
+    const its = FILM.items.filter(it => it.kind === "cover" && !it.tbh), len = o ? c.height : c.width;   // (issues only)
+    for (let r = 0; r < rows; r++) {
+      const across = r * T * 1.1 - T * .35, shift = (r * 37) % Math.max(1, its.length);
+      for (let k = 0, a = -(r % 2) * g.pitch * .5; a < len; k++, a += g.pitch) {
+        const it = its[(k + shift) % Math.max(1, its.length)];
+        y.fillStyle = "#241a14";
+        if (o) y.fillRect(across, a, T, g.pitch + 1); else y.fillRect(a, across, g.pitch + 1, T);
+        if (it) { if (o) frameIn(y, it, across + g.band, a + (g.pitch - g.fh) / 2, g.fw, g.fh, 1); else frameIn(y, it, a + (g.pitch - g.fw) / 2, across + g.band, g.fw, g.fh, 1); }
+      }
+    }
+    y.fillStyle = "rgba(246,233,212,.42)"; y.fillRect(0, 0, c.width, c.height);   // the haze of a bright room
+    const P = T * 1.1, side = o ? c.width : c.height, bands = [];       // each strip's own band, so each can run its own way
+    for (let r = 0; r < rows; r++) { const a0 = Math.max(0, r * P - T * .4), a1 = r === rows - 1 ? side : Math.min(side, (r + 1) * P - T * .4); if (a1 > a0) bands.push({ a: a0, w: a1 - a0 }); }
+    return FILM.bg[o] = { c, W, H, at: now, len, bands };
+  };
+  const scene = (x, W, H, reel, X, v, alpha) => {
+    const o = reel.o, g = geo(o, W, H), b = filmBg(o, W, H), s = 6;
+    x.save(); x.globalAlpha = alpha;
+    b.bands.forEach((r, j) => {                                          // the wall: each strip slides with the camera, slower, at its own speed
+      const off = ((((.22 + .05 * (j % 3)) * X * g.pitch / s + j * 23) % b.len) + b.len) % b.len;
+      for (let k = 0; k < 2; k++) {
+        if (o) x.drawImage(b.c, r.a, 0, r.w, b.len, r.a * s, (k * b.len - off) * s, r.w * s, b.len * s);
+        else x.drawImage(b.c, 0, r.a, b.len, r.w, (k * b.len - off) * s, r.a * s, b.len * s, r.w * s);
+      }
+    });
+    if (Math.abs(v) < .4) filmStrip(x, W, H, reel, X);
+    else {                                                               // moving fast: the strip, smeared along its way
+      const off2 = FILM.off || (FILM.off = document.createElement("canvas")); off2.width = W; off2.height = H;
+      const y = off2.getContext("2d"); filmStrip(y, W, H, reel, X);
+      const N = 7, spread = Math.min(.4, Math.abs(v) * .06) * g.pitch, tilt = (o ? 2.8 : -2.4) * Math.PI / 180, ax = o ? -Math.sin(tilt) : Math.cos(tilt), ay = o ? Math.cos(tilt) : Math.sin(tilt);
+      x.globalAlpha = alpha / N * 1.5;
+      for (let j = 0; j < N; j++) { const d = (j / (N - 1) - .5) * spread; x.drawImage(off2, -ax * d, -ay * d); }
+      x.globalAlpha = alpha * .5; x.drawImage(off2, 0, 0);
+    }
+    x.restore();
+  };
+  /* THE OLD FILM (Kathi, Dec 14: "add flicker and grain to make it like an old school vintage color movie"): laid over
+     every picture, the way an old colour print looks through an old projector: warm colour with the blacks faded to
+     brown, drifting light, a dark edge (vignette), the light flickering, heavy grain that changes every picture, and
+     now and then a speck of dust, a hair, or a scratch running down the film for a moment. The frame also wobbles a
+     hair in the projector (THE WEAVE, in filmDraw). The flicker stays small (under a tenth of the light), which is
+     gentle on eyes. Visitors who ask for less motion get the colour, a still grain and the vignette, and nothing else. */
+  let grain = null, grain2 = null; const DIRT = [];                   // (DIRT: the scratches on screen now)
+  const finish = (x, W, H, t, flash) => {
+    x.save();
+    const m = still.matches ? 0 : 1, R = Math.max(W, H), rnd = Math.random, px = W / 1280;
+    x.globalCompositeOperation = "soft-light"; x.fillStyle = "rgba(255,168,92,.5)"; x.fillRect(0, 0, W, H);   // the warm colour
+    x.globalCompositeOperation = "screen"; x.fillStyle = "rgba(70,38,16,.2)"; x.fillRect(0, 0, W, H);       // the blacks, faded to brown
+    const sun = (cx, cy, r, c) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(255,200,140,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    sun(W * (.2 + .6 * (.5 + .5 * Math.sin(t * .11 * m))), H * (.1 + .3 * (.5 + .5 * Math.sin(t * .07 * m + 1))), R * .55, `rgba(255,220,160,${(.3 + .35 * flash).toFixed(3)})`);
+    sun(W * (.95 - .25 * (.5 + .5 * Math.sin(t * .05 * m + 2))), H * .9, R * .45, "rgba(255,150,80,.2)");
+    x.globalCompositeOperation = "source-over";
+    const v = x.createRadialGradient(W / 2, H / 2, R * .3, W / 2, H / 2, R * .75); v.addColorStop(0, "rgba(20,12,8,0)"); v.addColorStop(1, `rgba(20,12,8,${(.58 + m * .06 * (rnd() - .5)).toFixed(3)})`);
+    x.fillStyle = v; x.fillRect(0, 0, W, H);
+    if (m) {                                                             // THE FLICKER: the light dips a little every picture, now and then a little more
+      const dip = rnd() < .05 ? .06 + .03 * rnd() : .035 * rnd();
+      x.fillStyle = `rgba(16,10,6,${dip.toFixed(3)})`; x.fillRect(0, 0, W, H);
+      if (rnd() < .04) { x.globalCompositeOperation = "screen"; x.fillStyle = "rgba(255,236,200,.05)"; x.fillRect(0, 0, W, H); x.globalCompositeOperation = "source-over"; }
+    }
+    if (!grain) {                                                        // THE GRAIN: two patterns of noise, fine and coarse
+      const noise = size => { const c = document.createElement("canvas"); c.width = c.height = size; const y = c.getContext("2d"), d = y.createImageData(size, size);
+        for (let i = 0; i < d.data.length; i += 4) { const n = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; }
+        y.putImageData(d, 0, 0); return x.createPattern(c, "repeat"); };
+      grain = noise(128); grain2 = noise(64);
+    }
+    x.globalCompositeOperation = "overlay";
+    const gx = m ? rnd() * 128 : 0, gy = m ? rnd() * 128 : 0;
+    x.save(); x.globalAlpha = .22; x.fillStyle = grain; x.translate(-gx, -gy); x.fillRect(gx, gy, W, H); x.restore();
+    x.save(); x.globalAlpha = .13; x.fillStyle = grain2; x.scale(2.5, 2.5); x.translate(-gy / 2, -gx / 2); x.fillRect(gy / 2, gx / 2, W / 2.5, H / 2.5); x.restore();
+    x.globalCompositeOperation = "source-over";
+    if (m) {
+      if (rnd() < .4) for (let k = 1 + Math.floor(rnd() * 3); k--;) {   // THE DUST: specks, dark or light, for one picture
+        x.fillStyle = rnd() < .7 ? "rgba(24,14,8,.55)" : "rgba(255,244,226,.6)";
+        x.beginPath(); x.ellipse(rnd() * W, rnd() * H, (.6 + rnd() * 1.8) * px, (.6 + rnd() * 1.4) * px, rnd() * 3, 0, 7); x.fill();
+      }
+      if (rnd() < .025) {                                                // a hair, now and then
+        const hx = rnd() * W, hy = rnd() * H, L = (30 + rnd() * 50) * px;
+        x.strokeStyle = "rgba(24,14,8,.5)"; x.lineWidth = .9 * px; x.beginPath(); x.moveTo(hx, hy);
+        x.bezierCurveTo(hx + L * (rnd() - .5), hy + L * .4, hx + L * (rnd() - .5), hy + L * .7, hx + L * (rnd() - .5), hy + L); x.stroke();
+      }
+      if (rnd() < .012 && DIRT.length < 2) DIRT.push({ at: rnd() * W, life: 10 + Math.floor(rnd() * 30), light: rnd() < .6 });   // THE SCRATCHES
+      for (let k = DIRT.length; k--;) {
+        const d = DIRT[k]; d.at += (rnd() - .5) * 2 * px;
+        x.fillStyle = d.light ? "rgba(255,244,226,.28)" : "rgba(24,14,8,.3)"; x.fillRect(d.at, 0, Math.max(1, .8 * px), H);
+        if (--d.life <= 0) DIRT.splice(k, 1);
+      }
+    }
+    x.restore();
+  };
+  const filmDraw = (c, t) => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5), cw = c.clientWidth, ch = c.clientHeight; if (!cw || !ch) return;
+    const k = Math.min(1, 1600 / (cw * dpr)), W = Math.round(cw * dpr * k), H = Math.round(ch * dpr * k);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const x = c.getContext("2d"), P = FILM.plan;
+    x.globalCompositeOperation = "source-over"; x.globalAlpha = 1; x.fillStyle = "#e5d7c0"; x.fillRect(0, 0, W, H);
+    let flash = 0;
+    if (still.matches) {                                                 // (less motion: each frame stands still, and fades into the next on its last beat)
+      let i = FILM.ends.findIndex(e => t < e); if (i < 0) i = nItems() - 1;
+      const a = Math.max(0, 1 - (FILM.ends[i] - t) / BEAT), nx = P[(i + 1) % P.length];
+      scene(x, W, H, P[i].reel, P[i].slot, 0, 1); if (a > 0) scene(x, W, H, nx.reel, nx.slot, 0, a);
+    } else {
+      // THE WEAVE: the picture wobbles a hair, as film does in an old projector
+      const wx = W * (.0012 * Math.sin(t * 5.3) + .0008 * (Math.random() - .5)), wy = H * (.0018 * Math.sin(t * 3.7 + 1) + .0012 * (Math.random() - .5));
+      x.save(); x.translate(wx, wy);
+      const at = filmAt(t); at.layers.forEach(l => scene(x, W, H, l.reel, l.X, l.v, l.a)); flash = at.flash;
+      x.restore();
+    }
+    const pulse = FILM.synced && !still.matches ? .22 * Math.exp(-(((t % BEAT) + BEAT) % BEAT) / .12) : 0;   // (each beat: a soft pulse of light)
+    finish(x, W, H, t, Math.max(pulse, flash));
+  };
+  /* THE CREDITS: every guest's name once (in the order they hung), then Vol. 1's 20, the host and the music, written
+     into both credit lists as plain text; they take about a second and a half a line */
   const thCredits = items => {
     const names = [...new Set(items.slice().reverse().map(w => String(w.name || "").trim()).filter(Boolean))];
     const block = (head, list) => `<li class="hd">${esc(head)}</li>` + list.map(n => `<li>${esc(n)}</li>`).join("");
-    const html = block("Starring", names.length ? names : ["Every human who came"])   // (not "Class of 2026" yet: Dec 14)
-      + `<li class="hd">Thank you for soaring</li><li class="end">NOT RISING \u00b7 Winter Ball 2026</li>`;
-    theater.querySelectorAll(".th-credits ol").forEach(ol => { ol.innerHTML = html; ol.style.setProperty("--t", Math.max(24, 2 * (names.length + 6)) + "s"); });
-    thScreen.disabled = $("th-hint").hidden = false;
+    const html = `<li class="hd">NOT RISING presents</li><li>The Winter Ball 2026</li>`
+      + block("Starring", names.length ? names : ["Every human who came"])   // (not "Class of 2026" yet: Dec 14)
+      + block("Featuring the humans of NOT RISING Vol. 1", V1) + block("Hosted by", ["Kathi Eric Dalguntas"])
+      + (MUSIC ? block("Music", ["World Wings", "Yoke Lore"]) + '<li class="hd">Shop their music at shop.yokelore.com</li>' : "")
+      + `<li class="hd">Thank you for soaring</li><li class="end">NOT RISING · Winter Ball 2026</li>`;
+    const secs = Math.max(30, 1.5 * (names.length + V1.length + 14));
+    theater.querySelectorAll(".th-credits ol").forEach(ol => { ol.innerHTML = html; ol.style.setProperty("--t", secs + "s"); });
+    FILM.rollMs = secs * 1000;
   };
-  const thPlay = () => {                                              // (re)start the turning, from now
-    clearInterval(TH.timer);
-    if (TH.items.length > 1 && !still.matches && theater.open) TH.timer = setInterval(() => thStep(1), 5000);
+  const rollCredits = () => {
+    theater.classList.add("th-roll-on");
+    theater.querySelectorAll(".th-credits ol").forEach(ol => { ol.style.animation = "none"; void ol.offsetWidth; ol.style.animation = ""; });
   };
-  const thStep = by => { if (TH.items.length < 2) return; TH.i = (TH.i + by + TH.items.length) % TH.items.length; thPaint(); thPlay(); };
-  const thSet = (items, say) => {                                     // the covers the screen plays (none: the title card)
-    TH.items = items; TH.i = 0; $("th-say").textContent = say;
-    $("th-card").hidden = items.length > 0; thScreen.disabled = $("th-hint").hidden = !items.length;
-    if (items.length) thPaint();
-    thPlay();
+  // THE PROJECTOR: one frame at a time, only while the theater is open; the visible canvas is the one drawn
+  const filmTick = now => {
+    FILM.raf = 0; if (!theater.open || !FILM.items) return;
+    const dt = FILM.last ? Math.min(.1, (now - FILM.last) / 1000) : 0; FILM.last = now;
+    /* the clock: the song itself while it plays in WATCH IT BIG (base: the downbeat this showing started on); otherwise
+       the page's own. The song loops at its end, and the film starts over with it. */
+    const song = !thBig.hidden && MUSIC && !audio.paused && audio.readyState >= 2 ? audio.currentTime : null;
+    FILM.synced = song !== null;
+    if (FILM.synced && song < FILM.cur - 1) FILM.base = 0;            // (the song started over)
+    if (FILM.synced) FILM.cur = song;
+    if (FILM.rolling) {
+      if (now >= FILM.rollEnd) {                                       // (after the credits: the film from the top, and the song too, so they keep together)
+        FILM.rolling = false; theater.classList.remove("th-roll-on"); FILM.t = 0; FILM.base = 0; FILM.cur = 0;
+        if (FILM.synced) try { audio.currentTime = 0; } catch (e) {}
+      }
+    }
+    else {
+      FILM.t = FILM.synced ? Math.max(0, song - FILM.DOWN - FILM.base) : FILM.t + dt;
+      if (FILM.t >= FILM.len) {
+        FILM.base += FILM.len; FILM.t = FILM.synced ? Math.max(0, song - FILM.DOWN - FILM.base) : 0;
+        if (credits()) { FILM.rolling = true; FILM.rollEnd = now + FILM.rollMs; rollCredits(); }
+      }
+      if (!FILM.rolling && now - (FILM.drawn || 0) >= 24) { FILM.drawn = now; filmDraw(thBig.hidden ? $("th-film-s") : $("th-film-b"), FILM.t); }   // (about 40 pictures a second at most: easy on phones)
+    }
+    FILM.raf = requestAnimationFrame(filmTick);
   };
+  const filmGo = () => Promise.all(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"]
+    .map(f => document.fonts && document.fonts.load ? document.fonts.load(f).catch(() => {}) : null))
+    .then(() => { if (theater.open && FILM.items && !FILM.raf) { FILM.last = 0; FILM.raf = requestAnimationFrame(filmTick); } });
+  const filmStop = () => { cancelAnimationFrame(FILM.raf); FILM.raf = 0; FILM.rolling = false; theater.classList.remove("th-roll-on"); music(false); };
+  /* THE MUSIC: it starts from the top when WATCH IT BIG opens (a tap, so phones allow sound), loops, and stops when the
+     big view closes. Sound on / Sound off mutes it without stopping the film. */
+  const paintSound = () => { $("th-sound").textContent = FILM.muted ? "Sound off" : "Sound on"; $("th-sound").setAttribute("aria-pressed", String(!FILM.muted)); };
+  const music = on => {
+    if (!MUSIC) return;
+    if (!on) { audio.pause(); return; }
+    if (!audio.getAttribute("src")) audio.src = MUSIC;
+    try { audio.currentTime = 0; } catch (e) {}
+    audio.muted = FILM.muted; const go = audio.play(); if (go) go.catch(() => { FILM.muted = true; paintSound(); });
+    paintSound();
+  };
+  $("th-sound").addEventListener("click", () => { FILM.muted = !FILM.muted; audio.muted = FILM.muted; if (!FILM.muted && audio.paused) audio.play().catch(() => {}); paintSound(); });
   const renderTheater = () => {                                       // (from open(), as the theater opens)
-    theater.classList.remove("up"); thClose(true);
-    const roll = isOpen() && credits(); theater.classList.toggle("th-roll-on", roll);
-    thSet([], isOpen() ? "First covers soon" : "Opens Dec 20");
-    if (isOpen()) loadWall().then(items => { if (!theater.open) return; if (roll) thCredits(items); else thSet(items, "First covers soon"); });
+    theater.classList.remove("up"); thClose(true); filmStop();
+    $("th-card").hidden = isOpen(); $("th-say").textContent = "Opens Dec 20";   // (before Dec 20, the title card; see OPENING DAY)
+    thScreen.disabled = $("th-hint").hidden = !isOpen();
+    $("th-sound").hidden = $("th-music").hidden = !MUSIC;
+    if (isOpen()) { filmSet(); thCredits([]); filmGo(); loadWall().then(items => { if (theater.open) thCredits(items); }); }
     /* the theater's pictures load the first time someone walks in, not with the hall (data-srcset and data-src hold
        them until then), so a visitor who never goes upstairs never downloads them */
     theater.querySelectorAll("[data-srcset]").forEach(el => { el.srcset = el.dataset.srcset; el.removeAttribute("data-srcset"); });
@@ -3458,22 +3894,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       (pic.decode ? pic.decode() : Promise.resolve()).then(up, up); setTimeout(up, 4000);
     });
   };
-  /* THE BIG VIEW lies over the dimmed theater; the x, Esc or a tap on the dark around it closes it (thClose) and brings
-     the theater back. (overs is a list so the New Year's Yearbook cards can join it.) */
+  /* WATCH IT BIG lies over the theater; the x or Esc closes it (thClose) and brings the theater back. It starts the film
+     from its title card, with the music. (overs is a list so the New Year's Yearbook cards can join it.) */
   const overs = [thBig];
-  const thOver = el => { overs.forEach(o => { o.hidden = o !== el; }); thPlay(); const x = el.querySelector(".th-x"); if (x) x.focus(); };
-  const thClose = quiet => { overs.forEach(o => { o.hidden = true; }); if (!quiet) thScreen.focus(); };
-  const thLarge = () => { if (!TH.items.length && !theater.classList.contains("th-roll-on")) return; thOver(thBig); };
+  const thOver = el => { overs.forEach(o => { o.hidden = o !== el; }); const x = el.querySelector(".th-x"); if (x) x.focus(); };
+  const thClose = quiet => { const was = !thBig.hidden; overs.forEach(o => { o.hidden = true; }); if (was) music(false); if (!quiet) thScreen.focus(); };
+  const thLarge = () => {
+    if (thScreen.disabled || !FILM.items) return;
+    FILM.t = 0; FILM.base = 0; FILM.cur = 0; FILM.rolling = false; theater.classList.remove("th-roll-on");
+    thOver(thBig); music(true);
+  };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
   theater.querySelectorAll(".th-x").forEach(b => b.addEventListener("click", () => thClose()));
-  overs.forEach(o => o.addEventListener("click", e => { if (e.target === o) thClose(); }));   // tapping the dark goes back to the theater
-  $("th-reel-big").addEventListener("click", () => thStep(1));
-  $("th-prev").addEventListener("click", () => thStep(-1)); $("th-next").addEventListener("click", () => thStep(1));
-  theater.addEventListener("keydown", e => { if (!thBig.hidden && (e.key === "ArrowLeft" || e.key === "ArrowRight")) thStep(e.key === "ArrowLeft" ? -1 : 1); });
-  // Esc: out of a card first (stopped at the key itself, so the browser never treats it as "close the theater")
+  // Esc: out of the big view first (stopped at the key itself, so the browser never treats it as "close the theater")
   theater.addEventListener("keydown", e => { if (e.key === "Escape" && overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
   theater.addEventListener("cancel", e => { if (overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
-  theater.addEventListener("close", () => { clearInterval(TH.timer); thClose(true); });
+  theater.addEventListener("close", () => { filmStop(); thClose(true); });
 
   document.querySelectorAll("dialog.pop").forEach(d => {
     d.addEventListener("close", () => { if (!document.querySelector("dialog.pop[open]")) document.body.classList.remove("away"); });
