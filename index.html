@@ -282,7 +282,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 </style>
 
 <main class="room" id="room">
-  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Wall of Humans, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Photo Wall, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp">
       <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp">
@@ -293,7 +293,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
     <button class="spot at-bar"    data-pop="theater"  data-name="Nebula Theater"     aria-label="The bar upstairs, Nebula Theater"></button>
     <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs"></button>
     <button class="spot at-stairs" data-pop="theater"  data-name="Up to Nebula Theater" aria-label="The stairs up to Nebula Theater"></button>
-    <button class="spot at-wall"   data-pop="wall"     data-name="The Wall of Humans" aria-label="The Wall of Humans"></button>
+    <button class="spot at-wall"   data-pop="wall"     data-name="The Photo Wall" aria-label="The Photo Wall"></button>
     <button class="spot at-booth"  data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth"></button>
     <button class="spot at-camera" data-pop="booth"    data-name="The Camera"         aria-label="The Camera"></button>
     <button class="spot at-mirror wide-only" data-pop="dressing" data-name="The Mirror"         aria-label="The Mirror"></button>
@@ -401,7 +401,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
 <nav class="panel crystal" aria-label="Nebula 9">
   <button class="crystal" type="button" data-pop="booth"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Photobooth<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Wall of Humans<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Photo Wall<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
   <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
 </nav>
@@ -939,7 +939,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 </div></dialog>
 
 <!-- HANG YOUR COVER (Kathi, Dec 12): "Hang on the Wall" opens this card, four steps in one (showStep() shows one):
-       words   who they want to be when things get difficult: their top five, in the order they pick them
+       words   who they want to be when things get difficult: their top five, in the order they pick them; or Skip
+               (Kathi, Dec 14): their cover without words, which they can still add from the next step (Add words)
        front   their cover with the five words on it, like rave reviews (see THE RAVES), before the next question
        letgo   optional: what they're releasing, finished in their own words if they wish, written on the back of the
                cover in felt-tip and signed (see THE BACK COVER); private unless they tick "Show it on the Wall"
@@ -957,7 +958,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <div class="hwords crystal" id="h-words" role="group" aria-label="Your top five"></div>
       <div class="wallform" id="h-other-row" hidden><label for="h-other">Your own word</label><input id="h-other" maxlength="16" autocomplete="off" placeholder="One word"></div>
       <p class="count" id="h-count" aria-live="polite">0 of 5</p>
-      <div class="go-panel crystal next"><button class="go crystal" type="button" id="h-see" disabled>See your cover <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
+      <div class="go-panel crystal acts two">
+        <button class="go crystal" type="button" id="h-skip-words">Skip</button>
+        <button class="go crystal" type="button" id="h-see" disabled>See your cover <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+      </div>
       <p class="fine back-to"><button class="link" type="button" data-next="booth">&#x2190;&#xFE0E; Back to the Photobooth</button></p>
     </section>
     <section data-step="front" hidden>
@@ -965,7 +969,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <h2>Your cover</h2>
       <img class="h-cover" id="h-front" alt="Your cover, with your words">
       <div class="go-panel crystal acts two">
-        <button class="go crystal" type="button" data-step-to="words"><span aria-hidden="true">&#x2190;&#xFE0E;</span> Change words</button>
+        <button class="go crystal" type="button" data-step-to="words"><span aria-hidden="true">&#x2190;&#xFE0E;</span> <span id="h-change">Change words</span></button>
         <button class="go crystal" type="button" data-step-to="letgo">Next <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>
     </section>
@@ -1012,7 +1016,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="fine back-to"><button class="link" type="button" data-step-to="letgo">&#x2190;&#xFE0E; Back to the back cover</button></p>
     </section>
     <section data-step="done" hidden>
-      <p class="kicker">The Wall of Humans</p>
+      <p class="kicker">The Photo Wall</p>
       <h2 id="h-done-say">You&rsquo;re on the Wall.</h2>
       <img class="h-cover" id="h-done" alt="Your cover">
       <div class="go-panel crystal acts two">
@@ -1194,10 +1198,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   </div>
 </dialog>
 
-<dialog class="pop" id="pop-wall" aria-label="The Wall of Humans"><div class="box">
+<!-- THE PHOTO WALL (Kathi, Dec 14: "update the Wall of Humans to be 'Photo Wall'": every label guests see says Photo
+     Wall; the code's comments, the Sheet and its Drive folder keep the old name, Wall of Humans) -->
+<dialog class="pop" id="pop-wall" aria-label="The Photo Wall"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
-    <h2>The Wall of Humans</h2>
+    <h2>The Photo Wall</h2>
     <p>The guest book. Tap a cover to see it up close.</p>
     <div class="wall-grid" id="wall-grid"></div>
     <span class="soon" id="wall-soon">First covers soon</span>
@@ -1208,10 +1214,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
 <!-- A COVER UP CLOSE (Kathi's standing rule: a tap opens a card, and the card's button is the way out): a guest's cover
      from the Wall, turned over to its back if they shared one, and the way to their Substack -->
-<dialog class="pop" id="pop-cover" aria-label="A cover on the Wall of Humans"><div class="box">
+<dialog class="pop" id="pop-cover" aria-label="A cover on the Photo Wall"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
-    <p class="kicker">The Wall of Humans</p>
+    <p class="kicker">The Photo Wall</p>
     <h2 id="cv-name"></h2>
     <div class="fmt crystal" id="cv-sides" role="group" aria-label="Front or back">
       <button class="pick crystal" type="button" data-side="front" aria-pressed="true">Front</button>
@@ -3063,6 +3069,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("h-other-word").textContent = HG.other.replace(/\s+/g, " ").trim().toLowerCase();
     const n = HG.picks.length;
     $("h-count").textContent = `${n} of ${n < MIN_WORDS ? MIN_WORDS : MAX_WORDS}`;
+    $("h-skip-words").disabled = !!HG.busy;
     $("h-see").disabled = !!HG.busy || !(n >= MIN_WORDS && n <= MAX_WORDS && (!HG.picks.includes("*") || OWN_WORD.test(HG.other.trim())));
   };
   $("h-words").addEventListener("click", e => {
@@ -3078,10 +3085,15 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      while the covers are set, taps on it (or on words) can't start a second go (HG.busy); the phone gets a moment to show
      "Setting your cover" before the work starts; if anything goes wrong or it takes over 45 seconds, it says so under
      the words and the button works again. */
-  $("h-see").addEventListener("click", async () => {
+  /* setCover: both covers drawn again with their words (none, if they skipped), then their cover. SKIP (Kathi, Dec 14:
+     "let's add a Skip Button to adding words on the cover page too") clears the words first; the next step's button
+     then reads Add words instead of Change words, so they can still come back for them. */
+  const setCover = async (btn, skip) => {
     if (HG.busy) return;
-    const btn = $("h-see"), label = btn.innerHTML; let oops = "";
+    const label = btn.innerHTML; let oops = "";
     HG.busy = true; btn.disabled = true; btn.textContent = "Setting your cover . . .";
+    if (skip) { HG.picks = []; HG.other = ""; $("h-other").value = ""; }
+    paintWords();
     try {
       await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 30)));   // (lets the new words on the button show first)
       const name = $("c-name").value, w = fiveWords();
@@ -3090,11 +3102,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       [urls.colourcover, urls.cover] = made;
       urls.strip = await makeStrip(urls).catch(() => urls.strip);    // (the photo strip carries the words too)
       HG.made = true; $("h-front").src = urls[WALL_COVER]; showFmt(fmt);
+      $("h-change").textContent = w.length ? "Change words" : "Add words";
       showStep("front");
     } catch (e) { oops = "Your cover didn\u2019t set. Tap again."; }
     HG.busy = false; btn.innerHTML = label; paintWords();
     if (oops) $("h-count").textContent = oops;
-  });
+  };
+  $("h-see").addEventListener("click", () => setCover($("h-see"), false));
+  $("h-skip-words").addEventListener("click", () => setCover($("h-skip-words"), true));
   document.querySelectorAll("[data-step-to]").forEach(b => b.addEventListener("click", () => { if (b.dataset.stepTo === "letgo") paintHeavy(); showStep(b.dataset.stepTo); }));
   // 3. LET GO (optional): one word, the back cover's card to finish the sentence on, and whether it shows on the Wall
   //    (eight words and a wide "Other: ____" for their own, like the front's; Kathi, Dec 12)
@@ -3167,7 +3182,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     }
     const changed = !!S.replace; S.replace = null;
     S.hung = true; S.mine = entry; wallAsked = null;                    // (the Wall asks again, so theirs is in it)
-    $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're on the Wall of Humans.");
+    $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're on the Photo Wall.");
     $("h-done-say").textContent = changed ? "Your new cover is up." : "You\u2019re on the Wall.";
     $("h-mine").hidden = !mineOf(entry.id);
     $("h-done").src = urls[WALL_COVER]; showStep("done");
