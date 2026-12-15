@@ -63,3 +63,16 @@ words"), at the same address.
 The Wall tab gets three new headings (Id, Key, Guest's changes) the next time anyone opens the Wall. Covers hung
 before the update keep working; they just can't be changed by their guest (you can still untick Show).
 
+
+### The Dec 15 update (version 5: the count, and Read first)
+
+Version 5 changes nothing about hanging, changing or taking down covers. It adds:
+
+- **The count.** The sign hanging from the moon shows how many covers are up ("1,247 / Now Soaring / on the / Photo
+  Wall"), from Dec 20, once there's at least one. The hall asks the script `?count=1`; the script counts the ticked
+  Show boxes (only that column, not the pictures) and remembers the answer for 30 seconds.
+- **Read first.** The Photobooth now asks for "the article you want people to read first" instead of a Substack
+  address, and the Wall tab's third heading becomes **Read first** (old rows keep the address they gave). Every cover
+  hung is in the running: on Jan 4 you choose three humans to feature in NOT RISING Vol. 2, from these articles.
+
+To install it: the same three steps as above (Copy raw file, paste and Save, Deploy a New version).

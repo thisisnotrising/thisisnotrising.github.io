@@ -3,7 +3,8 @@
 
    HOW IT WORKS (the bones)
    - This script sits behind the Sheet and has two doors, like the Word Jar's and the Dollar Bill Bar's:
-       doGet   the way OUT: the Wall of Humans asks "which covers are up?" and gets every row ticked Show, newest first
+       doGet   the way OUT: the Wall of Humans asks "which covers are up?" and gets every row ticked Show, newest first.
+               Or (v5, Dec 15) the hall's sign asks only "how many?" (?count=1) for its "Now Soaring on the Photo Wall"
        doPost  the way IN: a guest taps Hang it; their cover becomes a new row, already ticked Show (Kathi, Dec 12:
                covers go up straight away, and she takes one down by unticking Show)
    - Each cover arrives in two sizes, both as text (that's how a picture travels between a page and a script):
@@ -65,7 +66,7 @@ function sheet_() {
   let sh = ss.getSheetByName(TAB);
   if (!sh) {
     sh = ss.insertSheet(TAB);
-    sh.appendRow(["When", "Name", "Substack", "Cover", "Show", "Wall copy 1", "Wall copy 2"]);
+    sh.appendRow(["When", "Name", "Read first", "Cover", "Show", "Wall copy 1", "Wall copy 2"]);
     sh.setFrozenRows(1);
     sh.getRange("A1:G1").setFontWeight("bold");
     sh.setColumnWidth(2, 180); sh.setColumnWidth(3, 260); sh.setColumnWidth(4, 260);
@@ -74,6 +75,9 @@ function sheet_() {
   if (sh.getRange(1, 8).getValue() !== "Words") {              // (a tab made before Dec 12 gets the four newer headings)
     sh.getRange(1, 8, 1, 4).setValues([["Words", "Letting go", "...continued", "Back on Wall"]]).setFontWeight("bold");
   }
+  if (sh.getRange(1, 3).getValue() === "Substack") sh.getRange(1, 3).setValue("Read first");   // (v5, Dec 15: guests now share
+                                                                 // the article they'd want people to read first; Kathi reads
+                                                                 // these to choose the three for Vol. 2 on Jan 4)
   if (sh.getRange(1, 12).getValue() !== "Id") {                 // (and before Dec 14, the three for YOURS)
     sh.getRange(1, 12, 1, 3).setValues([["Id", "Key", "Guest's changes"]]).setFontWeight("bold");
     sh.hideColumns(13);                                          // the Keys: secret, nothing to read
@@ -102,8 +106,13 @@ function unplain_(v) {
   return String(v).replace(/^'/, "");
 }
 
-/* THE WAY OUT: every cover ticked Show, newest first */
-function doGet() {
+/* THE WAY OUT: every cover ticked Show, newest first.
+   THE COUNT (v5, Dec 15): with ?count=1, only how many covers are ticked Show, for the sign hanging from the moon
+   ("1,247 / Now Soaring / on the / Photo Wall"). The hall asks on every visit, so it reads only the Show column (not
+   the pictures) and remembers the answer for 30 seconds: a busy Ball costs the script one look every 30 seconds,
+   not one per visitor. */
+function doGet(e) {
+  if (e && e.parameter && e.parameter.count) return json_({ ok: true, count: count_() });
   const rows = sheet_().getDataRange().getValues().slice(1);   // (row 1 is the headings)
   const wall = rows
     .filter(r => r[4] === true)
@@ -113,6 +122,15 @@ function doGet() {
                  id: String(r[11] || "") }))
     .filter(w => JPEG.test(w.img));
   return json_({ ok: true, wall: wall });
+}
+
+function count_() {
+  const cache = CacheService.getScriptCache(), was = cache.get("count");
+  if (was !== null) return Number(was);
+  const sh = sheet_(), last = sh.getLastRow();
+  const n = last < 2 ? 0 : sh.getRange(2, 5, last - 1, 1).getValues().filter(r => r[0] === true).length;
+  cache.put("count", String(n), 30);
+  return n;
 }
 
 /* YOURS: the row whose Id and Key both match (row numbers count from 1, with the headings in row 1), or 0 */
