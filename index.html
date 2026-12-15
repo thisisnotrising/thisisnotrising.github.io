@@ -164,6 +164,26 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
 .sign small { font: 400 clamp(10px, 2.3cqw, 30px)/1 var(--display); text-transform: uppercase; letter-spacing: .24em; margin: .3em 0 .25em .24em; rotate: -4deg;
   color: #fff7ea; text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,228,176,.95), 0 0 12px rgba(255,204,130,.8), 0 0 22px rgba(255,190,110,.5); }
 .sign span + span { margin-top: -.05em; }
+/* THE COUNT (Kathi, Dec 14: "The big number should show up upstairs", in place of Get Ready (To soar) With Me):
+     1,247          the number, big: white-hot ice-blue neon in tall Oswald figures, the one bold line
+     Now Soaring    the ice-blue script
+     on the         the small champagne capitals, where (To soar) was
+     Photo Wall     the ice-blue script
+   From Dec 20, once at least one cover is up (before that, and if the count can't be had, the welcome stays). The
+   sign is a button then: a tap opens the Photo Wall. It stays dark until the count arrives (at most 4 seconds), so it
+   lights once, with the right words. */
+button.sign { appearance: none; -webkit-appearance: none; font-weight: 400; letter-spacing: normal; cursor: pointer; }
+button.sign:disabled { cursor: default; }
+.lit button.sign:not(:disabled) { pointer-events: auto; }
+button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.sign .n { display: block; font: 500 clamp(30px, 8.6cqw, 120px)/.9 var(--display); letter-spacing: .02em; font-variant-numeric: lining-nums;
+  color: #f4fbff; margin: 0 0 .02em; }
+.sign.counting span { font-size: clamp(16px, 4.1cqw, 56px); }
+.sign.counting small { margin: .2em 0 .12em .24em; font-size: clamp(9px, 1.9cqw, 26px); }
+/* it's taller than the welcome, so it hangs from the same top edge (just under the moon) and reaches a little lower,
+   to the top of the bar */
+.sign.counting { top: 15.2%; translate: -50% 0; }
+.lit .sign.wait { animation: none; opacity: 0; }
 .sign .spark { position: absolute; right: 6%; top: 10%; font-style: normal; font-size: clamp(10px, 2.2cqw, 26px); color: #fff; text-shadow: 0 0 8px #fff, 0 0 14px rgba(255,214,150,.9); }
 .lit .sign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
 @keyframes neon-on { 0% { opacity: 0; } 12% { opacity: .85; } 18% { opacity: .15; } 30% { opacity: 1; } 36% { opacity: .35; } 48%, 100% { opacity: 1; } }
@@ -222,7 +242,8 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
    corner, then width and height). To move a spot, the sign, the flash or a floating sign, change its numbers here:
    one block per picture (the sparkles are in the room itself, one row per picture). ================= */
 /* ---- THE TALL MAP (1086 x 1448: phones and upright tablets) ---- */
-.at-wall   { left: 3%;    top: 43%;   width: 14%;   height: 21%; }     /* the Wall of Humans */
+.at-wall   { left: 14.5%; top: 47%;   width: 3%;    height: 17%; }     /* the Photo Wall (the strip beside the Giving Tree) */
+.at-tree   { left: 3%;    top: 42.5%; width: 11.5%; height: 24.5%; }   /* THE GIVING TREE (Dec 14-15) on the Photo Wall's front end: NOT RISING Vol. 1 */
 .at-stairs { left: 17%;   top: 37%;   width: 13%;   height: 27%; }     /* the spiral staircase, up to Nebula Theater */
 .at-up-l   { left: 8%;    top: 25.5%; width: 26%;   height: 15%; }     /* Nebula Theater: the halls upstairs, left */
 .at-bar    { left: 34%;   top: 30%;   width: 32%;   height: 7.5%; }    /*   the bar between them */
@@ -250,7 +271,8 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
 @media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } }
 /* ---- THE WIDE MAP (1672 x 941: laptops, computers, tablets and phones on their side) ---- */
 @media (min-aspect-ratio: 7/6) {
-  .at-wall   { left: 5%;    top: 46%;   width: 19.5%; height: 35%; }
+  .at-wall   { left: 15.5%; top: 46%;   width: 9%;    height: 35%; }
+  .at-tree   { left: 4%;    top: 42%;   width: 11.5%; height: 43%; }
   .at-stairs { left: 25%;   top: 36%;   width: 10%;   height: 40%; }
   .at-up-l   { left: 8%;    top: 18%;   width: 27%;   height: 21%; }
   .at-bar    { left: 35%;   top: 27.5%; width: 27%;   height: 10.5%; }
@@ -266,6 +288,10 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
   .sign span { font-size: clamp(18px, 2.5cqw, 52px); }
   .sign small { font-size: clamp(9px, .95cqw, 20px); }
   .sign .spark { font-size: clamp(8px, .9cqw, 18px); }
+  .sign .n { font-size: clamp(30px, 3.6cqw, 80px); }
+  .sign.counting span { font-size: clamp(15px, 1.7cqw, 36px); }
+  .sign.counting small { font-size: clamp(8px, .8cqw, 17px); }
+  .sign.counting { top: 13.4%; }
   .flash .bloom { left: 41.5%; top: 63.3%; width: 6%; }
   .flash .wash  { left: 43.5%; top: 54%; width: 9.5%; height: 19.5%; }
   /* Get your wings over the rack (held at 9% in from the right, clear of the drape); Get your crown over the
@@ -300,6 +326,7 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
     <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs" data-sound="door"></button>
     <button class="spot at-stairs" data-pop="theater"  data-name="Up to Nebula Theater" aria-label="The stairs up to Nebula Theater"></button>
     <button class="spot at-wall"   data-pop="wall"     data-name="The Photo Wall" aria-label="The Photo Wall"></button>
+    <button class="spot at-tree"   data-pop="vol1"     data-name="The Giving Tree"    aria-label="The Giving Tree: NOT RISING Vol. 1"></button>
     <button class="spot at-booth"  data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth"></button>
     <button class="spot at-camera" data-pop="booth"    data-name="The Camera"         aria-label="The Camera"></button>
     <button class="spot at-mirror wide-only" data-pop="dressing" data-name="The Mirror"         aria-label="The Mirror"></button>
@@ -307,12 +334,12 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
     <button class="spot at-rack"   data-pop="dressing" data-name="Dressing Room"      aria-label="Dressing Room"></button>
     <!-- THE HALL COMES ALIVE: twinkling lights (one row per picture: on its hanging lights, sconces, vanity bulbs and
          glittering floor), falling snow and the photobooth's flash (see THE HALL in the styles) -->
-    <div class="hall-twinkle tall-only" aria-hidden="true"><i style="left:22%;top:22%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:30%;top:12%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:38%;top:26%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:24%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:10%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:20%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:80%;top:26%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:6%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:11%;top:29.5%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:89.5%;top:29.5%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:85%;top:45%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:69%;top:52%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:77%;top:53%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:30%;top:80%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:48%;top:88%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:63%;top:77%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:44%;top:71%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:70%;top:90%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:24%;top:92%;animation-delay:4.2s;animation-duration:4.9s"></i></div>
-    <div class="hall-twinkle wide-only" aria-hidden="true"><i style="left:18%;top:12%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:27%;top:18%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:36%;top:8%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:20%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:10%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:16%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:83%;top:12%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:22%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:13.5%;top:20%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:19%;top:23%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:85.5%;top:20%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:80.5%;top:23%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:66%;top:56%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:73%;top:57%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:86%;top:45%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:30%;top:88%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:50%;top:92%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:63%;top:84%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:45%;top:80%;animation-delay:4.2s;animation-duration:4.9s"></i><i style="left:75%;top:90%;animation-delay:1.5s;animation-duration:5.2s"></i><i style="left:20%;top:90%;animation-delay:3.2s;animation-duration:4.4s"></i></div>
+    <div class="hall-twinkle tall-only" aria-hidden="true"><i style="left:5.5%;top:48.4%;animation-delay:.4s;animation-duration:4.4s"></i><i style="left:10.1%;top:51.8%;animation-delay:2.2s;animation-duration:5.2s"></i><i style="left:6%;top:56.3%;animation-delay:1.1s;animation-duration:4.8s"></i><i style="left:9.2%;top:60.8%;animation-delay:3.1s;animation-duration:5.5s"></i><i style="left:7.4%;top:65.3%;animation-delay:1.8s;animation-duration:4.6s"></i><i style="left:12.9%;top:44.9%;animation-delay:2.7s;animation-duration:5s"></i><i style="left:22%;top:22%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:30%;top:12%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:38%;top:26%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:24%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:10%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:20%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:80%;top:26%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:6%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:11%;top:29.5%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:89.5%;top:29.5%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:85%;top:45%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:69%;top:52%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:77%;top:53%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:30%;top:80%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:48%;top:88%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:63%;top:77%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:44%;top:71%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:70%;top:90%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:24%;top:92%;animation-delay:4.2s;animation-duration:4.9s"></i></div>
+    <div class="hall-twinkle wide-only" aria-hidden="true"><i style="left:7.2%;top:55.7%;animation-delay:.4s;animation-duration:4.4s"></i><i style="left:13.9%;top:61.5%;animation-delay:2.2s;animation-duration:5.2s"></i><i style="left:9%;top:71.1%;animation-delay:1.1s;animation-duration:4.8s"></i><i style="left:12%;top:67.9%;animation-delay:3.1s;animation-duration:5.5s"></i><i style="left:9.9%;top:79.6%;animation-delay:1.8s;animation-duration:4.6s"></i><i style="left:6.6%;top:46.1%;animation-delay:2.7s;animation-duration:5s"></i><i style="left:14.1%;top:49.8%;animation-delay:.9s;animation-duration:5.8s"></i><i style="left:18%;top:12%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:27%;top:18%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:36%;top:8%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:20%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:10%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:16%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:83%;top:12%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:22%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:13.5%;top:20%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:19%;top:23%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:85.5%;top:20%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:80.5%;top:23%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:66%;top:56%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:73%;top:57%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:86%;top:45%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:30%;top:88%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:50%;top:92%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:63%;top:84%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:45%;top:80%;animation-delay:4.2s;animation-duration:4.9s"></i><i style="left:75%;top:90%;animation-delay:1.5s;animation-duration:5.2s"></i><i style="left:20%;top:90%;animation-delay:3.2s;animation-duration:4.4s"></i></div>
     <div class="hall-snow" aria-hidden="true"><i style="left:8%;width:4px;height:4px;animation-duration:17s;animation-delay:-0s;--drift:10px"></i><i style="left:17%;width:3px;height:3px;animation-duration:21s;animation-delay:-6s;--drift:-8px"></i><i style="left:26%;width:5px;height:5px;animation-duration:15s;animation-delay:-11s;--drift:12px"></i><i style="left:35%;width:3px;height:3px;animation-duration:19s;animation-delay:-3s;--drift:-5px"></i><i style="left:44%;width:4px;height:4px;animation-duration:23s;animation-delay:-9s;--drift:7px"></i><i style="left:53%;width:3px;height:3px;animation-duration:16s;animation-delay:-1s;--drift:-10px"></i><i style="left:62%;width:5px;height:5px;animation-duration:20s;animation-delay:-7s;--drift:8px"></i><i style="left:71%;width:3px;height:3px;animation-duration:18s;animation-delay:-12s;--drift:-6px"></i><i style="left:80%;width:4px;height:4px;animation-duration:22s;animation-delay:-4s;--drift:5px"></i><i style="left:89%;width:3px;height:3px;animation-duration:17s;animation-delay:-10s;--drift:-9px"></i><i style="left:13%;width:3px;height:3px;animation-duration:24s;animation-delay:-15s;--drift:6px"></i><i style="left:58%;width:4px;height:4px;animation-duration:19s;animation-delay:-14s;--drift:-4px"></i><i style="left:39%;width:3px;height:3px;animation-duration:21s;animation-delay:-17s;--drift:9px"></i><i style="left:76%;width:5px;height:5px;animation-duration:16s;animation-delay:-18s;--drift:-7px"></i></div>
     <div class="flash" aria-hidden="true"><i class="bloom"></i><i class="wash"></i></div>
     <!-- THE WELCOME: the sign hanging under the blossoms, and two floating invitations (see THE WELCOME in the styles) -->
-    <p class="sign" aria-label="Get Ready (To soar) With Me"><span>Get Ready</span><small>(To soar)</small><span>With Me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></p>
+    <button class="sign" id="sign" type="button" disabled aria-label="Get Ready (To soar) With Me"><span>Get Ready</span><small>(To soar)</small><span>With Me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></button>
     <button class="float crystal r" type="button" data-pop="dressing">Get your wings<svg class="arw"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
     <button class="float crystal c" type="button" data-pop="glam">Get your crown<svg class="arw" style="rotate:90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
@@ -409,6 +436,7 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
   <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Photo Wall<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal map-btn" type="button" id="map-btn" hidden>&#x2726;&#xFE0E; Map of Nebula <span id="map-btn-n"></span><i class="glint" aria-hidden="true"></i></button>
   <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
 </nav>
 
@@ -698,6 +726,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* the Wall of Humans: its card widens with the screen (Kathi, Dec 11), up to 1600px, and the covers fill it: two across
    on a phone, then as many as fit at 180px or wider each (about 3 on an iPad, 5 on a laptop, 8 on a big screen) */
 #pop-wall .note { width: min(94vw, 1600px); }
+/* THE MAP OF NEBULA's row in the menu (the map itself: /thetradingpost/assets/map.js) */
+.panel > .map-btn { grid-column: 1 / -1; justify-content: center; }
+.map-btn[hidden] { display: none !important; }
+.tree-row { display: flex; align-items: center; gap: 14px; width: min(100%, 420px); margin: 14px auto 2px; padding: 8px 14px 8px 8px; border: 0; border-radius: 4px;
+  text-align: left; color: #fff; cursor: pointer; }
+.tree-row img { flex: none; width: 58px; aspect-ratio: 250 / 452; border-radius: 3px; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+.tree-row > span { display: grid; gap: 4px; }
+.tree-row small { font: 700 9px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.tree-row b { font: 500 17px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.tree-row em { font: italic 500 15px/1.25 "Cormorant Garamond", Georgia, serif; color: rgba(255,255,255,.86); }
 .wall-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; width: 100%; } .wall-grid:empty { display: none; }
 @media (min-width: 640px) { .wall-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; } }
 .wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 816 / 1056; object-fit: cover; border-radius: 3px; }   /* (the cover's shape) */
@@ -762,6 +800,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 #cv-hint { margin-top: 10px !important; text-align: center; }
 .cv-acts { width: min(92vw, 460px); }
 .wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.wallform .wf-feature { margin: 0 0 4px; font: italic 500 16px/1.35 "Cormorant Garamond", Georgia, serif; color: rgba(255,255,255,.88); text-align: center; }
 .wallform input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #fff; font: 400 16px/1.2 var(--body); }
 </style>
 
@@ -1010,8 +1049,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <img class="h-cover" id="h-review" alt="Your cover">
       <p class="h-note" id="h-note"></p>
       <form class="wallform" id="wallform">
+        <!-- THE CHOSEN THREE (Kathi, Dec 15): hanging is the whole entry. She reads the articles guests share and
+             chooses three on Jan 4 (her choice, not a draw). The link still travels as "substack" (the Sheet's column
+             is headed Read first from v5 of the script). -->
+        <p class="wf-feature">Hanging your cover puts you in the running: on Jan 4, Kathi chooses three humans to feature in NOT&nbsp;RISING Vol.&nbsp;2. Share the article you&rsquo;d want people to read first.</p>
         <label for="w-name">Your name</label><input id="w-name" autocomplete="name" required maxlength="60">
-        <label for="w-ss">Your Substack</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com" maxlength="200">
+        <label for="w-ss">The article you want people to read first</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com/p/..." maxlength="200">
         <div class="ts-box" id="ts-wall"></div>
         <div class="go-panel crystal acts two">
           <button class="go crystal" type="button" id="h-save">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
@@ -1183,6 +1226,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .th-x:hover, .th-x:focus-visible { background: #f4f1ea; color: #111; outline: none; }
 .th-sound { position: fixed; z-index: 2; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 9px 12px; border: 0; border-radius: 3px;
   color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
+/* THE ASK (Dec 14): while the end card is on screen in WATCH IT BIG, this button opens the Vol. 1 card; centred above
+   Sound and the music credit */
+.th-ask { position: fixed; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); padding: 12px 18px;
+  border: 0; border-radius: 3px; font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; animation: fade .6s ease-out; }
 .th-music a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .th-music { position: fixed; z-index: 2; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; max-width: min(60vw, 420px);
   text-align: right; font: 400 11px/1.35 var(--body); color: rgba(255,242,224,.8); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
@@ -1224,6 +1271,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <div class="th-credits th-credits-big"><ol></ol></div>
     <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
     <button class="crystal th-sound" id="th-sound" type="button" aria-pressed="true" hidden>Sound on</button>
+    <button class="crystal th-ask" id="th-ask" type="button" hidden>Support Human Curation <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
     <p class="th-music" id="th-music" hidden>Music: World Wings | Yoke Lore | <a href="https://shop.yokelore.com/collections/music" target="_blank" rel="noopener">Shop Their Music <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></p>
     <audio id="th-audio" preload="none" loop></audio>
   </div>
@@ -1236,6 +1284,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note">
     <h2>The Photo Wall</h2>
     <p>The guest book. Tap a cover to see it up close.</p>
+    <p class="fine">Every cover hung is in the running: on Jan 4, Kathi chooses three humans to feature in NOT&nbsp;RISING Vol.&nbsp;2.</p>
+    <!-- THE GIVING TREE (Dec 14-15): the tree on the Wall's front end, with NOT RISING Vol. 1 on its shelves. On a phone
+         the hall shows only its middle and the tree is off the screen's left edge, so the Wall's card shows it too. -->
+    <button class="tree-row crystal" type="button" data-next="vol1"><img src="assets/img/nebula9/giving-tree.webp" alt="" loading="lazy" decoding="async">
+      <span><small>On the Giving Tree</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
     <div class="wall-grid" id="wall-grid"></div>
     <span class="soon" id="wall-soon">First covers soon</span>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -1281,7 +1334,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   </div>
   <div class="go-panel crystal acts two cv-acts">
     <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Wall</button>
-    <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+    <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Read them first <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
   </div>
 </div></dialog>
 
@@ -1347,6 +1400,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (name === "vol1") paintVol1();
     paintBacks();
     d.showModal();
+    if (name === "vol1") star("giving");                               // (THE MAP: Meet the 20, once the card is up)
+    if (name === "theater") star("theater");                           // (THE MAP: Visit the theater)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
@@ -1933,7 +1988,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   /* choose option n in the category you're in */
   const choose = n => {
     const k = catKey(), q = Q[k];
-    S[q.key] = n; S.touched[k] = true; pairUp(k);
+    S[q.key] = n; S.touched[k] = true; pairUp(k); star("wings");   // (THE MAP: Try on wings and crowns)
     if (!$("mk-zoom").open) burst();                                                  // (no sparkles behind the close-up)
     paint();
   };
@@ -2978,6 +3033,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       urls = isOpen() ? { colour: await polaroidOf(url), cover: await coverOf(url, name, false, w), colourcover: await coverOf(url, name, true, w) }
                       : { colour: await polaroidOf(url) };
       if (isOpen()) urls.strip = await makeStrip(urls).catch(() => urls.colour);   // (THE PHOTO STRIP, from their three prints)
+      star("pose");                                                     // (THE MAP: Strike a pose)
       $("print-img").src = urls[fmt];
       void print.offsetWidth;                                      // let the dark print show before it develops
       print.classList.add("developed");
@@ -3213,6 +3269,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     }
     const changed = !!S.replace; S.replace = null;
     S.hung = true; S.mine = entry; wallAsked = null;                    // (the Wall asks again, so theirs is in it)
+    if (!changed && soaring !== null) { soaring++; paintSign(); }      // (THE COUNT: one more soaring)
+    star("guestbook");                                                 // (THE MAP: Sign the guestbook)
     $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're on the Photo Wall.");
     $("h-done-say").textContent = changed ? "Your new cover is up." : "You\u2019re on the Wall.";
     $("h-mine").hidden = !mineOf(entry.id);
@@ -3302,6 +3360,62 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       $("wall-soon").hidden = wallItems.length > 0;
     });
   };
+  /* THE COUNT: how many covers are up, on the sign hanging from the moon (see THE COUNT in the styles). The Wall's
+     script answers "how many?" (?count=1) without sending the pictures; an older script that sends the whole Wall
+     still works (the page counts it). Asked once per visit; the guest's own cover adds one when they hang it, and
+     taking theirs down takes one away. */
+  const sign = $("sign"), WELCOME = sign.innerHTML;
+  let soaring = null;                                                  // (how many: null until the script answers)
+  const paintSign = () => {
+    const n = isOpen() && soaring > 0 ? soaring : 0;
+    sign.classList.toggle("counting", n > 0); sign.disabled = !n;
+    sign.innerHTML = n ? `<b class="n">${n.toLocaleString("en-US")}</b><span>Now Soaring</span><small>on the</small><span>Photo Wall</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i>` : WELCOME;
+    sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} now soaring on the Photo Wall. Open the Photo Wall` : "Get Ready (To soar) With Me");
+  };
+  const countWall = () => {
+    if (!isOpen() || !NEBULA9_URL) return paintSign();
+    sign.classList.add("wait");
+    const lightUp = () => sign.classList.remove("wait");
+    const late = setTimeout(lightUp, 4000);                           // (the script is slow today: the welcome lights)
+    fetch(NEBULA9_URL + "?count=1").then(r => r.json()).then(d => {
+      if (d && d.ok && Number.isInteger(d.count) && d.count >= 0) soaring = d.count;
+      else if (d && d.ok && Array.isArray(d.wall)) soaring = d.wall.filter(w => w && JPEG_DATA.test(w.img)).length;
+    }).catch(() => {}).finally(() => { clearTimeout(late); paintSign(); lightUp(); });
+  };
+  countWall();
+  sign.addEventListener("click", () => { if (!sign.disabled) open("wall"); });
+
+  /* THE MAP OF NEBULA (Kathi, Dec 15): the scavenger hunt's star chart (Aquarius) is shared by every room, so it lives
+     in the Trading Post's /thetradingpost/assets/map.js (loaded at the end of this page, like the sound). Eleven stars,
+     lit gold as guests explore; just for fun (no tickets: hanging a cover is the only way into the running for Vol. 2).
+     Here, Nebula 9's five stars, the usher, the menu's Map row, and ?go=:
+       star("wings")      a first pick in the Dressing Room or the Glam Chair
+       star("pose")       the covers come out of the Photobooth
+       star("guestbook")  the cover is hung on the Photo Wall
+       star("theater")    the theater opens (Visit the theater)
+       star("giving")     the Vol. 1 card opens (the Giving Tree)
+       ?go=booth          a Nebula 9 star tapped on the map in another room lands here with ?go=its card, which opens
+                          once the lights are up
+       THE USHER          on a guest's first visit from Dec 20, the map opens by itself a moment after the lights come up
+                          (unless they've already opened something, or came for a ?go= card)
+     Stars light from Dec 20 (map.js knows backstage too); before that the map and its button stay hidden. */
+  const star = id => { if (isOpen() && window.NRMap) window.NRMap.stamp(id); };
+  const mapReady = () => new Promise(res => { if (window.NRMap) res(window.NRMap); else addEventListener("nr-map-ready", () => res(window.NRMap), { once: true }); });
+  const paintMapBtn = () => {
+    const m = window.NRMap; $("map-btn").hidden = !m || !isOpen();
+    if (m) $("map-btn-n").textContent = `· ${m.lit()} of ${m.total}`;
+  };
+  mapReady().then(m => { m.local("nebula", name => open(name)); m.onChange(paintMapBtn); paintMapBtn(); });
+  $("map-btn").addEventListener("click", () => { if (window.NRMap) window.NRMap.open(); });
+  const GO = (() => { try { const g = new URLSearchParams(location.search).get("go"); return /^(dressing|glam|booth|wall|vol1|theater)$/.test(g || "") ? g : ""; } catch (e) { return ""; } })();
+  if (GO) try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  const mapArrive = () => {
+    if (GO) { setTimeout(() => { if (!document.querySelector("dialog[open]")) open(GO); }, 900); return; }
+    if (isOpen()) mapReady().then(m => setTimeout(() => { if (!document.querySelector("dialog[open]") && !m.handed()) m.open(true); }, 2200));
+  };
+  if (document.body.classList.contains("lit")) mapArrive();
+  else new MutationObserver((ms, o) => { if (document.body.classList.contains("lit")) { o.disconnect(); mapArrive(); } }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
   /* A COVER UP CLOSE: the cover; Front | Back if they shared the back (drawn here from their words, see THE BACK COVER),
      and tapping the cover turns it over (see THE FLIP); and Their Substack, the way out (only a plain https:// link) */
   let cv = null; const backs = new Map();
@@ -3560,6 +3674,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     dropMine(rec.id); PRINTS.del(rec.id);
     if (S.mine && S.mine.id === rec.id) S.mine = null;
     wallAsked = null;                                                  // (the Wall asks again, without it)
+    if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
     $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
     cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the Wall for everyone.");
   });
@@ -3767,12 +3882,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       text(x, "HUMAN-CURATED", bold, w * .085, c, Y + h * .54, ink, "center", w * .86);
       text(x, "VOICES OF 2026", bold, w * .085, c, Y + h * .63, ink, "center", w * .86);
       text(x, "Featuring Writers on Substack", serif, w * .075, c, Y + h * .78, ink, "center", w * .88);
-    } else {
-      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .26, ink);
-      text(x, "Get your wings at", serif, w * .085, c, Y + h * .43, ink);
-      text(x, "NEBULARISING.MEDIA", bold, w * .072, c, Y + h * .52, ink);
-      if (MUSIC) { text(x, "MUSIC: WORLD WINGS  |  YOKE LORE", "700 # Inter, Arimo, sans-serif", w * .036, c, Y + h * .69, ink); text(x, "SHOP THEIR MUSIC: SHOP.YOKELORE.COM", "700 # Inter, Arimo, sans-serif", w * .032, c, Y + h * .74, ink); }
-      text(x, "WINTER BALL  |  2026", "700 # Inter, Arimo, sans-serif", w * .045, c, Y + h * .86, ink);
+    } else {   // THE ASK (Kathi, Dec 14: "Do 'Your purchase is a vote for human curation'"): the film is the mission moment, and it ends on the ask
+      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .2, ink);
+      text(x, "VOL. 1", "700 # Inter, Arimo, sans-serif", w * .05, c, Y + h * .28, ink);
+      text(x, "Your purchase is a vote", serif, w * .082, c, Y + h * .41, ink, "center", w * .9);
+      text(x, "for human curation", serif, w * .082, c, Y + h * .49, ink, "center", w * .9);
+      text(x, "NEBULARISING.MEDIA", bold, w * .06, c, Y + h * .6, ink);
+      if (MUSIC) { text(x, "MUSIC: WORLD WINGS  |  YOKE LORE", "700 # Inter, Arimo, sans-serif", w * .036, c, Y + h * .72, ink); text(x, "SHOP THEIR MUSIC: SHOP.YOKELORE.COM", "700 # Inter, Arimo, sans-serif", w * .032, c, Y + h * .77, ink); }
+      text(x, "WINTER BALL  |  2026", "700 # Inter, Arimo, sans-serif", w * .045, c, Y + h * .88, ink);
     }
   };
   const frameIn = (x, it, X, Y, w, h, r) => {                         // what's in one frame's window
@@ -3985,6 +4102,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       }
       if (!FILM.rolling && now - (FILM.drawn || 0) >= 24) { FILM.drawn = now; filmDraw(thBig.hidden ? $("th-film-s") : $("th-film-b"), FILM.t); }   // (about 40 pictures a second at most: easy on phones)
     }
+    // THE ASK: the button shows while the end card rests on screen, in WATCH IT BIG only
+    let at = FILM.ends.findIndex(e => FILM.t < e); if (at < 0) at = FILM.plan.length - 1;
+    const stop = FILM.plan[at], here = FILM.items[stop.reel.at.get(stop.slot)];
+    const ask = !thBig.hidden && !FILM.rolling && !!here && here.kind === "end";
+    if ($("th-ask").hidden === ask) $("th-ask").hidden = !ask;
     FILM.raf = requestAnimationFrame(filmTick);
   };
   const filmGo = () => Promise.all(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"]
@@ -4030,6 +4152,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
   theater.querySelectorAll(".th-x").forEach(b => b.addEventListener("click", () => thClose()));
+  $("th-ask").addEventListener("click", () => open("vol1"));          // (THE ASK: the theater closes, and Back on the Vol. 1 card returns to it)
   // Esc: out of the big view first (stopped at the key itself, so the browser never treats it as "close the theater")
   theater.addEventListener("keydown", e => { if (e.key === "Escape" && overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
   theater.addEventListener("cancel", e => { if (overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
@@ -4087,7 +4210,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   if (BACKSTAGE && !STAGING) $("stg-day").firstChild.textContent = "Backstage · ";
   $("stg-day").addEventListener("click", () => {                      // Before Dec 20 > From Dec 20 > Closing night > Before
     if (!isOpen()) { dayShown = true; creditsShown = false; } else if (!credits()) { creditsShown = true; } else { dayShown = false; creditsShown = false; }
-    sd();
+    sd(); if (soaring === null) countWall(); else paintSign(); paintMapBtn();
   });
 }
 </script>
@@ -4096,5 +4219,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=5" defer></script>
+<script src="/thetradingpost/assets/map.js?v=1" defer></script>
 </body>
 </html>
