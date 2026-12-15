@@ -266,9 +266,16 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
    corner, which sits 18.5px right of the mirror's middle: that's where the arrow's middle is (the 13px padding + half
    the 11px arrow). */
 .float.c { left: calc(76.3% + 18.5px); top: 45.6%; translate: -100% -100%; }
+/* OPEN THE MAP (Kathi, Dec 15): the third floating sign, on the left over the spiral staircase, opposite Get your
+   wings; it opens the Map of Nebula (no arrow: the map isn't anywhere in the room, so it carries the map's star). Held
+   by its left side, 12px in from the screen's edge on a phone (the same sum as Get your wings, from the left), never
+   further left than the staircase (18%): on a tablet the whole picture shows, and the Giving Tree is to its left. From
+   Dec 20 (and backstage), like the map. */
+.float.m { left: max(18%, calc(var(--w) * var(--cx) - 50vw + 12px)); top: 44.5%; translate: 0 -50%; }
+.float[hidden] { display: none !important; }
 /* a phone: only the middle of the room shows (about 21% to 83% across), so Get your wings rises over the balcony,
    clear of Get your crown, and points down and right, to the rack at the screen's edge */
-@media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } }
+@media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } .float.m { top: 46%; } }   /* (Open the Map: under the left Nebula Theater sign, over the staircase) */
 /* ---- THE WIDE MAP (1672 x 941: laptops, computers, tablets and phones on their side) ---- */
 @media (min-aspect-ratio: 7/6) {
   .at-wall   { left: 15.5%; top: 46%;   width: 9%;    height: 35%; }
@@ -299,10 +306,11 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .float.r { top: 46.5%; right: max(9%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
   .float.r .arw { rotate: 90deg; }
   .float.c { left: calc(72.2% + 18.5px); top: 49.5%; }
+  .float.m { left: 25%; top: 46.5%; }                                 /* (over the top of the spiral staircase) */
 }
 /* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
    balcony's edge, Get your wings drops to the top of the rack */
-@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } }
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } .float.m { top: 50.5%; } }
 
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
@@ -342,6 +350,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     <button class="sign" id="sign" type="button" disabled aria-label="Get Ready (To soar) With Me"><span>Get Ready</span><small>(To soar)</small><span>With Me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></button>
     <button class="float crystal r" type="button" data-pop="dressing">Get your wings<svg class="arw"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
     <button class="float crystal c" type="button" data-pop="glam">Get your crown<svg class="arw" style="rotate:90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
+    <button class="float crystal m" id="map-float" type="button" hidden>&#x2726;&#xFE0E; Open the Map<i class="glint" aria-hidden="true"></i></button>
   </div>
 </main>
 <p class="cue label" id="cue" aria-hidden="true">Scroll down</p>
@@ -361,6 +370,10 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .lit .panel > button .glint { animation: ice-glint 7s ease-in-out 4.6s infinite; }
 .lit .panel > button:nth-child(2) .glint { animation-delay: 4.85s; } .lit .panel > button:nth-child(3) .glint { animation-delay: 5.1s; }
 .lit .panel > button:nth-child(4) .glint { animation-delay: 5.35s; }
+.lit .panel > button:nth-child(5) .glint { animation-delay: 5.6s; } .lit .panel > button:nth-child(6) .glint { animation-delay: 5.85s; }
+/* (Dec 15) THE GIVING TREE joins the menu, under the Photo Wall (both are on the left of the room), and the Map sits
+   beside it: three rows of two. Before the map opens (Dec 20), the Giving Tree has the bottom row to itself. */
+.panel:has(> #map-btn[hidden]) > .tree-btn { grid-column: 1 / -1; justify-content: center; }
 .arw { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
 @media (max-width: 360px) { .panel > button { letter-spacing: .12em; padding: 9px 10px; } }
 /* a phone on its side: the cue moves to the bottom left corner (the navigation stays centred, as on every screen) */
@@ -436,7 +449,8 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Photo Wall<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal map-btn" type="button" id="map-btn" hidden>&#x2726;&#xFE0E; Map of Nebula <span id="map-btn-n"></span><i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal tree-btn" type="button" data-pop="vol1"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Giving Tree<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal map-btn" type="button" id="map-btn" hidden>&#x2726;&#xFE0E; Map <span id="map-btn-n"></span><i class="glint" aria-hidden="true"></i></button>
   <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
 </nav>
 
@@ -726,8 +740,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* the Wall of Humans: its card widens with the screen (Kathi, Dec 11), up to 1600px, and the covers fill it: two across
    on a phone, then as many as fit at 180px or wider each (about 3 on an iPad, 5 on a laptop, 8 on a big screen) */
 #pop-wall .note { width: min(94vw, 1600px); }
-/* THE MAP OF NEBULA's row in the menu (the map itself: /thetradingpost/assets/map.js) */
-.panel > .map-btn { grid-column: 1 / -1; justify-content: center; }
+/* THE MAP OF NEBULA's button in the menu, beside the Giving Tree (the map itself: /thetradingpost/assets/map.js) */
+.panel > .map-btn { justify-content: center; }
 .map-btn[hidden] { display: none !important; }
 .tree-row { display: flex; align-items: center; gap: 14px; width: min(100%, 420px); margin: 14px auto 2px; padding: 8px 14px 8px 8px; border: 0; border-radius: 4px;
   text-align: left; color: #fff; cursor: pointer; }
@@ -1402,6 +1416,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     d.showModal();
     if (name === "vol1") star("giving");                               // (THE MAP: Meet the 20, once the card is up)
     if (name === "theater") star("theater");                           // (THE MAP: Visit the theater)
+    if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
+    if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the Photo Wall)
+    if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
@@ -3389,24 +3406,26 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      in the Trading Post's /thetradingpost/assets/map.js (loaded at the end of this page, like the sound). Eleven stars,
      lit gold as guests explore; just for fun (no tickets: hanging a cover is the only way into the running for Vol. 2).
      Here, Nebula 9's five stars, the usher, the menu's Map row, and ?go=:
-       star("wings")      a first pick in the Dressing Room or the Glam Chair
-       star("pose")       the covers come out of the Photobooth
-       star("guestbook")  the cover is hung on the Photo Wall
+       star("wings")      the Dressing Room or the Glam Chair opens (or a pick there)
+       star("pose")       the Photobooth opens (walking in counts: no one has to upload a photo for a star)
+       star("guestbook")  the Photo Wall opens (or a cover is hung on it)
        star("theater")    the theater opens (Visit the theater)
        star("giving")     the Vol. 1 card opens (the Giving Tree)
+     A star lit before the map's file has loaded (a slow phone) waits in NRMapQ, and the map lights it as it loads.
+     OPEN THE MAP: the floating sign over the staircase, and the menu's Map row, both open it.
        ?go=booth          a Nebula 9 star tapped on the map in another room lands here with ?go=its card, which opens
                           once the lights are up
        THE USHER          on a guest's first visit from Dec 20, the map opens by itself a moment after the lights come up
                           (unless they've already opened something, or came for a ?go= card)
      Stars light from Dec 20 (map.js knows backstage too); before that the map and its button stay hidden. */
-  const star = id => { if (isOpen() && window.NRMap) window.NRMap.stamp(id); };
+  const star = id => { if (!isOpen()) return; if (window.NRMap) window.NRMap.stamp(id); else (window.NRMapQ = window.NRMapQ || []).push(id); };
   const mapReady = () => new Promise(res => { if (window.NRMap) res(window.NRMap); else addEventListener("nr-map-ready", () => res(window.NRMap), { once: true }); });
   const paintMapBtn = () => {
-    const m = window.NRMap; $("map-btn").hidden = !m || !isOpen();
+    const m = window.NRMap; $("map-btn").hidden = $("map-float").hidden = !m || !isOpen();
     if (m) $("map-btn-n").textContent = `· ${m.lit()} of ${m.total}`;
   };
   mapReady().then(m => { m.local("nebula", name => open(name)); m.onChange(paintMapBtn); paintMapBtn(); });
-  $("map-btn").addEventListener("click", () => { if (window.NRMap) window.NRMap.open(); });
+  [$("map-btn"), $("map-float")].forEach(b => b.addEventListener("click", () => { if (window.NRMap) window.NRMap.open(); }));
   const GO = (() => { try { const g = new URLSearchParams(location.search).get("go"); return /^(dressing|glam|booth|wall|vol1|theater)$/.test(g || "") ? g : ""; } catch (e) { return ""; } })();
   if (GO) try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   const mapArrive = () => {
@@ -4219,6 +4238,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=5" defer></script>
-<script src="/thetradingpost/assets/map.js?v=1" defer></script>
+<script src="/thetradingpost/assets/map.js?v=2" defer></script>
 </body>
 </html>
