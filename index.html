@@ -168,9 +168,9 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
      1,247          the number, big: white-hot ice-blue neon in tall Oswald figures, the one bold line
      Now Soaring    the ice-blue script
      on the         the small champagne capitals, where (To soar) was
-     Photo Wall     the ice-blue script
+     Guestbook     the ice-blue script
    From Dec 20, once at least one cover is up (before that, and if the count can't be had, the welcome stays). The
-   sign is a button then: a tap opens the Photo Wall. It stays dark until the count arrives (at most 4 seconds), so it
+   sign is a button then: a tap opens the guestbook. It stays dark until the count arrives (at most 4 seconds), so it
    lights once, with the right words. */
 button.sign { appearance: none; -webkit-appearance: none; font-weight: 400; letter-spacing: normal; cursor: pointer; }
 button.sign:disabled { cursor: default; }
@@ -242,8 +242,8 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
    corner, then width and height). To move a spot, the sign, the flash or a floating sign, change its numbers here:
    one block per picture (the sparkles are in the room itself, one row per picture). ================= */
 /* ---- THE TALL MAP (1086 x 1448: phones and upright tablets) ---- */
-.at-wall   { left: 9.9%;  top: 57.9%; width: 7.4%;  height: 6%; z-index: 1; }   /* the Photo Wall: (Dec 15, the new tree and the wall of little photos round it) the part showing under its right-hand shelves */
-.at-tree   { left: 3%;    top: 42.5%; width: 15%;   height: 24.8%; }   /* THE GIVING TREE (Dec 14-15; the wide tree with shelves both sides, Dec 15) in front of the Photo Wall */
+.at-wall   { left: 9.9%;  top: 57.9%; width: 7.4%;  height: 6%; z-index: 1; }   /* the guestbook: (Dec 15, the new tree and the wall of little photos round it) the part showing under its right-hand shelves */
+.at-tree   { left: 3%;    top: 42.5%; width: 15%;   height: 24.8%; }   /* MERCH (Dec 14-15; the wide tree with shelves both sides, Dec 15) in front of the guestbook */
 .at-stairs { left: 17%;   top: 37%;   width: 13%;   height: 27%; }     /* the spiral staircase, up to Nebula Theater */
 .at-up-l   { left: 8%;    top: 25.5%; width: 26%;   height: 15%; }     /* Nebula Theater: the halls upstairs, left */
 .at-bar    { left: 34%;   top: 30%;   width: 32%;   height: 7.5%; }    /*   the bar between them */
@@ -269,7 +269,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 /* OPEN THE MAP (Kathi, Dec 15): the third floating sign, on the left over the spiral staircase, opposite Get your
    wings; it opens the Map of Nebula (no arrow: the map isn't anywhere in the room, so it carries the map's star). Held
    by its left side, 12px in from the screen's edge on a phone (the same sum as Get your wings, from the left), never
-   further left than the staircase (18%): on a tablet the whole picture shows, and the Giving Tree is to its left. From
+   further left than the staircase (18%): on a tablet the whole picture shows, and Merch is to its left. From
    Dec 20 (and backstage), like the map. */
 .float.m { left: max(18%, calc(var(--w) * var(--cx) - 50vw + 12px)); top: 44.5%; translate: 0 -50%; }
 .float[hidden] { display: none !important; }
@@ -278,7 +278,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } .float.m { top: 46%; } }   /* (Open the Map: under the left Nebula Theater sign, over the staircase) */
 /* ---- THE WIDE MAP (1672 x 941: laptops, computers, tablets and phones on their side) ---- */
 @media (min-aspect-ratio: 7/6) {
-  .at-wall   { left: 21.9%; top: 44%;   width: 3.1%;  height: 36%; }     /* (the Photo Wall between the new tree and the stairs; behind the stairs it's theirs) */
+  .at-wall   { left: 21.9%; top: 44%;   width: 3.1%;  height: 36%; }     /* (the guestbook between the new tree and the stairs; behind the stairs it's theirs) */
   .at-tree   { left: 3.7%;  top: 42.8%; width: 18.2%; height: 42.8%; }
   .at-stairs { left: 25%;   top: 36%;   width: 10%;   height: 40%; }
   .at-up-l   { left: 8%;    top: 18%;   width: 27%;   height: 21%; }
@@ -322,7 +322,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 </style>
 
 <main class="room" id="room">
-  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, the Photo Wall, a wall of Polaroid portraits in even rows, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
+  <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, Merch: a pale tree shelf in blossom, wound with fairy lights and candles, with the guestbook's little photos growing all around it, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp?v=3">
       <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp?v=3">
@@ -333,13 +333,13 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     <button class="spot at-bar"    data-pop="theater"  data-name="Nebula Theater"     aria-label="The bar upstairs, Nebula Theater"></button>
     <button class="spot at-up-r"   data-pop="theater"  data-name="Nebula Theater"     aria-label="Nebula Theater, upstairs" data-sound="door"></button>
     <button class="spot at-stairs" data-pop="theater"  data-name="Up to Nebula Theater" aria-label="The stairs up to Nebula Theater"></button>
-    <button class="spot at-wall"   data-pop="wall"     data-name="The Photo Wall" aria-label="The Photo Wall"></button>
-    <button class="spot at-tree"   data-pop="tree"     data-name="The Giving Tree"    aria-label="The Giving Tree: NOT RISING Vol. 1 and To Be Human: Holiday Special"></button>
+    <button class="spot at-wall"   data-pop="wall"     data-name="The Guestbook" aria-label="The Guestbook"></button>
+    <button class="spot at-tree"   data-pop="tree"     data-name="Merch"    aria-label="Merch: NOT RISING Vol. 1 and To Be Human"></button>
     <button class="spot at-booth"  data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth"></button>
-    <button class="spot at-camera" data-pop="booth"    data-name="The Camera"         aria-label="The Camera"></button>
-    <button class="spot at-mirror wide-only" data-pop="dressing" data-name="The Mirror"         aria-label="The Mirror"></button>
-    <button class="spot at-glam"   data-pop="glam"     data-name="Glam Chair"         aria-label="Glam Chair"></button>
-    <button class="spot at-rack"   data-pop="dressing" data-name="Dressing Room"      aria-label="Dressing Room"></button>
+    <button class="spot at-camera" data-pop="booth"    data-name="The Photobooth"     aria-label="The Photobooth: its camera"></button>
+    <button class="spot at-mirror wide-only" data-pop="dressing" data-name="The Dressing Room"  aria-label="The Dressing Room: its mirror"></button>
+    <button class="spot at-glam"   data-pop="glam"     data-name="The Glam Chair"     aria-label="The Glam Chair"></button>
+    <button class="spot at-rack"   data-pop="dressing" data-name="The Dressing Room"  aria-label="The Dressing Room"></button>
     <!-- THE HALL COMES ALIVE: twinkling lights (one row per picture: on its hanging lights, sconces, vanity bulbs and
          glittering floor), falling snow and the photobooth's flash (see THE HALL in the styles) -->
     <div class="hall-twinkle tall-only" aria-hidden="true"><i style="left:17.4%;top:45.4%;animation-delay:.4s;animation-duration:4.4s"></i><i style="left:9.9%;top:59.2%;animation-delay:2.2s;animation-duration:5.2s"></i><i style="left:15.9%;top:56.1%;animation-delay:1.1s;animation-duration:4.8s"></i><i style="left:6.4%;top:59.5%;animation-delay:3.1s;animation-duration:5.5s"></i><i style="left:10%;top:42.6%;animation-delay:1.8s;animation-duration:4.6s"></i><i style="left:14.3%;top:59.3%;animation-delay:2.7s;animation-duration:5s"></i><i style="left:22%;top:22%;animation-delay:0.0s;animation-duration:4.2s"></i><i style="left:30%;top:12%;animation-delay:1.7s;animation-duration:5.1s"></i><i style="left:38%;top:26%;animation-delay:3.4s;animation-duration:4.6s"></i><i style="left:60%;top:24%;animation-delay:0.7s;animation-duration:5.6s"></i><i style="left:66%;top:10%;animation-delay:2.4s;animation-duration:4.4s"></i><i style="left:75%;top:20%;animation-delay:4.1s;animation-duration:5.2s"></i><i style="left:80%;top:26%;animation-delay:1.4s;animation-duration:4.8s"></i><i style="left:55%;top:6%;animation-delay:3.1s;animation-duration:5.4s"></i><i style="left:11%;top:29.5%;animation-delay:0.4s;animation-duration:4.9s"></i><i style="left:89.5%;top:29.5%;animation-delay:2.1s;animation-duration:5.3s"></i><i style="left:85%;top:45%;animation-delay:3.8s;animation-duration:4.5s"></i><i style="left:69%;top:52%;animation-delay:1.1s;animation-duration:5.0s"></i><i style="left:77%;top:53%;animation-delay:2.8s;animation-duration:4.3s"></i><i style="left:30%;top:80%;animation-delay:0.1s;animation-duration:5.5s"></i><i style="left:48%;top:88%;animation-delay:1.8s;animation-duration:4.7s"></i><i style="left:63%;top:77%;animation-delay:3.5s;animation-duration:5.1s"></i><i style="left:44%;top:71%;animation-delay:0.8s;animation-duration:4.6s"></i><i style="left:70%;top:90%;animation-delay:2.5s;animation-duration:5.4s"></i><i style="left:24%;top:92%;animation-delay:4.2s;animation-duration:4.9s"></i></div>
@@ -371,8 +371,8 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .lit .panel > button:nth-child(2) .glint { animation-delay: 4.85s; } .lit .panel > button:nth-child(3) .glint { animation-delay: 5.1s; }
 .lit .panel > button:nth-child(4) .glint { animation-delay: 5.35s; }
 .lit .panel > button:nth-child(5) .glint { animation-delay: 5.6s; } .lit .panel > button:nth-child(6) .glint { animation-delay: 5.85s; }
-/* (Dec 15) THE GIVING TREE joins the menu, under the Photo Wall (both are on the left of the room), and the Map sits
-   beside it: three rows of two. Before the map opens (Dec 20), the Giving Tree has the bottom row to itself. */
+/* (Dec 15) MERCH joins the menu, under the guestbook (both are on the left of the room), and the Map sits
+   beside it: three rows of two. Before the map opens (Dec 20), Merch has the bottom row to itself. */
 .panel:has(> #map-btn[hidden]) > .tree-btn { grid-column: 1 / -1; justify-content: center; }
 .arw { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
 @media (max-width: 360px) { .panel > button { letter-spacing: .12em; padding: 9px 10px; } }
@@ -447,9 +447,9 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 <nav class="panel crystal" aria-label="Nebula 9">
   <button class="crystal" type="button" data-pop="booth"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Photobooth<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Photo Wall<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Guestbook<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal tree-btn" type="button" data-pop="tree"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Giving Tree<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal tree-btn" type="button" data-pop="tree"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Merch<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal map-btn" type="button" id="map-btn" hidden>&#x2726;&#xFE0E; Map <span id="map-btn-n"></span><i class="glint" aria-hidden="true"></i></button>
   <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
 </nav>
@@ -494,7 +494,6 @@ dialog.pop { overflow-y: auto; }
 .pick small { display: block; margin-top: 5px; font: 400 11px/1.35 var(--body); letter-spacing: 0; text-transform: none; color: rgba(255,255,255,.78); }
 .pick[aria-pressed="true"] { background-color: rgba(217,180,95,.28); box-shadow: inset 0 0 0 2px var(--gold), 0 4px 14px rgba(0,0,0,.3); }
 .picks .pick:last-child:nth-child(odd) { grid-column: span 2; }   /* an odd one out (3 looks) takes the whole last row */
-.looks-h { margin: 18px 0 0; font: 600 11px/1 var(--display); letter-spacing: .24em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .next { margin-top: 18px; }
 .go[disabled] { opacity: .45; cursor: default; }
 /* the Glam Chair's mirror: an arched frame that shows your photo once you've chosen one */
@@ -518,7 +517,6 @@ dialog.pop { overflow-y: auto; }
 .safe b { color: var(--gold); font-weight: 600; }
 .fine { margin: 10px auto 0 !important; font-size: 12px !important; line-height: 1.45 !important; color: rgba(246,239,226,.66); max-width: 300px !important; }
 /* the Photobooth: what's still missing, or the camera button */
-.b-how { margin-top: 14px !important; font-size: 14px !important; }
 /* THE PRINT: an instant print that develops from dark (the AI's wait, 15-30 seconds on the real site; 4 here) */
 .print { position: relative; width: min(64vw, 250px); margin: 18px auto 0; padding: 10px 10px 40px; background: #f6f2ea; border-radius: 2px; box-shadow: 0 2px 0 rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.6); }
 .ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0d0b09; }   /* the shape of the Nebula 9 Dream set */
@@ -740,12 +738,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* the Wall of Humans: its card widens with the screen (Kathi, Dec 11), up to 1600px, and the covers fill it: two across
    on a phone, then as many as fit at 180px or wider each (about 3 on an iPad, 5 on a laptop, 8 on a big screen) */
 #pop-wall .note { width: min(94vw, 1600px); }
-/* THE MAP OF NEBULA's button in the menu, beside the Giving Tree (the map itself: /thetradingpost/assets/map.js) */
+/* THE MAP OF NEBULA's button in the menu, beside Merch (the map itself: /thetradingpost/assets/map.js) */
 .panel > .map-btn { justify-content: center; }
 .map-btn[hidden] { display: none !important; }
 .tree-row { display: flex; align-items: center; gap: 14px; width: min(100%, 420px); margin: 14px auto 2px; padding: 8px 14px 8px 8px; border: 0; border-radius: 4px;
   text-align: left; color: #fff; cursor: pointer; }
-.tree-row img { flex: none; width: 58px; aspect-ratio: 250 / 452; border-radius: 3px; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+.tree-row img { flex: none; width: 74px; aspect-ratio: 1000 / 1197; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.45)); }
 .tree-row > span { display: grid; gap: 4px; }
 .tree-row small { font: 700 9px/1 var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
 .tree-row b { font: 500 17px/1.1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
@@ -971,7 +969,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <button class="pick crystal" type="button" data-door="asis" aria-pressed="true">Come as you are</button>
         <button class="pick crystal" type="button" data-door="look" aria-pressed="false">Build your look</button>
       </div>
-      <p class="fine" id="b-swap" hidden>Changing your cover: the new one takes its place on the Wall.</p>
+      <p class="fine" id="b-swap" hidden>Changing your cover: the new one takes its place in the guestbook.</p>
       <!-- Build your look, no portrait yet: the order, and one door, to the Dressing Room -->
       <div id="b-todo">
         <ol class="b-steps"><li><b>1</b>Build your look</li><li><b>2</b>Make it in your AI</li><li><b>3</b>Add it here</li></ol>
@@ -1021,7 +1019,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
             <button class="go crystal" type="button" data-social="facebook">Facebook</button>
             <button class="go crystal" type="button" data-social="x">X</button>
           </div>
-          <button class="go crystal" type="button" id="hang">Hang on the Wall <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+          <button class="go crystal" type="button" id="hang">Sign the guestbook <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
         </div>
         <p class="say" id="say" hidden></p>
       </div>
@@ -1079,7 +1077,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <p class="sig">&mdash; <span id="h-sig"></span></p>
       </div>
       <p class="fine more-hint" id="h-more-hint" hidden>&#x270E;&#xFE0E; The grey words are only an idea. Tap them to write your own, or leave the sentence as it is.</p>
-      <label class="check" id="h-show-row" hidden><input type="checkbox" id="h-show"><span>Show my back cover on the Wall. (Unticked, only you see it.)</span></label>
+      <label class="check" id="h-show-row" hidden><input type="checkbox" id="h-show"><span>Show my back cover in the guestbook. (Unticked, only you see it.)</span></label>
       <div class="go-panel crystal acts two">
         <button class="go crystal" type="button" id="h-skip">Skip</button>
         <button class="go crystal" type="button" id="h-next" disabled>Next <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
@@ -1097,9 +1095,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="h-note" id="h-note"></p>
       <form class="wallform" id="wallform">
         <!-- THE MAGAZINE (Kathi, Dec 15): hanging is the whole entry, for a chance to get featured in NOT RISING
-             Magazine (her words, the same on the Photo Wall and the Now Soaring card). She reads the articles guests
+             Magazine (her words, the same on the guestbook card and the Now Soaring card). She reads the articles guests
              share. The link still travels as "substack" (the Sheet's column is headed Read first from v5 of the script). -->
-        <p class="wf-feature">Hang your cover on the Photo Wall for a chance to get featured in NOT&nbsp;RISING Magazine. Share the article you&rsquo;d want people to read first.</p>
+        <p class="wf-feature">Hang your cover in the guestbook for a chance to get featured in NOT&nbsp;RISING Magazine. Share the article you&rsquo;d want people to read first.</p>
         <label for="w-name">Your name</label><input id="w-name" autocomplete="name" required maxlength="60">
         <label for="w-ss">The article you want people to read first</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com/p/..." maxlength="200">
         <div class="ts-box" id="ts-wall"></div>
@@ -1112,12 +1110,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="fine back-to"><button class="link" type="button" data-step-to="letgo">&#x2190;&#xFE0E; Back to the back cover</button></p>
     </section>
     <section data-step="done" hidden>
-      <p class="kicker">The Photo Wall</p>
-      <h2 id="h-done-say">You&rsquo;re on the Wall.</h2>
+      <p class="kicker">The Guestbook</p>
+      <h2 id="h-done-say">You&rsquo;re in the guestbook.</h2>
       <img class="h-cover" id="h-done" alt="Your cover">
       <div class="go-panel crystal acts two">
         <button class="go crystal" type="button" data-next="booth"><span aria-hidden="true">&#x2190;&#xFE0E;</span> Photobooth</button>
-        <button class="go crystal" type="button" data-next="wall">See the Wall <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+        <button class="go crystal" type="button" data-next="wall">See the guestbook <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>
       <p class="fine" id="h-mine" hidden>Changed your mind? <button class="link" type="button" id="h-mine-go">Change it or take it down</button> from this phone or computer. Anywhere else, message Kathi on Substack.</p>
       <div class="go-panel crystal acts"><button class="go crystal" type="button" id="h-class">Your photo strip <span aria-hidden="true">&#x2193;&#xFE0E;</span></button></div>
@@ -1148,15 +1146,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 #pop-vol1 .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); }
 #v1-buy:empty, .book-card .acts:empty { display: none; }
 #v1-fx .fx, .book-card .fx { display: block; font-size: 11px; opacity: .9; }
-/* THE GIVING TREE's card (Kathi, Dec 15: "make the card clear with fairy lights like the nebula version of the
+/* MERCH's card (Kathi, Dec 15: "make the card clear with fairy lights like the nebula version of the
    newsstand"): the Newsstand's rack as it stands in Nebula Cafe (assets/newsstand.css): a pane of smoked clear glass
-   with the hall showing through, a ring of frosted globe bulbs all the way round (drawn by the script, THE GIVING
-   TREE'S LIGHTS, so they space evenly at any width); then (Dec 15) gold stars on blush glass, and the books standing
-   on the shelves of Kathi's tree (THE TREE, in the card), a few copies stacked behind each in its cover's colour, with
-   a black placard under each one (like ISSUE 01). The hall is dimmed less behind this card, so it shows through. */
-#pop-tree { background: rgba(6,6,8,.4); }
+   with the hall showing through (frosted, Dec 15), a ring of frosted globe bulbs all the way round (drawn by the
+   script, MERCH'S LIGHTS, so they space evenly at any width), gold stars on the glass, and Kathi's tree with
+   the books on its shelves (THE TREE, in the card), a few copies stacked behind each in its cover's colour. The hall is
+   dimmed less behind this card, so it shows through.
+   THE PRINT CARDS (Kathi, Dec 15: "make the cards for the prints frosted crystal with Edison bulbs all around to match
+   the merch card"): the four books' own cards (.print-card: Vol. 1, Season 1, Season 2, the Holiday Special) wear the
+   same glass, the same stars and the same ring of bulbs; each has its own .tree-lights, drawn when it opens. */
+#pop-tree, dialog.pop.print-card { background: rgba(6,6,8,.4); }   /* (dialog.pop.print-card: three names, so it wins over the darker dialog.pop) */
 #pop-tree .note, .book-card .note { width: min(92vw, 420px); }
-#pop-tree .note { position: relative; padding: 46px 36px 50px; border-radius: 4px;
+#pop-tree .note, .pop.print-card .note { position: relative; padding: 46px 36px 50px; border-radius: 4px;
   /* (Dec 15: "remove the blush tint and make it frosted glass") frosted glass: a pale, milky pane that blurs the hall
      behind it into soft light, with a cool sheen across it and the bulbs' warm glow at the top */
   background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255,220,160,.16), rgba(255,220,160,0) 70%),
@@ -1164,7 +1165,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     rgba(236,240,246,.16);
   -webkit-backdrop-filter: blur(16px) saturate(1.15); backdrop-filter: blur(16px) saturate(1.15);
   box-shadow: inset 0 0 0 1px rgba(232,235,240,.7), inset 0 1px 0 rgba(255,255,255,.55), 0 14px 30px rgba(0,0,0,.35); }
-#pop-tree .note > :not(.tree-lights):not(.tree-sky) { position: relative; z-index: 1; }
+#pop-tree .note > :not(.tree-lights):not(.tree-sky), .pop.print-card .note > :not(.tree-lights):not(.tree-sky) { position: relative; z-index: 1; }
 /* (Dec 15) THE NIGHT SKY ON THE GLASS: little stars scattered over the pane, behind the books, twinkling each in its
    own time, like the Map of Nebula's sky (--s: size, --d: when) */
 .tree-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit;
@@ -1175,10 +1176,15 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-sky i { background: #f6d98e; filter: drop-shadow(0 0 4px rgba(255,214,130,.95)); }   /* (gold, mostly) */
 .tree-sky i:nth-child(4n) { background: #fff; filter: drop-shadow(0 0 3px rgba(255,240,250,.9)); }
 #pop-tree .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
-#pop-tree .note h2, #pop-tree .back-to { text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+.pop.print-card .note p.kicker, .pop.print-card .hs-sub, .pop.print-card .say, .pop.print-card .fine { text-shadow: 0 1px 6px rgba(0,0,0,.8); }   /* (the words, clear on the pale glass) */
+#pop-tree .note h2, #pop-tree .back-to, #pop-tree .tree-sub, .pop.print-card .note h2 { text-shadow: 0 1px 8px rgba(0,0,0,.85); }
+#pop-tree .tree-sub { margin: 2px 0 6px !important; }
 .tree-lights { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
-.tree-lights .halo { mix-blend-mode: screen; }
-.tree-lights g { animation: tree-twinkle 3.2s ease-in-out infinite alternate; }
+.tree-lights i { position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border-radius: 50%;   /* a frosted globe: its glass, its highlight, its halo */
+  background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.75) 0 14%, transparent 22%),
+    radial-gradient(circle at 45% 42%, #fffef8 0, #fff0c8 52%, #ffd98a 82%, #e8b862 100%);
+  box-shadow: 0 0 0 1px rgba(255,246,220,.5), 0 0 calc(var(--r) * 1.4) rgba(255,214,140,.75), 0 0 calc(var(--r) * 3.2) rgba(255,190,100,.35);
+  animation: tree-twinkle 3.2s ease-in-out infinite alternate; }
 @keyframes tree-twinkle { from { opacity: .72; } to { opacity: 1; } }
 .tree-stage { position: relative; container-type: inline-size; margin: 8px -22px 2px; aspect-ratio: 1000 / 1197;
   width: min(calc(100% + 44px), calc((100vh - 270px) * 0.8354)); width: min(calc(100% + 44px), calc((100dvh - 270px) * 0.8354)); justify-self: center; }
@@ -1205,7 +1211,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-candle::after { content: ""; position: absolute; left: 50%; bottom: 60%; width: 8cqw; height: 8cqw; translate: -50% 30%; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,214,140,.5), rgba(255,200,120,0) 65%); mix-blend-mode: screen; pointer-events: none; }
 @keyframes tree-flame { 0% { scale: 1 1; rotate: -2deg; } 50% { scale: .9 1.07; rotate: 2deg; } 100% { scale: 1.05 .94; rotate: -1deg; } }
-.tree-glints i { position: absolute; width: 3cqw; height: 3cqw; translate: -50% -50%; border-radius: 50%; mix-blend-mode: screen; opacity: 0;
+.tree-glints i { position: absolute; width: 3cqw; height: 3cqw; translate: -50% -50%; border-radius: 50%; opacity: 0;
   background: radial-gradient(circle, rgba(255,250,225,1) 0, rgba(255,214,130,.85) 22%, rgba(255,190,90,.25) 50%, rgba(255,180,80,0) 72%);
   animation: tree-glint 3.6s ease-in-out var(--d) infinite; }
 @keyframes tree-glint { 0%, 100% { opacity: 0; scale: .6; } 45%, 55% { opacity: .95; scale: 1.15; } }   /* (one bulb brightening and fading back, each on its own beat) */
@@ -1217,12 +1223,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   box-shadow: .5cqw -.5cqw 0 var(--stack, #111), .5cqw -.5cqw 0 .5px var(--stack-edge, rgba(255,255,255,.16)),
     1cqw -1cqw 0 var(--stack, #111), 1cqw -1cqw 0 .5px var(--stack-edge, rgba(255,255,255,.16)), 0 1.2cqw 2.4cqw rgba(60,20,30,.45); }
     /* (a few copies stacked behind, the colour of the cover's own edge: --stack on each book, with a hairline between copies) */
-.tb-tag { background: #000; color: #eef0f4; border: 1px solid #b9bec7; padding: 5px 7px 4px; box-shadow: 0 2px 4px rgba(0,0,0,.7);   /* the placard */
-  font: 700 clamp(6.5px, 2.3cqw, 9px)/1.15 "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; text-align: center; white-space: nowrap; }
 .tree-book:hover .tb-cover img, .tree-book:focus-visible .tb-cover img { transform: translateY(-4px); }
-.tree-book:focus-visible { outline: none; } .tree-book:focus-visible .tb-tag { border-color: var(--gold); color: var(--gold); }
+.tree-book:focus-visible { outline: none; } .tree-book:focus-visible .tb-cover img { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (min-width: 900px) { #pop-tree .note { width: 460px; padding: 54px 48px 60px; } }
-@media (prefers-reduced-motion: reduce) { .tree-lights g, .tree-sky i, .tree-candle::before { animation: none; } .tree-glints { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tree-lights i, .tree-sky i, .tree-candle::before { animation: none; } .tree-glints { display: none; } }
 .hs-sub { margin: -4px 0 0 !important; font: 500 12px/1.3 var(--display) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 /* THE PAPERBACK: Lulu's button, stacked up to 600 px wide; side by side (780 px) on a computer */
 .lulu-slot { width: 100%; max-width: 600px; margin: 4px auto 0; }
@@ -1230,7 +1234,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 #pop-lulu .note { width: min(92vw, 440px); padding-left: 16px; padding-right: 16px; }
 @media (min-width: 900px) { #pop-lulu .note { width: 820px; } #pop-lulu .lulu-slot { max-width: 780px; } }
 /* ---- YOURS and BACK (Kathi, Dec 14) ----
-   (The Human | Sentient Being choice under the Photobooth's two doors came out on Dec 15: "Not needed.")
    - Yours: on the phone or computer a guest hung from, their own cover on the Wall says "Yours", and its card offers
      their photo strip, Change it and Take it down (see YOURS in the script).
    - Back: every Photobooth card ends with a Back link to the card the guest came from (see BACK in the script). */
@@ -1253,9 +1256,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 <!-- THE VOL. 1 CARD: see the styles above -->
 <!-- NOW SOARING (Kathi, Dec 15: "if they click on the Now Soaring sign, perhaps that's where we let them know what the
      number means?"). The sign hanging from the moon opens this card: the number again, what it counts (everyone who
-     has signed the guestbook, i.e. hung their cover on the Photo Wall), and Kathi's line about the magazine (Dec 15:
-     "Hang your cover on the Photo Wall for a chance to get featured in Not Rising Magazine."; the same line is on the
-     Photo Wall and in the Photobooth's last step). Its two buttons: sign it (the Photobooth) or see it (the Photo Wall).
+     has signed the guestbook, i.e. hung their cover in it), and Kathi's line about the magazine ("Hang your cover in
+     the guestbook for a chance to get featured in NOT RISING Magazine."; the same line is on the guestbook card and in
+     the Photobooth's last step). Its two buttons: sign it (the Photobooth) or see it (the guestbook).
      The number is filled in by paintSign (THE COUNT). -->
 <dialog class="pop" id="pop-soaring" aria-label="Now Soaring: what the number means"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
@@ -1264,31 +1267,33 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="soar-k">The Guestbook</p>
     <p class="soar-n" id="soar-n"></p>
     <h2>Now Soaring</h2>
-    <p class="soar-sub">Everyone who has signed the guestbook by hanging their cover on the Photo Wall.</p>
+    <p class="soar-sub">Everyone who has signed the guestbook by hanging their cover in it.</p>
     <p class="soar-rule" aria-hidden="true"><span>&#x2726;&#xFE0E;</span></p>
-    <p class="soar-prize">Hang your cover on the Photo Wall for a chance to get featured in <b>NOT&nbsp;RISING Magazine</b>.</p>
-    <p class="soar-fine">To sign: make your cover in the Photobooth, then hang it on the Wall.</p>
+    <p class="soar-prize">Hang your cover in the guestbook for a chance to get featured in <b>NOT&nbsp;RISING Magazine</b>.</p>
+    <p class="soar-fine">To sign: make your cover in the Photobooth, then hang it in the guestbook.</p>
     <div class="soar-acts">
       <button class="soar-go" type="button" data-next="booth"><span>Sign the guestbook</span><i aria-hidden="true">&#x2192;&#xFE0E;</i></button>
-      <button class="soar-go" type="button" data-next="wall"><span>See the Photo Wall</span><i aria-hidden="true">&#x2192;&#xFE0E;</i></button>
+      <button class="soar-go" type="button" data-next="wall"><span>See the guestbook</span><i aria-hidden="true">&#x2192;&#xFE0E;</i></button>
     </div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
-<!-- THE GIVING TREE (Kathi, Dec 15: "add tbh holiday to the giving tree!", covers side by side; then "I'm also going to
-     sell Season 1 and 2 tbh"). The tree in the hall, the menu's Giving Tree and the map's Giving Tree open this card:
-     the books on the tree, NOT RISING Vol. 1 and To Be Human Season 1, Season 2 and the Holiday Special, each cover a
-     door to its own card with its buy buttons (#pop-vol1, #pop-s1, #pop-s2, #pop-hs). Two across on a phone, four
-     across on a computer.
-     The Photo Wall's "On the Giving Tree" row and the film's Support Human Curation still go straight to Vol. 1. -->
-<dialog class="pop" id="pop-tree" aria-label="The Giving Tree: four books on a tree-shaped shelf"><div class="box">
+<!-- MERCH (Kathi, Dec 15: first "the Giving Tree", then "change giving tree to Merch"): the shop of the Ball, under the
+     tree. Inside the code it's still "tree" (#pop-tree, data-pop="tree"). The tree in the hall, the menu's Merch, the
+     map's Merch and the guestbook card's Merch row all open this card: Kathi's tree shelf with the books on it,
+     NOT RISING Vol. 1 and To Be Human Season 1, Season 2 and the Holiday Special, each cover a door to its own card with
+     its buy buttons (#pop-vol1, #pop-s1, #pop-s2, #pop-hs).
+     The film's Support Human Curation and the "Meet the 20" button after signing the guestbook go straight to Vol. 1. -->
+<dialog class="pop" id="pop-tree" aria-label="Merch: print copies of four books on a tree-shaped shelf"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
     <div class="tree-lights" id="tree-lights" aria-hidden="true"></div>
     <p class="kicker">Support Human Curation</p>
-    <h2>The Giving Tree</h2>
+    <h2>Merch</h2>
+    <!-- (Kathi, Dec 15: "Make it obvious that the merch is print copies") -->
+    <p class="hs-sub tree-sub">Print copies &middot; tap a book</p>
     <!-- THE TREE (Kathi, Dec 15: "the giving tree needs to open up to the tree shaped shelf first", then "I want it to
          look like this": a wide tree bookshelf). Her picture, made from the prompt: a pale twisting tree with shelves on
          both sides at three heights, a crown of blush blossoms, candles, lanterns and fairy lights, on a see-through
@@ -1314,51 +1319,59 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 </div></dialog>
 
 <!-- TO BE HUMAN (Dec 15): one card per book, all the same shape: the cover, a button for every edition whose link is
-     filled in (TBH_BOOKS in the script), the price in more currencies, and Back to the Giving Tree. Until a book's links are
+     filled in (TBH_BOOKS in the script), the price in more currencies, and Back to Merch. Until a book's links are
      in, its card says "On sale Dec 20." -->
-<dialog class="pop book-card" id="pop-s1" aria-label="To Be Human: Season 1"><div class="box">
+<dialog class="pop book-card print-card" id="pop-s1" aria-label="To Be Human: Season 1"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
+    <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
+    <div class="tree-lights" aria-hidden="true"></div>
     <p class="kicker">To Be Human</p>
     <h2>Season 1</h2>
     <p class="hs-sub">Kathi Eric Dalguntas</p>
     <img class="v1-cover" src="assets/img/nebula9/tbh-s1-cover.webp" alt="The cover of To Be Human, Season 1, by Kathi Eric Dalguntas" loading="lazy" decoding="async">
     <div class="go-panel crystal acts" id="s1-buy"></div>
-    <p class="say" id="s1-soon">On sale Dec 20.</p>
+    <p class="say" id="s1-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="s1-fx" hidden></p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
-<dialog class="pop book-card" id="pop-s2" aria-label="To Be Human: Season 2"><div class="box">
+<dialog class="pop book-card print-card" id="pop-s2" aria-label="To Be Human: Season 2"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
+    <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
+    <div class="tree-lights" aria-hidden="true"></div>
     <p class="kicker">To Be Human</p>
     <h2>Season 2</h2>
     <p class="hs-sub">Garrett Rees</p>
     <img class="v1-cover" src="assets/img/nebula9/tbh-s2-cover.webp" alt="The cover of To Be Human, Season 2: a micro memoir by Garrett Rees" loading="lazy" decoding="async">
     <div class="go-panel crystal acts" id="s2-buy"></div>
-    <p class="say" id="s2-soon">On sale Dec 20.</p>
+    <p class="say" id="s2-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="s2-fx" hidden></p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
-<dialog class="pop book-card" id="pop-hs" aria-label="To Be Human: Holiday Special"><div class="box">
+<dialog class="pop book-card print-card" id="pop-hs" aria-label="To Be Human: Holiday Special"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
+    <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
+    <div class="tree-lights" aria-hidden="true"></div>
     <p class="kicker">To Be Human</p>
     <h2>Holiday Special</h2>
     <p class="hs-sub">Kathi Eric Dalguntas</p>
     <img class="v1-cover" src="assets/img/nebula9/tbh-holiday-cover.webp" alt="The cover of To Be Human: Holiday Special, a micro memoir by Kathi Eric Dalguntas" loading="lazy" decoding="async">
     <div class="go-panel crystal acts" id="hs-buy"></div>
-    <p class="say" id="hs-soon">On sale Dec 20.</p>
+    <p class="say" id="hs-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="hs-fx" hidden></p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
-<dialog class="pop" id="pop-vol1" aria-label="NOT RISING Vol. 1"><div class="box">
+<dialog class="pop print-card" id="pop-vol1" aria-label="NOT RISING Vol. 1"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
+    <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
+    <div class="tree-lights" aria-hidden="true"></div>
     <p class="kicker">Support Human Curation</p>
     <h2>NOT RISING Vol. 1</h2>
     <img class="v1-cover" src="assets/img/nebula9/vol1-cover.webp" alt="The cover of NOT RISING Vol. 1: Jennifer Houle, in black and white" loading="lazy" decoding="async">
@@ -1502,18 +1515,20 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   </div>
 </dialog>
 
-<!-- THE PHOTO WALL (Kathi, Dec 14: "update the Wall of Humans to be 'Photo Wall'": every label guests see says Photo
-     Wall; the code's comments, the Sheet and its Drive folder keep the old name, Wall of Humans) -->
-<dialog class="pop" id="pop-wall" aria-label="The Photo Wall"><div class="box">
+<!-- THE GUESTBOOK (Kathi: Dec 14, "Photo Wall"; Dec 15, "change Photo Wall to Guestbook"): every word guests see says
+     guestbook. Inside the code it's still "wall" (#pop-wall, data-pop="wall"), and the Sheet and its Drive folder keep
+     their first name, Wall of Humans. -->
+<dialog class="pop" id="pop-wall" aria-label="The Guestbook"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
-    <h2>The Photo Wall</h2>
-    <p>The guest book. Tap a cover to see it up close.</p>
-    <p class="fine">Hang your cover on the Photo Wall for a chance to get featured in NOT&nbsp;RISING Magazine.</p>
-    <!-- THE GIVING TREE (Dec 14-15): the tree on the Wall's front end, with NOT RISING Vol. 1 on its shelves. On a phone
-         the hall shows only its middle and the tree is off the screen's left edge, so the Wall's card shows it too. -->
-    <button class="tree-row crystal" type="button" data-next="vol1"><img src="assets/img/nebula9/giving-tree.webp" alt="" loading="lazy" decoding="async">
-      <span><small>On the Giving Tree</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
+    <h2>The Guestbook</h2>
+    <p>Tap a cover to see it up close.</p>
+    <p class="fine">Hang your cover in the guestbook for a chance to get featured in NOT&nbsp;RISING Magazine.</p>
+    <!-- MERCH'S DOOR ON THE GUESTBOOK'S CARD: on a phone the hall shows only its middle and the tree is off the
+         screen's left edge, so the guestbook's card has a door to it: Merch's own card (the tree with its four books),
+         the same place the hall's tree, the menu and the map open. Its picture is that card's tree, books and all. -->
+    <button class="tree-row crystal" type="button" data-next="tree"><img src="assets/img/nebula9/giving-tree.webp?v=2" alt="" loading="lazy" decoding="async">
+      <span><small>Merch &middot; Print copies</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
     <div class="wall-grid" id="wall-grid"></div>
     <span class="soon" id="wall-soon">First covers soon</span>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -1523,10 +1538,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
 <!-- A COVER UP CLOSE (Kathi's standing rule: a tap opens a card, and the card's button is the way out): a guest's cover
      from the Wall, turned over to its back if they shared one, and the way to their Substack -->
-<dialog class="pop" id="pop-cover" aria-label="A cover on the Photo Wall"><div class="box">
+<dialog class="pop" id="pop-cover" aria-label="A cover in the guestbook"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
-    <p class="kicker">The Photo Wall</p>
+    <p class="kicker">The Guestbook</p>
     <h2 id="cv-name"></h2>
     <div class="fmt crystal" id="cv-sides" role="group" aria-label="Front or back">
       <button class="pick crystal" type="button" data-side="front" aria-pressed="true">Front</button>
@@ -1549,7 +1564,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <button class="go crystal" type="button" id="cv-down">Take it down</button>
       </div>
       <div id="cv-sure" hidden>
-        <p class="say">Take your cover off the Wall? It comes down for everyone, and its picture is deleted.</p>
+        <p class="say">Take your cover out of the guestbook? It comes down for everyone, and its picture is deleted.</p>
         <div class="go-panel crystal acts two">
           <button class="go crystal" type="button" id="cv-keep">Keep it up</button>
           <button class="go crystal" type="button" id="cv-yes">Take it down</button>
@@ -1558,7 +1573,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     </div>
   </div>
   <div class="go-panel crystal acts two cv-acts">
-    <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Wall</button>
+    <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Guestbook</button>
     <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Read them first <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
   </div>
 </div></dialog>
@@ -1595,8 +1610,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      point (so Photobooth > Wall > Photobooth never loops). The Photobooth's own Back, once a print is made, is
      "Change my photo": back to the photo and the tick, to take it again. */
   const TRAIL = []; let here = null;
-  const PLACE = { booth: "the Photobooth", dressing: "the Dressing Room", glam: "the Glam Chair", review: "your look", wall: "the Wall",
-                  hang: "your cover", vol1: "Vol. 1", tree: "the Giving Tree", s1: "Season 1", s2: "Season 2", hs: "the Holiday Special", lulu: "the paperback", cover: "the Wall", theater: "the theater", soar: "your AI steps", pets: "Pets" };
+  const PLACE = { booth: "the Photobooth", dressing: "the Dressing Room", glam: "the Glam Chair", review: "your look", wall: "the Guestbook",
+                  hang: "your cover", vol1: "Vol. 1", tree: "Merch", s1: "Season 1", s2: "Season 2", hs: "the Holiday Special", lulu: "the paperback", cover: "the Guestbook", theater: "the theater", soar: "your AI steps", pets: "Pets" };
   const printShowing = () => here === "booth" && !$("b-print").hidden;
   const paintBacks = () => {
     const d = $("pop-" + here); if (!d) return;
@@ -1626,11 +1641,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     if (TBH_BOOKS[name]) paintBook(TBH_BOOKS[name], name, "");                    // (TO BE HUMAN's cards: s1, s2, hs)
     paintBacks();
     d.showModal();
-    if (name === "tree") drawTreeLights();                            // (THE GIVING TREE'S LIGHTS: now the card has its size)
-    if (name === "vol1" || name === "tree" || TBH_BOOKS[name]) star("giving");   // (THE MAP: the Giving Tree, once a card is up)
+    const ring = d.querySelector(".tree-lights"); if (ring) drawTreeLights(ring);   // (MERCH'S LIGHTS, on Merch and the print cards: now the card has its size)
+    if (name === "vol1" || name === "tree" || TBH_BOOKS[name]) star("giving");   // (THE MAP: Merch, once a card is up)
     if (name === "theater") star("theater");                           // (THE MAP: Visit the theater)
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
-    if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the Photo Wall)
+    if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the guestbook)
     if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
@@ -2578,8 +2593,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     renderBooth();
   };
   document.querySelectorAll("[data-door]").forEach(b => b.addEventListener("click", () => setDoor(b.dataset.door)));
-  /* (SENTIENT BEINGS, the Human | Sentient Being choice of Dec 14, came out on Dec 15: Kathi, "Not needed." Its words
-     went with it: the Photobooth always says "Add a photo of you", "I'm 18+ and this is me", "Your name".) */
   document.querySelectorAll('#g-own [data-next="booth"]').forEach(b => b.addEventListener("click", () => setDoor("look"), true));   // (back from the Glam Chair)
   const renderBooth = () => {
     const asis = S.door === "asis";
@@ -2595,7 +2608,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("b-go").hidden = !S.portrait;
     $("b-name").hidden = !isOpen();                                   // the name is for the cover: from opening day
     $("b-fine").textContent = canHang()
-      ? "Made on your device. Uploaded only if you hang it on the Wall."
+      ? "Made on your device. Uploaded only if you hang it in the guestbook."
       : "Made on your device. Never uploaded.";
     gateShoot();
   };
@@ -3447,9 +3460,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const back = HG.side === "back" && HG.back;
     $("h-review").src = back ? HG.back : urls[WALL_COVER];
     $("h-review").alt = back ? "The back of your cover" : "Your cover";
-    $("h-note").textContent = !HG.back ? "It goes up on the Wall as soon as you hang it."
-      : HG.show ? "Both sides go up on the Wall as soon as you hang it."
-      : "Your cover goes up on the Wall as soon as you hang it. The back stays private: only you see it.";
+    $("h-note").textContent = !HG.back ? "It goes into the guestbook as soon as you hang it."
+      : HG.show ? "Both sides go into the guestbook as soon as you hang it."
+      : "Your cover goes into the guestbook as soon as you hang it. The back stays private: only you see it.";
   };
   const drawBack = async () => { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; };
   const toReview = async () => {
@@ -3480,7 +3493,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
                               turnstile: S.tsWall, website: $("hp").value });
       passUsed("ts-wall", "tsWall"); $("hang-it").disabled = false;
       if (!res.ok && res.reason === "gone") { S.replace = null; dropMine(swap.id); return hsay("Your old cover was already down. Tap Hang it to hang this one."); }
-      if (!res.ok) return hsay(res.reason === "busy" ? "The Wall is busy. Try again in a few minutes." : res.reason === "human" ? "The Wall couldn't check you're human. Try again." : "It didn't hang. Try again.");
+      if (!res.ok) return hsay(res.reason === "busy" ? "The guestbook is busy. Try again in a few minutes." : res.reason === "human" ? "The guestbook couldn't check you're human. Try again." : "It didn't hang. Try again.");
       if (typeof res.id === "string" && typeof res.key === "string" && /^[\w-]{8,64}$/.test(res.id)) {
         entry.id = res.id; keepMine({ id: res.id, key: res.key });
         PRINTS.put(res.id, { cover: urls.cover, colourcover: urls.colourcover, colour: urls.colour });
@@ -3490,8 +3503,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     S.hung = true; S.mine = entry; wallAsked = null;                    // (the Wall asks again, so theirs is in it)
     if (!changed && soaring !== null) { soaring++; paintSign(); }      // (THE COUNT: one more soaring)
     star("guestbook");                                                 // (THE MAP: Sign the guestbook)
-    $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're on the Photo Wall.");
-    $("h-done-say").textContent = changed ? "Your new cover is up." : "You\u2019re on the Wall.";
+    $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're in the guestbook.");
+    $("h-done-say").textContent = changed ? "Your new cover is up." : "You\u2019re in the guestbook.";
     $("h-mine").hidden = !mineOf(entry.id);
     $("h-done").src = urls[WALL_COVER]; showStep("done");
   });
@@ -3587,8 +3600,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const paintSign = () => {
     const n = isOpen() && soaring > 0 ? soaring : 0;
     sign.classList.toggle("counting", n > 0); sign.disabled = !n;
-    sign.innerHTML = n ? `<b class="n">${n.toLocaleString("en-US")}</b><span>Now Soaring</span><small>on the</small><span>Photo Wall</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i>` : WELCOME;
-    sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} now soaring on the Photo Wall. What the number means` : "Get Ready (To soar) With Me");
+    sign.innerHTML = n ? `<b class="n">${n.toLocaleString("en-US")}</b><span>Now Soaring</span><small>in the</small><span>Guestbook</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i>` : WELCOME;
+    sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} now soaring in the guestbook. What the number means` : "Get Ready (To soar) With Me");
     $("soar-n").textContent = n.toLocaleString("en-US");              // (and on the Now Soaring card)
   };
   const countWall = () => {
@@ -3610,9 +3623,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Here, Nebula 9's five stars, the usher, the menu's Map row, and ?go=:
        star("wings")      the Dressing Room or the Glam Chair opens (or a pick there)
        star("pose")       the Photobooth opens (walking in counts: no one has to upload a photo for a star)
-       star("guestbook")  the Photo Wall opens (or a cover is hung on it)
+       star("guestbook")  the guestbook opens (or a cover is hung in it)
        star("theater")    the theater opens (Visit the theater)
-       star("giving")     the Vol. 1 card opens (the Giving Tree)
+       star("giving")     Merch opens, or one of its books' cards
      A star lit before the map's file has loaded (a slow phone) waits in NRMapQ, and the map lights it as it loads.
      OPEN THE MAP: the floating sign over the staircase, and the menu's Map row, both open it.
        ?go=booth          a Nebula 9 star tapped on the map in another room lands here with ?go=its card, which opens
@@ -3742,30 +3755,28 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     { label: "Amazon", kind: "print", href: "" },                      // for readers outside the US
     { label: "Vol. 1 + To Be Human \u00b7 PDF bundle", kind: "pdf", href: "", until: new Date(2027, 0, 3) },   // Buy Me a Coffee; closes after Jan 2
   ];
-  /* THE GIVING TREE'S LIGHTS (Dec 15): the Newsstand's vanity globes (assets/newsstand.js, drawGlobes), ringing the
-     Giving Tree's glass on all four sides (the bottom too, Kathi, Dec 15): a soft halo, a frosted glass ball, a small highlight, evenly
+  /* MERCH'S LIGHTS (Dec 15): the Newsstand's vanity globes (assets/newsstand.js, drawGlobes), ringing the
+     Merch card's glass on all four sides (the bottom too, Kathi, Dec 15): a soft halo, a frosted glass ball, a small highlight, evenly
      spaced at any width (fewer and smaller on a phone). Each one breathes a little brighter and back on its own beat
      (tree-twinkle in the styles; steady for anyone who asks their device for less motion). */
-  const drawTreeLights = () => {
-    const el = $("tree-lights"), W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
+  const drawTreeLights = (el = $("tree-lights")) => {          // (el: the card's ring; Merch's if none is named)
+    const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return;
     const k = W < 640 ? .72 : 1, r = 11 * k, edge = 18 * k, target = 60 * k, pts = [];
     const row = y => { const n = Math.max(2, Math.round((W - 2 * edge) / target)); for (let i = 0; i <= n; i++) pts.push([edge + (W - 2 * edge) * i / n, y]); };
     const col = x => { const n = Math.max(1, Math.round((H - 2 * edge) / target)); for (let j = 1; j < n; j++) pts.push([x, edge + (H - 2 * edge) * j / n]); };   // (the corners are the rows')
     row(edge); row(H - edge); col(edge); col(W - edge);             // (Dec 15: the bottom too: all four sides)
-    el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
-      <radialGradient id="tl-globe" cx=".45" cy=".42" r=".62"><stop offset="0" stop-color="#fffef8"/><stop offset=".55" stop-color="#fff0c8"/><stop offset=".85" stop-color="#ffd98a"/><stop offset="1" stop-color="#e8b862"/></radialGradient>
-      <radialGradient id="tl-halo"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset=".35" stop-color="#ffc874" stop-opacity=".2"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></radialGradient>
-      </defs>${pts.map(([x, y], i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="animation-delay:-${((i * 0.77) % 3.2).toFixed(2)}s">
-        <circle class="halo" r="${(r * 3.4).toFixed(1)}" fill="url(#tl-halo)"/><circle r="${r.toFixed(1)}" fill="url(#tl-globe)"/>
-        <circle r="${r.toFixed(1)}" fill="none" stroke="#fff6dc" stroke-opacity=".5" stroke-width="1"/>
-        <ellipse cx="${(-r * .32).toFixed(1)}" cy="${(-r * .38).toFixed(1)}" rx="${(r * .32).toFixed(1)}" ry="${(r * .2).toFixed(1)}" fill="#fff" opacity=".7"/></g>`).join("")}</svg>`;
+    el.style.setProperty("--r", r.toFixed(1) + "px");
+    el.innerHTML = pts.map(([x, y], i) => `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;animation-delay:-${((i * 0.77) % 3.2).toFixed(2)}s"></i>`).join("");
   };
-  if ("ResizeObserver" in window) new ResizeObserver(() => { if ($("pop-tree").open) drawTreeLights(); }).observe($("tree-lights"));
-  /* TBH_BOOKS: the To Be Human books on the Giving Tree (Kathi, Dec 15), one list per card: s1 = Season 1, s2 = Season 2,
+  if ("ResizeObserver" in window) {                              // (a turned phone, a wider window: the ring is drawn again to fit)
+    const ro = new ResizeObserver(list => list.forEach(e => { if (e.target.closest("dialog")?.open) drawTreeLights(e.target); }));
+    document.querySelectorAll(".tree-lights").forEach(el => ro.observe(el));
+  }
+  /* TBH_BOOKS: the To Be Human books on Merch (Kathi, Dec 15), one list per card: s1 = Season 1, s2 = Season 2,
      hs = the Holiday Special (paperback and hardcover on Lulu, and a bundle with Vol. 1). Each button shows from Dec 20
      once its link (href) is filled in; give a Lulu one its buy-button id (lulu) and its price (usd, and a label like
      "Paperback \u00b7 $NN USD") as Vol. 1's paperback has, and it opens Lulu's own button in THE PAPERBACK card.
-     A new book: a list here, a card like #pop-s1 (with its own id), a cover on the Giving Tree's card, and its name in
+     A new book: a list here, a card like #pop-s1 (with its own id), a cover on Merch's card, and its name in
      PLACE (for Back). */
   const TBH_BOOKS = {
     s1: [
@@ -3939,7 +3950,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     wallAsked = null;                                                  // (the Wall asks again, without it)
     if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
     $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
-    cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the Wall for everyone.");
+    cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone.");
   });
   $("h-mine-go").addEventListener("click", () => { if (S.mine && mineOf(S.mine.id)) showCover(S.mine); });
 
@@ -4482,6 +4493,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=5" defer></script>
-<script src="/thetradingpost/assets/map.js?v=4" defer></script>
+<script src="/thetradingpost/assets/map.js?v=5" defer></script>
 </body>
 </html>
