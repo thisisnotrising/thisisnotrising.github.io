@@ -166,9 +166,10 @@ html:has(#stg-clear:not([hidden])) { --nr-sound-top: 104px; }   /* under the thi
 .sign span + span { margin-top: -.05em; }
 /* THE COUNT (Kathi, Dec 14: "The big number should show up upstairs", in place of Get Ready (To soar) With Me):
      1,247          the number, big: white-hot ice-blue neon in tall Oswald figures, the one bold line
-     Now Soaring    the ice-blue script
-     on the         the small champagne capitals, where (To soar) was
-     Guestbook     the ice-blue script
+     of us          the small champagne capitals
+     Have Chosen    the ice-blue script
+     to soar        the small champagne capitals, like the welcome's (To soar)
+   (Dec 16, Kathi: "more motivating for people to join": it was Now Soaring / in the / Guestbook)
    From Dec 20, once at least one cover is up (before that, and if the count can't be had, the welcome stays). The
    sign is a button then: a tap opens the guestbook. It stays dark until the count arrives (at most 4 seconds), so it
    lights once, with the right words. */
@@ -180,6 +181,10 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   color: #f4fbff; margin: 0 0 .02em; }
 .sign.counting span { font-size: clamp(16px, 4.1cqw, 56px); }
 .sign.counting small { margin: .2em 0 .12em .24em; font-size: clamp(9px, 1.9cqw, 26px); }
+/* (Dec 16) the count's words: the number, "of us" (champagne capitals, under it), "Have Chosen" (the ice-blue
+   script) and "to soar" (champagne capitals again, as on the welcome's "(To soar)") */
+.sign.counting .n + small { margin: .05em 0 .22em .24em; }
+.sign.counting span + small { margin: .22em 0 .02em .24em; }
 /* it's taller than the welcome, so it hangs from the same top edge (just under the moon) and reaches a little lower,
    to the top of the bar */
 .sign.counting { top: 15.2%; translate: -50% 0; }
@@ -365,35 +370,50 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .news-wait { position: absolute; left: 50%; top: 45%; translate: -50% -50%; margin: 0; white-space: nowrap; font: 600 13px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .news-wait i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .news-wait i:nth-child(2) { animation-delay: .2s; } .news-wait i:nth-child(3) { animation-delay: .4s; }
 .hux-big { display: block; width: min(80%, 290px); aspect-ratio: 980 / 909; margin: 14px auto 4px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
-/* a phone on its side: Hux on the left, her bubble on the right, its tail pointing back at her */
+/* HUX'S BUBBLE (Kathi, Dec 16: "Replicate the Dollar Bill Bar speech bubble"): THE SPEAK's chat bubble, the same smoky
+   crystal with its rainbow edge and white words. It springs in with three typing dots, then her lines, one at a time,
+   at reading pace, in the one bubble (HUX'S LINES, in the script); with her last line, Open the map comes in under her.
+   Its tail points down at her head (30% across her picture), so the bubble starts just left of that and grows right;
+   it sits on the bottom of its space, so a two-line bubble grows upward and Hux never moves. */
+.hux-chat { box-sizing: border-box; width: 100%; min-height: 3.6em; display: flex; align-items: flex-end; margin-bottom: -8px;
+  padding-left: max(0px, calc((100% - min(80%, 290px)) / 2 + min(80%, 290px) * .3 - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
+.hux-msg { position: relative; isolation: isolate; margin: 0; max-width: 100%; box-sizing: border-box; padding: .55em .85em; border-radius: .95em; text-align: left; text-wrap: pretty;
+  cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,.55); letter-spacing: normal; text-transform: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.08) 42%, rgba(255,255,255,.04) 58%, rgba(255,255,255,.2)), rgba(18,16,20,.8);   /* (.8, not the bar's .6: it sits on pale glass, not the dark bar) */
+  -webkit-backdrop-filter: blur(6px) saturate(1.5) brightness(1.08); backdrop-filter: blur(6px) saturate(1.5) brightness(1.08);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.2), 0 4px 14px rgba(0,0,0,.3);
+  opacity: 0; transform: translateY(.4em) scale(.8); transform-origin: 1.3em 100%; transition: opacity .2s, transform .2s; }
+.hux-msg::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; padding: 1px;
+  background: linear-gradient(115deg, rgba(255,120,170,.55), rgba(255,220,120,.5) 25%, rgba(120,255,200,.45) 50%, rgba(120,170,255,.55) 75%, rgba(220,140,255,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .7; }
+.hux-msg.in { opacity: 1; transform: none; transition: opacity .2s, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
+#pop-hux .hux-msg { font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles) */
+.hux-msg .dots { display: flex; gap: .22em; padding: .32em .1em; }
+.hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
+.hux-msg .dots i:nth-child(2) { animation-delay: .1s; } .hux-msg .dots i:nth-child(3) { animation-delay: .2s; }
+.hux-msg .words { display: block; animation: hux-words .35s ease-out; }
+.hux-msg.typing .words, .hux-msg:not(.typing) .dots { display: none; }
+@keyframes hux-hop { 0%, 60%, 100% { transform: none; opacity: .55; } 30% { transform: translateY(-.18em); opacity: 1; } }
+@keyframes hux-words { from { opacity: 0; transform: translateY(.25em); } }
+.hux-msg .tail { position: absolute; overflow: visible; }
+.hux-msg .tail.down { left: .9em; top: calc(100% - 1px); width: .84em; height: .7em; }
+.hux-msg .tail.side { display: none; }
+@media (prefers-reduced-motion: reduce) { .hux-msg .dots i, .hux-msg .words { animation: none; } }
+.hux-go { margin-top: 2px; opacity: 0; transform: translateY(.4em); transition: opacity .3s, transform .4s; pointer-events: none; }
+.hux-go.in { opacity: 1; transform: none; pointer-events: auto; }
+.hux-go .go { min-width: 170px; justify-content: center; }
+/* a phone on its side: Hux on the left, her bubble on the right with its tail pointing back at her, Open the map under it */
 @media (orientation: landscape) and (max-height: 520px) {
-  #pop-hux .note { width: min(92vw, 620px); grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 22px; padding-top: 30px; padding-bottom: 26px; }
-  #pop-hux .hux-big { grid-row: 1; grid-column: 1; width: min(250px, calc(100dvh - 120px)); margin: 0; }
-  #pop-hux .hux-say { grid-row: 1; grid-column: 2; margin: 0; }
+  #pop-hux .note { width: min(92vw, 620px); grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; padding-top: 30px; padding-bottom: 26px; }
+  #pop-hux .hux-big { grid-row: 1 / 3; grid-column: 1; width: min(250px, calc(100dvh - 120px)); margin: 0; align-self: center; }
+  #pop-hux .hux-chat { grid-row: 1; grid-column: 2; min-height: 0; padding-left: .8em; align-self: end; margin: 0; }
+  #pop-hux .hux-go { grid-row: 2; grid-column: 2; justify-self: start; align-self: start; margin-top: 10px; }
   #pop-hux .back-to { grid-column: 1 / -1; }
-  #pop-hux .hux-say::after, #pop-hux .hux-say::before { left: auto; right: calc(100% - 1px); top: 42%; width: .7em; height: 1.15em; translate: 0 -50%; }
-  #pop-hux .hux-say::after { clip-path: polygon(100% 0, 100% 100%, 0 50%); }
-  #pop-hux .hux-say::before { clip-path: polygon(100% 0, 0 50%, 100% 100%, 100% calc(100% - 1.6px), 2.2px 50%, 100% 1.6px); }
+  .hux-msg { transform-origin: 0 50%; }
+  .hux-msg .tail.down { display: none; }
+  .hux-msg .tail.side { display: block; right: calc(100% - 1px); top: .5em; width: .7em; height: .84em; scale: -1 1; }
 }
-.hux-say .go { display: flex; margin: .75em 0 .1em; width: 100%; justify-content: center; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6);
-  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,.08)), linear-gradient(170deg, rgba(74,54,34,.82), rgba(42,30,20,.86));
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), 0 4px 12px rgba(40,18,50,.3); }   /* (the menu's tinted glass, so its white words read on the pale bubble) */
-.hux-say { position: relative; z-index: 2; width: max-content; max-width: min(100%, 17em); margin: 0 auto; box-sizing: border-box;
-  padding: .7em .95em .75em; border-radius: 1.1em; color: #2b1a33; text-align: left;
-  font: 400 16px/1.38 var(--body); letter-spacing: 0; text-transform: none; text-shadow: 0 0 8px rgba(255,255,255,.9);
-  /* (Kathi, Dec 16: "frosted glass") the merch card's glass: a milky pane that blurs the hall behind it, a cool sheen
-     across it and a bright edge. Milkier than the card it sits on, so its words are dark */
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,236,205,.28), rgba(255,236,205,0) 70%),
-    linear-gradient(115deg, rgba(255,255,255,.45), rgba(255,255,255,0) 30%, rgba(255,255,255,0) 60%, rgba(255,255,255,.22) 72%, rgba(255,255,255,0) 86%),
-    rgba(240,243,248,.46);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), inset 0 1px 0 rgba(255,255,255,.9), 0 8px 22px rgba(40,18,50,.3), 0 0 24px rgba(255,236,210,.45); }
-.hux-say b { display: block; margin-bottom: .18em; font: 600 1.16em/1.15 var(--display); letter-spacing: .01em; color: #6e2558; }
-/* its tail: a small glass triangle under it, with the same bright edge down its two sides */
-.hux-say::after, .hux-say::before { content: ""; position: absolute; left: 38%; top: calc(100% - 1px); width: 1.15em; height: .7em; translate: -50% 0; }
-.hux-say::after { clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(240,243,248,.52);
-  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); }
-.hux-say::before { z-index: 1; background: rgba(255,255,255,.85); clip-path: polygon(0 0, 50% 100%, 100% 0, calc(100% - 1.6px) 0, 50% calc(100% - 2.2px), 1.6px 0); }
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
   display: grid; justify-items: center; gap: 6px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); pointer-events: none; opacity: 0; transition: opacity .6s; }
@@ -545,9 +565,9 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
   <button class="crystal" type="button" data-pop="theater"><svg class="arw" style="rotate:-135deg;scale:1.17"><use href="#arw"/></svg>Theater<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="booth"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Photobooth<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="wall"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Guestbook<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal" type="button" data-pop="dressing"><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
-  <button class="crystal tree-btn" type="button" data-pop="tree"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Merch<i class="glint" aria-hidden="true"></i></button>
   <button class="crystal" type="button" data-pop="glam"><svg class="arw" style="rotate:-45deg;scale:1.17"><use href="#arw"/></svg>Glam Chair<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal tree-btn" type="button" data-pop="tree"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg>Merch<i class="glint" aria-hidden="true"></i></button>
+  <button class="crystal" type="button" data-pop="dressing"><svg class="arw"><use href="#arw"/></svg>Dressing Room<i class="glint" aria-hidden="true"></i></button>
   <i class="spark s1" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s2" aria-hidden="true">&#x2726;&#xFE0E;</i><i class="spark s3" aria-hidden="true">&#x2726;&#xFE0E;</i>
 </nav>
 
@@ -655,6 +675,15 @@ dialog.pop { overflow-y: auto; }
 .socials[hidden] { display: none; }
 .socials .go { padding: 11px 8px; font-size: 10px; }
 #pop-hc .note { width: min(92vw, 420px); }
+/* (Dec 16, Kathi) Colour first (B&W beside it, when this phone or computer has their prints), then Substack, Instagram,
+   X and Facebook two by two, and Save across the bottom */
+.hc-picks { width: 100%; box-sizing: border-box; margin-top: 12px; }
+.hc-picks[hidden] { display: none; }
+.hc-picks .pick { min-height: 40px; padding: 10px 8px; }
+.hc-acts { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+.hc-acts .hc-save { grid-column: 1 / -1; }
+.hc-acts .go:disabled { opacity: .45; cursor: default; }
+.hc-note { margin: 10px 0 0; }
 .hc-img { display: block; width: min(100%, 360px); aspect-ratio: 4 / 5; margin: 4px auto 0; background: #120f10; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
 
 /* once developed, switching between the print and the cover is quick */
@@ -1766,7 +1795,15 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="kicker">The Guestbook</p>
     <h2>Share</h2>
     <img class="hc-img" id="hc-img" alt="I support human curation. NRM Winter Ball, 2026. Your cover. Join the movement. nebularising.media">
-    <div class="go-panel crystal acts"><button class="go crystal" type="button" id="hc-go">Share <span aria-hidden="true">&#x2197;&#xFE0E;</span></button></div>
+    <div class="picks crystal hc-picks" id="hc-picks" hidden><button class="pick crystal" type="button" data-hc="colourcover" aria-pressed="true">Colour</button><button class="pick crystal" type="button" data-hc="cover" aria-pressed="false">B&amp;W</button></div>
+    <div class="go-panel crystal acts hc-acts">
+      <button class="go crystal" type="button" data-to="substack">Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="instagram">Instagram <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="x">X <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="facebook">Facebook <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal hc-save" type="button" id="hc-go">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+    </div>
+    <p class="fine hc-note" id="hc-note" hidden>Your picture is saved and its words are copied: add them to your post.</p>
     <p class="back-to"><button type="button" data-back>&larr;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -1776,9 +1813,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
-    <div class="hux-say"><b>OMG Hi! You made it!</b> Here's your Program. It's a scavenger hunt!
-      <button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
+    <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
+      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt.</span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
+    <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
     <p class="back-to"><button type="button" data-back>&larr;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -3858,8 +3896,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const paintSign = () => {
     const n = isOpen() && soaring > 0 ? soaring : 0;
     sign.classList.toggle("counting", n > 0); sign.disabled = !n;
-    sign.innerHTML = n ? `<b class="n">${n.toLocaleString("en-US")}</b><span>Now Soaring</span><small>in the</small><span>Guestbook</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i>` : WELCOME;
-    sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} now soaring in the guestbook. What the number means` : "Get Ready (To soar) With Me");
+    sign.innerHTML = n ? `<b class="n">${n.toLocaleString("en-US")}</b><small>of us</small><span>Have Chosen</span><small>to soar</small><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i>` : WELCOME;   // (Dec 16, Kathi: more motivating than Now Soaring in the Guestbook)
+    sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} of us have chosen to soar. What the number means` : "Get Ready (To soar) With Me");
     $("soar-n").textContent = n.toLocaleString("en-US");              // (and on the Now Soaring card)
   };
   /* (Dec 15, Kathi: the signs took too long) the script can take a few seconds to wake up, so the last count it gave
@@ -3911,8 +3949,31 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Program (as the usher handing it over). Before Dec 20 she just stands there, looking lovely. */
   const hux = $("usher");
   if (isOpen()) { hux.disabled = false; hux.setAttribute("aria-label", "Hux, your usher (tap to say hi)"); }
-  hux.addEventListener("click", () => { if (!hux.disabled) open("hux"); });
+  hux.addEventListener("click", () => { if (!hux.disabled) { open("hux"); huxPlay(); } });
   $("hux-map").addEventListener("click", () => { $("pop-hux").close(); mapReady().then(m => m.open(true)); });
+  /* HUX'S LINES (Kathi, Dec 16), as Kathi says hello at THE SPEAK's Dollar Bill Bar: the typing dots, then each line in
+     turn in the one bubble, up about a third of a second a word plus a second (1.8 to 5.2 s); with the last line,
+     Open the map comes in, and the last line stays. Each time her card opens it starts from the top; tapping the
+     bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.) */
+  const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt."];
+  const huxMsg = $("hux-msg"), huxGo = $("hux-go"); let huxRun = 0;
+  const huxWait = ms => new Promise(r => setTimeout(r, ms));
+  const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
+  const huxLine = t => { const w = huxMsg.querySelector(".words"), n = w.cloneNode(); n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); };   // (a new node, so it fades up again)
+  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxGo.classList.add("in"); };
+  async function huxPlay() {
+    const r = ++huxRun; huxMsg.classList.remove("in", "typing"); huxGo.classList.remove("in");
+    await huxWait(350); if (r !== huxRun) return;
+    huxMsg.classList.add("in", "typing"); await huxWait(900);
+    for (let i = 0; i < HUX_SAYS.length; i++) {
+      if (r !== huxRun) return;
+      huxLine(HUX_SAYS[i]);
+      if (i === HUX_SAYS.length - 1) { huxGo.classList.add("in"); return; }
+      await huxWait(huxRead(HUX_SAYS[i]));
+    }
+  }
+  huxMsg.addEventListener("click", () => { if (!huxGo.classList.contains("in")) huxEnd(); });
+  $("pop-hux").addEventListener("close", () => { huxRun++; });
 
   /* THE PREVIEWS (Kathi, Dec 16): a book's Preview button opens the Newsstand popup at that book (the address's #key
      opens it there: see DIRECT LINKS in assets/newsstand.js). The popup loads fresh each time (and empties when it
@@ -4280,7 +4341,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const drawHC = async coverSrc => {
     const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     const kick = getComputedStyle(document.querySelector("#pop-tree .kicker")).fontFamily;
-    try { await Promise.all([`500 44px ${kick}`, "600 34px Oswald", 'italic 500 66px "Cormorant Garamond"'].map(f => document.fonts.load(f))); } catch (e) {}
+    try { await Promise.all([`500 44px ${kick}`, "600 34px Oswald", "900 62px Poppins"].map(f => document.fonts.load(f))); } catch (e) {}
     const [bg, cover] = await Promise.all([loadImg("assets/img/nebula9/share-hc-bg.webp"), loadImg(coverSrc)]);
     x.drawImage(bg, 0, 0, W, H);
     x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(0, 0, W, H);
@@ -4301,19 +4362,46 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 40; x.shadowOffsetY = 16; x.fillStyle = "#fff"; x.fillRect(cx, cy, cw, ch);
     x.shadowColor = "transparent"; x.drawImage(cover, cx, cy, cw, ch);
     x.shadowColor = "rgba(150,190,255,.7)"; x.shadowBlur = 18; x.shadowOffsetY = 0;
-    x.fillStyle = "#fff8ee"; x.font = 'italic 500 66px "Cormorant Garamond", Georgia, serif'; x.textAlign = "center"; x.fillText("Join the movement.", W / 2, 1150); x.textAlign = "start";
+    x.fillStyle = "#ffffff"; x.font = "900 60px Poppins, Inter, 'Arial Black', sans-serif"; x.textAlign = "center"; x.fillText("Join the movement.", W / 2, 1152); x.textAlign = "start";   // (Dec 16, Kathi: not script: the NOT RISING letters, as on the covers)
     x.shadowColor = "rgba(0,0,0,.75)"; x.shadowBlur = 10; x.shadowOffsetY = 2;
     x.fillStyle = "#e8c46e"; x.font = "600 34px Oswald, 'Arial Narrow', sans-serif"; hcSpaced(x, "NEBULARISING.MEDIA", W / 2, 1218, 8);
     return c.toDataURL("image/jpeg", .92);
   };
   let hcUrl = "";
-  const shareHC = coverSrc => {
-    hcUrl = ""; $("hc-img").removeAttribute("src"); $("hc-go").disabled = true;
-    $("hc-go").innerHTML = phone() ? 'Share <span aria-hidden="true">&#x2197;&#xFE0E;</span>' : 'Save <span aria-hidden="true">&#x2193;&#xFE0E;</span>';
-    open("hc");
-    drawHC(coverSrc).then(u => { hcUrl = u; $("hc-img").src = u; $("hc-go").disabled = false; }).catch(() => { $("hc-go").disabled = false; });
+  /* THE SHARE CARD'S BUTTONS (Kathi, Dec 16): Colour first (their colour cover, the one in the guestbook); B&W beside it
+     when this phone or computer has their prints. Then Substack, Instagram, X and Facebook, and Save.
+       On a phone: each one opens the phone's share menu with the picture and its words, where they choose that app
+       (a web page can't hand a picture straight to one app).
+       On a computer: the picture downloads, its words are copied, and the site opens in a new tab, ready to post: X
+       with the words written in, Facebook sharing nebularising.media, Instagram, and Substack's Notes (neither has a
+       way for a page to start a post). */
+  const HC_WORDS = "I support human curation. NRM Winter Ball 2026. Join the movement: nebularising.media";
+  const HC_TO = { substack: "https://substack.com/notes", instagram: "https://www.instagram.com/",
+                  x: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(HC_WORDS),
+                  facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://nebularising.media") };
+  let hcCovers = {}, hcPick = "colourcover";
+  const hcButtons = () => document.querySelectorAll("#pop-hc .hc-acts .go");
+  const hcDraw = () => {
+    hcUrl = ""; $("hc-img").removeAttribute("src"); hcButtons().forEach(b => { b.disabled = true; });
+    document.querySelectorAll("#hc-picks .pick").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.hc === hcPick)));
+    const want = hcPick;
+    drawHC(hcCovers[hcPick] || hcCovers.colourcover).then(u => { if (want !== hcPick) return; hcUrl = u; $("hc-img").src = u; hcButtons().forEach(b => { b.disabled = false; }); })
+      .catch(() => hcButtons().forEach(b => { b.disabled = false; }));
   };
-  $("hc-go").addEventListener("click", () => { if (hcUrl) saveImage(hcUrl, "I support human curation.jpg", "I support human curation. NRM Winter Ball 2026. nebularising.media"); });
+  const shareHC = covers => {                                         // covers: { colourcover, cover } (cover, B&W: if this device has it)
+    hcCovers = covers; hcPick = "colourcover"; $("hc-picks").hidden = !covers.cover; $("hc-note").hidden = true;
+    open("hc"); hcDraw();
+  };
+  document.querySelectorAll("#hc-picks .pick").forEach(b => b.addEventListener("click", () => { if (hcPick !== b.dataset.hc) { hcPick = b.dataset.hc; hcDraw(); } }));
+  $("hc-go").addEventListener("click", () => { if (hcUrl) saveImage(hcUrl, "I support human curation.jpg", HC_WORDS); });
+  document.querySelectorAll("#pop-hc [data-to]").forEach(b => b.addEventListener("click", () => {
+    if (!hcUrl) return;
+    if (phone() && navigator.canShare) { saveImage(hcUrl, "I support human curation.jpg", HC_WORDS); return; }   // (the share menu)
+    window.open(HC_TO[b.dataset.to], "_blank", "noopener");             // (first, while the tap still counts, so it isn't blocked)
+    try { navigator.clipboard.writeText(HC_WORDS).catch(() => {}); } catch (e) {}   // (a browser that says no: the note still shows, and the words are on the picture)
+    const a = document.createElement("a"); a.href = hcUrl; a.download = "I support human curation.jpg"; document.body.appendChild(a); a.click(); a.remove();
+    $("hc-note").hidden = false;
+  }));
 
   /* YOURS (Kathi, Dec 14: "when they hang it up on the wall, they have an option to remove or change it"). When the
      Wall's script takes a cover, it answers with the cover's id and a private key. The page keeps both on the guest's
@@ -4351,7 +4439,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     $("cv-mine").hidden = !rec; $("cv-sure").hidden = true; $("cv-share").hidden = !rec;
     if (rec) PRINTS.get(rec.id).then(p => { if (cv && cv.w.id === rec.id) cv.prints = p; });
   };
-  $("cv-share").addEventListener("click", () => { if (cv) shareHC(cv.prints && cv.prints.cover ? cv.prints.cover : cv.w.img); });   // (I SUPPORT HUMAN CURATION, below)
+  $("cv-share").addEventListener("click", () => { if (cv) shareHC({ colourcover: cv.prints?.colourcover || cv.w.img, cover: cv.prints?.cover || "" }); });   // (I SUPPORT HUMAN CURATION, below)
   $("cv-change").addEventListener("click", () => {
     const rec = cv && mineOf(cv.w.id); if (!rec) return;
     $("b-print").hidden = true; open("booth"); S.replace = rec; renderBooth();
