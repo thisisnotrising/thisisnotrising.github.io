@@ -31,7 +31,8 @@ on socials; only the colour cover hangs.
 - **Covers go up on their own**, ticked **Show**. Tap a row's **Cover** link to see the full picture.
 - **To take one down:** untick **Show**. To take down only its back cover, untick **Back on Wall**. To remove it for
   good, delete the row and its picture in the Drive folder.
-- The script takes at most 30 new covers an hour (all guests together): raise `HOURLY_MAX` if the Ball gets busy.
+- The script takes at most 300 new covers an hour (all guests together; it was 30 until Dec 16): change `HOURLY_MAX` to
+  raise or lower it, then put the script in as a new version (see Changing the script later).
 - **Guests can change or take down their own cover** (Dec 14), from the phone or computer they hung it from. Their
   cover on the Wall says "Yours", and its card has **Change it** and **Take it down**. The Sheet shows what happened
   in **Guest's changes** ("Changed Dec 21, 3:04 PM", "Taken down Dec 22, 9:15 AM"). A taken-down row keeps its When,
@@ -93,4 +94,7 @@ The script used to send every cover at once: 9 MB at 100 guests, 28 MB at 300. V
 a time, newest first (`?from=0&n=24`), and the page asks for more as guests scroll. It also answers `?names=1` with only
 the names (for the closing credits), and hangs a cover once even if a slow phone sends it twice. Each picture is saved to
 Drive before its guest joins the line, so the line moves faster, and the limit is 300 new covers an hour (it was 30: in
-the Dec 16 traffic simulation, 1,000 guests in two hours wanted to hang about 240). Nothing in the Sheet changes. The page works with version 6 too, only heavier. To install it: the same three steps as above.
+the Dec 16 traffic simulation, 1,000 guests in two hours wanted to hang about 240). Nothing in the Sheet changes. The page works with older versions too, only heavier.
+
+Done Dec 16, 4:34 PM: installed at the same address (Google counts it as "Version 6", because our version 6 was never
+installed; its one change, the Substack heading, is in this one).
