@@ -1153,7 +1153,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    the books on its shelves (THE TREE, in the card), a few copies stacked behind each in its cover's colour. The hall is
    dimmed less behind this card, so it shows through.
    THE PRINT CARDS (Kathi, Dec 15: "make the cards for the prints frosted crystal with Edison bulbs all around to match
-   the merch card"): the four books' own cards (.print-card: Vol. 1, Season 1, Season 2, the Holiday Special) wear the
+   the merch card"): the books' own cards (.print-card: Vol. 1, Season 1, Season 2, the Holiday Special, and THE
+   PAPERBACK, Lulu's buy box) wear the
    same glass, the same stars and the same ring of bulbs; each has its own .tree-lights, drawn when it opens. */
 #pop-tree, dialog.pop.print-card { background: rgba(6,6,8,.4); }   /* (dialog.pop.print-card: three names, so it wins over the darker dialog.pop) */
 #pop-tree .note, .book-card .note { width: min(92vw, 420px); }
@@ -1231,8 +1232,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* THE PAPERBACK: Lulu's button, stacked up to 600 px wide; side by side (780 px) on a computer */
 .lulu-slot { width: 100%; max-width: 600px; margin: 4px auto 0; }
 .lulu-slot:empty { display: none; }
-#pop-lulu .note { width: min(92vw, 440px); padding-left: 16px; padding-right: 16px; }
-@media (min-width: 900px) { #pop-lulu .note { width: 820px; } #pop-lulu .lulu-slot { max-width: 780px; } }
+/* (Dec 15, "Yes please": THE PAPERBACK on the print cards' frosted glass with its ring of bulbs too. Lulu's box is its
+   own white panel; the sides leave room for the bulbs, and on a computer Lulu still gets its 780 px to sit side by side) */
+#pop-lulu .note { width: min(94vw, 440px); padding-left: 30px; padding-right: 30px; }
+@media (min-width: 900px) { #pop-lulu .note { width: min(880px, calc(100vw - 32px)); padding-left: 46px; padding-right: 46px; } #pop-lulu .lulu-slot { max-width: 780px; } }
 /* ---- YOURS and BACK (Kathi, Dec 14) ----
    - Yours: on the phone or computer a guest hung from, their own cover on the Wall says "Yours", and its card offers
      their photo strip, Change it and Take it down (see YOURS in the script).
@@ -1389,9 +1392,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      checkout over the page, above every card, so buyers never leave Nebula 9. Lulu's button is about 860 px tall when
      stacked (phones and tablets) and sits side by side from about 760 px wide, so on a computer the card is wide enough
      for that (see the styles). The script is in THE PAPERBACK CARD. -->
-<dialog class="pop" id="pop-lulu" aria-label="NOT RISING Vol. 1, the paperback"><div class="box">
+<dialog class="pop print-card" id="pop-lulu" aria-label="NOT RISING Vol. 1, the paperback"><div class="box">
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
+    <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
+    <div class="tree-lights" aria-hidden="true"></div>
     <p class="kicker">The Paperback</p>
     <div class="lulu-slot" id="lulu-slot"></div>
     <p class="fine" id="lulu-wait">Opening the shop . . .</p>
