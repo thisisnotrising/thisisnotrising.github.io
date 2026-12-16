@@ -659,6 +659,7 @@ dialog.pop { overflow-y: auto; }
 .ph { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #0d0b09; }   /* the shape of the Nebula 9 Dream set */
 .ph img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.06) contrast(.7) blur(3px); transition: filter 3.6s ease-in; }
 .print.developed .ph img { filter: none; }
+.ph img:not([src]) { visibility: hidden; }   /* (while it develops there's no picture yet: no broken-picture icon) */
 .print .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 400 15px/1 "Nothing You Could Do", cursive, var(--body); color: #3a3229; }
 .dev { margin-top: 12px !important; font: 600 11px/1 var(--display) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .dev i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .dev i:nth-child(2) { animation-delay: .2s; } .dev i:nth-child(3) { animation-delay: .4s; }
@@ -2906,12 +2907,12 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   /* a picture file, shrunk to at most `max` pixels on its longest side, as a JPEG (data URL) */
   const shrink = (f, max) => new Promise((ok, no) => {
     const img = new Image(), url = URL.createObjectURL(f);
-    img.onload = () => {
+    img.onload = () => { try {                                        // (any trouble, such as a phone out of memory, goes to no(): never silence)
       const k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      ok(c.toDataURL("image/jpeg", .9));
-    };
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      const out = jpegOf(c, .9); out.length > 99 ? ok(out) : no();     // (see PICTURE TO FILE; an empty picture is a few letters long)
+    } catch (e) { no(); } URL.revokeObjectURL(url); };
     img.onerror = () => { URL.revokeObjectURL(url); no(); };
     img.src = url;
   });
@@ -3070,7 +3071,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const gateShoot = () => { $("shoot").disabled = !(S.portrait && S.okOwn); };
   $("portrait").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
-    shrink(f, 1600).then(src => { S.portrait = src; showIn($("b-mirror"), src, "Your portrait"); renderBooth(); },
+    e.target.value = "";                                              // (so the same photo can be picked again: browsers ignore a repeat)
+    shrink(f, 1600).then(src => { S.portrait = src; showIn($("b-mirror"), src, "Your portrait"); renderBooth();
+                                  // THE NEXT STEP IN VIEW: on a phone "Take the photo" is below the screen's edge, so the card scrolls to it
+                                  requestAnimationFrame(() => $("b-go").scrollIntoView({ block: "nearest", behavior: "smooth" })); },
                          () => { $("b-mirror").innerHTML = "<span>That file didn't open. Try a JPG or PNG.</span>"; });
   });
   $("ok-own").addEventListener("change", e => { S.okOwn = e.target.checked; gateShoot(); });
@@ -3119,7 +3123,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       p[i] = r + (y - r) * .12; p[i + 1] = g + (y - g) * .12; p[i + 2] = b + (y - b) * .12;   // 12% softer colour
     }
     x.putImageData(d, 0, 0);
-    return c.toDataURL("image/jpeg", .9);
+    return jpegOf(c, .9);                                             // (see PICTURE TO FILE)
   };
 
   /* THE WINTER BALL COVER: exactly the NOT RISING magazine cover, in reverse: black on white instead of white on black.
@@ -3174,21 +3178,32 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   /* FACES (Kathi, Dec 12: "Always make sure the words don't go over someone's face. It can sit lower if needed.")
      THE RAVES are placed around every face on the cover. Faces are found in the guest's own browser (nothing is sent
      anywhere) by a small face finder: face-api (Vladimir Mandic, MIT licence) with its Tiny Face Detector model, kept
-     in assets/vendor/face-api/ (see its README). It only loads when someone opens the Hang card, while they pick their
-     words, and runs on the phone's graphics chip (WebGL), or more slowly without it (CPU).
-     If it can't load or finds no face, the cover makes a safe guess instead: on a portrait from their AI, a generous box
+     in assets/vendor/face-api/ (see its README). It loads when a cover is made, and runs on the phone's graphics chip
+     (WebGL). Without one it isn't used: on the phone's main chip the same search locks the whole page for 15 seconds or
+     more (Dec 16). ALL of it, loading and looking, shares one time limit, FACE_WAIT (12000 = 12 seconds); past that the
+     cover goes ahead without it (faceSlow), so a slow phone never leaves a guest on "Developing . . .".
+     If it can't load, runs out of time or finds no face, the cover makes a safe guess instead: on a portrait from their AI, a generous box
      round the head that UPPER BODY found; on a photo as it is, the whole upper middle of the picture.
      Each face's box is made a little bigger (FACE_PAD) so the words keep clear of the hairline and chin too. */
   const FACE_DIR = "assets/vendor/face-api/";
-  let faceKit = null;
+  const FACE_WAIT = 12000; let faceKit = null, faceSlow = false;     // (faceSlow: it ran out of time for this photo, so don't wait again)
   const within = (job, ms) => Promise.race([job, new Promise(ok => setTimeout(() => ok(null), ms))]);   // (gives up after ms)
+  /* LETTERING WITH A LIMIT: waits for these fonts to arrive, but never more than 4 seconds; after that the picture is
+     drawn with the stand-in named next in each font list, rather than waiting for good. Each list is only waited for
+     once a visit (fontWaits remembers), so the second cover never repeats the first one's wait. */
+  const fontWaits = new Map();
+  const fontsReady = list => {
+    const key = list.join("|");
+    if (!fontWaits.has(key)) fontWaits.set(key, within(Promise.all(list.map(f => document.fonts.load(f))).catch(() => {}), 4000));
+    return fontWaits.get(key);
+  };
   const loadScript = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
   const faceModel = () => Promise.all([fetch(FACE_DIR + "tiny_face_detector_model-weights_manifest.json").then(r => r.json()),
                                        fetch(FACE_DIR + "tiny_face_detector_model.bin").then(r => r.arrayBuffer())]);
   const loadFaceKit = () => faceKit = faceKit || (async () => {
     if (!window.faceapi) await loadScript(FACE_DIR + "face-api.js");
     const tf = faceapi.tf;
-    try { if (!(await tf.setBackend("webgl"))) throw 0; } catch (e) { await tf.setBackend("cpu"); }
+    if (!(await tf.setBackend("webgl"))) throw 0;                    // (no graphics chip: no face finder, see FACES)
     await tf.ready();
     const [manifest, bin] = await faceModel();
     await faceapi.nets.tinyFaceDetector.loadFromWeightMap(tf.io.decodeWeights(bin, manifest[0].weights));
@@ -3207,11 +3222,12 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       c.width = Math.round(pw * k); c.height = Math.round(ph * k);
       c.getContext("2d").drawImage(pic, f.sx, f.sy, f.sw, f.sh, 0, 0, c.width, c.height);
       let boxes = null;
-      const kit = await within(loadFaceKit(), 20000);
+      const kit = faceSlow ? null : await within(loadFaceKit(), FACE_WAIT);
       if (kit) { try {
         // every face it's at least 50% sure of (real faces score about .6 to .95; wings, lace and flowers it mistakes
         // for faces score under .45); if none, its single best guess (30% or more)
-        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: .3 })), 20000);
+        const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: .3 })), FACE_WAIT);
+        if (!r) faceSlow = true;
         if (r) { const sure = r.filter(d => d.score >= .5); boxes = (sure.length ? sure : r.slice().sort((p, q) => q.score - p.score).slice(0, 1)).map(d => d.box); }
       } catch (e) {} }
       c.width = c.height = 0;                                       // (frees the picture's memory at once: iPhones have little)
@@ -3257,7 +3273,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const facesIn = pic => {
     const key = pic.src.length + "|" + pic.src.slice(-64);
     if (!facesInMemo.has(key)) facesInMemo.set(key, (async () => {
-      const kit = await within(loadFaceKit(), 20000); if (!kit) return null;
+      if (faceSlow) return null;
+      const until = Date.now() + FACE_WAIT, left = () => Math.max(0, until - Date.now());   // (one time limit for all of it: see FACES)
+      const kit = await within(loadFaceKit(), left());
+      if (!kit) { faceSlow = left() < 50; return null; }
       // two looks (Dec 12: a photo can score just under 50% in one and well over in the other): 1024px at the finer 608
       // setting first (small faces in full-length portraits), then 640px at 416 if the first found none
       for (const [size, input] of [[1024, 608], [640, 416]]) {
@@ -3266,11 +3285,13 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
         c.getContext("2d").drawImage(pic, 0, 0, c.width, c.height);
         let out = null;
         try {
-          const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: input, scoreThreshold: .3 })), 20000);
+          const r = await within(kit.detectAllFaces(c, new kit.TinyFaceDetectorOptions({ inputSize: input, scoreThreshold: .3 })), left());
+          if (!r) faceSlow = true;
           if (r) out = r.filter(d => d.score >= .5).map(d => ({ x: d.box.x / k, y: d.box.y / k, w: d.box.width / k, h: d.box.height / k }));
         } catch (e) {}
         c.width = c.height = 0;
         if (out && out.length) return out;
+        if (faceSlow) return null;
       }
       return null;
     })());
@@ -3329,7 +3350,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     return ink === PAGE ? 1.05 / (L[Math.floor(L.length * .85)] + .05) < 2 : (L[Math.floor(L.length * .15)] + .05) / (INK_LUM + .05) < 2; };
   const coverOf = async (filmUrl, name, colour, raves) => {
     const pic = await loadImg(filmUrl);
-    try { await Promise.all([document.fonts.load("900 120px Poppins"), document.fonts.load("900 120px Inter"), document.fonts.load("700 19px Inter"), document.fonts.load("italic 500 60px 'Cormorant Garamond'")]); } catch (e) {}
+    await fontsReady(["900 120px Poppins", "900 120px Inter", "700 19px Inter", "italic 500 60px 'Cormorant Garamond'"]);
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     // the photo, filling its window
@@ -3583,8 +3604,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      78px letters for a short sentence, down to 40px for the longest), the signature below on the right, and the
      cover's side line along the bottom. heavy = the word they chose; more = the rest of the sentence (may be empty). */
   const backOf = async (heavy, more, first) => {
-    try { await Promise.all([document.fonts.load(`400 60px ${HAND}`), document.fonts.load("900 46px Poppins"), document.fonts.load("700 13px Inter"),
-                             document.fonts.load("600 16px Oswald")]); } catch (e) {}
+    await fontsReady([`400 60px ${HAND}`, "900 46px Poppins", "700 13px Inter", "600 16px Oswald"]);
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     x.fillStyle = INK; x.textBaseline = "alphabetic";
@@ -3647,7 +3667,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const CHAMP = [.97, .89, .79];                                          // champagne (247, 227, 201)
   const polaroidOf = async filmUrl => {
     const pic = await loadImg(filmUrl);
-    try { await Promise.all([document.fonts.load("400 70px 'Nothing You Could Do'"), document.fonts.load("400 27px Oswald")]); } catch (e) {}
+    await fontsReady(["400 70px 'Nothing You Could Do'", "400 27px Oswald"]);
     const W = 1080, H = 1350, M = 50, BOT = 240, IW = W - 2 * M, IH = H - M - BOT;   // the card, its borders, the picture
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
@@ -3697,7 +3717,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       felt(x, t, left, y, fs, rnd);
     });
     x.restore();
-    return c.toDataURL("image/jpeg", .92);
+    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
   };
   let urls = {};
   const showFmt = f => { if (urls[f]) $("print-img").src = urls[f]; };
@@ -3705,27 +3725,46 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
 
   /* THE SHOOT: the guest's picture (their photo as they are, or the portrait from their own AI) gets the film filter
      and becomes the covers and the Polaroid, while the print develops in the dark. */
+  /* NEVER STUCK (Kathi, Dec 16: "it freezes after uploading photo"): every step below can fail or stall on a phone (a font
+     or picture that never arrives, no memory left), and only the first step used to be watched, so "Developing . . ."
+     could stay up for good. Now:
+       - develop() makes all the prints. The whole of it sits inside one try / catch: try = do this; catch = if ANY of it
+         goes wrong, come here, and tell the guest.
+       - SHOOT_WAIT is the longest anyone waits (40000 = 40 seconds). Past that it says so too.
+       - the photo strip is the one extra that needs another picture: if that takes over 8 seconds, the Polaroid stands in.
+       - shot counts the photos taken, so one they walked away from (Change my photo) can't land on top of a newer one. */
+  const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0;
+  const develop = async src => {
+    const film1 = await film(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
+    const made = { colour: await polaroidOf(film1) };
+    if (ball) {                                                       // (from Dec 20: the two covers and the strip too)
+      made.cover = await coverOf(film1, name, false, w); made.colourcover = await coverOf(film1, name, true, w);
+      made.strip = await within(makeStrip(made), 8000).catch(() => null) || made.colour;   // (THE PHOTO STRIP, from their three prints)
+    }
+    return { film: film1, made };
+  };
   $("shoot").addEventListener("click", async () => {
+    const src = S.portrait; if (!src) return;
+    const mine = ++shot;
     $("b-say").hidden = true;
     $("b-ready").hidden = true; $("b-print").hidden = false; $("b-after").hidden = true; $("dev").hidden = false; $("socials").hidden = true;
+    $("dev").innerHTML = DEVELOPING;
     $("say").hidden = true; setFmt(isOpen() ? WALL_COVER : "colour"); paintBacks();   // (see OPENING DAY; from Dec 20 it opens on the cover that hangs on the Wall)
     document.querySelector("#b-after .fmt").hidden = !isOpen();
     $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
     print.classList.remove("developed", "done"); $("print-img").removeAttribute("src");
     $("print-cap").textContent = "Winter Ball";
-    const src = S.portrait; if (!src) return;
-    film(src).then(async url => {
-      S.film = url; S.hung = false;                                    // (a new print can be hung too)
-      const name = isOpen() ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
-      urls = isOpen() ? { colour: await polaroidOf(url), cover: await coverOf(url, name, false, w), colourcover: await coverOf(url, name, true, w) }
-                      : { colour: await polaroidOf(url) };
-      if (isOpen()) urls.strip = await makeStrip(urls).catch(() => urls.colour);   // (THE PHOTO STRIP, from their three prints)
-      star("pose");                                                     // (THE MAP: Strike a pose)
-      $("print-img").src = urls[fmt];
-      void print.offsetWidth;                                      // let the dark print show before it develops
-      print.classList.add("developed");
-      setTimeout(() => { $("dev").hidden = true; $("b-after").hidden = false; print.classList.add("done"); }, 4000);
-    }, () => { $("dev").textContent = "The print didn't come out. Try again."; });
+    faceSlow = false;                                                 // (a new photo: the face finder gets a fresh try)
+    let out = null;
+    try { out = await within(develop(src), SHOOT_WAIT); } catch (e) {}
+    if (mine !== shot) return;                                        // (they've taken another since)
+    if (!out) { $("dev").textContent = "The print didn't come out. Try again."; return; }
+    S.film = out.film; S.hung = false; urls = out.made;                // (a new print can be hung too)
+    star("pose");                                                     // (THE MAP: Strike a pose)
+    $("print-img").src = urls[fmt];
+    void print.offsetWidth;                                           // let the dark print show before it develops
+    print.classList.add("developed");
+    setTimeout(() => { if (mine !== shot) return; $("dev").hidden = true; $("b-after").hidden = false; print.classList.add("done"); }, 4000);
   });
 
   /* COPY YOUR LOOK: the prompt for the guest's own AI (if copying isn't allowed, show it to select) */
