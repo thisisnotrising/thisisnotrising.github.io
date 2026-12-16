@@ -76,3 +76,12 @@ Version 5 changes nothing about hanging, changing or taking down covers. It adds
   hung is in the running: on Jan 4 you choose three humans to feature in NOT RISING Vol. 2, from these articles.
 
 To install it: the same three steps as above (Copy raw file, paste and Save, Deploy a New version).
+
+
+### The later Dec 15 change (version 6: Substack again)
+
+The Photobooth asks for the guest's **Substack link** again, not an article to read first (Kathi: "Let's just ask them
+for their substack link instead of what article to read first"). Nothing about how covers travel changes: the link was
+always sent as "substack". Version 6 only puts the Wall tab's third heading back to **Substack** (a tab still headed
+Read first is renamed the next time anyone opens the Wall). It's optional: without it, the column keeps the heading
+Read first and holds the same links. To install it: the same three steps as above.

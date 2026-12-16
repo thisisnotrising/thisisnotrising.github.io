@@ -66,7 +66,7 @@ function sheet_() {
   let sh = ss.getSheetByName(TAB);
   if (!sh) {
     sh = ss.insertSheet(TAB);
-    sh.appendRow(["When", "Name", "Read first", "Cover", "Show", "Wall copy 1", "Wall copy 2"]);
+    sh.appendRow(["When", "Name", "Substack", "Cover", "Show", "Wall copy 1", "Wall copy 2"]);
     sh.setFrozenRows(1);
     sh.getRange("A1:G1").setFontWeight("bold");
     sh.setColumnWidth(2, 180); sh.setColumnWidth(3, 260); sh.setColumnWidth(4, 260);
@@ -75,9 +75,9 @@ function sheet_() {
   if (sh.getRange(1, 8).getValue() !== "Words") {              // (a tab made before Dec 12 gets the four newer headings)
     sh.getRange(1, 8, 1, 4).setValues([["Words", "Letting go", "...continued", "Back on Wall"]]).setFontWeight("bold");
   }
-  if (sh.getRange(1, 3).getValue() === "Substack") sh.getRange(1, 3).setValue("Read first");   // (v5, Dec 15: guests now share
-                                                                 // the article they'd want people to read first; Kathi reads
-                                                                 // these to choose the three for Vol. 2 on Jan 4)
+  if (sh.getRange(1, 3).getValue() === "Read first") sh.getRange(1, 3).setValue("Substack");   // (v6, Dec 15: back to their
+                                                                 // Substack link, not an article to read first; Kathi reads
+                                                                 // their Substacks to choose the three for Vol. 2 on Jan 4)
   if (sh.getRange(1, 12).getValue() !== "Id") {                 // (and before Dec 14, the three for YOURS)
     sh.getRange(1, 12, 1, 3).setValues([["Id", "Key", "Guest's changes"]]).setFontWeight("bold");
     sh.hideColumns(13);                                          // the Keys: secret, nothing to read
