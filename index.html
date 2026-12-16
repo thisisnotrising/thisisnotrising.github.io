@@ -75,6 +75,7 @@ button.crystal, a.crystal { border: 0; cursor: pointer; color: #fff; }
    stacked under it (right) ---- */
 .back, .stg { position: fixed; z-index: 6; top: calc(env(safe-area-inset-top, 0px) + 10px); padding: 8px 11px; border-radius: 3px; text-decoration: none; }
 .back { left: max(14px, env(safe-area-inset-left, 0px)); }
+@media (max-width: 359px) { .back.label { letter-spacing: .04em; font-size: 9px; padding: 8px 7px; } }   /* (the tiniest phones: clear of the corner's three buttons) */
 .stg { right: max(14px, env(safe-area-inset-right, 0px)); font-size: 9px; }
 .stg.row2 { top: calc(env(safe-area-inset-top, 0px) + 44px); }
 .stg.row3 { top: calc(env(safe-area-inset-top, 0px) + 78px); }
@@ -344,7 +345,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
 /* ---- HUX'S CARD (Kathi, Dec 16): Hux under her frosted glass speech bubble, and at the end of her words, the way to
    the map. The card is the merch card's frosted glass (no bulbs). ---- */
-#pop-hux .note { width: min(92vw, 400px); display: grid; justify-items: center; }
+#pop-hux .note { --hw: min(80%, 290px); width: min(92vw, 400px); display: grid; justify-items: center; }   /* (--hw: how wide Hux is) */
 /* ---- THE PREVIEWS (Kathi, Dec 16): the Preview button under each book's cover, and the Newsstand popup: the whole
    screen, the real Newsstand page inside it (an iframe: a window onto another page), "Teleporting . . ." until it's in.
    While a book is open in there, the Newsstand labels this page "nr-reading" and the arrow steps aside: the book's own x
@@ -369,14 +370,19 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 @media (max-width: 600px) { .news-print { bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + 54px); } }
 .news-wait { position: absolute; left: 50%; top: 45%; translate: -50% -50%; margin: 0; white-space: nowrap; font: 600 13px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
 .news-wait i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .news-wait i:nth-child(2) { animation-delay: .2s; } .news-wait i:nth-child(3) { animation-delay: .4s; }
-.hux-big { display: block; width: min(80%, 290px); aspect-ratio: 980 / 909; margin: 14px auto 4px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
+.hux-big { display: block; width: var(--hw); aspect-ratio: 980 / 909; margin: 14px auto 4px; filter: drop-shadow(0 10px 16px rgba(0,0,0,.4)); }
 /* HUX'S BUBBLE (Kathi, Dec 16: "Replicate the Dollar Bill Bar speech bubble"): THE SPEAK's chat bubble, the same smoky
    crystal with its rainbow edge and white words. It springs in with three typing dots, then her lines, one at a time,
-   at reading pace, in the one bubble (HUX'S LINES, in the script); with her last line, Open the map comes in under her.
+   at reading pace, in the one bubble (HUX'S LINES, in the script). Open the map is under her the whole time (Dec 16).
    Its tail points down at her head (30% across her picture), so the bubble starts just left of that and grows right;
-   it sits on the bottom of its space, so a two-line bubble grows upward and Hux never moves. */
-.hux-chat { box-sizing: border-box; width: 100%; min-height: 3.6em; display: flex; align-items: flex-end; margin-bottom: -8px;
-  padding-left: max(0px, calc((100% - min(80%, 290px)) / 2 + min(80%, 290px) * .3 - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
+   it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. Her last line, where the Map
+   button is, is the longest: its bubble (.long) is as wide as the card, and the tail moves along to stay over her head. */
+.hux-chat { box-sizing: border-box; width: 100%; min-height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
+  --head: calc((100% - var(--hw)) / 2 + var(--hw) * .3);       /* (where her head is, from the card's left) */
+  padding-left: max(0px, calc(var(--head) - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
+.hux-chat.long { padding-left: 0; }
+.hux-chat.long .hux-msg { width: 100%; text-align: center; transform-origin: var(--head) 100%; }
+.hux-chat.long .hux-msg .tail.down { left: calc(var(--head) - .4em); }
 .hux-msg { position: relative; isolation: isolate; margin: 0; max-width: 100%; box-sizing: border-box; padding: .55em .85em; border-radius: .95em; text-align: left; text-wrap: pretty;
   cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,.55); letter-spacing: normal; text-transform: none;
   background: linear-gradient(135deg, rgba(255,255,255,.34), rgba(255,255,255,.08) 42%, rgba(255,255,255,.04) 58%, rgba(255,255,255,.2)), rgba(18,16,20,.8);   /* (.8, not the bar's .6: it sits on pale glass, not the dark bar) */
@@ -388,7 +394,9 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: .7; }
 .hux-msg.in { opacity: 1; transform: none; transition: opacity .2s, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
-#pop-hux .hux-msg { font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles) */
+#pop-hux .hux-msg { max-width: 100%; margin: 0; font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles: without margin 0 the bubble drifted to the middle and its tail missed her head) */
+#pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 4vw, 17px); padding-left: .6em; padding-right: .6em; }
+.hux-msg .words { white-space: pre-line; }                             /* (a line break in HUX'S LINES shows as one) */
 .hux-msg .dots { display: flex; gap: .22em; padding: .32em .1em; }
 .hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
 .hux-msg .dots i:nth-child(2) { animation-delay: .1s; } .hux-msg .dots i:nth-child(3) { animation-delay: .2s; }
@@ -400,18 +408,19 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .hux-msg .tail.down { left: .9em; top: calc(100% - 1px); width: .84em; height: .7em; }
 .hux-msg .tail.side { display: none; }
 @media (prefers-reduced-motion: reduce) { .hux-msg .dots i, .hux-msg .words { animation: none; } }
-.hux-go { margin-top: 2px; opacity: 0; transform: translateY(.4em); transition: opacity .3s, transform .4s; pointer-events: none; }
-.hux-go.in { opacity: 1; transform: none; pointer-events: auto; }
+.hux-go { margin-top: 2px; }                                            /* (always there: Kathi, Dec 16, "so guests can access it conveniently") */
 .hux-go .go { min-width: 170px; justify-content: center; }
-/* a phone on its side: Hux on the left, her bubble on the right with its tail pointing back at her, Open the map under it */
-@media (orientation: landscape) and (max-height: 520px) {
-  #pop-hux .note { width: min(92vw, 620px); grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; padding-top: 30px; padding-bottom: 26px; }
-  #pop-hux .hux-big { grid-row: 1 / 3; grid-column: 1; width: min(250px, calc(100dvh - 120px)); margin: 0; align-self: center; }
-  #pop-hux .hux-chat { grid-row: 1; grid-column: 2; min-height: 0; padding-left: .8em; align-self: end; margin: 0; }
-  #pop-hux .hux-go { grid-row: 2; grid-column: 2; justify-self: start; align-self: start; margin-top: 10px; }
+/* any screen wider than it is tall (a computer, a tablet or phone on its side): Hux on the left, her bubble on the right
+   with its tail pointing back at her, Open the map under it */
+@media (min-aspect-ratio: 1/1) and (min-width: 560px) {
+  #pop-hux .note { width: min(90vw, 860px); grid-template-columns: auto minmax(0, 1fr); column-gap: 26px; }
+  #pop-hux .hux-big { grid-row: 1 / 3; grid-column: 1; width: min(40vw, 400px, calc((100dvh - 200px) * 1.078)); margin: 0; align-self: center; }
+  #pop-hux .hux-chat, #pop-hux .hux-chat.long { grid-row: 1; grid-column: 2; min-height: 0; padding-left: .8em; align-self: end; margin: 0; }
+  #pop-hux .hux-go { grid-row: 2; grid-column: 2; justify-self: start; align-self: start; width: auto; margin: 14px 0 0 .8em; }
   #pop-hux .back-to { grid-column: 1 / -1; }
-  .hux-msg { transform-origin: 0 50%; }
-  .hux-msg .tail.down { display: none; }
+  #pop-hux .hux-msg, #pop-hux .hux-chat.long .hux-msg { width: auto; text-align: left; transform-origin: 0 50%; font-size: clamp(15px, 1.5vw, 21px); padding: .55em .85em; }
+  #pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 1.2vw, 18px); }   /* (her longest line keeps its two lines) */
+  .hux-chat .hux-msg .tail.down { display: none; }
   .hux-msg .tail.side { display: block; right: calc(100% - 1px); top: .5em; width: .7em; height: .84em; scale: -1 1; }
 }
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
@@ -574,7 +583,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 <style>
 /* ---- THE POPUPS: built like THE SPEAK's (the room dimmed and blurred behind, a card, a crystal button, a round x) ---- */
 dialog.pop { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; box-sizing: border-box;
-  background: rgba(6,6,8,.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: var(--ink); overscroll-behavior: contain; }
+  background: rgba(6,6,8,.84); color: var(--ink); overscroll-behavior: contain; }
 dialog.pop[open] { display: grid; place-items: center; animation: fade .35s ease-out; }
 /* (Kathi, Dec 15: the Music and Sound buttons always in the top right corner, in every card too) a card always starts
    below them, so a tall one's x never slips under them */
@@ -583,7 +592,11 @@ dialog.pop { overflow-x: hidden; }   /* (Dec 16: a card as wide as a phone let i
 dialog.pop[open] { grid-template-columns: minmax(0, 1fr); }
 dialog.pop > .box { max-width: 100%; grid-template-columns: minmax(0, auto); }
 dialog.pop > .box > .note { max-width: 100%; }   /* (and no card is ever wider than the room it has) */
-dialog.pop::backdrop { background: transparent; }
+/* (Dec 16) the blur is on the sheet behind the card (::backdrop), not on the card: a blur on the card itself pinned the
+   corner's Map, Music and Sound buttons to the card, so they scrolled away with it. (opacity .999 on the card:
+   too little to see, but it keeps the glass inside as clear as before; without it the panes turn milky.) */
+dialog.pop { opacity: .999; }
+dialog.pop::backdrop { background: transparent; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 @keyframes fade { from { opacity: 0; } }
 .box { position: relative; display: grid; justify-items: center; gap: 18px; outline: none; animation: pop .35s cubic-bezier(.2,.7,.2,1); }
 @keyframes pop { from { opacity: 0; scale: .92; } }
@@ -680,7 +693,7 @@ dialog.pop { overflow-y: auto; }
 .hc-picks { width: 100%; box-sizing: border-box; margin-top: 12px; }
 .hc-picks[hidden] { display: none; }
 .hc-picks .pick { min-height: 40px; padding: 10px 8px; }
-.hc-acts { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+.hc-acts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 10px; } .hc-acts .go { padding-left: 6px; padding-right: 6px; gap: .6em; }
 .hc-acts .hc-save { grid-column: 1 / -1; }
 .hc-acts .go:disabled { opacity: .45; cursor: default; }
 .hc-note { margin: 10px 0 0; }
@@ -749,7 +762,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .mk-burst { position: absolute; inset: 0; pointer-events: none; }
 .mk-burst i { position: absolute; left: 50%; top: 42%; font-style: normal; font-size: 15px; color: #fff; text-shadow: 0 0 8px #fff, 0 0 16px rgba(170,205,255,.95); animation: mk-pop .9s ease-out forwards; }
 @keyframes mk-pop { from { transform: translate(-50%, -50%) scale(.3); opacity: 1; } to { transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.1); opacity: 0; } }
-.note .mk-plate { margin: 12px 0 0; }
+.note .mk-plate { margin: 12px auto 0; }
 .mk-plate span { display: block; font: 700 9px/1 var(--display); letter-spacing: .32em; text-transform: uppercase; color: var(--gold); }
 .mk-plate em { display: block; margin-top: 6px; font: italic 500 25px/1.1 "Cormorant Garamond", Georgia, serif; color: #fff; text-shadow: 0 0 14px rgba(185,215,255,.75); }
 .mk-plate small { display: block; margin-top: 4px; font: 400 12px/1.35 var(--body); color: rgba(235,243,255,.85); }
@@ -772,7 +785,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .mk-chip .lk-badge { position: absolute; top: -3px; right: -1px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
   background: rgba(12,14,26,.8); box-shadow: 0 0 0 1px rgba(217,180,95,.55); }
 .mk-chip .lk-badge .lk { width: 11px; height: 11px; margin: 0; vertical-align: 0; }
-.mk-hint { margin: 8px 0 0 !important; } .mk-hint .lk { margin: 0 .3em 0 0; }
+.mk-hint { margin: 8px auto 0 !important; } .mk-hint .lk { margin: 0 .3em 0 0; }
 .mk-chip .tile { width: 62px; height: 62px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; }
 .mk-chip .tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
 .mk-chip .tile .hd { width: 100%; height: 100%; background-repeat: no-repeat; }   /* a gown's own picture, up close on the head */
@@ -1301,6 +1314,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-sky i { position: absolute; width: var(--s); height: var(--s); translate: -50% -50%; background: #fff;
   clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
   filter: drop-shadow(0 0 3px rgba(200,215,255,.9)); opacity: .8; animation: soar-twinkle 3.4s ease-in-out var(--d) infinite; }
+@keyframes soar-twinkle { 0%, 100% { opacity: .75; scale: 1; } 50% { opacity: .2; scale: .55; } }   /* (the stars' twinkle, on every bulb card: it used to live with the Now Soaring card) */
 .tree-sky i { background: #f6d98e; filter: drop-shadow(0 0 4px rgba(255,214,130,.95)); }   /* (gold, mostly) */
 .tree-sky i:nth-child(4n) { background: #fff; filter: drop-shadow(0 0 3px rgba(255,240,250,.9)); }
 #pop-tree .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
@@ -1309,7 +1323,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    under the buttons: the previous book, a dot for each book (the one you're on is gold), the next book. A swipe left or
    right on the card does the same, and so do the arrow keys. The new card slides in from the side it came from. Back
    still goes where it went before (Merch, usually): swiping isn't a step back. (BOOK_ROW, in the script.) */
-.bk-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 0 !important; }
+.bk-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px auto 0 !important; }
 .bk-nav .bk-step { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
   font: 400 20px/1 var(--body); }
 .bk-nav .bk-step svg { width: 12px; height: 12px; }
@@ -1325,7 +1339,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 @keyframes bk-in-l { from { opacity: 0; translate: -48px 0; } }
 @media (prefers-reduced-motion: reduce) { .print-card.bk-in-r .box, .print-card.bk-in-l .box { animation: fade .2s ease-out; } }
 #pop-tree .note h2, #pop-tree .back-to, #pop-tree .tree-sub, .pop.print-card .note h2 { text-shadow: 0 1px 8px rgba(0,0,0,.85); }
-#pop-tree .tree-sub { margin: 2px 0 6px !important; }
+#pop-tree .tree-sub { margin: 2px auto 6px !important; }
 .tree-lights { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
 .tree-lights i { position: absolute; width: calc(var(--r) * 2); height: calc(var(--r) * 2); translate: -50% -50%; border-radius: 50%;   /* a frosted globe: its glass, its highlight, its halo */
   background: radial-gradient(circle at 34% 30%, rgba(255,255,255,.75) 0 14%, transparent 22%),
@@ -1339,19 +1353,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      230 px wide, and always in the middle: Dec 16, Kathi's phone on its side showed a tiny tree in the corner) */
 /* MERCH ON A SHORT, WIDE SCREEN (a phone on its side, an iPad on its side under the browser's bars): the words on the
    left, the tree on the right, as tall as the screen allows, so it all fits without scrolling */
-@media (orientation: landscape) and (max-height: 760px) {
-  #pop-tree.pop .note { width: min(100%, 720px); display: grid; grid-template-columns: 1fr auto; grid-auto-rows: auto; align-content: center; column-gap: 18px;
+@media (orientation: landscape) and (max-height: 800px) and (min-width: 640px) {
+  #pop-tree.pop .note { width: min(720px, calc(100vw - 144px)); display: grid; grid-template-columns: 1fr auto; grid-auto-rows: auto; align-content: center; column-gap: 18px;
     padding: 28px 34px 30px; }
   #pop-tree.pop .note > * { grid-column: 1; }
   #pop-tree.pop .note > .tree-stage { grid-column: 2; grid-row: 1 / span 6; align-self: center; left: 0; translate: none; margin: 0;
     width: min(380px, max(190px, calc((100dvh - 160px) * 0.8354))); }
 }
-@media (orientation: landscape) and (max-height: 520px) {
-  /* (a phone on its side: the cards start at the top, between the Music and Sound buttons on the right and the room's
-     edge, so the x never slips under them) */
-  dialog.pop:not(#pop-theater) { padding: 12px 116px; }
-  #pop-tree.pop .note > .tree-stage { width: max(190px, calc((100dvh - 96px) * 0.8354)); }
-}
+/* (a phone on its side: see EVERY CARD FITS ITS SCREEN, after the last card) */
 .tree-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 16px rgba(60,20,40,.35)); }
 /* (Dec 15, Kathi: the shelf took too long) the shelf's picture loads quietly while the guest is still in the hall (THE
    SHELF, ON ITS WAY, in the script), so it's usually there before Merch opens; if not, "Teleporting . . ." (the hall's
@@ -1400,7 +1409,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-book:focus-visible { outline: none; } .tree-book:focus-visible .tb-cover img { outline: 2px solid var(--gold); outline-offset: 2px; }
 @media (min-width: 900px) { #pop-tree .note { width: 460px; padding: 54px 48px 60px; } }
 @media (prefers-reduced-motion: reduce) { .tree-lights i, .tree-sky i, .tree-candle::before { animation: none; } .tree-glints { display: none; } }
-.hs-sub { margin: -4px 0 0 !important; font: 500 12px/1.3 var(--display) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.hs-sub { margin: -4px auto 0 !important; font: 500 12px/1.3 var(--display) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 /* THE PAPERBACK: Lulu's button, stacked up to 600 px wide; side by side (780 px) on a computer */
 .lulu-slot { width: 100%; max-width: 600px; margin: 4px auto 0; }
 .lulu-slot:empty { display: none; }
@@ -1415,7 +1424,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .wall-card.mine figcaption { color: var(--gold); }
 /* THE WALL'S SLIDESHOW (Kathi, Dec 14): a cover up close has an arrow either side, and a swipe sideways (or a trackpad's
    sideways scroll, or the arrow keys) turns to the next cover on the Wall; "3 of 12" under it */
-.cv-stage { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cv-stage { position: relative; display: grid; grid-template-columns: 34px auto 34px; grid-template-areas: "prev cover next" ". count ."; align-items: center; justify-content: center; column-gap: 10px; }
+#cv-prev { grid-area: prev; } #cv-img { grid-area: cover; } #cv-next { grid-area: next; } #cv-count { grid-area: count; }
+/* on a phone the cover takes the card's whole width, so the arrows go under it, either side of "1 of 8" (Dec 16: beside the
+   cover they landed on the bulbs) */
+@media (max-width: 599px) { .cv-stage { grid-template-columns: 1fr auto 1fr; grid-template-areas: "cover cover cover" "prev count next"; column-gap: 18px; row-gap: 12px; }
+  #cv-prev { justify-self: end; } #cv-next { justify-self: start; }
+  .cv-stage .cv-count { margin: 0 !important; min-width: 5em; text-align: center; } }
 .cv-stage .h-cover { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .cv-step { flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(217,180,95,.5);
   background: rgba(20,16,12,.7); color: #f4f1ea; cursor: pointer; }
@@ -1792,7 +1807,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="go crystal hc-save" type="button" id="hc-go">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
     </div>
     <p class="fine hc-note" id="hc-note" hidden>Your picture is saved and its words are copied: add them to your post.</p>
-    <p class="back-to"><button type="button" data-back>&larr;&#xFE0E; Back</button></p>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 <!-- HUX'S CARD (Kathi, Dec 16): opened by tapping Hux in the hall. Her hello in a frosted glass bubble, and its button
@@ -1802,10 +1817,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
     <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
-      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt.</span></div>
+      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map is in upper right corner, next to Music and Sound buttons.</span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
     <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
-    <p class="back-to"><button type="button" data-back>&larr;&#xFE0E; Back</button></p>
+    <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 <!-- THE PREVIEWS (Kathi, Dec 16: "have the merch link to the previews"): each book's Preview button opens the real
@@ -1835,8 +1850,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="cv-step" id="cv-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
       <img class="h-cover" id="cv-img" alt="" draggable="false">
       <button class="cv-step" id="cv-next" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
+      <p class="fine cv-count" id="cv-count" aria-live="polite"></p>
     </div>
-    <p class="fine cv-count" id="cv-count" aria-live="polite"></p>
     <p class="fine" id="cv-hint" hidden>Tap the cover to turn it over.</p>
     <p class="say" id="cv-say" hidden></p>
     <!-- YOURS (Kathi, Dec 14): only on the phone or computer this cover was hung from (see YOURS in the script) -->
@@ -1860,6 +1875,120 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
   </div>
 </div></dialog>
+
+<style>
+/* ---- EVERY CARD FITS ITS SCREEN (Kathi, Dec 16: "the cards need to adapt to the screen width") ----
+   Everything about how wide a card is on each shape of screen, in one place. It comes after every card's own styles, so
+   it has the last word. Three shapes:
+     1  A PHONE HELD UPRIGHT   one column, every card the same 92% of the phone's width.
+     2  A TABLET HELD UPRIGHT  still one column, but the card and its picture grow with the screen.
+     3  WIDER THAN IT IS TALL  (computers, and tablets or phones on their side) two columns: the picture on the left, the
+                               words and buttons on the right, so the picture is big and no button is below the fold.
+   HOW A PICTURE KNOWS ITS SIZE. Its height is what's left of the screen after everything else:
+        the screen (100dvh) - the space around the card (--edge) - the card's own padding (--pad)
+   and its width is that height times its shape (a cover is 816 wide for every 1056 tall, so x .773; the Share picture is
+   4 by 5, so x .8). min( ) then stops it from taking more than its share of the width (vw = 1% of the screen's width).
+   TO CHANGE A SIZE: find the card's name below (#pop-cover is the Guestbook's cover, #pop-vol1 is Vol. 1 ...) and change
+   its numbers. 92vw = 92% of the screen's width. */
+dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
+
+/* 1 · A PHONE HELD UPRIGHT: one width for every card (they were 86%, 90% or 92% before, so walking from one card to the next
+   the edges jumped) */
+@media (max-width: 599px) { dialog.pop > .box > .note, #pop-cover .cv-acts { width: min(92vw, 520px) !important; } }
+
+/* 2 · A TABLET HELD UPRIGHT */
+@media (min-width: 600px) and (max-aspect-ratio: 1/1) and (min-height: 800px) {
+  #pop-hux .note, #pop-booth .note, #pop-hc .note, #pop-soaring .note, #pop-cover .note, #pop-cover .cv-acts,
+  #pop-vol1 .note, #pop-s1 .note, #pop-s2 .note, #pop-hs .note, #pop-lulu .note { width: min(78vw, 640px); }
+  #pop-pets .note, #pop-soar .note, #pop-hang .note { width: min(86vw, 700px); }
+  #pop-hux .note { --hw: min(70%, 400px); }
+  #pop-cover .h-cover { width: min(52vw, 480px, calc((100dvh - 600px) * .773)); }
+  .v1-cover { width: min(48vw, 400px, calc((100dvh - 520px) * .773)); }
+  #pop-hc .hc-img { width: min(100%, 520px, calc((100dvh - 400px) * .8)); }
+  #pop-booth .mirror { width: min(44vw, 340px, calc((100dvh - 600px) * .75)); }
+  #pop-booth .print { width: min(56vw, 420px, calc((100dvh - 560px) * .773)); }
+  #pop-tree .note { width: min(90vw, 780px, calc((100dvh - 318px) * .8354 + 28px)); padding: 46px 36px 50px; }
+  #pop-tree .tree-stage { width: min(calc(100% + 44px), calc((100dvh - 318px) * .8354)); }
+}
+/* from a small tablet up: the seven pets' looks two across, the last one the whole row */
+@media (min-width: 600px) { .pet-looks { grid-template-columns: 1fr 1fr; } .pet-looks > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+/* 3 · WIDER THAN IT IS TALL */
+@media (min-aspect-ratio: 1/1) and (min-width: 640px) {
+  /* A PICTURE AND ITS WORDS: the Guestbook's cover, the four books and the Share card. The picture takes the left column
+     from top to bottom; everything else stacks in the right one, centred (the 1fr rows above and below are springs). */
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) .note { display: grid; width: fit-content; max-width: 100%;
+    grid-template-columns: auto minmax(0, var(--words)); grid-template-rows: 1fr repeat(14, auto) 1fr; column-gap: clamp(22px, 3vw, 46px); }
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs) .note { padding: calc(var(--pad) / 2) clamp(40px, 3.4vw, 58px); }
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) .note > :not(.tree-sky):not(.tree-lights) { grid-column: 2; min-width: 0; }
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) .note > .kicker { align-self: end; }
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) .note > :is(.cv-stage, .v1-cover, .hc-img):not(.tree-sky):not(.tree-lights) {
+    grid-column: 1; grid-row: 1 / -1; align-self: center; margin: 0; }
+  :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) h2 { font-size: clamp(22px, 2.3vw, 42px); }
+  #pop-cover #cv-sides { justify-self: center; }
+  #pop-cover .h-cover { width: min(calc((100dvh - var(--edge) - var(--pad) - 108px) * .773), 38vw, 760px); margin: 0; }   /* (108: the count under it, and the two buttons under the card) */
+  .v1-cover { width: min(calc((100dvh - var(--edge) - var(--pad)) * .773), 42vw, 760px); }
+  #pop-hc .hc-img { width: min(calc((100dvh - var(--edge) - 52px) * .8), 44vw, 800px); }
+  /* THE PHOTOBOOTH: your photo on the left, the words and buttons on the right; once it's made, your print on the left */
+  #pop-booth .note { width: min(88vw, 880px); } #pop-booth .note:has(#b-print:not([hidden])) { width: min(92vw, 1040px); }
+  #b-own, #b-print { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: clamp(22px, 3vw, 44px); }
+  #b-own > *, #b-print > * { grid-column: 2; }
+  #b-own > .mirror { grid-column: 1; grid-row: 1 / -1; width: min(calc((100dvh - var(--edge) - 330px) * .75), 36vw, 480px); min-width: 150px; align-self: center; }
+  #b-own > #b-tip { align-self: end; } #b-own > .check { justify-self: center; }
+  #b-print > .print { grid-column: 1; grid-row: 1 / -1; width: min(calc((100dvh - var(--edge) - 160px) * .773), 38vw, 620px); align-self: center; }
+  #b-print > .dev, #b-print > #b-after { grid-row: 1 / -1; align-self: center; }   /* ("Developing . . .", then the buttons, in the same place) */
+  /* HANG YOUR COVER: the words four across; the steps that show your cover get the same two columns */
+  #pop-hang .note { width: min(88vw, 880px); }
+  #h-words { grid-template-columns: repeat(4, 1fr); } #h-words .pick[data-w="*"] { grid-column: 1 / -1; }
+  #pop-hang .note:has(section:is([data-step="front"], [data-step="review"], [data-step="done"]):not([hidden])) { width: min(92vw, 1080px); }   /* (:has: while one of these steps shows) */
+  #pop-hang section:is([data-step="front"], [data-step="review"], [data-step="done"]) { display: grid; grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: 1fr repeat(12, auto) 1fr; column-gap: clamp(22px, 3vw, 44px); }
+  #pop-hang section:is([data-step="front"], [data-step="review"], [data-step="done"]) > * { grid-column: 2; min-width: 0; }
+  #pop-hang section > .kicker { align-self: end; } #pop-hang section > .fmt { justify-self: center; }
+  #pop-hang section > .h-cover { grid-column: 1; grid-row: 1 / -1; align-self: center; margin: 0; width: min(calc((100dvh - var(--edge) - 60px) * .773), 38vw, 620px); }
+  /* THE WORDS-ONLY CARDS: the four AI steps two by two, the pets' looks two across, Now Soaring wider */
+  #pop-soar .note { width: min(88vw, 900px); } .steps { grid-template-columns: 1fr 1fr; }
+  #pop-pets .note { width: min(88vw, 760px); }
+  #pop-soaring .note { width: clamp(440px, 42vw, 640px); }
+}
+/* MERCH: the tree grows with the screen's height, and its card with it (shorter screens have the words beside the tree:
+   see MERCH ON A SHORT, WIDE SCREEN) */
+@media (min-aspect-ratio: 1/1) and (min-height: 801px) { #pop-tree .note { width: min(92vw, max(460px, calc((100dvh - 318px) * .8354 + 52px))); padding-top: 46px; padding-bottom: 50px; }
+  #pop-tree .tree-stage { width: min(calc(100% + 44px), calc((100dvh - 318px) * .8354)); } }
+/* VERY BIG SCREENS: the words-only cards are drawn larger, so they read from a desk chair */
+@media (min-width: 1800px) and (min-height: 950px) { :is(#pop-soar, #pop-pets, #pop-soaring) .box { zoom: 1.2; } }
+@media (min-width: 2400px) and (min-height: 1200px) { :is(#pop-soar, #pop-pets, #pop-soaring) .box { zoom: 1.4; } }
+
+/* 3b · A PHONE ON ITS SIDE: wide but very short, so every card uses the full height: the corner's three buttons stack (Map,
+   Music, Sound, top to bottom) to give the card their width, and the space around things is tighter */
+@media (orientation: landscape) and (max-height: 559px) {
+  dialog.pop { --edge: 28px; --pad: 72px; --words: clamp(190px, 34vw, 340px); }
+  dialog.pop:not(#pop-theater):not(#pop-news) { padding: 16px calc(max(12px, env(safe-area-inset-right, 0px)) + 56px) 12px; }
+  dialog.pop:not(#pop-theater):not(#pop-news) .nr-sound-bar { flex-direction: column; }
+  .wall-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  #pop-cover .note .fine, :is(#pop-vol1, #pop-s1, #pop-s2, #pop-hs) .bk-nav { margin-top: 4px !important; }
+  #pop-hux .note { padding: 30px 34px; }
+  :is(#pop-tree, #pop-vol1) .note p.kicker { font-size: 11px; letter-spacing: .1em; }
+  .mk-style.three button { padding-left: 10px; padding-right: 10px; letter-spacing: .08em; }
+  #pop-tree.pop .note > .tree-stage { width: max(190px, calc((100dvh - 100px) * .8354)); }
+  #cv-mine > .acts { grid-template-columns: 1fr 1fr; } #cv-mine > .acts > #cv-share { grid-column: 1 / -1; }   /* (Share, then Change it | Take it down side by side) */
+}
+/* ...and there the Dressing Room, the Glam Chair and the review card get the computer's two columns too: the mirror (or
+   the look's picture) on the left, staying put while the choices scroll on the right */
+@media (orientation: landscape) and (max-height: 559px) and (min-width: 640px) {
+  #pop-dressing .note, #pop-glam .note, #pop-review .note { width: 100%; padding: 18px 22px 20px; }
+  #d-screen { display: grid; grid-template-columns: min(calc((100dvh - 60px) * 880 / 1120), 40vw) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  #d-screen > * { grid-column: 2; min-width: 0; }
+  #d-screen > .mk-mirror { grid-column: 1; grid-row: 1 / span 9; margin: 4px 0 0; position: sticky; top: 4px; }
+  #d-screen > .mk-style, #d-screen > .mk-plate { justify-self: center; } #d-screen > .mk-style { margin-top: 4px; }
+  #pop-review .note { display: grid; grid-template-columns: min(calc((100dvh - 70px) * 3 / 4), 38vw) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  #pop-review .note > * { grid-column: 2; min-width: 0; }
+  #pop-review .note > .kicker, #pop-review .note > h2 { grid-column: 1 / -1; }
+  #pop-review .rv-pic { grid-column: 1; grid-row: 3 / span 4; margin: 4px 0 0; position: sticky; top: 4px; }
+  #pop-review .rv-frame { width: 100%; } #pop-review .rv-mode { justify-self: center; } #pop-review .rv-list { margin-top: 0; }
+}
+</style>
+
 
 
 <script>
@@ -3957,27 +4086,29 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   hux.addEventListener("click", () => { if (!hux.disabled) { open("hux"); huxPlay(); } });
   $("hux-map").addEventListener("click", () => { $("pop-hux").close(); mapReady().then(m => m.open(true)); });
   /* HUX'S LINES (Kathi, Dec 16), as Kathi says hello at THE SPEAK's Dollar Bill Bar: the typing dots, then each line in
-     turn in the one bubble, up about a third of a second a word plus a second (1.8 to 5.2 s); with the last line,
-     Open the map comes in, and the last line stays. Each time her card opens it starts from the top; tapping the
-     bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.) */
-  const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt."];
-  const huxMsg = $("hux-msg"), huxGo = $("hux-go"); let huxRun = 0;
+     turn in the one bubble, up about a third of a second a word plus a second (1.8 to 5.2 s); the last line stays.
+     Open the map is under her from the moment the card opens (Kathi, Dec 16). Each time her card opens it starts from
+     the top; tapping the bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.)
+     To change what she says, change the words between the quotes; \n starts a new line inside a bubble. */
+  const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt.",
+                    "Map is in upper right corner\n...next to Music and Sound buttons"];
+  const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
   const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
-  const huxLine = t => { const w = huxMsg.querySelector(".words"), n = w.cloneNode(); n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); };   // (a new node, so it fades up again)
-  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxGo.classList.add("in"); };
+  const huxLine = t => { huxMsg.parentElement.classList.toggle("long", t.includes("\n")); const w = huxMsg.querySelector(".words"), n = w.cloneNode(); n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); };   // (a new node, so it fades up again)
+  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxDone = true; };
   async function huxPlay() {
-    const r = ++huxRun; huxMsg.classList.remove("in", "typing"); huxGo.classList.remove("in");
+    const r = ++huxRun; huxDone = false; huxMsg.classList.remove("in", "typing"); huxMsg.parentElement.classList.remove("long");
     await huxWait(350); if (r !== huxRun) return;
     huxMsg.classList.add("in", "typing"); await huxWait(900);
     for (let i = 0; i < HUX_SAYS.length; i++) {
       if (r !== huxRun) return;
       huxLine(HUX_SAYS[i]);
-      if (i === HUX_SAYS.length - 1) { huxGo.classList.add("in"); return; }
+      if (i === HUX_SAYS.length - 1) { huxDone = true; return; }
       await huxWait(huxRead(HUX_SAYS[i]));
     }
   }
-  huxMsg.addEventListener("click", () => { if (!huxGo.classList.contains("in")) huxEnd(); });
+  huxMsg.addEventListener("click", () => { if (!huxDone) huxEnd(); });
   $("pop-hux").addEventListener("close", () => { huxRun++; });
 
   /* THE PREVIEWS (Kathi, Dec 16): a book's Preview button opens the Newsstand popup at that book (the address's #key
@@ -5069,7 +5200,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      on the way back to Daydream St. and on the theater's doors, and the holiday music, which carries on from the Trading Post
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
-<script src="/thetradingpost/assets/sound.js?v=6" defer></script>
-<script src="/thetradingpost/assets/map.js?v=6" defer></script>
+<script src="/thetradingpost/assets/sound.js?v=7" defer></script>
+<script src="/thetradingpost/assets/map.js?v=7" defer></script>
 </body>
 </html>
