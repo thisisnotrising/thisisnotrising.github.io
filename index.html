@@ -271,11 +271,10 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
    by its left side, 12px in from the screen's edge on a phone (the same sum as Get your wings, from the left), never
    further left than the staircase (18%): on a tablet the whole picture shows, and Merch is to its left. From
    Dec 20 (and backstage), like the map. */
-.float.m { left: max(18%, calc(var(--w) * var(--cx) - 50vw + 12px)); top: 44.5%; translate: 0 -50%; }
 .float[hidden] { display: none !important; }
 /* a phone: only the middle of the room shows (about 21% to 83% across), so Get your wings rises over the balcony,
    clear of Get your crown, and points down and right, to the rack at the screen's edge */
-@media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } .float.m { top: 46%; } }   /* (Open the Map: under the left Nebula Theater sign, over the staircase) */
+@media (max-aspect-ratio: 3/4) { .float.r { top: 38.5%; } .float.r .arw { rotate: 45deg; } }
 /* ---- THE WIDE MAP (1672 x 941: laptops, computers, tablets and phones on their side) ---- */
 @media (min-aspect-ratio: 7/6) {
   .at-wall   { left: 21.9%; top: 44%;   width: 3.1%;  height: 36%; }     /* (the guestbook between the new tree and the stairs; behind the stairs it's theirs) */
@@ -306,11 +305,10 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   .float.r { top: 46.5%; right: max(9%, calc(var(--w) * (1 - var(--cx)) - 50vw + 12px)); }
   .float.r .arw { rotate: 90deg; }
   .float.c { left: calc(72.2% + 18.5px); top: 49.5%; }
-  .float.m { left: 25%; top: 46.5%; }                                 /* (over the top of the spiral staircase) */
 }
 /* a phone on its side: the floating signs are big for so short a picture, so they part: Get your crown rises over the
    balcony's edge, Get your wings drops to the top of the rack */
-@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } .float.m { top: 50.5%; } }
+@media (max-height: 560px) and (min-aspect-ratio: 7/6) { .float.c { top: 47%; } .float.r { top: 50.5%; } }
 
 /* ---- SCROLL DOWN: the cue at the bottom of the first screen; it fades once you start walking down ---- */
 .cue { position: fixed; z-index: 5; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); transform: translateX(-50%); margin: 0;
@@ -350,7 +348,6 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
     <button class="sign" id="sign" type="button" disabled aria-label="Get Ready (To soar) With Me"><span>Get Ready</span><small>(To soar)</small><span>With Me</span><i class="spark" aria-hidden="true">&#x2726;&#xFE0E;</i></button>
     <button class="float crystal r" type="button" data-pop="dressing">Get your wings<svg class="arw"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
     <button class="float crystal c" type="button" data-pop="glam">Get your crown<svg class="arw" style="rotate:90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
-    <button class="float crystal m" id="map-float" type="button" hidden>&#x2726;&#xFE0E; Open the Map<i class="glint" aria-hidden="true"></i></button>
   </div>
 </main>
 <p class="cue label" id="cue" aria-hidden="true">Scroll down</p>
@@ -553,6 +550,7 @@ dialog.pop { overflow-y: auto; }
 .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .socials[hidden] { display: none; }
 .socials .go { padding: 11px 8px; font-size: 10px; }
+#cv-keepers { display: contents; } #cv-keepers[hidden] { display: none; }   /* (SAVE on their own cover: its button and menu sit in the card's row of buttons) */
 /* once developed, switching between the print and the cover is quick */
 .print.done .ph img { transition: filter .4s; }
 /* the render list's rows: a code on the left, a name on the right */
@@ -1122,7 +1120,15 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         <button class="go crystal" type="button" data-next="wall">See the guestbook <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       </div>
       <p class="fine" id="h-mine" hidden>Changed your mind? <button class="link" type="button" id="h-mine-go">Change it or take it down</button> from this phone or computer. Anywhere else, message Kathi on Substack.</p>
-      <div class="go-panel crystal acts"><button class="go crystal" type="button" id="h-class">Your photo strip <span aria-hidden="true">&#x2193;&#xFE0E;</span></button></div>
+      <div class="go-panel crystal acts">
+        <button class="go crystal" type="button" id="h-keep-save" aria-expanded="false" aria-controls="h-keep-saves">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+        <div class="socials" id="h-keep-saves" role="group" aria-label="Save your print" hidden>
+          <button class="go crystal" type="button" data-save="cover">B&amp;W cover</button>
+          <button class="go crystal" type="button" data-save="colourcover">Colour cover</button>
+          <button class="go crystal" type="button" data-save="colour">Polaroid</button>
+          <button class="go crystal" type="button" data-save="strip">Photo strip</button>
+        </div>
+      </div>
       <!-- THE OFFER (Kathi's meeting, Dec 13): the one ask at the Ball, after the guest has their cover (never on it) -->
       <div class="v1-offer">
         <img src="assets/img/nebula9/vol1-cover.webp" alt="The cover of NOT RISING Vol. 1" loading="lazy" decoding="async">
@@ -1135,7 +1141,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 
 <style>
 /* ---- THE OFFER and THE VOL. 1 CARD (Kathi's launch meeting, Dec 13; the Yearbook waits for New Year's, Dec 14) ----
-   - After they hang: "Your photo strip" (THE PHOTO STRIP), and the one offer
+   - After they hang: Save (their four prints, SAVE in the script), and the one offer
      at the Ball: Vol. 1's cover and "Meet the 20 humans who were on it first", opening the Vol. 1 card.
    - The Vol. 1 card (#pop-vol1): the cover, a line about the book, a button for every way to buy it whose link is
      filled in (VOL1 in the script: none shows until its link is there, and none before Dec 20), Preview (once Vol. 1's
@@ -1645,7 +1651,13 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <!-- YOURS (Kathi, Dec 14): only on the phone or computer this cover was hung from (see YOURS in the script) -->
     <div id="cv-mine" hidden>
       <div class="go-panel crystal acts">
-        <button class="go crystal" type="button" id="cv-strip" hidden>Your photo strip <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+        <span id="cv-keepers" hidden><button class="go crystal" type="button" id="cv-keep-save" aria-expanded="false" aria-controls="cv-keep-saves">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+          <div class="socials" id="cv-keep-saves" role="group" aria-label="Save your print" hidden>
+            <button class="go crystal" type="button" data-save="cover">B&amp;W cover</button>
+            <button class="go crystal" type="button" data-save="colourcover">Colour cover</button>
+            <button class="go crystal" type="button" data-save="colour">Polaroid</button>
+            <button class="go crystal" type="button" data-save="strip">Photo strip</button>
+          </div></span>
         <button class="go crystal" type="button" id="cv-change">Change it <span aria-hidden="true">&#x21BA;&#xFE0E;</span></button>
         <button class="go crystal" type="button" id="cv-down">Take it down</button>
       </div>
@@ -3729,11 +3741,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const star = id => { if (!isOpen()) return; if (window.NRMap) window.NRMap.stamp(id); else (window.NRMapQ = window.NRMapQ || []).push(id); };
   const mapReady = () => new Promise(res => { if (window.NRMap) res(window.NRMap); else addEventListener("nr-map-ready", () => res(window.NRMap), { once: true }); });
   const paintMapBtn = () => {
-    const m = window.NRMap; $("map-btn").hidden = $("map-float").hidden = !m || !isOpen();
+    const m = window.NRMap; $("map-btn").hidden = !m || !isOpen();   // (Dec 16: no "Open the Map" sign in the hall any more: too busy; the menu's Map row is the way)
     if (m) $("map-btn-n").textContent = `· ${m.lit()} of ${m.total}`;
   };
   mapReady().then(m => { m.local("nebula", name => open(name)); m.onChange(paintMapBtn); paintMapBtn(); });
-  [$("map-btn"), $("map-float")].forEach(b => b.addEventListener("click", () => { if (window.NRMap) window.NRMap.open(); }));
+  $("map-btn").addEventListener("click", () => { if (window.NRMap) window.NRMap.open(); });
   const GO = (() => { try { const g = new URLSearchParams(location.search).get("go"); return /^(dressing|glam|booth|wall|vol1|tree|s1|s2|hs|theater)$/.test(g || "") ? g : ""; } catch (e) { return ""; } })();
   if (GO) try { const u = new URL(location.href); u.searchParams.delete("go"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
   const mapArrive = () => {
@@ -4038,12 +4050,26 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     try { await saveImage(await makeStrip(p), "NOT RISING Winter Ball photo strip.jpg", STRIP_SAY); } catch (e) {}
     b.disabled = false; b.innerHTML = label;
   };
-  $("h-class").addEventListener("click", () => saveStrip($("h-class"), urls));
+  /* SAVE (Kathi, Dec 16: "Remove the 'your photo strip' option and replace with Save (pops up to the menu like in
+     Photobooth to save b&w, color, photo strips, and Polaroid)"): after hanging, and on their own cover on the Wall, Save
+     opens the four prints, two by two (like Share's socials); each one saves (the share menu on a phone, a download on a
+     computer). prints() gives that place's prints: the ones just made, or the ones kept on this phone (PRINTS). */
+  const SAVE_NAME = { cover: "cover", colourcover: "colour cover", colour: "Polaroid", strip: "photo strip" };
+  const saveMenu = (pre, prints) => {
+    const btn = $(pre + "-save"), menu = $(pre + "-saves");
+    btn.addEventListener("click", () => { menu.hidden = !menu.hidden; btn.setAttribute("aria-expanded", String(!menu.hidden)); });
+    menu.addEventListener("click", async e => {
+      const b = e.target.closest("[data-save]"), p = prints(); if (!b || !p) return;
+      if (b.dataset.save === "strip") return saveStrip(b, p);
+      if (p[b.dataset.save]) await saveImage(p[b.dataset.save], `NOT RISING Winter Ball ${SAVE_NAME[b.dataset.save]}.jpg`);
+    });
+  };
+  saveMenu("h-keep", () => urls);
 
   /* YOURS (Kathi, Dec 14: "when they hang it up on the wall, they have an option to remove or change it"). When the
      Wall's script takes a cover, it answers with the cover's id and a private key. The page keeps both on the guest's
      own phone or computer (KEEP "mine", up to 10 covers, so a guest and their pet can both hang), and their three prints
-     (PRINTS), so from there their cover on the Wall says "Yours" and its card offers their photo strip, Change it
+     (PRINTS), so from there their cover on the Wall says "Yours" and its card offers Save (their four prints), Change it
      and Take it down. The key never shows anywhere, and without it nobody else can change or take down their cover.
      From any other phone or computer, they message Kathi and she unticks Show.
        Change it: the Photobooth, saying "Changing your cover"; the new cover they hang takes the old one's place
@@ -4073,10 +4099,10 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   const cvsay = t => { $("cv-say").textContent = t; $("cv-say").hidden = !t; };
   const paintMine = () => {
     const rec = cv && mineOf(cv.w.id);
-    $("cv-mine").hidden = !rec; $("cv-sure").hidden = true; $("cv-strip").hidden = true;
-    if (rec) PRINTS.get(rec.id).then(p => { if (cv && cv.w.id === rec.id) { cv.prints = p; $("cv-strip").hidden = !p; } });
+    $("cv-mine").hidden = !rec; $("cv-sure").hidden = true; $("cv-keepers").hidden = true; $("cv-keep-saves").hidden = true; $("cv-keep-save").setAttribute("aria-expanded", "false");
+    if (rec) PRINTS.get(rec.id).then(p => { if (cv && cv.w.id === rec.id) { cv.prints = p; $("cv-keepers").hidden = !p; } });
   };
-  $("cv-strip").addEventListener("click", () => { if (cv && cv.prints) saveStrip($("cv-strip"), cv.prints); });
+  saveMenu("cv-keep", () => cv && cv.prints);                         // (SAVE: their prints, kept on this phone)
   $("cv-change").addEventListener("click", () => {
     const rec = cv && mineOf(cv.w.id); if (!rec) return;
     $("b-print").hidden = true; open("booth"); S.replace = rec; renderBooth();
