@@ -956,6 +956,9 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .soar-fine { margin-top: 10px !important; font: 600 12px/1.45 var(--body) !important; letter-spacing: .04em; color: #f3e2b8; }
 .soar-ask { margin-top: 14px !important; font: italic 500 24px/1.2 "Cormorant Garamond", Georgia, serif !important; color: #fff; }
 #pop-soaring .soar-acts { margin-top: 14px; }
+#pop-soaring .soar-share { grid-column: 1 / -1; }   /* (Share: under the two, the whole width of the panel) */
+/* its share card (#pop-ss): the same size as the Guestbook's share card */
+#pop-ss .note { width: min(92vw, 420px); }
 @media (max-width: 460px) { #pop-soaring .soar-acts { grid-template-columns: 1fr; } #pop-soaring .soar-k { letter-spacing: .2em; text-indent: .2em; } }   /* (a phone: the buttons one above the other, the kicker on one line) */
 @media (prefers-reduced-motion: reduce) { .soar-n { animation: none; } }
 .h-note { margin-top: 12px !important; font-size: 13px !important; color: rgba(255,255,255,.8); }
@@ -1461,15 +1464,37 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <p class="soar-n" id="soar-n"></p>
     <h2>Have Accepted</h2>
     <p class="soar-rule" aria-hidden="true"><span>&#x2726;&#xFE0E;</span></p>
-    <p class="soar-sign">Sign the Guestbook by uploading your Cover Photo and Substack link to the Wall.</p>
-    <p class="soar-prize">Anyone who signs between Dec 20 and Jan 2 will be automatically considered for a Cover Feature on <b>NOT&nbsp;RISING Magazine</b> in 2027.</p>
+    <p class="soar-sign">RSVP Yes by uploading your Cover Photo and Substack link to the Guestbook.</p>
+    <p class="soar-prize">Anyone who RSVPs between Dec 20 and Jan 2 will be automatically considered for a Cover Feature on <b>NOT&nbsp;RISING Magazine</b> in 2027.</p>
     <p class="soar-fine">Winners will be announced Jan 11, 2027.</p>
     <p class="soar-ask">Are you ready to soar?</p>
     <div class="go-panel crystal acts two soar-acts">
       <button class="go crystal" type="button" data-next="booth">Get Your Cover Photo <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
       <button class="go crystal" type="button" data-next="wall">See The Guestbook <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
+      <button class="go crystal soar-share" type="button" id="soar-share">Share <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
     </div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
+  </div>
+</div></dialog>
+<!-- SHARE THE INVITATION (Kathi, Dec 16: "add a Share button here so people can share how many of us there are who
+     accepted the invite"). The invitation card's Share opens this card: the picture to share (drawn by SHARE_SS in the
+     script, with the invitation card's own words and today's number), then the same buttons as the Guestbook's share
+     card: Substack, Instagram, X, Facebook and Save. -->
+<dialog class="pop" id="pop-ss" aria-label="Share: your invitation to soar"><div class="box">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <div class="note">
+    <p class="kicker">Your Invitation to Soar</p>
+    <h2>Share</h2>
+    <img class="hc-img" id="ss-img" alt="">
+    <div class="go-panel crystal acts hc-acts">
+      <button class="go crystal" type="button" data-to="substack">Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="instagram">Instagram <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="x">X <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal" type="button" data-to="facebook">Facebook <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
+      <button class="go crystal hc-save" type="button" id="ss-go">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
+    </div>
+    <p class="fine hc-note" id="ss-note" hidden>Your picture is saved and its words are copied: add them to your post.</p>
+    <p class="back-to"><button type="button" data-back>&larr;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
 
@@ -4537,6 +4562,77 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     try { navigator.clipboard.writeText(HC_WORDS).catch(() => {}); } catch (e) {}   // (a browser that says no: the note still shows, and the words are on the picture)
     const a = document.createElement("a"); a.href = hcUrl; a.download = "I support human curation.jpg"; document.body.appendChild(a); a.click(); a.remove();
     $("hc-note").hidden = false;
+  }));
+
+  /* SHARE_SS: SHARE THE INVITATION (Kathi, Dec 16: "add a Share button here so people can share how many of us there
+     are who accepted the invite"). The same kind of picture as SHARE_HC above (1080 x 1350: the hall through frosted
+     glass, the ring of bulbs, the stars), with the invitation card's own words and today's number:
+       YOUR INVITATION TO SOAR / NRM WINTER BALL · 2026 / the number / Have Accepted / Are you ready to soar? / NEBULARISING.MEDIA
+     Whoever sees it on socials reads it as their own invitation. A soft night veil sits behind the words, so the white
+     letters stay clear on the pale hall. Its buttons work exactly like the Guestbook share card's. */
+  const drawSS = async n => {
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+    const kick = getComputedStyle(document.querySelector("#pop-tree .kicker")).fontFamily;
+    const serif = "\"Cormorant Garamond\", Georgia, serif";
+    try { await Promise.all([`500 44px ${kick}`, "600 34px Oswald", `italic 500 120px ${serif}`].map(f => document.fonts.load(f))); } catch (e) {}
+    x.drawImage(await loadImg("assets/img/nebula9/share-hc-bg.webp"), 0, 0, W, H);
+    x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(0, 0, W, H);
+    const veil = x.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 760);   // (the night veil: darkest in the middle)
+    veil.addColorStop(0, "rgba(18,12,34,.62)"); veil.addColorStop(1, "rgba(18,12,34,.22)"); x.fillStyle = veil; x.fillRect(0, 0, W, H);
+    x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 3; x.strokeRect(18, 18, W - 36, H - 36);
+    const words = [[150, 120, 930, 260], [260, 300, 820, 790], [190, 810, 890, 930], [330, 950, 750, 1000], [170, 1030, 910, 1120], [230, 1170, 850, 1240]];   // (where the words sit: no stars there)
+    let seed = 20261220; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0, k = 0; i < 400 && k < 44; i++) { const sx = 90 + rnd() * (W - 180), sy = 90 + rnd() * (H - 180), sr = 4 + rnd() * 10, gold = rnd() < .6;
+      if (words.some(([a, b, cc, d]) => sx > a && sx < cc && sy > b && sy < d)) continue; k++;
+      x.fillStyle = gold ? "rgba(243,220,155,.85)" : "rgba(255,255,255,.75)"; hcSparkle(x, sx, sy, sr); }
+    const m = 54, r = 17, step = 92;                                   // (the bulbs: the same ring as the Guestbook's picture)
+    const across = Math.round((W - 2 * m) / step), down = Math.round((H - 2 * m) / step);
+    for (let i = 0; i <= across; i++) { const bx = m + (W - 2 * m) * i / across; hcBulb(x, bx, m, r); hcBulb(x, bx, H - m, r); }
+    for (let j = 1; j < down; j++) { const by = m + (H - 2 * m) * j / down; hcBulb(x, m, by, r); hcBulb(x, W - m, by, r); }
+    const shade = () => { x.shadowColor = "rgba(0,0,0,.75)"; x.shadowBlur = 10; x.shadowOffsetY = 2; };
+    x.textBaseline = "alphabetic"; shade();
+    x.fillStyle = "#e8c46e"; x.font = `500 42px ${kick}`; hcSpaced(x, "YOUR INVITATION TO SOAR", W / 2, 192, 7);
+    x.fillStyle = "#f6e7c4"; x.font = "600 32px Oswald, 'Arial Narrow', sans-serif"; hcSpaced(x, "NRM WINTER BALL · 2026", W / 2, 246, 6);
+    /* the number: as big as fits, like a star. Its own space runs from 300 to 780 (above Have Accepted); some of this
+       font's figures hang below the line (4, 7, 9), so the figure itself is measured and set in the middle of that space */
+    let fs = 460, mt; const fit = () => { x.font = `italic 500 ${fs}px ${serif}`; mt = x.measureText(n); return mt.width <= 740 && mt.actualBoundingBoxAscent + mt.actualBoundingBoxDescent <= 440; };
+    while (!fit() && fs > 160) fs -= 20;
+    const ny = (300 + 780) / 2 + (mt.actualBoundingBoxAscent - mt.actualBoundingBoxDescent) / 2;
+    x.textAlign = "center"; x.fillStyle = "#ffffff";
+    x.shadowColor = "rgba(190,205,255,.95)"; x.shadowBlur = 60; x.shadowOffsetY = 0; x.fillText(n, W / 2, ny);
+    x.shadowColor = "rgba(255,255,255,.85)"; x.shadowBlur = 14; x.fillText(n, W / 2, ny);
+    shade(); x.font = `italic 500 118px ${serif}`; x.fillText("Have Accepted", W / 2, 900);
+    x.shadowColor = "transparent"; x.strokeStyle = "rgba(243,214,140,.9)"; x.lineWidth = 2;   // (the gold line with its star, as on the card)
+    x.beginPath(); x.moveTo(370, 975); x.lineTo(512, 975); x.moveTo(568, 975); x.lineTo(710, 975); x.stroke();
+    x.fillStyle = "#f3d68c"; hcSparkle(x, W / 2, 975, 14);
+    shade(); x.fillStyle = "#ffffff"; x.font = `italic 500 74px ${serif}`; x.fillText("Are you ready to soar?", W / 2, 1092);
+    x.textAlign = "start"; x.fillStyle = "#e8c46e"; x.font = "600 34px Oswald, 'Arial Narrow', sans-serif"; hcSpaced(x, "NEBULARISING.MEDIA", W / 2, 1218, 8);
+    return c.toDataURL("image/jpeg", .92);
+  };
+  /* the words that go with it (copied for a post, or in the phone's share menu) */
+  const ssWords = n => `Your invitation to soar: ${n} have accepted. NRM Winter Ball 2026. Are you ready to soar? nebularising.media`;
+  const SS_NAME = "Your invitation to soar.jpg";
+  let ssUrl = "", ssText = "";
+  const ssButtons = () => document.querySelectorAll("#pop-ss .hc-acts .go");
+  $("soar-share").addEventListener("click", () => {
+    const n = $("soar-n").textContent || "0";                          // (today's number, as the card shows it)
+    ssUrl = ""; ssText = ssWords(n); $("ss-img").removeAttribute("src"); $("ss-note").hidden = true;
+    $("ss-img").alt = `Your invitation to soar. NRM Winter Ball, 2026. ${n} have accepted. Are you ready to soar? nebularising.media`;
+    ssButtons().forEach(b => { b.disabled = true; });
+    open("ss");
+    drawSS(n).then(u => { ssUrl = u; $("ss-img").src = u; }).catch(() => {}).finally(() => ssButtons().forEach(b => { b.disabled = false; }));
+  });
+  $("ss-go").addEventListener("click", () => { if (ssUrl) saveImage(ssUrl, SS_NAME, ssText); });
+  document.querySelectorAll("#pop-ss [data-to]").forEach(b => b.addEventListener("click", () => {
+    if (!ssUrl) return;
+    if (phone() && navigator.canShare) { saveImage(ssUrl, SS_NAME, ssText); return; }   // (the share menu)
+    const to = { substack: "https://substack.com/notes", instagram: "https://www.instagram.com/",
+                 x: "https://twitter.com/intent/tweet?text=" + encodeURIComponent(ssText),
+                 facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent("https://nebularising.media") }[b.dataset.to];
+    window.open(to, "_blank", "noopener");                              // (first, while the tap still counts, so it isn't blocked)
+    try { navigator.clipboard.writeText(ssText).catch(() => {}); } catch (e) {}
+    const a = document.createElement("a"); a.href = ssUrl; a.download = SS_NAME; document.body.appendChild(a); a.click(); a.remove();
+    $("ss-note").hidden = false;
   }));
 
   /* YOURS (Kathi, Dec 14: "when they hang it up on the wall, they have an option to remove or change it"). When the
