@@ -21,7 +21,11 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Poppins:wght@900&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap">
+<!-- THE FONTS NEVER HOLD THE PAGE UP (Dec 16): a plain stylesheet link makes the browser show nothing until Google answers.
+     media="print" means "not needed for the screen", so the page carries on; once the file arrives, onload switches it to "all"
+     and the lettering swaps in. (noscript: the plain link, for a browser without JavaScript.) -->
+<link rel="stylesheet" id="fonts-css" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Poppins:wght@900&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Inter:wght@700;900&family=Oswald:wght@400;600&family=Poppins:wght@900&family=Arimo:wght@400;700&family=Nothing+You+Could+Do&family=Sacramento&display=swap"></noscript>
 <style>
 /* ======================================================================
    NOT RISING · NEBULA 9, behind door 9 at 777 Daydream St. (STAGING)
@@ -900,6 +904,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 @media (min-width: 640px) { .wall-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; } }
 .wall-card { margin: 0; } .wall-card img { display: block; width: 100%; aspect-ratio: 816 / 1056; object-fit: cover; border-radius: 3px; }   /* (the cover's shape) */
 .wall-card button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
+#wall-end { display: block; height: 1px; margin-top: -1px; }   /* (the thin line under the covers: see A LIGHT GUESTBOOK) */
 .wall-card button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 /* a cover with a back shows a small turn-over mark in its corner */
 .wall-card .turn { position: absolute; right: 6px; bottom: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
@@ -1805,7 +1810,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
          the same place the hall's tree, the menu and the map open. Its picture is that card's tree, books and all. -->
     <button class="tree-row crystal" type="button" data-next="tree"><img src="assets/img/nebula9/giving-tree.webp?v=2" alt="" loading="lazy" decoding="async">
       <span><small>Merch &middot; Print copies</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
-    <div class="wall-grid" id="wall-grid"></div>
+    <div class="wall-grid" id="wall-grid"></div><i id="wall-end" aria-hidden="true"></i>
     <span class="soon" id="wall-soon">First covers soon</span>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
@@ -3091,9 +3096,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       callback: tok => { S[key] = tok; gateShoot(); }, "expired-callback": () => { S[key] = null; gateShoot(); } }));
   };
   const passUsed = (boxId, key) => { S[key] = null; if (TURNSTILE_SITEKEY && window.turnstile) try { window.turnstile.reset($(boxId)); } catch (e) {} };   // a pass works once
-  /* talking to the Nebula 9 script: always plain text in and JSON out (like the Word Jar), never an error thrown */
-  const ask = body => fetch(NEBULA9_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
-    .then(r => r.json()).catch(() => ({ ok: false, reason: "offline" }));
+  /* talking to the Nebula 9 script: always plain text in and JSON out (like the Word Jar), never an error thrown.
+     ASK_WAIT: no answer in 60 seconds counts as "busy", so "Hanging it . . ." can't stay up for good (Dec 16) */
+  const ASK_WAIT = 60000;
+  const ask = body => within(fetch(NEBULA9_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) })
+    .then(r => r.json()), ASK_WAIT).then(d => d || { ok: false, reason: "busy" }).catch(() => ({ ok: false, reason: "offline" }));
   let fmt = "cover";   // which print is showing: cover, colourcover or colour
   const setFmt = f => {
     fmt = f;
@@ -3190,11 +3197,17 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const within = (job, ms) => Promise.race([job, new Promise(ok => setTimeout(() => ok(null), ms))]);   // (gives up after ms)
   /* LETTERING WITH A LIMIT: waits for these fonts to arrive, but never more than 4 seconds; after that the picture is
      drawn with the stand-in named next in each font list, rather than waiting for good. Each list is only waited for
-     once a visit (fontWaits remembers), so the second cover never repeats the first one's wait. */
-  const fontWaits = new Map();
+     once a visit (fontWaits remembers), so the second cover never repeats the first one's wait.
+     cssReady: first the list of fonts itself (the fonts link at the top of the page) has to be in; before that the browser
+     doesn't know these names and would say "ready" without them. */
+  const fontWaits = new Map(), fontCss = $("fonts-css");
+  const cssReady = new Promise(ok => {
+    if (!fontCss || (fontCss.sheet && fontCss.media === "all")) return ok();
+    fontCss.addEventListener("load", () => setTimeout(ok, 0)); fontCss.addEventListener("error", ok); setTimeout(ok, 4000);
+  });
   const fontsReady = list => {
     const key = list.join("|");
-    if (!fontWaits.has(key)) fontWaits.set(key, within(Promise.all(list.map(f => document.fonts.load(f))).catch(() => {}), 4000));
+    if (!fontWaits.has(key)) fontWaits.set(key, within(cssReady.then(() => Promise.all(list.map(f => document.fonts.load(f)))).catch(() => {}), 4000));
     return fontWaits.get(key);
   };
   const loadScript = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
@@ -3958,7 +3971,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       : HG.show ? "Both sides go into the guestbook as soon as you hang it."
       : "Your cover goes into the guestbook as soon as you hang it. The back stays private: only you see it.";
   };
-  const drawBack = async () => { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; };
+  const drawBack = async () => { try { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; } catch (e) { HG.back = null; } };   // (if it can't be drawn, the next step still opens)
   const toReview = async () => {
     if (!$("w-name").value) $("w-name").value = $("c-name").value;
     await drawBack(); HG.side = "front"; paintReview(); hsay(""); showStep("review");
@@ -3975,7 +3988,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   // the Wall's script; the back's picture never leaves (the Wall draws it again from the words, only if they chose Show)
   $("wallform").addEventListener("submit", async e => {
     e.preventDefault();
-    const entry = { name: $("w-name").value.trim(), substack: $("w-ss").value.trim(), img: await wallCopy(urls[WALL_COVER]),
+    const copy = await wallCopy(urls[WALL_COVER]).catch(() => null); if (!copy) return hsay("It didn't hang. Try again.");
+    const entry = { name: $("w-name").value.trim(), substack: $("w-ss").value.trim(), img: copy,
                     back: heavyOK() && HG.show ? { heavy: heavyWord(), more: HG.more.trim() } : null };
     if (NEBULA9_URL) {
       if (TURNSTILE_SITEKEY && !S.tsWall) return hsay("One moment: checking you're human.");
@@ -4062,28 +4076,65 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const JPEG_DATA = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
   const backOK = b => b && HEAVY.includes(b.heavy) && typeof b.more === "string" && b.more.length <= 80;
   let wallAsked = null, wallItems = [];
+  /* A LIGHT GUESTBOOK (Kathi, Dec 16: "make sure nothing else freezes or crashes"). Every cover is about 94,000 letters of
+     text, and the page used to ask for all of them at once: 9 MB at 100 guests, 28 MB at 300, before the first one
+     showed. Now it asks for a page at a time: WALL_PAGE covers, newest first (?from=0&n=24). The script answers with them,
+     how many there are in all (total), and where the next page starts (next; null = that's everyone). The next page is
+     fetched as the guest nears the end of this one: wallEye watches the thin line under the covers (wall-end), and
+     wallGrow adds the next page when it comes near. A script from before version 7 sends everyone at once; that still works.
+     If the guestbook doesn't answer within 30 seconds, or at all, it's asked again the next time it's opened. */
+  const WALL_PAGE = 24;
+  let wallRaw = [], wallNext = null, wallTotal = 0, wallJob = null;
+  const getWall = from => within(fetch(`${NEBULA9_URL}?from=${from}&n=${WALL_PAGE}`).then(r => r.json()), 30000).catch(() => null).then(d => d || { ok: false });
+  const wallClean = d => (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img))
+    .map(w => ({ ...w, back: backOK(w.back) ? w.back : null, id: typeof w.id === "string" ? w.id : "" }));
   /* ONE LIST, TWO PLACES (Dec 12): the Wall and the Nebula Theater's screen both get their covers from loadWall(), so
      a cover that goes up on the Wall plays in the theater too, with no extra step. It asks the Sheet once per visit
      (and again after the guest hangs theirs: wallAsked = null), and puts the guest's own cover first. */
+  const wallList = () => {
+    const all = S.mine ? [S.mine, ...wallRaw.filter(w => w.img !== S.mine.img && !(S.mine.id && w.id === S.mine.id))] : wallRaw;
+    return wallItems = all.map(w => ({ ...w, mine: !!mineOf(w.id) }));   // (YOURS: covers hung from this phone or computer)
+  };
   const loadWall = () => {
-    wallAsked = wallAsked || (NEBULA9_URL ? fetch(NEBULA9_URL).then(r => r.json()).catch(() => ({ ok: false })) : Promise.resolve({ ok: true, wall: [] }));
-    return wallAsked.then(d => {
-      const list = (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img)).map(w => ({ ...w, back: backOK(w.back) ? w.back : null }));
-      list.forEach(w => { w.id = typeof w.id === "string" ? w.id : ""; });
-      const all = S.mine ? [S.mine, ...list.filter(w => w.img !== S.mine.img && !(S.mine.id && w.id === S.mine.id))] : list;
-      return wallItems = all.map(w => ({ ...w, mine: !!mineOf(w.id) }));   // (YOURS: covers hung from this phone or computer)
+    if (!wallAsked) {
+      const job = wallAsked = (NEBULA9_URL ? getWall(0) : Promise.resolve({ ok: true, wall: [] })).then(d => {
+        if (wallAsked !== job) return;                                  // (asked again since: that answer wins)
+        if (!d.ok) { wallAsked = null; return; }                        // (no answer: ask again next time, instead of staying empty)
+        wallRaw = wallClean(d); wallNext = Number.isInteger(d.next) ? d.next : null; wallTotal = Number.isInteger(d.total) ? d.total : wallRaw.length;
+      });
+    }
+    return wallAsked.then(wallList);
+  };
+  const wallMore = () => {                                             // the next page; true if it came
+    if (wallNext === null) return Promise.resolve(false);
+    const asked = wallAsked;
+    return wallJob = wallJob || getWall(wallNext).then(d => {
+      wallJob = null; if (!d.ok || asked !== wallAsked) return false;
+      const have = new Set(wallRaw.map(w => w.id).filter(Boolean));     // (someone signed meanwhile: the pages shift by one, so no cover twice)
+      wallRaw.push(...wallClean(d).filter(w => !w.id || !have.has(w.id)));
+      wallNext = Number.isInteger(d.next) ? d.next : null; wallList(); return true;
     });
   };
+  const wallCount = () => wallNext === null ? wallItems.length : Math.max(wallTotal, wallItems.length);
+  /* everyone's names, for the theater's closing credits: from the covers if they're all here, or asked for on their own (?names=1) */
+  const wallNames = () => loadWall().then(items => wallNext === null ? items
+    : within(fetch(NEBULA9_URL + "?names=1").then(r => r.json()), 30000).catch(() => null).then(d => d && Array.isArray(d.names) ? d.names.map(n => ({ name: String(n) })) : items));
+  const wallEye = "IntersectionObserver" in window ? new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) wallGrow(); },
+    { root: $("pop-wall"), rootMargin: "900px 0px" }) : null;          // (900px: about a screen before it's reached)
+  const drawWall = from => {                                           // the covers from this one on, added after the rest
+    const g = $("wall-grid"); if (!from) g.innerHTML = "";
+    g.insertAdjacentHTML("beforeend", wallItems.slice(from).map((w, k) => `<figure class="wall-card${w.mine ? " mine" : ""}"><button type="button" data-i="${from + k}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
+      + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
+      + `<figcaption>${esc(w.name)}</figcaption></figure>`).join(""));
+    $("wall-soon").hidden = wallItems.length > 0;
+    if (!wallEye) wallGrow();                                          // (a browser that can't watch: the pages simply follow each other)
+    else { wallEye.unobserve($("wall-end")); wallEye.observe($("wall-end")); }   // (looked at afresh: if the end is still near, the next page comes too)
+  };
+  const wallGrow = async () => { const n = wallItems.length; if (await wallMore()) drawWall(n); };
   const renderWall = () => {
-    const g = $("wall-grid");
     $("wall-soon").textContent = isOpen() ? "First covers soon" : "Opens Dec 20";
-    if (!isOpen()) { g.innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
-    loadWall().then(() => {
-      g.innerHTML = wallItems.map((w, i) => `<figure class="wall-card${w.mine ? " mine" : ""}"><button type="button" data-i="${i}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
-        + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
-        + `<figcaption>${esc(w.name)}</figcaption></figure>`).join("");
-      $("wall-soon").hidden = wallItems.length > 0;
-    });
+    if (!isOpen()) { $("wall-grid").innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
+    loadWall().then(() => drawWall(0));
   };
   /* THE COUNT: how many covers are up, on the sign hanging from the moon (see THE COUNT in the styles). The Wall's
      script answers "how many?" (?count=1) without sending the pictures; an older script that sends the whole Wall
@@ -4218,7 +4269,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const showCover = w => {
     cv = { w, side: "front", at: wallItems.indexOf(w) }; $("cv-img").hidden = false; cvsay("");
     const many = wallItems.length > 1 && cv.at >= 0;                  // (THE WALL'S SLIDESHOW: arrows and "3 of 12")
-    $("cv-prev").hidden = $("cv-next").hidden = !many; $("cv-count").textContent = many ? `${cv.at + 1} of ${wallItems.length}` : "";
+    $("cv-prev").hidden = $("cv-next").hidden = !many; $("cv-count").textContent = many ? `${cv.at + 1} of ${wallCount()}` : "";
     $("cv-name").textContent = cv.w.name;
     $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back);   // (THE FLIP)
     const ss = /^https:\/\/[^\s"'<>]+$/.test(cv.w.substack || ""); $("cv-ss").hidden = !ss; if (ss) $("cv-ss").href = cv.w.substack;
@@ -4241,12 +4292,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const cvStep = async by => {
     if (cvBusy || !cv || cv.at < 0 || wallItems.length < 2) return;
     cvBusy = true;
-    const img = $("cv-img"), next = wallItems[(cv.at + by + wallItems.length) % wallItems.length];
-    await slide(img, 0, -by * 36, 130);
-    showCover(next);
-    try { await img.decode(); } catch (e) {}
-    await slide(img, by * 36, 0, 170);
-    cvBusy = false;
+    try {                                                              // (finally: whatever happens, the arrows work again)
+      if (by > 0 && cv.at + 4 > wallItems.length) { const more = wallGrow(); if (cv.at + 1 >= wallItems.length) await more; }   // (near the end: the next page)
+      const img = $("cv-img"), to = (cv.at + by + wallItems.length) % wallItems.length;
+      await slide(img, 0, -by * 36, 130);
+      showCover(wallItems[to]);                                        // (looked up now, not before the slide: a new page may have joined the list meanwhile)
+      await within(img.decode(), 2000).catch(() => {});
+      await slide(img, by * 36, 0, 170);
+    } finally { cvBusy = false; }
   };
   $("cv-prev").addEventListener("click", () => cvStep(-1)); $("cv-next").addEventListener("click", () => cvStep(1));
   $("cv-img").addEventListener("pointerdown", e => { swipe = { x: e.clientX, y: e.clientY }; });
@@ -4277,7 +4330,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const turnCover = async (img, change) => {
     if (img.dataset.turning) return; img.dataset.turning = "1";
     img.classList.add("turning"); await new Promise(ok => setTimeout(ok, 180));    // edge-on
-    try { await change(); await img.decode(); } catch (e) {}                       // the other side, ready to show
+    try { await change(); await within(img.decode(), 2000); } catch (e) {}         // the other side, ready to show
     img.classList.remove("turning"); delete img.dataset.turning;                  // and back to face you
   };
   const onTap = (img, go) => {
@@ -4541,8 +4594,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const drawHC = async coverSrc => {
     const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     const kick = getComputedStyle(document.querySelector("#pop-tree .kicker")).fontFamily;
-    try { await Promise.all([`500 44px ${kick}`, "600 34px Oswald", "900 62px Poppins"].map(f => document.fonts.load(f))); } catch (e) {}
-    const [bg, cover] = await Promise.all([loadImg("assets/img/nebula9/share-hc-bg.webp"), loadImg(coverSrc)]);
+    await fontsReady([`500 44px ${kick}`, "600 34px Oswald", "900 62px Poppins"]);
+    const [bg, cover] = await within(Promise.all([loadImg("assets/img/nebula9/share-hc-bg.webp"), loadImg(coverSrc)]), 20000) || [];
+    if (!bg) throw new Error("slow");                                 // (20 seconds without its pictures: the card's buttons come back)
     x.drawImage(bg, 0, 0, W, H);
     x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(0, 0, W, H);
     x.strokeStyle = "rgba(255,255,255,.6)"; x.lineWidth = 3; x.strokeRect(18, 18, W - 36, H - 36);
@@ -4565,7 +4619,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     x.fillStyle = "#ffffff"; x.font = "900 60px Poppins, Inter, 'Arial Black', sans-serif"; x.textAlign = "center"; x.fillText("Join the movement.", W / 2, 1152); x.textAlign = "start";   // (Dec 16, Kathi: not script: the NOT RISING letters, as on the covers)
     x.shadowColor = "rgba(0,0,0,.75)"; x.shadowBlur = 10; x.shadowOffsetY = 2;
     x.fillStyle = "#e8c46e"; x.font = "600 34px Oswald, 'Arial Narrow', sans-serif"; hcSpaced(x, "NEBULARISING.MEDIA", W / 2, 1218, 8);
-    return c.toDataURL("image/jpeg", .92);
+    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
   };
   let hcUrl = "";
   /* THE SHARE CARD'S BUTTONS (Kathi, Dec 16): Colour first (their colour cover, the one in the guestbook); B&W beside it
@@ -4613,8 +4667,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
     const kick = getComputedStyle(document.querySelector("#pop-tree .kicker")).fontFamily;
     const serif = "\"Cormorant Garamond\", Georgia, serif";
-    try { await Promise.all([`500 44px ${kick}`, "600 34px Oswald", `italic 500 120px ${serif}`].map(f => document.fonts.load(f))); } catch (e) {}
-    x.drawImage(await loadImg("assets/img/nebula9/share-hc-bg.webp"), 0, 0, W, H);
+    await fontsReady([`500 44px ${kick}`, "600 34px Oswald", `italic 500 120px ${serif}`]);
+    const bg = await within(loadImg("assets/img/nebula9/share-hc-bg.webp"), 20000); if (!bg) throw new Error("slow");
+    x.drawImage(bg, 0, 0, W, H);
     x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(0, 0, W, H);
     const veil = x.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, 760);   // (the night veil: darkest in the middle)
     veil.addColorStop(0, "rgba(18,12,34,.62)"); veil.addColorStop(1, "rgba(18,12,34,.22)"); x.fillStyle = veil; x.fillRect(0, 0, W, H);
@@ -4646,7 +4701,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     x.fillStyle = "#f3d68c"; hcSparkle(x, W / 2, 975, 14);
     shade(); x.fillStyle = "#ffffff"; x.font = `italic 500 74px ${serif}`; x.fillText("Are you ready to soar?", W / 2, 1092);
     x.textAlign = "start"; x.fillStyle = "#e8c46e"; x.font = "600 34px Oswald, 'Arial Narrow', sans-serif"; hcSpaced(x, "NEBULARISING.MEDIA", W / 2, 1218, 8);
-    return c.toDataURL("image/jpeg", .92);
+    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
   };
   /* the words that go with it (copied for a post, or in the phone's share menu) */
   const ssWords = n => `Your invitation to soar: ${n} have accepted. NRM Winter Ball 2026. Are you ready to soar? nebularising.media`;
@@ -5166,8 +5221,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if ($("th-ask").hidden === ask) $("th-ask").hidden = !ask;
     FILM.raf = requestAnimationFrame(filmTick);
   };
-  const filmGo = () => Promise.all(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"]
-    .map(f => document.fonts && document.fonts.load ? document.fonts.load(f).catch(() => {}) : null))
+  const filmGo = () => fontsReady(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"])
     .then(() => { if (theater.open && FILM.items && !FILM.raf) { FILM.last = 0; FILM.raf = requestAnimationFrame(filmTick); } });
   const filmStop = () => { cancelAnimationFrame(FILM.raf); FILM.raf = 0; FILM.rolling = false; theater.classList.remove("th-roll-on"); music(false); ownSound(false); };
   /* THE MUSIC (Dec 15, Kathi: "make sure the video sound button reigns supreme in the theater only"): while the film is
@@ -5215,7 +5269,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (isOpen()) {
       if (!FILM.chose) FILM.muted = window.NRSound ? !NRSound.music : false;   // (THE MUSIC: as their Music button was)
       ownSound(true); filmSet(); music(true);                         // (the song starts on the tap that opened the theater, so phones allow it)
-      thCredits([]); filmGo(); loadWall().then(items => { if (theater.open) thCredits(items); });
+      thCredits([]); filmGo(); wallNames().then(items => { if (theater.open) thCredits(items); });
     }
     /* the theater's pictures load the first time someone walks in, not with the hall (data-srcset and data-src hold
        them until then), so a visitor who never goes upstairs never downloads them */
