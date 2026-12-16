@@ -85,3 +85,12 @@ for their substack link instead of what article to read first"). Nothing about h
 always sent as "substack". Version 6 only puts the Wall tab's third heading back to **Substack** (a tab still headed
 Read first is renamed the next time anyone opens the Wall). It's optional: without it, the column keeps the heading
 Read first and holds the same links. To install it: the same three steps as above.
+
+
+### The Dec 16 update (version 7: a light guestbook)
+
+The script used to send every cover at once: 9 MB at 100 guests, 28 MB at 300. Version 7 sends them a page at
+a time, newest first (`?from=0&n=24`), and the page asks for more as guests scroll. It also answers `?names=1` with only
+the names (for the closing credits), and hangs a cover once even if a slow phone sends it twice. Each picture is saved to
+Drive before its guest joins the line, so the line moves faster, and the limit is 300 new covers an hour (it was 30: in
+the Dec 16 traffic simulation, 1,000 guests in two hours wanted to hang about 240). Nothing in the Sheet changes. The page works with version 6 too, only heavier. To install it: the same three steps as above.

@@ -5,6 +5,7 @@
    - This script sits behind the Sheet and has two doors, like the Word Jar's and the Dollar Bill Bar's:
        doGet   the way OUT: the Wall of Humans asks "which covers are up?" and gets every row ticked Show, newest first.
                Or (v5, Dec 15) the hall's sign asks only "how many?" (?count=1) for its "Now Soaring on the Photo Wall"
+               (v7, Dec 16: the covers go out a page at a time, see doGet)
        doPost  the way IN: a guest taps Hang it; their cover becomes a new row, already ticked Show (Kathi, Dec 12:
                covers go up straight away, and she takes one down by unticking Show)
    - Each cover arrives in two sizes, both as text (that's how a picture travels between a page and a script):
@@ -44,9 +45,10 @@
 */
 const TAB = "Wall";
 const FOLDER = "Nebula 9 · Wall of Humans covers";
-const HOURLY_MAX = 30;          // new covers per hour, everyone together (raise it if the Ball gets busy)
+const HOURLY_MAX = 300;         // new covers per hour, everyone together (Kathi, Dec 16: 300, up from 30, for opening day; lower it if someone floods the Wall)
 const CELL = 49000;             // characters per wall-copy cell (a cell holds at most 50,000)
 const MAX_COVER = 1500000;      // the full cover's largest size, as text (a real one is about 270,000)
+const PAGE_MAX = 48;            // the most covers in one answer (see A PAGE AT A TIME)
 const MAX_NAME = 60, MAX_LINK = 200;
 const JPEG = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
 const HEAVY = ["doubt", "fear", "guilt", "regret", "shame", "disappointment", "hurt", "anger"];   // the back cover's words (Dec 12: hurt took grudge's place, shame took expectation's)
@@ -110,18 +112,35 @@ function unplain_(v) {
    THE COUNT (v5, Dec 15): with ?count=1, only how many covers are ticked Show, for the sign hanging from the moon
    ("1,247 / Now Soaring / on the / Photo Wall"). The hall asks on every visit, so it reads only the Show column (not
    the pictures) and remembers the answer for 30 seconds: a busy Ball costs the script one look every 30 seconds,
-   not one per visitor. */
+   not one per visitor.
+   A PAGE AT A TIME (v7, Dec 16: "make sure nothing else freezes or crashes"): every cover is about 94,000 letters, so
+   sending all of them was 9 MB at 100 guests and 28 MB at 300. Now the page asks for some at a time:
+       ?from=0&n=24   24 covers, starting from the newest; the answer also says how many there are in all (total) and
+                      where the next page starts (next: 24; null = that's everyone)
+       ?names=1       only the names, newest first, for the theater's closing credits
+   Never more than PAGE_MAX covers in one answer, even for an older copy of the page that doesn't ask for a page. */
 function doGet(e) {
-  if (e && e.parameter && e.parameter.count) return json_({ ok: true, count: count_() });
-  const rows = sheet_().getDataRange().getValues().slice(1);   // (row 1 is the headings)
-  const wall = rows
-    .filter(r => r[4] === true)
-    .reverse()
-    .map(r => ({ name: unplain_(r[1]), substack: unplain_(r[2]), img: unplain_(r[5]) + unplain_(r[6]),
-                 back: r[10] === true && heavyOK_(String(r[8])) ? { heavy: String(r[8]), more: unplain_(r[9]) } : null,
-                 id: String(r[11] || "") }))
-    .filter(w => JPEG.test(w.img));
-  return json_({ ok: true, wall: wall });
+  const q = (e && e.parameter) || {};
+  if (q.count) return json_({ ok: true, count: count_() });
+  const sh = sheet_(), last = sh.getLastRow();
+  // the rows ticked Show, newest first (only the Show column is read, so this is quick however many guests there are)
+  const shown = last < 2 ? [] : sh.getRange(2, 5, last - 1, 1).getValues().map((r, i) => r[0] === true ? i + 2 : 0).filter(Boolean).reverse();
+  if (q.names) {
+    const names = last < 2 ? [] : sh.getRange(2, 2, last - 1, 1).getValues();
+    return json_({ ok: true, names: shown.map(r => unplain_(names[r - 2][0])) });
+  }
+  const from = Math.max(0, Math.floor(Number(q.from)) || 0), n = Math.min(PAGE_MAX, Math.max(1, Math.floor(Number(q.n)) || PAGE_MAX));
+  const page = shown.slice(from, from + n);
+  let wall = [];
+  if (page.length) {
+    const top = page[page.length - 1], rows = sh.getRange(top, 1, page[0] - top + 1, 12).getValues();   // (one read, from this page's oldest row to its newest)
+    wall = page.map(r => rows[r - top])
+      .map(r => ({ name: unplain_(r[1]), substack: unplain_(r[2]), img: unplain_(r[5]) + unplain_(r[6]),
+                   back: r[10] === true && heavyOK_(String(r[8])) ? { heavy: String(r[8]), more: unplain_(r[9]) } : null,
+                   id: String(r[11] || "") }))
+      .filter(w => JPEG.test(w.img));
+  }
+  return json_({ ok: true, wall: wall, total: shown.length, next: from + n < shown.length ? from + n : null });
 }
 
 function count_() {
@@ -169,22 +188,33 @@ function doPost(e) {
   const show = !!heavy && d.show === true;
   if (!name || cover.length > MAX_COVER || copy.length > 2 * CELL || !JPEG.test(cover) || !JPEG.test(copy)) return json_({ ok: false });
 
+  // the flood guard: how many covers this hour so far (kept for a little over an hour, then forgotten)
+  const cache = CacheService.getScriptCache(), hour = "wall-" + Math.floor(Date.now() / 3600000);
+  if (Number(cache.get(hour) || 0) >= HOURLY_MAX) return json_({ ok: false, reason: "busy" });   // (a first look, so a full hour answers at once)
+  /* A QUICK QUEUE (v7, Dec 16: the traffic simulation). Covers are hung one at a time (the lock below), and saving the
+     picture to Drive is the slow part, so it's done before joining the queue, not while everyone else waits. If the cover
+     isn't hung after all, `finally` puts the picture in Drive's bin. */
+  const at = new Date(), stamp = Utilities.formatDate(at, Session.getScriptTimeZone(), "yyyy-MM-dd HH.mm");
+  const file = folder_().createFile(Utilities.newBlob(
+    Utilities.base64Decode(cover.slice(cover.indexOf(",") + 1)), "image/jpeg", "Winter Ball cover · " + name + " · " + stamp + ".jpg"));
+  let hung = false;
   const lock = LockService.getScriptLock();                    // two guests hanging at once each get their own row
-  if (!lock.tryLock(15000)) return json_({ ok: false, reason: "busy" });
+  if (!lock.tryLock(25000)) { file.setTrashed(true); return json_({ ok: false, reason: "busy" }); }
   try {
-    // the flood guard: how many covers this hour so far (kept for a little over an hour, then forgotten)
-    const cache = CacheService.getScriptCache(), hour = "wall-" + Math.floor(Date.now() / 3600000);
+    /* HUNG ONCE (v7, Dec 16): if a slow phone gives up waiting and the guest taps Hang it again, the same cover comes twice.
+       The script remembers each full cover it hung for 6 hours by its fingerprint (a short code worked out from the
+       picture, name and link), and answers the second one "yes, it's up", with the same Id and Key. The full cover is
+       never shown on the Wall, only the small copy, so nobody else can send it to get someone's Key. */
+    const mark = "hung-" + Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, name + "|" + link + "|" + cover));
+    const before = d.replace ? null : cache.get(mark);
+    if (before) { const b = JSON.parse(before); if (rowOf_(sheet_(), b.id, b.key)) return json_(b); }   // (unless they've taken it down since: then it's hung afresh)
     const thisHour = Number(cache.get(hour) || 0);
     if (thisHour >= HOURLY_MAX) return json_({ ok: false, reason: "busy" });
-    const at = new Date();
-    const stamp = Utilities.formatDate(at, Session.getScriptTimeZone(), "yyyy-MM-dd HH.mm");
     const sh = sheet_();
     // CHANGE IT: their Id and Key must match a row that's still theirs, or nothing changes
     const swap = d.replace && typeof d.replace === "object" ? d.replace : null;
     const old = swap ? rowOf_(sh, swap.id, swap.key) : 0;
     if (swap && !old) return json_({ ok: false, reason: "gone" });
-    const file = folder_().createFile(Utilities.newBlob(
-      Utilities.base64Decode(cover.slice(cover.indexOf(",") + 1)), "image/jpeg", "Winter Ball cover · " + name + " · " + stamp + ".jpg"));
     const fields = [plain_(name), plain_(link), file.getUrl(), true, plain_(copy.slice(0, CELL)), plain_(copy.slice(CELL)),
                     words.join(", "), heavy, plain_(more), show];
     let row, id, key;
@@ -201,10 +231,14 @@ function doPost(e) {
     }
     sh.getRange(row, 5).insertCheckboxes().setValue(true);      // Show: up straight away (a new tick box starts unticked)
     sh.getRange(row, 11).insertCheckboxes().setValue(show);     // Back on Wall: as they chose
+    hung = true;
     cache.put(hour, String(thisHour + 1), 3700);
+    cache.put(mark, JSON.stringify({ ok: true, id: id, key: key }), 21600);   // (21600 seconds = 6 hours)
     return json_({ ok: true, id: id, key: key });
   } finally {
+    SpreadsheetApp.flush();                                     // (everything written before the next guest's turn)
     lock.releaseLock();
+    if (!hung) { try { file.setTrashed(true); } catch (e) {} }  // (not hung: its picture goes to the bin)
   }
 }
 
