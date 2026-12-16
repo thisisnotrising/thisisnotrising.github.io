@@ -185,7 +185,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .sign.counting { top: 15.2%; translate: -50% 0; }
 .lit .sign.wait { animation: none; opacity: 0; }
 .sign .spark { position: absolute; right: 6%; top: 10%; font-style: normal; font-size: clamp(10px, 2.2cqw, 26px); color: #fff; text-shadow: 0 0 8px #fff, 0 0 14px rgba(255,214,150,.9); }
-.lit .sign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
+.lit .sign { animation: neon-on 1.8s steps(1, end) .4s forwards, sway 7s ease-in-out 2.2s infinite alternate; }
 @keyframes neon-on { 0% { opacity: 0; } 12% { opacity: .85; } 18% { opacity: .15; } 30% { opacity: 1; } 36% { opacity: .35; } 48%, 100% { opacity: 1; } }
 @keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
 /* THE NAVIGATION SIGNS: the floating signs (Get your wings, Get your crown) and the navigation panel wear the Trading
@@ -219,14 +219,14 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 2px rgba(0,0,0,.65);
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), inset 0 -1px 0 rgba(255,255,255,.14); }
 .float { font-size: clamp(9px, 1.5cqw, 11px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.42), inset 0 1px 0 rgba(255,255,255,.75), 0 6px 16px rgba(0,0,0,.35); }   /* (a sign floating in the room grows a little with it) */
-/* ARRIVING, in order: "Teleporting . . .", the neon sign (from 1s), Get your wings (2.4s), Get your crown (3s), and
-   last the navigation (4.2s) */
-.float { position: absolute; translate: -50% -50%; z-index: 2; opacity: 0; transition: opacity 1s 2.4s; }
-.float + .float { transition-delay: 3s; }
+/* ARRIVING, in order: "Teleporting . . .", the neon sign (from 0.4s), Get your wings (1.1s), Get your crown (1.5s), and
+   last the navigation (1.9s). (Dec 15, Kathi: the signs took too long: everything comes in about twice as fast.) */
+.float { position: absolute; translate: -50% -50%; z-index: 2; opacity: 0; transition: opacity .8s 1.1s; }
+.float + .float { transition-delay: 1.5s; }
 .float .arw, .panel > button .arw { width: 11px; height: 11px; }
-.lit .float { opacity: 1; animation: float-bob 3.8s ease-in-out 2.4s infinite alternate; }
-.lit .float + .float { animation-delay: 3.3s; }
-.lit .float .glint { animation: ice-glint 7s ease-in-out 3s infinite; }
+.lit .float { opacity: 1; animation: float-bob 3.8s ease-in-out 1.1s infinite alternate; }
+.lit .float + .float { animation-delay: 1.6s; }
+.lit .float .glint { animation: ice-glint 7s ease-in-out 2s infinite; }
 @keyframes float-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }   /* (not "bob": the scroll cue's arrow already has that name) */
 @media (hover: hover) { .float:hover, .panel > button:hover { box-shadow: inset 0 0 0 1px #fff, inset 0 1px 0 #fff, 0 0 14px rgba(255,236,200,.55), 0 4px 12px rgba(0,0,0,.3); } }
 @media (prefers-reduced-motion: reduce) { .hall-snow, .hall-twinkle, .flash { display: none; } .sign, .float, .panel { opacity: 1; transition: none; } }
@@ -325,7 +325,7 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   <div class="art" role="img" aria-label="Nebula 9 on the night of the Winter Ball, two storeys tall, seen between ivory velvet curtains tied back with gold tassels. Overhead, a canopy of white blossom branches hung with strands of tiny lights and sheer ivory drapes, the full moon glowing through an opening at its heart. Upstairs, a gold-railed balcony wound with roses runs around the hall: the halls of the Nebula Theater on either side, under black signs, and across the back a bar with three arched, backlit bottle shelves. On the left, Merch: a pale tree shelf in blossom, wound with fairy lights and candles, with the guestbook's little photos growing all around it, and a gold spiral staircase up to the balcony. Down the middle, a glittering marble runway passes under two arches of roses and daisies to the white photobooth, lettered NOT RISING and Winter Ball | 2026, with a vintage camera on a wooden tripod beside it. On the right, under a neon sign that reads Nebula 9, a gold full-length mirror, two glam stations with bulb-lit mirrors, a rattan peacock chair and an armchair on a round woven rug, and a gold rack of couture: gowns in blush flowers, ice-blue organza, sage lace tiers and cream with gold vines, and a royal-blue brocade coat embroidered in gold">
     <picture>
       <source media="(min-aspect-ratio: 7/6)" srcset="assets/img/nebula9/room-wide.webp?v=3">
-      <img id="art-a" alt="" decoding="async" src="assets/img/nebula9/room-tall.webp?v=3">
+      <img id="art-a" alt="" decoding="async" fetchpriority="high" src="assets/img/nebula9/room-tall.webp?v=3">
     </picture>
     <!-- THE SPOTS: invisible buttons on the picture; where each one sits is in THE MAPS (in the styles).
          data-pop = the popup it opens, data-name = its name tag. -->
@@ -364,12 +364,12 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .panel { position: fixed; z-index: 5; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
   display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px; border-radius: 4px; width: max-content;   /* (max-content: a fixed panel at left 50% would otherwise only get half the screen) */
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.35);
-  opacity: 0; pointer-events: none; transition: opacity 1s 4.2s; }
+  opacity: 0; pointer-events: none; transition: opacity .8s 1.9s; }
 .lit .panel { opacity: 1; pointer-events: auto; }
 .panel button:active { background-color: rgba(255,255,255,.3); }
-.lit .panel > button .glint { animation: ice-glint 7s ease-in-out 4.6s infinite; }
-.lit .panel > button:nth-child(2) .glint { animation-delay: 4.85s; } .lit .panel > button:nth-child(3) .glint { animation-delay: 5.1s; }
-.lit .panel > button:nth-child(4) .glint { animation-delay: 5.35s; }
+.lit .panel > button .glint { animation: ice-glint 7s ease-in-out 2.4s infinite; }
+.lit .panel > button:nth-child(2) .glint { animation-delay: 2.65s; } .lit .panel > button:nth-child(3) .glint { animation-delay: 2.9s; }
+.lit .panel > button:nth-child(4) .glint { animation-delay: 3.15s; }
 .lit .panel > button:nth-child(5) .glint { animation-delay: 5.6s; } .lit .panel > button:nth-child(6) .glint { animation-delay: 5.85s; }
 /* (Dec 15) MERCH joins the menu, under the guestbook (both are on the left of the room), and the Map sits
    beside it: three rows of two. Before the map opens (Dec 20), Merch has the bottom row to itself. */
@@ -459,6 +459,9 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 dialog.pop { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; box-sizing: border-box;
   background: rgba(6,6,8,.84); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: var(--ink); overscroll-behavior: contain; }
 dialog.pop[open] { display: grid; place-items: center; animation: fade .35s ease-out; }
+/* (Kathi, Dec 15: the Music and Sound buttons always in the top right corner, in every card too) a card always starts
+   below them, so a tall one's x never slips under them */
+dialog.pop:not(#pop-theater) { padding-top: calc(max(10px, env(safe-area-inset-top, 0px)) + 62px); }
 dialog.pop::backdrop { background: transparent; }
 @keyframes fade { from { opacity: 0; } }
 .box { position: relative; display: grid; justify-items: center; gap: 18px; outline: none; animation: pop .35s cubic-bezier(.2,.7,.2,1); }
@@ -597,7 +600,7 @@ dialog.zoom .zoom-flip[hidden] { display: none; }
 dialog.zoom img { display: block; max-width: min(94vw, 900px); max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); border-radius: 10px;
   box-shadow: 0 0 0 1px rgba(236,246,255,.6), 0 0 30px rgba(165,200,255,.35); animation: pop .35s cubic-bezier(.2,.7,.2,1); }
 dialog.zoom figcaption { font: 700 10px/1.4 var(--body); letter-spacing: .2em; text-transform: uppercase; color: rgba(235,243,255,.9); text-align: center; }
-dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); right: 14px; }
+dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); left: 14px; right: auto; }   /* (top left: the top right corner is the Music and Sound buttons') */
 /* GUARDING THE MODEL PICTURES: no press-and-hold "Save image", no right-click "Save as", no dragging them out (the
    script blocks the menus, see GUARD). Screenshots still work: a velvet rope, not a vault. The guest's own prints in
    the Photobooth aren't guarded: those are theirs to save. */
@@ -1095,11 +1098,12 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <p class="h-note" id="h-note"></p>
       <form class="wallform" id="wallform">
         <!-- THE MAGAZINE (Kathi, Dec 15): hanging is the whole entry, for a chance to get featured in NOT RISING
-             Magazine (her words, the same on the guestbook card and the Now Soaring card). She reads the articles guests
-             share. The link still travels as "substack" (the Sheet's column is headed Read first from v5 of the script). -->
-        <p class="wf-feature">Hang your cover in the guestbook for a chance to get featured in NOT&nbsp;RISING Magazine. Share the article you&rsquo;d want people to read first.</p>
+             Magazine (her words, the same on the guestbook card and the Now Soaring card). (Dec 15, later: "Let's just
+             ask them for their substack link instead of what article to read first.") The link travels as "substack",
+             into the Sheet's Substack column. -->
+        <p class="wf-feature">Hang your cover in the guestbook for a chance to get featured in NOT&nbsp;RISING Magazine. Share your Substack link.</p>
         <label for="w-name">Your name</label><input id="w-name" autocomplete="name" required maxlength="60">
-        <label for="w-ss">The article you want people to read first</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com/p/..." maxlength="200">
+        <label for="w-ss">Your Substack link</label><input id="w-ss" type="url" inputmode="url" placeholder="https://yourname.substack.com" maxlength="200">
         <div class="ts-box" id="ts-wall"></div>
         <div class="go-panel crystal acts two">
           <button class="go crystal" type="button" id="h-save">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
@@ -1178,6 +1182,25 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-sky i:nth-child(4n) { background: #fff; filter: drop-shadow(0 0 3px rgba(255,240,250,.9)); }
 #pop-tree .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
 .pop.print-card .note p.kicker, .pop.print-card .hs-sub, .pop.print-card .say, .pop.print-card .fine { text-shadow: 0 1px 6px rgba(0,0,0,.8); }   /* (the words, clear on the pale glass) */
+/* SWIPING BETWEEN THE BOOKS (Kathi, Dec 15): on each book's card (Vol. 1, Season 1, Season 2, the Holiday Special) a row
+   under the buttons: the previous book, a dot for each book (the one you're on is gold), the next book. A swipe left or
+   right on the card does the same, and so do the arrow keys. The new card slides in from the side it came from. Back
+   still goes where it went before (Merch, usually): swiping isn't a step back. (BOOK_ROW, in the script.) */
+.bk-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px 0 0 !important; }
+.bk-nav .bk-step { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
+  font: 400 20px/1 var(--body); }
+.bk-nav .bk-step svg { width: 12px; height: 12px; }
+.bk-dots { display: flex; gap: 9px; }
+.bk-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: rgba(255,255,255,.45);
+  box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.bk-dots button[aria-current="true"] { background: var(--gold); box-shadow: 0 0 8px rgba(232,196,110,.9); }
+.bk-dots button::before { content: ""; position: absolute; inset: -8px; }   /* (a bigger place to tap than the dot) */
+.bk-dots button { position: relative; }
+.print-card.bk-in-r .box { animation: bk-in-r .35s cubic-bezier(.2,.7,.2,1); }
+.print-card.bk-in-l .box { animation: bk-in-l .35s cubic-bezier(.2,.7,.2,1); }
+@keyframes bk-in-r { from { opacity: 0; translate: 48px 0; } }
+@keyframes bk-in-l { from { opacity: 0; translate: -48px 0; } }
+@media (prefers-reduced-motion: reduce) { .print-card.bk-in-r .box, .print-card.bk-in-l .box { animation: fade .2s ease-out; } }
 #pop-tree .note h2, #pop-tree .back-to, #pop-tree .tree-sub, .pop.print-card .note h2 { text-shadow: 0 1px 8px rgba(0,0,0,.85); }
 #pop-tree .tree-sub { margin: 2px 0 6px !important; }
 .tree-lights { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: visible; }
@@ -1191,6 +1214,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   width: min(calc(100% + 44px), calc((100vh - 270px) * 0.8354)); width: min(calc(100% + 44px), calc((100dvh - 270px) * 0.8354)); justify-self: center; }
   /* (as wide as the card, out under the bulbs at its edges, and no taller than the screen allows) */
 .tree-art { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 6px 16px rgba(60,20,40,.35)); }
+/* (Dec 15, Kathi: the shelf took too long) the shelf's picture loads quietly while the guest is still in the hall (THE
+   SHELF, ON ITS WAY, in the script), so it's usually there before Merch opens; if not, "Teleporting . . ." (the hall's
+   own words) shows in its place, and the shelf and its books fade in together once it has arrived (.ready). */
+.tree-wait { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 3; margin: 0 !important; padding: 12px 18px; white-space: nowrap;
+  border: 1px solid rgba(217,180,95,.6); font: 600 12px/1 var(--display) !important; letter-spacing: .32em; text-transform: uppercase; color: var(--gold);
+  background: rgba(10,8,6,.35); transition: opacity .4s; }
+.tree-wait i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .tree-wait i:nth-child(2) { animation-delay: .2s; } .tree-wait i:nth-child(3) { animation-delay: .4s; }
+.tree-stage.ready .tree-wait { opacity: 0; pointer-events: none; }
+.tree-stage > :not(.tree-wait) { transition: opacity .5s; }
+.tree-stage:not(.ready) > :not(.tree-wait) { opacity: 0; }
 .tree-glints { position: absolute; inset: 0; pointer-events: none; }
 /* THE SHELVES' THINGS (Dec 15): magazines lying flat in a pile, each one seen edge-on (its cover, the cream pages, its
    back: --c is the cover's colour, --w its width, --o how far it sits off the one below), and candles: a cream pillar,
@@ -1304,18 +1337,19 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
          percent of the picture): Vol. 1, a little bigger, on the top shelf under the blossoms; Season 1 middle left;
          Season 2 middle right; the Holiday Special bottom right. Each painted bulb has a glint over it that twinkles
          (.tree-glints, 110 of them, found in the picture by their colour). -->
-    <div class="tree-stage">
-      <img class="tree-art" src="assets/img/nebula9/giving-tree-shelf.webp" alt="" loading="lazy" decoding="async">
+    <div class="tree-stage" id="tree-stage">
+      <p class="tree-wait" aria-hidden="true">Teleporting <i>.</i> <i>.</i> <i>.</i></p>
+      <img class="tree-art" id="tree-art" src="assets/img/nebula9/giving-tree-shelf.webp" srcset="assets/img/nebula9/giving-tree-shelf-760.webp 760w, assets/img/nebula9/giving-tree-shelf.webp 1000w" sizes="(min-width: 900px) 500px, 88vw" alt="" loading="lazy" decoding="async">
       <!-- (Dec 15: "let's add candles and stacks of the magazines on the shelf") stacks of the magazines lying flat, in
            their covers' colours, beside the books, and candles whose flames flicker. Then ("let's alternate the stacks"):
            right of Vol. 1 on the top shelf; LEFT of Season 2 on the middle shelf, with a candle and trailing blossoms on
            top; right of the Holiday Special on the bottom shelf, with a candle and a rose-quartz geode on top. -->
       <span class="tree-decor" aria-hidden="true"><span class="tree-stack" style="left:76.50%;width:10.70%;bottom:63.97%;--c:#0b0b0b"><b style="--w:92%;--o:1%"></b><b style="--w:94%;--o:1%"></b><b style="--w:91%;--o:3%"></b><b style="--w:99%;--o:6%"></b><b style="--w:98%;--o:2%"></b><b style="--w:95%;--o:2%"></b></span><span class="tree-stack" style="left:13.40%;width:7.80%;bottom:63.13%;--c:#141414"><b style="--w:92%;--o:1%"></b><b style="--w:92%;--o:7%"></b><b style="--w:98%;--o:6%"></b><b style="--w:98%;--o:2%"></b></span><span class="tree-stack" style="left:52.20%;width:10.80%;bottom:48.1%;--c:#1e1b1e"><b style="--w:96%;--o:6%"></b><b style="--w:99%;--o:7%"></b><b style="--w:91%;--o:5%"></b><b style="--w:97%;--o:4%"></b><b style="--w:92%;--o:4%"></b><i class="tree-candle" style="left:68%;bottom:100%;--d:-0.5s"></i><svg class="tree-trail" viewBox="0 0 60 70" aria-hidden="true"><path d="M44 8 C30 10 18 16 12 28 C8 38 10 50 6 64" fill="none" stroke="#a98a62" stroke-width="1.6" stroke-linecap="round"/><path d="M30 12 C26 22 24 30 26 40" fill="none" stroke="#a98a62" stroke-width="1.2" stroke-linecap="round"/><g transform="translate(44 8) scale(1.15)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(36 6) scale(0.95)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(50 14) scale(0.9)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(30 12) scale(1.0)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(22 18) scale(0.85)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(14 26) scale(0.9)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(11 36) scale(0.8)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(26 30) scale(0.75)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fde7ee" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(9 47) scale(0.7)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(7 58) scale(0.6)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#fbd3df" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><g transform="translate(26 40) scale(0.65)"><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(0)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(72)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(144)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(216)"/><ellipse cx="0" cy="-4" rx="2.6" ry="4" fill="#f6b7ca" transform="rotate(288)"/><circle r="1.6" fill="#f6c86a"/></g><circle cx="52" cy="6" r="1.6" fill="#ea8fab"/><circle cx="18" cy="22" r="1.3" fill="#ea8fab"/><circle cx="8" cy="42" r="1.2" fill="#ea8fab"/><circle cx="6" cy="64" r="1.4" fill="#ea8fab"/><circle cx="27" cy="44" r="1.1" fill="#ea8fab"/></svg></span><span class="tree-stack" style="left:12.40%;width:6.60%;bottom:31.11%;--c:#e3e2dc"><b style="--w:91%;--o:7%"></b><b style="--w:99%;--o:4%"></b><b style="--w:93%;--o:7%"></b><b style="--w:96%;--o:7%"></b></span><span class="tree-stack" style="left:63.80%;width:10.60%;bottom:31.11%;--c:#9b0c07"><b style="--w:95%;--o:3%"></b><b style="--w:96%;--o:3%"></b><b style="--w:92%;--o:2%"></b><b style="--w:98%;--o:0%"></b><b style="--w:90%;--o:5%"></b><i class="tree-candle" style="left:30%;bottom:100%;--d:-1.4s"></i><svg class="tree-geode" viewBox="0 0 40 30" aria-hidden="true"><defs><radialGradient id="tg-in" cx=".5" cy=".62" r=".6"><stop offset="0" stop-color="#fff6fa"/><stop offset=".45" stop-color="#f7c9da"/><stop offset=".85" stop-color="#d99ab8"/><stop offset="1" stop-color="#b9789a"/></radialGradient></defs><path d="M3 29 C1 18 7 6 20 4 C33 6 39 18 37 29 Z" fill="#9d8a80"/><path d="M3 29 C2 20 7 9 20 7 C33 9 38 20 37 29 Z" fill="#cbbab0"/><path d="M7 29 C7 21 12 12 20 11 C28 12 33 21 33 29 Z" fill="url(#tg-in)"/><path d="M20 29 L10 22 L13 16 Z" fill="#fff" opacity="0.35"/><path d="M20 29 L14 15 L19 12 Z" fill="#fff" opacity="0.5"/><path d="M20 29 L21 12 L26 14 Z" fill="#fff" opacity="0.4"/><path d="M20 29 L27 16 L30 22 Z" fill="#fff" opacity="0.3"/><path d="M20 29 L12 26 L9 28 Z" fill="#fff" opacity="0.25"/><path d="M20 29 L28 24 L31 28 Z" fill="#fff" opacity="0.25"/><circle cx="15" cy="17" r=".9" fill="#fff"/><circle cx="25" cy="15" r=".7" fill="#fff"/></svg></span><i class="tree-candle" style="left:52.00%;bottom:63.97%;--d:-0.4s"></i><i class="tree-candle" style="left:21.80%;bottom:47.35%;--d:-0.9s"></i></span>
       <span class="tree-glints" aria-hidden="true"><i style="left:16.25%;top:43.02%;--d:-1.6s"></i><i style="left:15.55%;top:38.64%;--d:-2.0s"></i><i style="left:67.15%;top:69.21%;--d:-3.3s"></i><i style="left:14.65%;top:70.68%;--d:-1.7s"></i><i style="left:43.0%;top:44.82%;--d:-1.8s"></i><i style="left:41.1%;top:10.19%;--d:-2.1s"></i><i style="left:18.05%;top:22.72%;--d:-0.7s"></i><i style="left:86.75%;top:51.92%;--d:-1.8s"></i><i style="left:22.15%;top:69.34%;--d:-2.3s"></i><i style="left:28.1%;top:42.02%;--d:-2.9s"></i><i style="left:75.55%;top:72.93%;--d:-0.3s"></i><i style="left:49.55%;top:7.73%;--d:-1.1s"></i><i style="left:58.5%;top:69.21%;--d:-0.3s"></i><i style="left:18.25%;top:88.43%;--d:-2.9s"></i><i style="left:61.7%;top:69.21%;--d:-2.5s"></i><i style="left:86.05%;top:3.63%;--d:-0.2s"></i><i style="left:60.6%;top:26.36%;--d:-3.5s"></i><i style="left:21.65%;top:73.48%;--d:-3.5s"></i><i style="left:5.2%;top:33.58%;--d:-2.4s"></i><i style="left:51.9%;top:60.61%;--d:-2.2s"></i><i style="left:73.9%;top:69.21%;--d:-0.6s"></i><i style="left:76.5%;top:25.61%;--d:-0.1s"></i><i style="left:39.8%;top:64.45%;--d:-1.9s"></i><i style="left:22.85%;top:71.35%;--d:-0.2s"></i><i style="left:31.25%;top:84.54%;--d:-0.7s"></i><i style="left:54.45%;top:23.48%;--d:-0.9s"></i><i style="left:48.7%;top:33.38%;--d:-0.1s"></i><i style="left:25.8%;top:44.11%;--d:-1.7s"></i><i style="left:9.8%;top:45.28%;--d:-1.6s"></i><i style="left:56.6%;top:69.21%;--d:-3.0s"></i><i style="left:25.7%;top:82.21%;--d:-1.9s"></i><i style="left:70.25%;top:23.52%;--d:-2.3s"></i><i style="left:8.7%;top:40.94%;--d:-1.8s"></i><i style="left:87.7%;top:15.5%;--d:-2.4s"></i><i style="left:36.6%;top:26.4%;--d:-1.6s"></i><i style="left:88.5%;top:51.92%;--d:-1.0s"></i><i style="left:36.35%;top:58.15%;--d:-3.6s"></i><i style="left:22.45%;top:67.34%;--d:-3.6s"></i><i style="left:71.8%;top:69.21%;--d:-3.0s"></i><i style="left:72.8%;top:73.06%;--d:-2.5s"></i><i style="left:28.25%;top:47.83%;--d:-1.1s"></i><i style="left:24.4%;top:50.92%;--d:-0.8s"></i><i style="left:41.05%;top:62.91%;--d:-1.0s"></i><i style="left:55.65%;top:5.22%;--d:-0.3s"></i><i style="left:38.15%;top:33.75%;--d:-2.8s"></i><i style="left:15.55%;top:56.89%;--d:-1.4s"></i><i style="left:45.35%;top:15.62%;--d:-3.0s"></i><i style="left:35.35%;top:22.68%;--d:-1.4s"></i><i style="left:56.9%;top:25.77%;--d:-3.4s"></i><i style="left:29.75%;top:37.01%;--d:-3.1s"></i><i style="left:6.85%;top:39.06%;--d:-0.0s"></i><i style="left:11.45%;top:40.85%;--d:-0.8s"></i><i style="left:37.55%;top:51.0%;--d:-3.3s"></i><i style="left:36.05%;top:65.66%;--d:-1.7s"></i><i style="left:83.0%;top:4.64%;--d:-3.5s"></i><i style="left:68.35%;top:9.31%;--d:-1.4s"></i><i style="left:43.5%;top:16.42%;--d:-0.3s"></i><i style="left:10.7%;top:34.34%;--d:-2.3s"></i><i style="left:26.0%;top:39.64%;--d:-2.8s"></i><i style="left:82.0%;top:39.85%;--d:-1.0s"></i><i style="left:13.05%;top:45.82%;--d:-0.3s"></i><i style="left:95.55%;top:49.54%;--d:-1.2s"></i><i style="left:34.7%;top:51.25%;--d:-3.5s"></i><i style="left:86.95%;top:63.37%;--d:-2.7s"></i><i style="left:70.45%;top:72.39%;--d:-0.4s"></i><i style="left:60.5%;top:2.92%;--d:-0.9s"></i><i style="left:71.0%;top:20.89%;--d:-0.4s"></i><i style="left:73.6%;top:23.06%;--d:-0.2s"></i><i style="left:90.25%;top:26.86%;--d:-2.9s"></i><i style="left:27.8%;top:27.69%;--d:-0.6s"></i><i style="left:80.85%;top:29.24%;--d:-2.0s"></i><i style="left:20.65%;top:32.79%;--d:-1.6s"></i><i style="left:20.0%;top:40.56%;--d:-0.7s"></i><i style="left:6.95%;top:45.49%;--d:-2.6s"></i><i style="left:31.75%;top:60.69%;--d:-0.5s"></i><i style="left:76.75%;top:61.95%;--d:-2.3s"></i><i style="left:78.95%;top:62.03%;--d:-0.4s"></i><i style="left:19.0%;top:67.54%;--d:-1.5s"></i><i style="left:9.25%;top:69.13%;--d:-0.8s"></i><i style="left:57.5%;top:3.72%;--d:-1.0s"></i><i style="left:48.45%;top:9.61%;--d:-3.5s"></i><i style="left:74.35%;top:12.03%;--d:-2.9s"></i><i style="left:39.3%;top:12.24%;--d:-1.1s"></i><i style="left:78.65%;top:22.72%;--d:-3.2s"></i><i style="left:30.0%;top:24.69%;--d:-0.8s"></i><i style="left:93.0%;top:25.15%;--d:-1.4s"></i><i style="left:94.3%;top:26.02%;--d:-3.1s"></i><i style="left:88.15%;top:27.49%;--d:-2.3s"></i><i style="left:93.5%;top:31.12%;--d:-0.4s"></i><i style="left:89.8%;top:33.96%;--d:-3.6s"></i><i style="left:87.25%;top:41.35%;--d:-0.8s"></i><i style="left:24.5%;top:45.49%;--d:-0.9s"></i><i style="left:97.05%;top:48.29%;--d:-2.8s"></i><i style="left:6.6%;top:50.75%;--d:-1.2s"></i><i style="left:90.7%;top:51.75%;--d:-1.1s"></i><i style="left:5.4%;top:52.67%;--d:-0.3s"></i><i style="left:10.7%;top:52.67%;--d:-0.3s"></i><i style="left:19.35%;top:57.89%;--d:-2.1s"></i><i style="left:29.3%;top:60.9%;--d:-0.9s"></i><i style="left:10.1%;top:65.37%;--d:-2.2s"></i><i style="left:15.6%;top:81.33%;--d:-1.3s"></i><i style="left:32.8%;top:91.35%;--d:-1.6s"></i><i style="left:84.75%;top:2.38%;--d:-3.5s"></i><i style="left:79.95%;top:2.63%;--d:-1.7s"></i><i style="left:58.9%;top:5.85%;--d:-2.1s"></i><i style="left:83.45%;top:7.06%;--d:-3.1s"></i><i style="left:45.4%;top:7.18%;--d:-0.7s"></i><i style="left:43.05%;top:7.81%;--d:-0.6s"></i><i style="left:46.9%;top:10.11%;--d:-3.3s"></i><i style="left:50.15%;top:14.91%;--d:-2.9s"></i></span>
-      <button class="tree-book" type="button" data-next="vol1" style="left:59.553%;top:19.895%;width:14.972%;--stack:#000000;--stack-edge:rgba(255,255,255,.16)" aria-label="NOT RISING Vol. 1"><span class="tb-cover"><img src="assets/img/nebula9/vol1-cover.webp" alt="" loading="lazy" decoding="async"></span></button>
-      <button class="tree-book" type="button" data-next="s1" style="left:8.464%;top:40.797%;width:11.006%;--stack:#e3e2dc;--stack-edge:rgba(0,0,0,.28)" aria-label="To Be Human: Season 1"><span class="tb-cover"><img src="assets/img/nebula9/tbh-s1-cover.webp" alt="" loading="lazy" decoding="async"></span></button>
-      <button class="tree-book" type="button" data-next="s2" style="left:64.33%;top:40.05%;width:11.006%;--stack:#1e1b1e;--stack-edge:rgba(255,255,255,.16)" aria-label="To Be Human: Season 2"><span class="tb-cover"><img src="assets/img/nebula9/tbh-s2-cover.webp" alt="" loading="lazy" decoding="async"></span></button>
-      <button class="tree-book" type="button" data-next="hs" style="left:50.922%;top:57.039%;width:11.006%;--stack:#9b0c07;--stack-edge:rgba(0,0,0,.35)" aria-label="To Be Human: Holiday Special"><span class="tb-cover"><img src="assets/img/nebula9/tbh-holiday-cover.webp" alt="" loading="lazy" decoding="async"></span></button>
+      <button class="tree-book" type="button" data-next="vol1" style="left:59.553%;top:19.895%;width:14.972%;--stack:#000000;--stack-edge:rgba(255,255,255,.16)" aria-label="NOT RISING Vol. 1"><span class="tb-cover"><img src="assets/img/nebula9/vol1-cover-sm.webp" alt="" loading="lazy" decoding="async"></span></button>
+      <button class="tree-book" type="button" data-next="s1" style="left:8.464%;top:40.797%;width:11.006%;--stack:#e3e2dc;--stack-edge:rgba(0,0,0,.28)" aria-label="To Be Human: Season 1"><span class="tb-cover"><img src="assets/img/nebula9/tbh-s1-cover-sm.webp" alt="" loading="lazy" decoding="async"></span></button>
+      <button class="tree-book" type="button" data-next="s2" style="left:64.33%;top:40.05%;width:11.006%;--stack:#1e1b1e;--stack-edge:rgba(255,255,255,.16)" aria-label="To Be Human: Season 2"><span class="tb-cover"><img src="assets/img/nebula9/tbh-s2-cover-sm.webp" alt="" loading="lazy" decoding="async"></span></button>
+      <button class="tree-book" type="button" data-next="hs" style="left:50.922%;top:57.039%;width:11.006%;--stack:#9b0c07;--stack-edge:rgba(0,0,0,.35)" aria-label="To Be Human: Holiday Special"><span class="tb-cover"><img src="assets/img/nebula9/tbh-holiday-cover-sm.webp" alt="" loading="lazy" decoding="async"></span></button>
     </div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
@@ -1440,6 +1474,42 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   width: auto; height: auto; display: block; padding: 8px 11px; border: 0; border-radius: 3px; color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase;
   background: linear-gradient(170deg, rgba(74,54,34,.62), rgba(42,30,20,.66)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35), inset 0 1px 0 rgba(255,255,255,.6), 0 6px 18px rgba(0,0,0,.3); }
 #pop-theater > .close:hover, #pop-theater > .close:focus-visible { color: #fff; background: linear-gradient(170deg, rgba(110,84,56,.7), rgba(62,46,30,.72)); }
+/* THE DIM HOUSE (Kathi, Dec 15: "dimmer with silhouettes of people so it looks full ... Only the Milky Way carpet,
+   ceiling, and screens have light"): both pictures (theater-wide.webp and theater-tall.webp, v2) are the same theater
+   relit: the room falls into a cool dark, lit only by the Milky Way runner, the starry ceiling and the screens' glow,
+   with a full house of silhouettes in the seats (made by tools/nebula9/theater-relight.py from the first pictures).
+   THE SIDE SCREENS (same day: "replicate the screen on the left and right side so that the theater has three screens
+   playing the same thing"): on the wide picture (laptops, tablets, phones on their side), a screen on each side wall,
+   where the picture's glow already falls. Each is a small canvas the script copies the film onto, bent into the wall's
+   perspective (fitSides, in the script) from the four corners in its data-quad (in pixels of the wide picture). On a
+   phone held upright only the middle of the room shows, so only the middle screen. */
+.th-side { position: absolute; left: 0; top: 0; width: 400px; height: 191px; transform-origin: 0 0; overflow: hidden; background: #fbfaf7; pointer-events: none;
+  box-shadow: 0 0 22px rgba(215,228,255,.35); opacity: 0; transition: opacity 1.2s .8s; }
+.th-side canvas { display: block; width: 100%; height: 100%; }
+#pop-theater.up .th-side { opacity: 1; }
+#pop-theater.th-roll-on .th-side canvas { opacity: .2; }                 /* (while the credits roll, on the middle screen) */
+/* THE MERCH SIGN (Kathi, Dec 15: "a glowing merch sign in the ceiling, like in the hall but smaller"): the hall's
+   ice-blue neon, hanging on two fine chains among the ceiling's stars; it flickers on as the lights come up, and opens
+   Merch (Back on Merch comes back to the theater). */
+.th-msign { position: absolute; left: 50%; top: 19%; translate: -50% -50%; margin: 0; padding: 1cqw 2.6cqw 1.1cqw; min-width: 14cqw; z-index: 2;
+  display: grid; justify-items: center; text-align: center; transform-origin: 50% -60%; cursor: pointer; opacity: 0;
+  border-radius: 50% 50% 12px 12px / 34% 34% 12px 12px; border: 1px solid rgba(206,232,255,.6);
+  background: linear-gradient(170deg, rgba(36,52,90,.6), rgba(18,26,52,.66));
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 0 20px rgba(130,196,255,.45), 0 6px 18px rgba(20,24,40,.35);
+  font-family: "Sacramento", "Nothing You Could Do", cursive; font-weight: 400; letter-spacing: normal; color: #f4fbff; line-height: .95;
+  text-shadow: 0 0 2px #fff, 0 0 6px rgba(200,236,255,.95), 0 0 14px rgba(130,200,255,.9), 0 0 28px rgba(90,170,255,.65), 0 0 46px rgba(90,170,255,.35);
+  -webkit-tap-highlight-color: transparent; }
+.th-msign::before, .th-msign::after { content: ""; position: absolute; bottom: 100%; width: 1px; height: 9cqw; background: linear-gradient(rgba(230,200,140,0), rgba(230,200,140,.9)); }
+.th-msign::before { left: 24%; } .th-msign::after { right: 24%; }
+.th-msign span { font-size: clamp(22px, 5.4cqw, 54px); }
+.th-msign small { font: 400 clamp(8px, 1.6cqw, 15px)/1 var(--display); text-transform: uppercase; letter-spacing: .24em; margin: .35em 0 .1em .24em;
+  color: #fff7ea; text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,228,176,.95), 0 0 12px rgba(255,204,130,.8), 0 0 22px rgba(255,190,110,.5); }
+#pop-theater.up .th-msign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
+.th-msign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (hover: hover) { .th-msign:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 30px rgba(150,210,255,.75), 0 6px 18px rgba(20,24,40,.35); } }
+@media (min-aspect-ratio: 7/6) { .th-msign { top: 15%; padding: .6cqw 1.6cqw .7cqw; min-width: 8cqw; } .th-msign span { font-size: clamp(20px, 3.2cqw, 54px); }
+  .th-msign small { font-size: clamp(8px, .95cqw, 14px); } .th-msign::before, .th-msign::after { height: 6cqw; } }
+@media (prefers-reduced-motion: reduce) { #pop-theater.up .th-msign { animation: none; opacity: 1; } }
 /* THE SCREEN: the film plays on it (THE FILM, in the script). Under it, the white of the picture's screen. */
 .th-screen { position: absolute; left: 25.05%; top: 37.5%; width: 50%; height: 17.96%; margin: 0; padding: 0; border: 0; overflow: hidden;
   background: #fbfaf7; color: #111; cursor: pointer; container-type: size; -webkit-tap-highlight-color: transparent; touch-action: manipulation;
@@ -1453,6 +1523,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 }
 @media (max-height: 560px) and (min-aspect-ratio: 7/6) { .th-hint { top: 63.5%; } }   /* a phone on its side: the sign is big for so short a picture, so it steps down off the screen's edge */
 #pop-theater .th-hint { opacity: 0; transition: opacity .8s 2s; }
+/* THE RUNNING TIME (Kathi, Dec 15: "add a time it takes to watch the video so viewers know what to expect"): a small
+   second line on the sign, written by the script from the song's length (the film is as long as the song) */
+.th-hint-say { display: grid; justify-items: center; gap: 4px; }
+.th-hint-say small { font-size: .82em; letter-spacing: .14em; opacity: .85; }
+.th-hint-say small:empty { display: none; }
 #pop-theater.up .th-hint { opacity: 1; }
 #pop-theater .float, #pop-theater .float .glint { animation-play-state: running !important; }   /* (RESTING pauses the hall's signs while a place is open; this one is in the place) */
 /* the title card, before Dec 20 or while the Wall is still empty: black on white, lettered like a NOT RISING cover */
@@ -1464,17 +1539,17 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 /* WATCH IT BIG: the film, filling the window, with the music; the x (or Esc) goes back to the theater. "Sound on/off"
    (only when there's music) sits in the bottom left, the music's credit in the bottom right. */
 .th-big { position: fixed; inset: 0; z-index: 4; background: #0b0907; animation: fade .35s ease-out; }
-.th-x { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 12px); right: max(14px, env(safe-area-inset-right, 0px)); width: 36px; height: 36px; padding: 0;
+.th-x { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 12px); left: max(14px, env(safe-area-inset-left, 0px));   /* (top left: the top right corner is the Music and Sound buttons') */ width: 36px; height: 36px; padding: 0;
   border-radius: 50%; border: 1px solid #555; background: #111; color: #f4f1ea; font: 400 24px/1 var(--body); display: grid; place-items: center; cursor: pointer; }
 .th-x:hover, .th-x:focus-visible { background: #f4f1ea; color: #111; outline: none; }
-.th-sound { position: fixed; z-index: 2; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 9px 12px; border: 0; border-radius: 3px;
+.th-sound { position: fixed; z-index: 5; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); padding: 9px 12px; border: 0; border-radius: 3px;
   color: #fff; font: 700 10px/1 var(--body); letter-spacing: .2em; text-transform: uppercase; cursor: pointer; }
-/* THE ASK (Dec 14): while the end card is on screen in WATCH IT BIG, this button opens the Vol. 1 card; centred above
-   Sound and the music credit */
+/* THE ASK (Dec 14; Dec 15: at the start and the end, and to Merch): while the title card (the film's start) or the end
+   card is on screen in WATCH IT BIG, this button opens Merch; centred above Sound and the music credit */
 .th-ask { position: fixed; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); padding: 12px 18px;
   border: 0; border-radius: 3px; font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; animation: fade .6s ease-out; }
 .th-music a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.th-music { position: fixed; z-index: 2; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; max-width: min(60vw, 420px);
+.th-music { position: fixed; z-index: 5; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; max-width: min(60vw, 420px);
   text-align: right; font: 400 11px/1.35 var(--body); color: rgba(255,242,224,.8); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
 #pop-theater .arw { pointer-events: none; }   /* (a tap on an arrow lands on its button) */
 /* ---- THE CREDITS (Kathi's launch meeting, Dec 13): from Jan 2, the Ball's last day, the names roll once after each
@@ -1498,26 +1573,32 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="th-room">
   <div class="art" role="img" aria-label="The Nebula Theater: rows of ice-blue velvet seats, posies of roses and daisies on the aisle seats, and a starry Milky Way runner down the aisle to a small stage. On the stage, a cinema screen between sheer lace-edged drapes, under a row of little spotlights. Two blossom trees hung with fairy lights and crystal drops arch over the seats from either side of the stage, against white panelled walls with gold sconces, and across the deep blue ceiling runs the Milky Way.">
     <picture>
-      <source media="(min-aspect-ratio: 7/6)" data-srcset="assets/img/nebula9/theater-wide.webp">
-      <img alt="" decoding="async" data-src="assets/img/nebula9/theater-tall.webp">
+      <source media="(min-aspect-ratio: 7/6)" data-srcset="assets/img/nebula9/theater-wide.webp?v=2">
+      <img alt="" decoding="async" data-src="assets/img/nebula9/theater-tall.webp?v=2">
     </picture>
     <button class="th-screen" id="th-screen" type="button" aria-label="Human-Curated Voices of 2026, a film of NOT RISING's covers. Watch it big" disabled>
       <canvas class="th-film" id="th-film-s" aria-hidden="true"></canvas>
       <span class="th-card" id="th-card"><b>Human-Curated<br>Voices of 2026</b><span id="th-say">Opens Dec 20</span></span>
       <span class="th-credits" aria-hidden="true"><ol></ol></span>
     </button>
-    <button class="float crystal th-hint" id="th-hint" type="button" hidden>Watch it big<svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
+    <span class="th-side wide-only" data-quad="92,344 402,371 402,508 92,521" aria-hidden="true"><canvas></canvas></span>
+    <span class="th-side wide-only" data-quad="1270,371 1580,344 1580,521 1270,508" aria-hidden="true"><canvas></canvas></span>
+    <button class="th-msign" id="th-msign" type="button" aria-label="Merch: print copies"><span>Merch</span><small>print copies</small></button>
+    <button class="float crystal th-hint" id="th-hint" type="button" hidden><span class="th-hint-say">Watch it big<small id="th-runtime"></small></span><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
   </div>
   <div class="th-big" id="th-big" hidden>
     <canvas class="th-film" id="th-film-b" role="img" aria-label="Human-Curated Voices of 2026: NOT RISING's covers on strips of vintage film, to World Wings by Yoke Lore"></canvas>
     <div class="th-credits th-credits-big"><ol></ol></div>
     <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
-    <button class="crystal th-sound" id="th-sound" type="button" aria-pressed="true" hidden>Sound on</button>
-    <button class="crystal th-ask" id="th-ask" type="button" hidden>Support Human Curation <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
-    <p class="th-music" id="th-music" hidden>Music: World Wings | Yoke Lore | <a href="https://shop.yokelore.com/collections/music" target="_blank" rel="noopener">Shop Their Music <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></p>
+    <button class="crystal th-ask" id="th-ask" type="button" hidden>Support Human Curation &middot; Merch <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
     <audio id="th-audio" preload="none" loop></audio>
   </div>
+  <!-- THE FILM'S SOUND (Kathi, Dec 15: "make sure the video sound button reigns supreme in the theater only"): while the
+       film is showing, in the room and in WATCH IT BIG, this is the theater's one sound button, and the music credit is
+       beside it (see THE MUSIC in the script) -->
+  <button class="crystal th-sound" id="th-sound" type="button" aria-pressed="true" hidden>Sound on</button>
+    <p class="th-music" id="th-music" hidden>Music: World Wings | Yoke Lore | <a href="https://shop.yokelore.com/collections/music" target="_blank" rel="noopener">Shop Their Music <span aria-hidden="true">&#x2197;&#xFE0E;</span></a></p>
 </dialog>
 
 <!-- THE GUESTBOOK (Kathi: Dec 14, "Photo Wall"; Dec 15, "change Photo Wall to Guestbook"): every word guests see says
@@ -1579,7 +1660,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   </div>
   <div class="go-panel crystal acts two cv-acts">
     <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Guestbook</button>
-    <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Read them first <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+    <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
   </div>
 </div></dialog>
 
@@ -1647,6 +1728,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     paintBacks();
     d.showModal();
     const ring = d.querySelector(".tree-lights"); if (ring) drawTreeLights(ring);   // (MERCH'S LIGHTS, on Merch and the print cards: now the card has its size)
+    if (name === "tree") { askShelf(); warm(["vol1-cover", "tbh-s1-cover", "tbh-s2-cover", "tbh-holiday-cover"].map(f => `assets/img/nebula9/${f}.webp`)); }   // (THE SHELF, ON ITS WAY)
     if (name === "vol1" || name === "tree" || TBH_BOOKS[name]) star("giving");   // (THE MAP: Merch, once a card is up)
     if (name === "theater") star("theater");                           // (THE MAP: Visit the theater)
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
@@ -3609,14 +3691,20 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     sign.setAttribute("aria-label", n ? `${n.toLocaleString("en-US")} now soaring in the guestbook. What the number means` : "Get Ready (To soar) With Me");
     $("soar-n").textContent = n.toLocaleString("en-US");              // (and on the Now Soaring card)
   };
+  /* (Dec 15, Kathi: the signs took too long) the script can take a few seconds to wake up, so the last count it gave
+     is kept on this phone or computer (KEEP "count"): the sign lights with it straight away, and changes quietly when
+     the new count arrives. On a first visit the sign waits at most 1.2 seconds for it, then shows the welcome. */
   const countWall = () => {
     if (!isOpen() || !NEBULA9_URL) return paintSign();
-    sign.classList.add("wait");
+    const kept = parseInt(KEEP.get("count"), 10);
+    if (soaring === null && Number.isInteger(kept) && kept >= 0) soaring = kept;
+    if (soaring !== null) paintSign(); else sign.classList.add("wait");
     const lightUp = () => sign.classList.remove("wait");
-    const late = setTimeout(lightUp, 4000);                           // (the script is slow today: the welcome lights)
+    const late = setTimeout(lightUp, 1200);                           // (the script is slow today: the welcome lights)
     fetch(NEBULA9_URL + "?count=1").then(r => r.json()).then(d => {
       if (d && d.ok && Number.isInteger(d.count) && d.count >= 0) soaring = d.count;
       else if (d && d.ok && Array.isArray(d.wall)) soaring = d.wall.filter(w => w && JPEG_DATA.test(w.img)).length;
+      if (soaring !== null) KEEP.set("count", String(soaring));
     }).catch(() => {}).finally(() => { clearTimeout(late); paintSign(); lightUp(); });
   };
   countWall();
@@ -3773,6 +3861,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     el.style.setProperty("--r", r.toFixed(1) + "px");
     el.innerHTML = pts.map(([x, y], i) => `<i style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;animation-delay:-${((i * 0.77) % 3.2).toFixed(2)}s"></i>`).join("");
   };
+  /* THE SHELF, ON ITS WAY (Dec 15): two seconds after the hall's lights come up, the shelf's picture and the small
+     covers on it start loading quietly (the same picture the card will ask for, so the card finds it ready); the books'
+     full covers load as Merch opens, so swiping between them is instant. */
+  const treeArt = $("tree-art"), treeStage = $("tree-stage");
+  const shelfReady = () => treeStage.classList.add("ready");
+  if (treeArt.complete && treeArt.naturalWidth) shelfReady(); else { treeArt.addEventListener("load", shelfReady); treeArt.addEventListener("error", shelfReady); }
+  const warm = srcs => srcs.forEach(src => { const i = new Image(); i.decoding = "async"; i.src = src; });
+  let shelfAsked = false;
+  const askShelf = () => {
+    if (shelfAsked) return; shelfAsked = true;
+    const i = new Image(); i.sizes = treeArt.getAttribute("sizes"); i.srcset = treeArt.getAttribute("srcset"); i.src = treeArt.getAttribute("src");
+    warm([...document.querySelectorAll(".tree-book img")].map(im => im.getAttribute("src")));
+  };
+  new MutationObserver((m, o) => { if (document.body.classList.contains("lit")) { o.disconnect(); setTimeout(askShelf, 2000); } })
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  if (document.body.classList.contains("lit")) setTimeout(askShelf, 2000);
   if ("ResizeObserver" in window) {                              // (a turned phone, a wider window: the ring is drawn again to fit)
     const ro = new ResizeObserver(list => list.forEach(e => { if (e.target.closest("dialog")?.open) drawTreeLights(e.target); }));
     document.querySelectorAll(".tree-lights").forEach(el => ro.observe(el));
@@ -3871,6 +3975,41 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const v = list[+b.dataset.lulu]; if (!v || !v.lulu) return;
     open("lulu"); showLulu(v);
   }));
+  /* BOOK_ROW: SWIPING BETWEEN THE BOOKS (see the styles). BOOKS is their order, as on Merch's tree from the top: to add
+     a book, add its card's name here (and to PLACE). open(name, true) opens it without making it a step back. */
+  const BOOKS = ["vol1", "s1", "s2", "hs"];
+  const goBook = (from, step) => {
+    const to = BOOKS[(BOOKS.indexOf(from) + step + BOOKS.length) % BOOKS.length], d = $("pop-" + to);
+    d.classList.remove("bk-in-r", "bk-in-l"); d.classList.add(step > 0 ? "bk-in-r" : "bk-in-l");
+    open(to, true);
+    setTimeout(() => d.classList.remove("bk-in-r", "bk-in-l"), 400);
+  };
+  const ARW = '<svg class="arw" aria-hidden="true"><use href="#arw"/></svg>';
+  BOOKS.forEach((name, i) => {
+    const d = $("pop-" + name), note = d.querySelector(".note"), nav = document.createElement("p");
+    const prev = PLACE[BOOKS[(i + BOOKS.length - 1) % BOOKS.length]], next = PLACE[BOOKS[(i + 1) % BOOKS.length]];
+    nav.className = "bk-nav";
+    nav.innerHTML = `<button class="bk-step crystal" type="button" data-step="-1" aria-label="Previous book: ${prev}"><span style="display:grid;rotate:180deg">${ARW}</span></button>`
+      + `<span class="bk-dots">${BOOKS.map((b, j) => `<button type="button" data-book="${b}" aria-label="${PLACE[b]}"${j === i ? ' aria-current="true"' : ""}></button>`).join("")}</span>`
+      + `<button class="bk-step crystal" type="button" data-step="1" aria-label="Next book: ${next}">${ARW}</button>`;
+    note.insertBefore(nav, note.querySelector(".back-to"));
+    nav.addEventListener("click", e => {
+      const st = e.target.closest("[data-step]"); if (st) return goBook(name, +st.dataset.step);
+      const dot = e.target.closest("[data-book]"); if (dot && dot.dataset.book !== name) goBook(name, BOOKS.indexOf(dot.dataset.book) - i);
+    });
+    // a swipe across the card (a flick mostly sideways, at least 50 px), or the arrow keys
+    let x0 = null, y0 = 0;
+    d.addEventListener("touchstart", e => { if (e.touches.length === 1) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; } }, { passive: true });
+    d.addEventListener("touchend", e => {
+      if (x0 === null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) goBook(name, dx < 0 ? 1 : -1);
+    }, { passive: true });
+    d.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (e.target.closest && e.target.closest("input, textarea, select")) return;
+      e.preventDefault(); goBook(name, e.key === "ArrowRight" ? 1 : -1);
+    });
+  });
   /* THE PHOTO STRIP (Kathi, Dec 14): Vol. 1's 20 humans, just their faces, on four retro film strips (two each side),
      and the guest's own strip in the middle: their B&W cover, colour cover and Polaroid, all on white. (Not "Class of
      2026" yet: the Yearbook is a surprise for New Year's.) The white, the type and the 20 faces are one ready-made
@@ -3992,7 +4131,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      Visitors who ask for less motion get gentle crossfades instead of whips and drift. */
   const BEAT = 60 / 143;                                              // one beat of World Wings, in seconds
   const FILM = { DOWN: 1.135, CREEP: .18, items: null, t: 0, raf: 0, last: 0, bg: [null, null], bgDirty: true,
-                 rolling: false, rollMs: 30000, muted: false, base: 0, cur: 0 };   // (CREEP: how far, in frames, the camera creeps while it rests)
+                 rolling: false, rollMs: 30000, muted: false, chose: false, base: 0, cur: 0 };   // (CREEP: how far, in frames, the camera creeps while it rests)
   /* THE MUSIC (Kathi, Dec 14): World Wings (Blackbird Blackbird Remix) by Yoke Lore. Kathi bought it and has their OK to
      use it here; in return the film sends people to their shop: the credit in WATCH IT BIG links there ("Shop Their
      Music"), and the end card and the closing credits name it. MUSIC is the song's file (a lighter copy, 96 kbps, for
@@ -4021,15 +4160,19 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      cover resting about MOMENT bars, and shares them out among the "cycle" parts by length; so every cover gets the
      same moment, give or take a bar, and the last cycle finishes before the end card. */
   const CYCLE = [...ISSUES(1, 20), ...TBH], MOMENT = 3;
-  const SONG_LONG = 284.396;                                          // the song, in seconds (one showing)
+  const SONG_LONG = 284.396;                                          // the song, in seconds
+  /* ONE ROUND (Kathi, Dec 15: "cut the clip to only do one round of scrolling through issues of NOT RISING and seasons
+     of TBH", so the ask at the end isn't buried): the film shows the 20 issues and To Be Human once, then the end card
+     as the second chorus lifts, and ends after FILM_BARS bars (about 3 minutes); the song fades out under the end card
+     and starts again with the film (THE PROJECTOR). From Jan 2 the credits roll over the rest of the song first. */
+  const FILM_BARS = 111;
   const SCENES = [
     { bar: 0,   part: "intro",    way: "sideways", show: "run" },       // 0:01  the title, a fast run right, and back
     { bar: 16,  part: "verse 1",  way: "sideways", show: ["title"] },   // 0:28  the title again as the first verse starts
     { bar: 20,  part: "verse 1",  way: "upright",  show: "cycle" },     // 0:35
     { bar: 24,  part: "chorus 1", way: "sideways", show: "cycle" },     // 0:41
     { bar: 68,  part: "verse 2",  way: "upright",  show: "cycle" },     // 1:55
-    { bar: 99,  part: "chorus 2", way: "sideways", show: "cycle" },     // 2:47
-    { bar: 156, part: "outro",    way: "sideways", show: ["end"] },     // 4:23
+    { bar: 99,  part: "chorus 2", way: "sideways", show: ["end"] },     // 2:47  the end card, and THE ASK (to bar FILM_BARS, 3:07)
   ];
   /* THE RUN at the start: [slot, beats there, beats of the move out]. The title is slot 0; slots -1, -2, ... to its left
      hold issues 1, 2, ...; going to lower slots, the strip runs right. The last move brings it back to the title. */
@@ -4048,7 +4191,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   };
   const filmSet = () => {                                             // THE PROGRAMME, on THE SONG'S MAP
     const list = [{ kind: "title" }, ...FILM_COVERS.map(c => ({ kind: "cover", src: FILM_DIR + c.src, name: c.name, tbh: !!c.tbh })), { kind: "end" }];
-    FILM.items = list; FILM.t = 0; FILM.bgDirty = true; FILM.len = SONG_LONG - FILM.DOWN;
+    FILM.items = list; FILM.t = 0; FILM.bgDirty = true; FILM.len = FILM_BARS * 4 * BEAT;   // (ONE ROUND)
     const item = w => w === "title" ? 0 : w === "end" ? list.length - 1 : w + 1;   // (an item: its place in the list)
     /* THE PLAN: the stops, in order. Each has a reel, a slot, and a time (its beats); the move out of it takes the end
        of that time. */
@@ -4363,7 +4506,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     const dt = FILM.last ? Math.min(.1, (now - FILM.last) / 1000) : 0; FILM.last = now;
     /* the clock: the song itself while it plays in WATCH IT BIG (base: the downbeat this showing started on); otherwise
        the page's own. The song loops at its end, and the film starts over with it. */
-    const song = !thBig.hidden && MUSIC && !audio.paused && audio.readyState >= 2 ? audio.currentTime : null;
+    const song = MUSIC && !audio.paused && audio.readyState >= 2 ? audio.currentTime : null;   // (in the room too, since Dec 15)
     FILM.synced = song !== null;
     if (FILM.synced && song < FILM.cur - 1) FILM.base = 0;            // (the song started over)
     if (FILM.synced) FILM.cur = song;
@@ -4376,44 +4519,75 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     else {
       FILM.t = FILM.synced ? Math.max(0, song - FILM.DOWN - FILM.base) : FILM.t + dt;
       if (FILM.t >= FILM.len) {
-        FILM.base += FILM.len; FILM.t = FILM.synced ? Math.max(0, song - FILM.DOWN - FILM.base) : 0;
-        if (credits()) { FILM.rolling = true; FILM.rollEnd = now + FILM.rollMs; rollCredits(); }
+        if (credits()) { FILM.base += FILM.len; FILM.t = 0; FILM.rolling = true; FILM.rollEnd = now + FILM.rollMs; rollCredits(); audio.volume = 1; }   // (the credits roll over the rest of the song)
+        else { FILM.t = 0; FILM.base = 0; FILM.cur = 0; if (FILM.synced) try { audio.currentTime = 0; } catch (e) {} audio.volume = 1; }   // (ONE ROUND: the song from the top, with the film)
       }
-      if (!FILM.rolling && now - (FILM.drawn || 0) >= 24) { FILM.drawn = now; filmDraw(thBig.hidden ? $("th-film-s") : $("th-film-b"), FILM.t); }   // (about 40 pictures a second at most: easy on phones)
+      else if (FILM.synced && !credits()) { const left = FILM.len - FILM.t; audio.volume = left < 3 ? Math.max(0, left / 3) : 1; }   // (fading out over the last 3 seconds; iPhones play it at full volume)
+      if (!FILM.rolling && now - (FILM.drawn || 0) >= 24) { FILM.drawn = now; filmDraw(thBig.hidden ? $("th-film-s") : $("th-film-b"), FILM.t); if (thBig.hidden) copySides($("th-film-s")); }   // (about 40 pictures a second at most: easy on phones)
     }
     // THE ASK: the button shows while the end card rests on screen, in WATCH IT BIG only
     let at = FILM.ends.findIndex(e => FILM.t < e); if (at < 0) at = FILM.plan.length - 1;
     const stop = FILM.plan[at], here = FILM.items[stop.reel.at.get(stop.slot)];
-    const ask = !thBig.hidden && !FILM.rolling && !!here && here.kind === "end";
+    const ask = !thBig.hidden && !FILM.rolling && !!here && (here.kind === "end" || here.kind === "title");   // (Dec 15: at the start and the end)
     if ($("th-ask").hidden === ask) $("th-ask").hidden = !ask;
     FILM.raf = requestAnimationFrame(filmTick);
   };
   const filmGo = () => Promise.all(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"]
     .map(f => document.fonts && document.fonts.load ? document.fonts.load(f).catch(() => {}) : null))
     .then(() => { if (theater.open && FILM.items && !FILM.raf) { FILM.last = 0; FILM.raf = requestAnimationFrame(filmTick); } });
-  const filmStop = () => { cancelAnimationFrame(FILM.raf); FILM.raf = 0; FILM.rolling = false; theater.classList.remove("th-roll-on"); music(false); };
-  /* THE MUSIC: it starts from the top when WATCH IT BIG opens (a tap, so phones allow sound), loops, and stops when the
-     big view closes. Sound on / Sound off mutes it without stopping the film. */
+  const filmStop = () => { cancelAnimationFrame(FILM.raf); FILM.raf = 0; FILM.rolling = false; theater.classList.remove("th-roll-on"); music(false); ownSound(false); };
+  /* THE MUSIC (Dec 15, Kathi: "make sure the video sound button reigns supreme in the theater only"): while the film is
+     showing, the film's Sound button (bottom left, in the room and in WATCH IT BIG) is the theater's only sound button.
+     - The holiday music steps aside for the whole visit (NRSound.hold, in assets/sound.js), whether the film's sound is
+       on or off, and comes back as the guest leaves, if it's on. The corner's Music and Sound buttons stay in their
+       corner (Kathi, Dec 15: always there, in every card and room): Music still decides the holiday music, for when
+       they leave; Sound still decides the clicks.
+     - Sound on: World Wings plays in the room too, in time with the screens, and starts from the top with the film in
+       WATCH IT BIG. Sound off: silence (the song isn't even downloaded until it's wanted).
+     - The first time in a visit, the film's sound starts as the guest's Music button was: on if their music is on, off
+       if they turned it off. After that, their tap on the film's button decides (FILM.chose). */
   const paintSound = () => { $("th-sound").textContent = FILM.muted ? "Sound off" : "Sound on"; $("th-sound").setAttribute("aria-pressed", String(!FILM.muted)); };
+  const ownSound = on => {
+    theater.classList.toggle("th-own-sound", on);
+    try { if (window.NRSound && NRSound.hold) NRSound.hold(on); } catch (e) {}
+  };
+  addEventListener("load", () => { if (theater.classList.contains("th-own-sound")) ownSound(true); });   // (the theater opened before sound.js arrived)
+  const songAt = sec => {                                             // the song, sec seconds in, playing (if the sound is on)
+    if (!MUSIC || FILM.muted) return;
+    if (!audio.getAttribute("src")) audio.src = MUSIC;
+    const seek = () => { try { audio.currentTime = Math.max(0, sec); } catch (e) {} };
+    if (audio.readyState >= 1) seek(); else audio.addEventListener("loadedmetadata", seek, { once: true });
+    audio.muted = false; const go = audio.play(); if (go) go.catch(() => { FILM.muted = true; paintSound(); });   // (not allowed yet: Sound off, one tap away)
+  };
   const music = on => {
     if (!MUSIC) return;
     if (!on) { audio.pause(); return; }
-    if (!audio.getAttribute("src")) audio.src = MUSIC;
-    try { audio.currentTime = 0; } catch (e) {}
-    audio.muted = FILM.muted; const go = audio.play(); if (go) go.catch(() => { FILM.muted = true; paintSound(); });
-    paintSound();
+    FILM.base = 0; songAt(0); paintSound();                           // (from the top, with the film)
   };
-  $("th-sound").addEventListener("click", () => { FILM.muted = !FILM.muted; audio.muted = FILM.muted; if (!FILM.muted && audio.paused) audio.play().catch(() => {}); paintSound(); });
+  $("th-sound").addEventListener("click", () => {
+    FILM.muted = !FILM.muted; FILM.chose = true;
+    if (FILM.muted) audio.pause();
+    else { FILM.base = 0; songAt(FILM.rolling ? 0 : FILM.t + FILM.DOWN); }   // (in step with the screens, wherever the film is)
+    paintSound();
+  });
   const renderTheater = () => {                                       // (from open(), as the theater opens)
     theater.classList.remove("up"); thClose(true); filmStop();
     $("th-card").hidden = isOpen(); $("th-say").textContent = "Opens Dec 20";   // (before Dec 20, the title card; see OPENING DAY)
     thScreen.disabled = $("th-hint").hidden = !isOpen();
-    $("th-sound").hidden = $("th-music").hidden = !MUSIC;
-    if (isOpen()) { filmSet(); thCredits([]); filmGo(); loadWall().then(items => { if (theater.open) thCredits(items); }); }
+    $("th-sound").hidden = $("th-music").hidden = !MUSIC || !isOpen();
+    const run = Math.round(FILM_BARS * 4 * BEAT + FILM.DOWN), runSay = `${Math.floor(run / 60)} min ${run % 60} sec` + (credits() ? " + credits" : "");   // (THE RUNNING TIME)
+    $("th-runtime").textContent = runSay;
+    thScreen.setAttribute("aria-label", `Human-Curated Voices of 2026, a film of NOT RISING's covers, ${runSay}. Watch it big`);
+    if (isOpen()) {
+      if (!FILM.chose) FILM.muted = window.NRSound ? !NRSound.music : false;   // (THE MUSIC: as their Music button was)
+      ownSound(true); filmSet(); music(true);                         // (the song starts on the tap that opened the theater, so phones allow it)
+      thCredits([]); filmGo(); loadWall().then(items => { if (theater.open) thCredits(items); });
+    }
     /* the theater's pictures load the first time someone walks in, not with the hall (data-srcset and data-src hold
        them until then), so a visitor who never goes upstairs never downloads them */
     theater.querySelectorAll("[data-srcset]").forEach(el => { el.srcset = el.dataset.srcset; el.removeAttribute("data-srcset"); });
     theater.querySelectorAll("img[data-src]").forEach(el => { el.src = el.dataset.src; el.removeAttribute("data-src"); });
+    requestAnimationFrame(fitSides);                                   // (THE SIDE SCREENS, on the walls)
     requestAnimationFrame(() => {                                     // the lights come up once its picture is ready
       const pic = theater.querySelector(".art img"), up = () => theater.classList.add("up");
       (pic.decode ? pic.decode() : Promise.resolve()).then(up, up); setTimeout(up, 4000);
@@ -4423,15 +4597,45 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      from its title card, with the music. (overs is a list so the New Year's Yearbook cards can join it.) */
   const overs = [thBig];
   const thOver = el => { overs.forEach(o => { o.hidden = o !== el; }); const x = el.querySelector(".th-x"); if (x) x.focus(); };
-  const thClose = quiet => { const was = !thBig.hidden; overs.forEach(o => { o.hidden = true; }); if (was) music(false); if (!quiet) thScreen.focus(); };
+  const thClose = quiet => { overs.forEach(o => { o.hidden = true; }); if (!quiet) thScreen.focus(); };   // (the song plays on in the room: THE MUSIC)
   const thLarge = () => {
     if (thScreen.disabled || !FILM.items) return;
     FILM.t = 0; FILM.base = 0; FILM.cur = 0; FILM.rolling = false; theater.classList.remove("th-roll-on");
     thOver(thBig); music(true);
   };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
+  $("th-msign").addEventListener("click", () => open("tree"));       // (THE MERCH SIGN: Back on Merch returns here)
+  /* THE SIDE SCREENS: each one's rectangle is bent onto its four corners on the wall (a "perspective" transform, worked
+     out from the four corners: the standard way to map a square onto any four-sided shape), and redone whenever the
+     picture changes size. */
+  const sides = [...theater.querySelectorAll(".th-side")], thArt = theater.querySelector(".art");
+  const fitSides = () => {
+    const k = thArt.clientWidth / 1672; if (!k) return;
+    sides.forEach(el => {
+      if (!el.offsetWidth) return;                                     // (the wide picture isn't showing)
+      const w = el.offsetWidth, h = el.offsetHeight, q = el.dataset.quad.split(" ").map(pt => pt.split(",").map(n => +n * k));
+      const src = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+      src.forEach(([x, y], i) => { const [u, v] = q[i];
+        A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); });
+      for (let c = 0; c < 8; c++) {                                    // (solving eight equations for the eight numbers)
+        let piv = c; for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+        [A[c], A[piv]] = [A[piv], A[c]]; [b[c], b[piv]] = [b[piv], b[c]];
+        for (let r = 0; r < 8; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let j = c; j < 8; j++) A[r][j] -= f * A[c][j]; b[r] -= f * b[c]; }
+      }
+      const [a1, b1, c1, d1, e1, f1, g1, h1] = b.map((v, i) => v / A[i][i]);
+      el.style.transform = `matrix3d(${a1},${d1},0,${g1},${b1},${e1},0,${h1},0,0,1,0,${c1},${f1},0,1)`;
+    });
+  };
+  if ("ResizeObserver" in window) new ResizeObserver(() => { if (theater.open) fitSides(); }).observe(thArt);
+  const copySides = from => {                                          // (the film, onto both side screens)
+    sides.forEach(el => {
+      if (!el.offsetWidth) return; const c = el.firstElementChild;
+      if (c.width !== 480) { c.width = 480; c.height = 229; }
+      try { c.getContext("2d").drawImage(from, 0, 0, 480, 229); } catch (e) {}
+    });
+  };
   theater.querySelectorAll(".th-x").forEach(b => b.addEventListener("click", () => thClose()));
-  $("th-ask").addEventListener("click", () => open("vol1"));          // (THE ASK: the theater closes, and Back on the Vol. 1 card returns to it)
+  $("th-ask").addEventListener("click", () => open("tree"));          // (THE ASK: Merch opens, and Back on Merch returns to the theater)
   // Esc: out of the big view first (stopped at the key itself, so the browser never treats it as "close the theater")
   theater.addEventListener("keydown", e => { if (e.key === "Escape" && overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
   theater.addEventListener("cancel", e => { if (overs.some(o => !o.hidden)) { e.preventDefault(); thClose(); } });
@@ -4497,7 +4701,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      on the way back to Daydream St. and on the theater's doors, and the holiday music, which carries on from the Trading Post
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
-<script src="/thetradingpost/assets/sound.js?v=5" defer></script>
-<script src="/thetradingpost/assets/map.js?v=5" defer></script>
+<script src="/thetradingpost/assets/sound.js?v=6" defer></script>
+<script src="/thetradingpost/assets/map.js?v=6" defer></script>
 </body>
 </html>
