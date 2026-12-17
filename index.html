@@ -909,6 +909,22 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .wall-card button { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
 #wall-end { display: block; height: 1px; margin-top: -1px; }   /* (the thin line under the covers: see A LIGHT GUESTBOOK) */
 .wall-card button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+/* SEARCH (Dec 17): the box, its magnifying glass and its x. "finding" goes on the card while there's a name in the box: it
+   hides everyone else's covers. A found cover whose picture is still on its way holds its place with a soft frame.
+   (16px letters: any smaller and an iPhone zooms the whole page in when you tap the box.) */
+.finder { position: relative; width: min(100%, 420px); margin: 14px auto 0; scroll-margin-top: 76px; } .finder[hidden] { display: none; }
+.finder input { -webkit-appearance: none; appearance: none; width: 100%; box-sizing: border-box; margin: 0; padding: 12px 44px 12px 42px; border-radius: 4px; border: 1px solid rgba(217,180,95,.55);
+  background: rgba(18,15,11,.82); color: #fff; font: 400 16px/1.2 var(--body); }
+.finder input::placeholder { color: rgba(255,255,255,.62); } .finder input::-webkit-search-cancel-button { display: none; }
+.finder input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.finder svg { position: absolute; left: 13px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.finder button { position: absolute; right: 0; top: 0; width: 44px; height: 100%; border: 0; background: none; color: #fff; font: 400 24px/1 var(--body); cursor: pointer; } .finder button[hidden] { display: none; }
+.note .find-say { margin-top: 10px !important; } .find-say:empty { display: none; } .find-more { margin-top: 14px; } .find-more[hidden] { display: none; }
+#find-grid { grid-template-columns: repeat(auto-fit, calc(50% - 5px)); justify-content: center; }   /* (one or two matches sit in the middle, not off to the left) */
+@media (min-width: 640px) { #find-grid { grid-template-columns: repeat(auto-fit, 180px); } }
+.finding > #wall-grid, .finding > #wall-end, .finding > #wall-soon { display: none; }
+.wall-card .coming { display: grid; place-items: center; width: 100%; aspect-ratio: 816 / 1056; border-radius: 3px; border: 1px solid rgba(217,180,95,.4); box-sizing: border-box; background: rgba(18,15,11,.5);
+  font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
 /* a cover with a back shows a small turn-over mark in its corner */
 .wall-card .turn { position: absolute; right: 6px; bottom: 6px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%;
   background: rgba(22,22,22,.78); color: #fff; font: 700 13px/1 var(--body); }
@@ -1843,6 +1859,16 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
          the same place the hall's tree, the menu and the map open. Its picture is that card's tree, books and all. -->
     <button class="tree-row crystal" type="button" data-next="tree"><img src="assets/img/nebula9/giving-tree.webp?v=2" alt="" loading="lazy" decoding="async">
       <span><small>Merch &middot; Print copies</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
+    <!-- SEARCH (Kathi, Dec 17: "add a Search Feature to the Guestbook"): type a name and only the covers that match show, in
+         their own grid (find-grid), while everyone else's (wall-grid) waits behind it. See FIND A FRIEND in the script. -->
+    <form class="finder" id="finder" role="search" onsubmit="return false" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="find" type="search" maxlength="40" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search by name" aria-label="Search the Guestbook by name">
+      <button id="find-x" type="button" aria-label="Clear the search" hidden>&times;</button>
+    </form>
+    <p class="fine find-say" id="find-say" aria-live="polite"></p>
+    <div class="wall-grid" id="find-grid"></div>
+    <button class="link find-more" id="find-more" type="button" hidden>Show more</button>
     <div class="wall-grid" id="wall-grid"></div><i id="wall-end" aria-hidden="true"></i>
     <span class="soon" id="wall-soon">Loading <i>.</i> <i>.</i> <i>.</i></span>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -2145,7 +2171,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "review") renderReview();
     if (name === "soar") { paintThanks(); paintPet(); $("copied").hidden = true; $("prompt-box").hidden = true; }   // (the look as the review card left it: free or custom)
     document.body.classList.add("away");                            // (see RESTING)
-    if (name === "wall") renderWall();
+    if (name === "wall") renderWall(from === "cover");
     if (name === "theater") renderTheater();
     if (name === "vol1") paintVol1();
     if (TBH_BOOKS[name]) paintBook(TBH_BOOKS[name], name, "");                    // (TO BE HUMAN's cards: s1, s2, hs)
@@ -4105,7 +4131,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       }
     }
     const changed = !!S.replace; S.replace = null;
-    S.hung = true; S.mine = entry; wallAsked = null;                    // (the Wall asks again, so theirs is in it)
+    S.hung = true; S.mine = entry; wallAsked = null; allNames = null; found.clear();                    // (the Wall asks again, so theirs is in it)
     if (!changed && soaring !== null) { soaring++; paintSign(); }      // (THE COUNT: one more soaring)
     star("guestbook");                                                 // (THE MAP: Sign the guestbook)
     $("hang").hidden = true; say(changed ? "Your new cover is up." : "You're in the guestbook.");
@@ -4221,11 +4247,12 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     : within(fetch(NEBULA9_URL + "?names=1").then(r => r.json()), 30000).catch(() => null).then(d => d && Array.isArray(d.names) ? d.names.map(n => ({ name: String(n) })) : items));
   const wallEye = "IntersectionObserver" in window ? new IntersectionObserver(list => { if (list.some(e => e.isIntersecting)) wallGrow(); },
     { root: $("pop-wall"), rootMargin: "900px 0px" }) : null;          // (900px: about a screen before it's reached)
+  const wallCard = (w, i) => `<figure class="wall-card${w.mine ? " mine" : ""}"><button type="button" data-i="${i}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
+    + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
+    + `<figcaption>${esc(w.name)}</figcaption></figure>`;              // (one cover in the grid, with its name; i: its place in the list)
   const drawWall = from => {                                           // the covers from this one on, added after the rest
     const g = $("wall-grid"); if (!from) g.innerHTML = "";
-    g.insertAdjacentHTML("beforeend", wallItems.slice(from).map((w, k) => `<figure class="wall-card${w.mine ? " mine" : ""}"><button type="button" data-i="${from + k}" aria-label="${esc(w.name)}'s cover${w.back ? ", and its back" : ""}">`
-      + `<img src="${esc(w.img)}" alt="" loading="lazy">${w.back ? '<span class="turn" aria-hidden="true">&#x21BB;&#xFE0E;</span>' : ""}</button>`
-      + `<figcaption>${esc(w.name)}</figcaption></figure>`).join(""));
+    g.insertAdjacentHTML("beforeend", wallItems.slice(from).map((w, k) => wallCard(w, from + k)).join(""));
     $("wall-soon").hidden = wallItems.length > 0;
     if (!wallEye) wallGrow();                                          // (a browser that can't watch: the pages simply follow each other)
     else { wallEye.unobserve($("wall-end")); wallEye.observe($("wall-end")); }   // (looked at afresh: if the end is still near, the next page comes too)
@@ -4235,13 +4262,91 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      to answer, so it says "Loading . . ." (only the dots move) until it does; "First covers soon" only if the answer is that
      nobody has signed yet; and if there's no answer, that the guestbook is busy. Covers it already has (the guest's own,
      just signed, or an earlier look) show at once, and the fresh ones take their place. */
-  const renderWall = () => {
+  const renderWall = keep => {                                          // (keep: they're back from a cover they found, so their search stays)
     const soon = $("wall-soon");
+    if (!keep) clearFind();
+    $("finder").hidden = !isOpen() || !wallItems.length;
     if (!isOpen()) { $("wall-grid").innerHTML = ""; soon.textContent = "Opens Dec 20"; soon.hidden = false; return; }          // (see OPENING DAY)
     const answer = loadWall();
     if (wallWaiting) { wallList(); soon.innerHTML = "Loading <i>.</i> <i>.</i> <i>.</i>"; drawWall(0); }
-    answer.then(() => { soon.textContent = wallHeard ? "First covers soon" : "The guestbook is busy. Try again."; drawWall(0); });
+    answer.then(() => { soon.textContent = wallHeard ? "First covers soon" : "The guestbook is busy. Try again."; drawWall(0); $("finder").hidden = !wallItems.length; if ($("find").value) runFind(); });
   };
+  /* FIND A FRIEND (Kathi, Dec 17: "add a Search Feature to the Guestbook"). The card only ever holds the covers scrolled to so
+     far, so searching just those would miss people. The bones, in order, each time the letters in the box change:
+       1. WHO MATCHES: the covers already here are checked right away, letter by letter, with no waiting.
+       2. EVERYONE ELSE: if there are more guests than that, the script is asked once for everybody's name (?names=1: only the
+          names, so it's tiny even with a thousand guests). Names that match get a frame at once, with "Loading" in it.
+       3. THEIR PICTURES: then just those covers are fetched, three at a time, FIND_STEP of them at first; Show more brings the
+          next ones. A cover fetched once is kept (found), so it's never fetched twice.
+     Capitals, accents and dots don't matter (plain): "jose" finds "José", "mary ann" finds "Mary-Ann". Every word typed has to be
+     somewhere in the name, in any order. A cover opened from here turns, with the arrows, through the matches only. */
+  const FIND_STEP = 12;
+  const plain = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const isMatch = (name, words) => { const n = plain(name), run = n.replace(/ /g, ""); return words.every(w => n.includes(w) || run.includes(w)); };   // (run: the name with no gaps, so "oneil" finds "O'Neil")
+  let findJob = 0, findWait = 0, findShow = FIND_STEP, findHits = [], allNames = null;
+  const found = new Map();                                             // (covers fetched by searching, by their place and name)
+  const findSay = t => { $("find-say").textContent = t; };
+  const clearFind = () => {
+    clearTimeout(findWait); findJob++; findHits = []; findShow = FIND_STEP; $("find").value = ""; $("find-x").hidden = $("find-more").hidden = true;
+    $("find-grid").innerHTML = ""; findSay(""); document.querySelector("#pop-wall .note").classList.remove("finding");
+  };
+  const askNames = () => {                                             // (everybody's name, newest first; asked again after a minute, in case someone signed)
+    if (!allNames || Date.now() - allNames.at > 60000) {
+      const job = within(fetch(NEBULA9_URL + "?names=1").then(r => r.json()), 30000).catch(() => null).then(d => d && Array.isArray(d.names) ? d.names.map(String) : null);
+      allNames = { at: Date.now(), job }; job.then(n => { if (!n && allNames && allNames.job === job) allNames = null; });
+    }
+    return allNames.job;
+  };
+  const fetchFound = async (i, name) => {                              // (one cover by its place in the line; its name is checked, because the line moves up when somebody signs)
+    const key = i + "|" + name; if (found.has(key)) return found.get(key);
+    const get = (from, n) => within(fetch(`${NEBULA9_URL}?from=${from}&n=${n}`).then(r => r.json()), 30000).then(wallClean).then(list => list.find(w => w.name === name));
+    const w = await get(i, 1).catch(() => undefined) || await get(Math.max(0, i - 2), 5).catch(() => undefined);
+    if (w) { w.mine = !!mineOf(w.id); found.set(key, w); }
+    return w || null;
+  };
+  const drawFind = () => {
+    const show = findHits.slice(0, findShow);
+    $("find-grid").innerHTML = show.map((h, i) => h.w ? wallCard(h.w, i)
+      : `<figure class="wall-card"><span class="coming">Loading</span><figcaption>${esc(h.name)}</figcaption></figure>`).join("");
+    $("find-more").hidden = findHits.length <= findShow;
+  };
+  const findCount = () => findSay(findHits.length ? `${findHits.length} ${findHits.length === 1 ? "cover" : "covers"}` : "No one by that name yet.");
+  const bringFound = async job => {                                    // (step 3: the pictures still missing, three at a time)
+    const line = findHits.slice(0, findShow).filter(h => !h.w);
+    await Promise.all([0, 1, 2].map(async () => {
+      while (line.length && job === findJob) {
+        const h = line.shift(), w = await fetchFound(h.i, h.name); if (job !== findJob) return;
+        if (w && !findHits.some(o => o !== h && o.w && o.w.id && o.w.id === w.id)) {
+          h.w = w; const at = findHits.indexOf(h), spot = $("find-grid").children[at]; if (spot) spot.outerHTML = wallCard(w, at);   // (only its own frame changes, so nothing flickers)
+        } else { findHits.splice(findHits.indexOf(h), 1); drawFind(); findCount(); }   // (taken down meanwhile, or here already)
+      }
+    }));
+  };
+  const runFind = async () => {
+    const job = ++findJob, words = plain($("find").value).split(" ").filter(Boolean), note = document.querySelector("#pop-wall .note");
+    $("find-x").hidden = !$("find").value; note.classList.toggle("finding", words.length > 0);
+    if (!words.length) { findHits = []; $("find-grid").innerHTML = ""; $("find-more").hidden = true; return findSay(""); }
+    findHits = wallItems.filter(w => isMatch(w.name, words)).map(w => ({ name: w.name, w }));
+    const more = wallNext !== null && NEBULA9_URL, short = words.join("").length < 2;   // (one letter: only the covers here, until they type another)
+    drawFind(); if (!more) return findCount();
+    if (short) return findSay("Keep typing . . .");
+    findSay("Looking through everyone . . .");
+    const names = await askNames(); if (job !== findJob) return;
+    if (!names) { findCount(); return findSay(findHits.length ? $("find-say").textContent : "The guestbook is busy. Try again."); }
+    const moved = Math.max(0, names.length - wallTotal), here = wallNext + moved;      // (moved: how many signed since the covers here were fetched; they're first in line)
+    names.forEach((name, i) => { if ((i >= here || i < moved) && isMatch(name, words)) findHits.push({ name, i, w: found.get(i + "|" + name) || null }); });
+    const first = h => plain(h.name).startsWith(words.join(" ")) ? 0 : 1;
+    findHits.sort((a, b) => first(a) - first(b));                      // (names that begin with what they typed come first; otherwise newest first)
+    drawFind(); findCount(); bringFound(job);
+  };
+  $("find").addEventListener("input", () => { findShow = FIND_STEP; clearTimeout(findWait); findWait = setTimeout(runFind, $("find").value ? 220 : 0); });   // (a breath after the last letter, so it isn't asking on every key)
+  $("find").addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); $("find").blur(); }    // (Search on the phone's keyboard: puts the keyboard away)
+    if (e.key === "Escape" && $("find").value) { e.preventDefault(); e.stopPropagation(); clearFind(); }   // (Esc empties the box first; again closes the card)
+  });
+  $("find").addEventListener("focus", () => { if (matchMedia("(pointer: coarse)").matches) setTimeout(() => $("finder").scrollIntoView({ block: "start", behavior: "smooth" }), 250); });   // (on a phone: the box moves to the top, so the covers show above the keyboard)
+  $("find-x").addEventListener("click", () => { clearFind(); $("find").focus(); });
+  $("find-more").addEventListener("click", () => { findShow += FIND_STEP; drawFind(); bringFound(findJob); });
   /* THE COUNT: how many covers are up, on the sign hanging from the moon (see THE COUNT in the styles). The Wall's
      script answers "how many?" (?count=1) without sending the pictures; an older script that sends the whole Wall
      still works (the page counts it). Asked once per visit; the guest's own cover adds one when they hang it, and
@@ -4317,7 +4422,16 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      To change what she says, change the words between the quotes. Each pair of quotes is one bubble, so one line shows at a
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n would start a new line inside a bubble.) */
   const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt.",
-                    "Map can be accessed here", "or from upper right corner of screen", "Ready to soar, Starcatcher?💫"];
+                    ["Map can be accessed here", "#hux-map"], ["or from upper right corner of screen", ".nr-map-btn"], "Ready to soar, Starcatcher?💫"];
+  const huxWords = line => Array.isArray(line) ? line[0] : line;
+  /* HER SPOTLIGHT (Kathi, Dec 17: "make the corresponding button glow and everything else gets dark"): a line written as a pair,
+     ["what she says", "what to light"], lights that place while it's up: the screen goes dark, the place glows gold, and only it
+     and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner. Any other
+     line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the same one that shows guests round the map. */
+  const huxLight = line => {
+    const r = huxRun, card = $("pop-hux");
+    mapReady().then(m => { if (r === huxRun && m.spot) m.spot(card, card.open && Array.isArray(line) ? card.querySelector(line[1]) : null, [huxMsg]); });
+  };
   const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
   const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
@@ -4331,20 +4445,20 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (twoRows()) chat.classList.add("long");
     for (let s = Math.floor(parseFloat(getComputedStyle(n).fontSize)); twoRows() && !t.includes("\n") && s > 11;) huxMsg.style.fontSize = --s + "px";
   };
-  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxDone = true; };
+  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(huxWords(HUX_SAYS[HUX_SAYS.length - 1])); huxLight(""); huxDone = true; };
   async function huxPlay() {
     const r = ++huxRun; huxDone = false; huxMsg.classList.remove("in", "typing"); huxMsg.parentElement.classList.remove("long");
     await huxWait(350); if (r !== huxRun) return;
     huxMsg.classList.add("in", "typing"); await huxWait(900);
     for (let i = 0; i < HUX_SAYS.length; i++) {
       if (r !== huxRun) return;
-      huxLine(HUX_SAYS[i]);
+      huxLine(huxWords(HUX_SAYS[i])); huxLight(HUX_SAYS[i]);
       if (i === HUX_SAYS.length - 1) { huxDone = true; return; }
-      await huxWait(huxRead(HUX_SAYS[i]));
+      await huxWait(huxRead(huxWords(HUX_SAYS[i])) + (Array.isArray(HUX_SAYS[i]) ? 1500 : 0));   // (a lit line stays up a little longer: there's something to look at)
     }
   }
   huxMsg.addEventListener("click", () => { if (!huxDone) huxEnd(); });
-  $("pop-hux").addEventListener("close", () => { huxRun++; });
+  $("pop-hux").addEventListener("close", () => { huxRun++; huxLight(""); });
 
   /* THE PREVIEWS (Kathi, Dec 16): a book's Preview button opens the Newsstand popup at that book (the address's #key
      opens it there: see DIRECT LINKS in assets/newsstand.js). The popup loads fresh each time (and empties when it
@@ -4402,10 +4516,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (spread()) cv.side = "front"; canFlip($("cv-img"), !!cv.w.back && !spread()); paintCover();
   });
   const cvSteps = [...document.querySelectorAll("#pop-cover .cv-step")], cvArrows = on => cvSteps.forEach(b => { b.hidden = !on; });   // (all four arrows: either side, and at the bottom)
-  const showCover = w => {
-    cv = { w, side: "front", at: wallItems.indexOf(w) }; $("cv-img").hidden = false; cvsay("");
-    const many = wallItems.length > 1 && cv.at >= 0;                  // (THE WALL'S SLIDESHOW: arrows and "3 of 12")
-    cvArrows(many); $("cv-count").textContent = many ? `${cv.at + 1} of ${wallCount()}` : "";
+  const showCover = (w, set) => {                                       // (set: the matches, if it was opened from a search; see FIND A FRIEND)
+    const list = set || wallItems;
+    cv = { w, set, side: "front", at: list.indexOf(w) }; $("cv-img").hidden = false; cvsay("");
+    const many = list.length > 1 && cv.at >= 0;                  // (THE WALL'S SLIDESHOW: arrows and "3 of 12")
+    cvArrows(many); $("cv-count").textContent = many ? `${cv.at + 1} of ${set ? set.length : wallCount()}` : "";
     $("cv-name").textContent = cv.w.name;
     $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back && !spread());   // (THE FLIP)
     document.querySelector("#pop-cover .note").classList.toggle("both", !!cv.w.back); $("cv-back").hidden = !cv.w.back;   // (THE SPREAD)
@@ -4415,6 +4530,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   $("wall-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-i]"); if (!b) return;
     const w = wallItems[Number(b.dataset.i)]; if (w) showCover(w);
+  });
+  $("find-grid").addEventListener("click", e => {
+    const b = e.target.closest("[data-i]"), h = b && findHits[Number(b.dataset.i)]; if (h && h.w) { $("find").blur(); showCover(h.w, findHits.filter(x => x.w).map(x => x.w)); }
   });
   /* THE WALL'S SLIDESHOW (Kathi, Dec 14: "keep the slideshow and move it to the wall. When they see the covers big, they
      can scroll to see the rest"): in a cover up close, the arrows, a swipe sideways, a trackpad's sideways scroll or the
@@ -4427,14 +4545,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     catch (e) { return late; }
   };
   const cvStep = async by => {
-    if (cvBusy || !cv || cv.at < 0 || wallItems.length < (cv.down ? 1 : 2)) return;
+    if (cvBusy || !cv || cv.at < 0 || (cv.set || wallItems).length < (cv.down ? 1 : 2)) return;
     cvBusy = true;
     try {                                                              // (finally: whatever happens, the arrows work again)
-      if (by > 0 && cv.at + 4 > wallItems.length) { const more = wallGrow(); if (cv.at + 1 >= wallItems.length) await more; }   // (near the end: the next page)
-      const n = wallItems.length, img = $("cv-img"), to = (cv.at + by - (cv.down && by > 0 ? 1 : 0) + n) % n;   // (after Take it down, the next cover has already moved up into its place)
+      if (!cv.set && by > 0 && cv.at + 4 > wallItems.length) { const more = wallGrow(); if (cv.at + 1 >= wallItems.length) await more; }   // (near the end: the next page)
+      const set = cv.set, n = (set || wallItems).length, img = $("cv-img"), to = (cv.at + by - (cv.down && by > 0 ? 1 : 0) + n) % n;   // (after Take it down, the next cover has already moved up into its place)
       const both = (...a) => Promise.all([img, $("cv-back")].filter(x => x.offsetParent).map(x => slide(x, ...a)));   // (THE SPREAD: the back slides along with the front)
       await both(0, -by * 36, 130);
-      showCover(wallItems[to]);                                        // (looked up now, not before the slide: a new page may have joined the list meanwhile)
+      showCover((set || wallItems)[to], set);                                        // (looked up now, not before the slide: a new page may have joined the list meanwhile)
       await within(Promise.all([img.decode(), cv.painted]), 2000).catch(() => {});
       await both(by * 36, 0, 170);
     } finally { cvBusy = false; }
@@ -4969,7 +5087,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     wallAsked = null; wallRaw = wallRaw.filter(w => w.id !== rec.id);   // (the Wall asks again, without it)
     if (wallNext !== null) wallNext = Math.max(0, wallNext - 1); wallTotal = Math.max(0, wallTotal - 1);   // (everyone after it moves up one)
     wallList(); if (cv.w.id === rec.id) cv.down = true;
-    cvArrows(!!wallItems.length); $("cv-count").textContent = "";
+    if (cv.set) cv.set = cv.set.filter(w => w.id !== rec.id); found.clear(); allNames = null;   // (and off the search's lists)
+    cvArrows(!!(cv.set || wallItems).length); $("cv-count").textContent = "";
     if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
     $("cv-mine").hidden = true; $("cv-img").hidden = $("cv-back").hidden = true; document.querySelector("#pop-cover .note").classList.remove("both"); $("cv-sides").hidden = $("cv-hint").hidden = true;
     cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone. ");
@@ -5584,6 +5703,6 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=7" defer></script>
-<script src="/thetradingpost/assets/map.js?v=7" defer></script>
+<script src="/thetradingpost/assets/map.js?v=8" defer></script>
 </body>
 </html>
