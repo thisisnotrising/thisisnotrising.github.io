@@ -4219,7 +4219,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      Names, links and words come from guests, so they're escaped (shown as plain text, never run as code). */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const JPEG_DATA = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
-  const backOK = b => b && HEAVY.includes(b.heavy) && typeof b.more === "string" && b.more.length <= 80;
+  // a back worth drawing: the word is one of HEAVY or their own (Other: ____), the same rule as the Guestbook's script (Dec 17: it
+  // only let HEAVY's eight through, so a guest's own word, like "expectations", hid their back from everyone)
+  const backOK = b => b && typeof b.heavy === "string" && OWN_WORD.test(b.heavy) && typeof b.more === "string" && b.more.length <= 80;
   let wallAsked = null, wallItems = [];
   /* A LIGHT GUESTBOOK (Kathi, Dec 16: "make sure nothing else freezes or crashes"). Every cover is about 94,000 letters of
      text, and the page used to ask for all of them at once: 9 MB at 100 guests, 28 MB at 300, before the first one
