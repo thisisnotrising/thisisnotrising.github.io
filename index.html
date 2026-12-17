@@ -379,8 +379,8 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
    crystal with its rainbow edge and white words. It springs in with three typing dots, then her lines, one at a time,
    at reading pace, in the one bubble (HUX'S LINES, in the script). Open the map is under her the whole time (Dec 16).
    Its tail points down at her head (30% across her picture), so the bubble starts just left of that and grows right;
-   it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. Her last line, where the Map
-   button is, is the longest: its bubble (.long) is as wide as the card, and the tail moves along to stay over her head. */
+   it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. On a phone, a line
+   too long for one row gets a bubble as wide as the card (.long), and the tail moves along to stay over her head. */
 .hux-chat { box-sizing: border-box; width: 100%; min-height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
   --head: calc((100% - var(--hw)) / 2 + var(--hw) * .3);       /* (where her head is, from the card's left) */
   padding-left: max(0px, calc(var(--head) - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
@@ -400,6 +400,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .hux-msg.in { opacity: 1; transform: none; transition: opacity .2s, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
 #pop-hux .hux-msg { max-width: 100%; margin: 0; font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles: without margin 0 the bubble drifted to the middle and its tail missed her head) */
 #pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 4vw, 17px); padding-left: .6em; padding-right: .6em; }
+@media (max-width: 359px) { #pop-hux .hux-chat.long .hux-msg { font-size: 13px; } }   /* (the tiniest phones: her last line and its star on one row) */
 .hux-msg .words { white-space: pre-line; }                             /* (a line break in HUX'S LINES shows as one) */
 .hux-msg .dots { display: flex; gap: .22em; padding: .32em .1em; }
 .hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
@@ -1848,7 +1849,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
     <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
-      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map is in upper right corner, next to Music and Sound buttons.</span></div>
+      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map can be accessed from upper right corner of screen. Ready to soar, Starcatcher?</span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
     <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -4204,13 +4205,20 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      turn in the one bubble, up about a third of a second a word plus a second (1.8 to 5.2 s); the last line stays.
      Open the map is under her from the moment the card opens (Kathi, Dec 16). Each time her card opens it starts from
      the top; tapping the bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.)
-     To change what she says, change the words between the quotes; \n starts a new line inside a bubble. */
+     To change what she says, change the words between the quotes. Each pair of quotes is one bubble, so one line shows at a
+     time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n would start a new line inside a bubble.) */
   const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt.",
-                    "Map is in upper right corner\n...next to Music and Sound buttons"];
+                    "Map can be accessed from", "upper right corner of screen.", "Ready to soar, Starcatcher?💫"];
   const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
   const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
-  const huxLine = t => { huxMsg.parentElement.classList.toggle("long", t.includes("\n")); const w = huxMsg.querySelector(".words"), n = w.cloneNode(); n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); };   // (a new node, so it fades up again)
+  /* huxLine puts one line in the bubble (in a new node, so it fades up again). If it takes two rows there, as the longer ones
+     do on a phone, the bubble goes as wide as the card (.long), where it fits on one. */
+  const huxLine = t => {
+    const chat = huxMsg.parentElement, w = huxMsg.querySelector(".words"), n = w.cloneNode();
+    n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); chat.classList.remove("long");
+    if (n.offsetHeight > 1.5 * parseFloat(getComputedStyle(n).lineHeight)) chat.classList.add("long");
+  };
   const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxDone = true; };
   async function huxPlay() {
     const r = ++huxRun; huxDone = false; huxMsg.classList.remove("in", "typing"); huxMsg.parentElement.classList.remove("long");
