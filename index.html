@@ -390,11 +390,11 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
    Its tail points down at her head (30% across her picture), so the bubble starts just left of that and grows right;
    it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. On a phone, a line
    too long for one row gets a bubble as wide as the card (.long), and the tail moves along to stay over her head. */
-.hux-sign { position: fixed; z-index: 1; container-type: inline-size; pointer-events: none; }   /* (the hall's hanging sign, copied over the dark: HER SPOTLIGHT, in the script) */
-.lit .hux-sign .sign { animation: neon-on 1.2s steps(1, end) forwards; animation-play-state: running !important;   /* (the hall's own signs rest while a card is open: RESTING) */
-  background: linear-gradient(170deg, rgb(30,42,74), rgb(17,24,48)); box-shadow: 0 0 0 26px rgba(8,6,20,.9), 0 0 24px rgba(130,196,255,.45); }   /* (solid, and dark all round it, so her card doesn't show through) */
-.hux-sign .sign::before, .hux-sign .sign::after { display: none; }
-#pop-hux > .box { transition: translate .35s ease-out; }
+.hux-wall { position: fixed; z-index: 1; pointer-events: none; border-radius: 3px; }   /* (the Guestbook's wall, lit: HER SPOTLIGHT, in the script) */
+.hux-glimmer { position: fixed; z-index: 10; width: 0; height: 0; pointer-events: none; }   /* (eleven stars round the map button) */
+.hux-glimmer i { position: absolute; translate: -50% -50%; font: 400 var(--s)/1 sans-serif; color: #ffe9ad; text-shadow: 0 0 6px #fff, 0 0 14px rgba(243,217,140,.95); opacity: 0; animation: hux-glimmer 1.7s ease-in-out var(--d) infinite; }
+@keyframes hux-glimmer { 0%, 100% { opacity: 0; transform: scale(.3) rotate(-30deg); } 45% { opacity: 1; transform: scale(1.15) rotate(0); } 70% { opacity: .75; transform: scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .hux-glimmer i { opacity: 1; } }
 .hux-chat { box-sizing: border-box; width: 100%; height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
   --head: calc((100% - var(--hw)) / 2 + var(--hw) * .3);       /* (where her head is, from the card's left) */
   padding-left: max(0px, calc(var(--head) - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
@@ -419,7 +419,16 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
 .hux-msg .dots i:nth-child(2) { animation-delay: .1s; } .hux-msg .dots i:nth-child(3) { animation-delay: .2s; }
 .hux-msg .words { display: block; animation: hux-words .35s ease-out; }
-.hux-msg.typing .words, .hux-msg:not(.typing) .dots { display: none; }
+.hux-msg.typing :is(.words, .more), .hux-msg:not(.typing) .dots { display: none; }
+/* READ ALL | SKIP, under her words */
+.hux-msg .more { display: flex; align-items: center; gap: .5em; margin: .2em 0 -.15em -.3em; font: 500 12.5px/1 var(--body); color: rgba(255,255,255,.5); }
+.hux-chat.long .hux-msg .more { justify-content: center; } .hux-msg .more i { font-style: normal; }
+.hux-msg .more button { margin: 0; padding: 5px 4px; border: 0; background: none; color: rgba(255,255,255,.9); font: inherit; text-shadow: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
+.hux-msg.done .more :is(i, [data-skip]), #pop-hux .all .hux-msg .more { display: none; }
+#pop-hux .note.all { --hw: 130px; }
+#pop-hux .all .hux-chat { height: auto; padding-left: 0; }
+#pop-hux .all .hux-chat .hux-msg { width: 100%; padding: .9em 1.05em; text-align: left; font-size: 15px; }
+#pop-hux .all .words { display: grid; gap: .6em; } #pop-hux .all .words span { display: block; }
 @keyframes hux-hop { 0%, 60%, 100% { transform: none; opacity: .55; } 30% { transform: translateY(-.18em); opacity: 1; } }
 @keyframes hux-words { from { opacity: 0; transform: translateY(.25em); } }
 .hux-msg .tail { position: absolute; overflow: visible; }
@@ -438,6 +447,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
   #pop-hux .back-to { grid-column: 1 / -1; }
   #pop-hux .hux-msg, #pop-hux .hux-chat.long .hux-msg { width: auto; text-align: left; transform-origin: 0 50%; font-size: clamp(15px, 1.5vw, 21px); padding: .55em .85em; }
   #pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 1.2vw, 18px); }   /* (her longest line keeps its two lines) */
+  #pop-hux .all .hux-chat { padding-left: .8em; } .hux-chat.long .hux-msg .more { justify-content: flex-start; }
   .hux-chat .hux-msg .tail.down { display: none; }
   .hux-msg .tail.side { display: block; right: calc(100% - 1px); top: .5em; width: .7em; height: .84em; scale: -1 1; }
 }
@@ -1934,7 +1944,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <button class="close" type="button" aria-label="Close">&times;</button>
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
-    <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
+    <div class="hux-chat"><p class="hux-msg" id="hux-msg"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="words" aria-hidden="true"></span><span class="more"><button type="button" data-all>Read all</button><i aria-hidden="true">|</i><button type="button" data-skip>Skip</button></span></p>
       <span class="vh"></span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
     <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
@@ -2212,8 +2222,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
     if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the guestbook)
     if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
-    if (name === "dressing") guide("dressing");                        // (HUX, THE COSMIC GUIDE)
-    if (name === "booth" && !S.portrait) guide("booth");
+    if (!back && (name === "booth" || (name === "dressing" && from !== "glam" && from !== "review"))) guide(name);   // (HUX, THE COSMIC GUIDE: every time they walk in, but not when they step back, or go to and fro between the two mirrors)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
@@ -4467,41 +4476,41 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n starts a new line inside a bubble; \u00a0 is a space that never breaks, so NOT RISING stays on one line.) */
   const CHANCE = Date.now() < new Date(2027, 0, 3);                    // (signing by Jan 2 is what counts for the feature; after that she only says to sign)
   const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.\nLet me show you around.", "Tonight, you are invited to soar.",
-                    "Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", "Catch all 11 stars.",
-                    [CHANCE ? "Then sign the guestbook for a chance to be featured on NOT\u00a0RISING Magazine.\n(AI photo optional.)" : "Then sign the guestbook.\n(AI photo optional.)", "#sign"],
-                    ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar, Starcatcher? 💫"];
+                    ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars.", ".nr-map-btn", "glimmer"],
+                    [CHANCE ? "Then sign the guestbook for a chance to be featured on NOT\u00a0RISING Magazine.\n(AI photo optional.)" : "Then sign the guestbook.\n(AI photo optional.)", "guestbook"],
+                    ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar? 💫"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
   document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ").replace(/\n/g, " ");   // (for screen readers: all her lines at once)
   /* HER SPOTLIGHT (Kathi, Dec 17: "make the corresponding button glow and everything else gets dark"): a line written as a pair,
      ["what she says", "what to light"], lights that place while it's up: the screen goes dark, the place glows gold, and only it
-     and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner; "#sign" is the
-     hanging sign with the count (Dec 17). Any other line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the
-     same one that shows guests round the map.
-     THE HANGING SIGN is out in the hall, behind her card, so hangSign() puts a copy of it over the dark, exactly where the real one
-     hangs (hux-sign, the size of the hall, so the copy comes out the same size). If it would cover her bubble, as on a phone, her
-     card slides down just enough to clear it. The next line takes the copy away and puts everything back. */
-  let huxAt = null, huxCopy = null;                                    // (the line that's up; the sign's copy, while it's there)
-  const hangSign = () => {
-    const y = scrollY; if (sign.getBoundingClientRect().top < 8) scrollTo({ top: 0, behavior: "instant" });   // (a short screen, scrolled down to Hux: back up to the sign)
-    const hall = sign.parentElement.getBoundingClientRect(), copy = sign.cloneNode(true), box = document.createElement("div");
-    copy.removeAttribute("id"); copy.classList.remove("wait"); box.className = "hux-sign"; box.inert = true; box.append(copy);
-    Object.assign(box.style, { left: hall.left + "px", top: hall.top + "px", width: hall.width + "px", height: hall.height + "px" });
-    $("pop-hux").append(box); huxCopy = { box, y };
-    const s = copy.getBoundingClientRect(), b = huxMsg.getBoundingClientRect(), down = s.bottom + 20 - b.top;
-    if (down > 0 && b.left < s.right + 12 && b.right > s.left - 12) $("pop-hux").firstElementChild.style.translate = `0 ${Math.round(down)}px`;
-    return copy;
+     and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner, and a third
+     word, "glimmer", sets eleven little stars twinkling round it, one after another; "guestbook" is the wall of photos on the hall's
+     left. Any other line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the same one that shows guests
+     round the map.
+     THE GUESTBOOK'S WALL is out in the hall, behind her card, so hallPiece() lays that piece of the hall's own picture over the dark,
+     exactly where it is (GUESTBOOK: left, top, width, height, in % of each picture). A phone's screen cuts that wall off at its left
+     edge, so there the piece comes into view, a quarter bigger. The next line takes it away. */
+  const GUESTBOOK = { wide: [3.4, 41, 22, 39], tall: [2.2, 41.5, 16.6, 24.5] };
+  let huxAt = null, huxBit = null;                                     // (the line that's up; what it has put on the screen)
+  const huxPut = (cls, box) => { huxBit = document.createElement("div"); huxBit.className = cls; huxBit.setAttribute("aria-hidden", "true");
+    Object.assign(huxBit.style, Object.fromEntries(Object.entries(box).map(([k, v]) => [k, Math.round(v) + "px"]))); $("pop-hux").append(huxBit); return huxBit; };
+  const hallPiece = () => {
+    const pic = $("art-a"), hall = pic.getBoundingClientRect(), [l, t, w, h] = GUESTBOOK[hall.width > hall.height ? "wide" : "tall"].map((n, i) => n / 100 * (i % 2 ? hall.height : hall.width));
+    const off = hall.left + l < 0, z = off ? 1.25 : 1, el = huxPut("hux-wall", { left: off ? 14 : hall.left + l, top: hall.top + t - h * (z - 1) / 2, width: w * z, height: h * z });
+    el.style.background = `url("${pic.currentSrc || pic.src}") ${-l * z}px ${-t * z}px / ${hall.width * z}px ${hall.height * z}px no-repeat`; return el;
   };
-  const takeSign = () => {
-    if (!huxCopy) return; huxCopy.box.remove(); $("pop-hux").firstElementChild.style.translate = "";
-    if (scrollY !== huxCopy.y) scrollTo({ top: huxCopy.y, behavior: "instant" }); huxCopy = null;
+  const glimmer = place => {
+    const r = place.getBoundingClientRect(), el = huxPut("hux-glimmer", { left: r.left + r.width / 2, top: r.top + r.height / 2 });
+    el.innerHTML = Array.from({ length: 11 }, (_, i) => { const a = (12 + i * 15.6) * Math.PI / 180, d = 52 + (i * 37) % 46;     // (a fan of them, from its right, under it, to its left)
+      return `<i style="left:${Math.round(Math.cos(a) * d)}px;top:${Math.round(Math.sin(a) * d)}px;--s:${13 + (i * 7) % 12}px;--d:${(i * .16).toFixed(2)}s">&#x2726;&#xFE0E;</i>`; }).join("");
   };
   const huxLight = line => {
-    const card = $("pop-hux"); huxAt = line; takeSign();
+    const card = $("pop-hux"); huxAt = line; if (huxBit) { huxBit.remove(); huxBit = null; }
     mapReady().then(m => {
       if (huxAt !== line || !m.spot) return;
       if (!card.open || !Array.isArray(line)) return m.spot(card, null);
-      const onSign = line[1] === "#sign", place = onSign ? hangSign() : card.querySelector(line[1]);
-      setTimeout(() => { if (huxAt === line) m.spot(card, place, [huxMsg]); }, onSign ? 400 : 0);   // (once her card has slid)
+      const place = line[1] === "guestbook" ? hallPiece() : card.querySelector(line[1]);
+      m.spot(card, place, [huxMsg]); if (place && line[2] === "glimmer") glimmer(place);
     });
   };
   const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
@@ -4517,27 +4526,35 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (twoRows()) chat.classList.add("long");
     for (let s = Math.floor(parseFloat(getComputedStyle(n).fontSize)); twoRows() && !t.includes("\n") && s > 11;) huxMsg.style.fontSize = --s + "px";
   };
-  const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(huxWords(HUX_SAYS[HUX_SAYS.length - 1])); huxLight(""); huxDone = true; };
+  const huxOver = () => { huxRun++; huxLight(""); huxDone = true; huxMsg.classList.remove("typing"); huxMsg.classList.add("in", "done"); };   // (done: nothing left to skip)
+  const huxEnd = () => { huxOver(); huxLine(huxWords(HUX_SAYS[HUX_SAYS.length - 1])); };
+  /* READ ALL | SKIP (Kathi, Dec 17), in her bubble: Read all shows the whole note at once, the lights up and Hux a little smaller
+     to make room; Skip goes to her last line, with Open the map. */
+  const huxAll = () => {
+    huxOver(); huxLine(""); huxMsg.closest(".note").classList.add("all");
+    huxMsg.querySelector(".words").replaceChildren(...HUX_SAYS.map(line => { const t = document.createElement("span"); t.textContent = huxWords(line).replace(/\n/g, " "); return t; }));
+  };
   async function huxPlay() {
-    const r = ++huxRun; huxDone = false; huxMsg.classList.remove("in", "typing"); huxMsg.parentElement.classList.remove("long");
+    const r = ++huxRun; huxDone = false; huxMsg.classList.remove("in", "typing", "done"); huxMsg.parentElement.classList.remove("long"); huxMsg.closest(".note").classList.remove("all");
     await huxWait(350); if (r !== huxRun) return;
     huxMsg.classList.add("in", "typing"); await huxWait(900);
     for (let i = 0; i < HUX_SAYS.length; i++) {
       if (r !== huxRun) return;
       huxLine(huxWords(HUX_SAYS[i])); huxLight(HUX_SAYS[i]);
-      if (i === HUX_SAYS.length - 1) { huxDone = true; return; }
+      if (i === HUX_SAYS.length - 1) { huxDone = true; huxMsg.classList.add("done"); return; }
       await huxWait(huxRead(huxWords(HUX_SAYS[i])) + (Array.isArray(HUX_SAYS[i]) ? 1500 : 0));   // (a lit line stays up a little longer: there's something to look at)
     }
   }
-  huxMsg.addEventListener("click", () => { if (!huxDone) huxEnd(); });
+  huxMsg.addEventListener("click", e => { if (e.target.closest("[data-all]")) huxAll(); else if (!huxDone) huxEnd(); });   // (Skip, or a tap on the bubble)
   $("pop-hux").addEventListener("close", () => { huxRun++; huxLight(""); });
 
-  /* HUX, THE COSMIC GUIDE (Kathi, Dec 17: "a Cosmic Tour by our Cosmic Guide Hux"): the first time a guest reaches one of these
-     moments, Hux shows them where to tap: the screen goes dark, the place glows gold, and Next (or a tap anywhere) goes on. Each
-     shows once on a phone or computer. The tour itself is HUX'S TOURS in map.js, the same one that shows guests round the map.
+  /* HUX, THE COSMIC GUIDE (Kathi, Dec 17: "a Cosmic Tour by our Cosmic Guide Hux"): when a guest reaches one of these
+     moments, Hux shows them where to tap: the screen goes dark, the place glows gold, and Next (or a tap anywhere) goes on. With two
+     stops or more there's also Read all | Skip. They show every time (Kathi, Dec 17: "keep it simple"). The tour itself is HUX'S TOURS
+     in map.js, the same one that shows guests round the map.
        dressing  the Dressing Room, three stops
        paste     Make it in your AI, as soon as the prompt is copied: step 2, Paste in AI
-       booth     the Photobooth, everyone's first visit, with an AI portrait or without (Kathi, Dec 17: "I want it to be obvious that
+       booth     the Photobooth, for everyone, with an AI portrait or without (Kathi, Dec 17: "I want it to be obvious that
                  they can come as they are"): its two doors; then, if they've copied a prompt, where the portrait goes
        sign      the Photobooth, a moment after their print comes up (from Dec 20, when signing opens)
        back      they've been to ChatGPT and come back: on the Make it in your AI card, or in the hall if their phone had let the page go
@@ -4548,23 +4565,22 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
                { say: "Love it? Review your look.", at: () => $("to-review") }],
     paste:    [{ say: "Paste this in your AI and come back here when you have your portrait.", at: () => $("open-ai").closest("li") }],
     booth:    [{ say: "Come as you are, or build your look. AI is optional.", at: () => document.querySelector("#pop-booth .doors") },
-               { say: "Got your portrait? Add it here.", at: () => S.door === "look" && KEEP.get("pet") ? $("b-add") : null }],
+               { say: "Got your portrait? Add it here.", at: () => S.door === "look" && !S.portrait && KEEP.get("pet") ? $("b-add") : null }],
     sign:     [{ say: (CHANCE ? "Sign the guestbook for a chance to be featured on NOT\u00a0RISING." : "Sign the guestbook here.") + " You can take it down or change it later.",
                  at: () => $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
   };
   const guide = (name, wait = 700, ok = () => true) => {
-    if (KEEP.get("tour-" + name)) return;
     const card = document.querySelector("dialog.pop[open]") || document.body;
     mapReady().then(m => setTimeout(() => {                             // (only if they're still on that card, and nothing else is open over it)
-      if ((document.querySelector("dialog.pop[open]") || document.body) === card && ok() && m.tour && m.tour(card, GUIDE[name])) KEEP.set("tour-" + name, "1");
+      if ((document.querySelector("dialog.pop[open]") || document.body) === card && ok() && m.tour) m.tour(card, GUIDE[name]);
     }, wait));
   };
   /* YOU'RE BACK: went is kept when they tap Open ChatGPT. On their return Hux lights the way to the Photobooth, once per trip.
      (Phones often let a page go while its guest is in another app: then it starts again in the hall, and she lights the Photobooth there.) */
   const welcomeBack = () => {
     if (KEEP.get("went") !== "1" || document.visibilityState !== "visible" || !($("pop-soar").open || !document.querySelector("dialog[open]"))) return;
-    KEEP.set("went", ""); KEEP.set("tour-back", ""); guide("back");
+    KEEP.set("went", ""); guide("back");
   };
   document.addEventListener("visibilitychange", welcomeBack); addEventListener("pageshow", e => { if (e.persisted) welcomeBack(); });
 
@@ -5811,6 +5827,6 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=7" defer></script>
-<script src="/thetradingpost/assets/map.js?v=10" defer></script>
+<script src="/thetradingpost/assets/map.js?v=11" defer></script>
 </body>
 </html>
