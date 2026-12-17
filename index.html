@@ -4480,8 +4480,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n starts a new line inside a bubble; \u00a0 is a space that never breaks, so NOT RISING stays on one line.) */
   const CHANCE = Date.now() < new Date(2027, 0, 3);                    // (signing by Jan 2 is what counts for the feature; after that she only says to sign)
   const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.\nLet me show you around.", "Tonight, you are invited to soar.",
-                    ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars.", ".nr-map-btn", "glimmer"],
-                    [CHANCE ? "Then sign the guestbook for a chance to be featured on NOT\u00a0RISING Magazine.\n(AI photo optional.)" : "Then sign the guestbook.\n(AI photo optional.)", "guestbook"],
+                    ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars\nto discover different rooms.", ".nr-map-btn", "glimmer"],
+                    [CHANCE ? "Sign the Guestbook for a chance to get featured on NOT\u00a0RISING Magazine.\n(AI photo is optional.)" : "Sign the Guestbook.\n(AI photo is optional.)", "guestbook"],
                     ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar? 💫"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
   document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ").replace(/\n/g, " ");   // (for screen readers: all her lines at once)
