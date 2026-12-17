@@ -990,6 +990,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 #cv-hint { margin-top: 10px !important; text-align: center; }
 .cv-acts { width: min(92vw, 460px); }
 .wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
+.cap-form { margin: 14px 0; } .cap-form label { display: flex; justify-content: space-between; }   /* (the Polaroid's caption, with its letter count on the right) */
 .wallform .wf-feature { margin: 0 0 4px; font: italic 500 16px/1.35 "Cormorant Garamond", Georgia, serif; color: rgba(255,255,255,.88); text-align: center; }
 .wallform input { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 4px; border: 1px solid rgba(217,180,95,.45); background: #120f0b; color: #fff; font: 400 16px/1.2 var(--body); }
 </style>
@@ -1150,6 +1151,8 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
           <button class="pick crystal" type="button" data-fmt="colour" aria-pressed="false">Polaroid</button>
           <button class="pick crystal" type="button" data-fmt="strip" aria-pressed="false">Photo strip</button>
         </div>
+        <!-- YOUR CAPTION (Kathi, Dec 16): on the Polaroid only, from Dec 20. maxlength = the most letters it takes -->
+        <form class="wallform cap-form" id="p-cap-box" hidden><label for="p-cap">Write your caption <span id="p-cap-n" aria-hidden="true">0/28</span></label><input id="p-cap" maxlength="28" autocomplete="off" enterkeyhint="done" placeholder="Ready to soar"></form>
         <div class="go-panel crystal acts">
           <button class="go crystal" type="button" id="dl">Save <span aria-hidden="true">&#x2193;&#xFE0E;</span></button>
           <button class="go crystal" type="button" id="share" aria-expanded="false" aria-controls="socials">Share <span aria-hidden="true">&#x2197;&#xFE0E;</span></button>
@@ -3107,6 +3110,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     print.classList.toggle("cover", f === "cover" || f === "colourcover");   // both covers use the cover's shape
     print.classList.toggle("polaroid", f === "colour" || f === "strip");     // the Polaroid card and the photo strip are the picture itself (both 1080 x 1350)
     document.querySelectorAll("[data-fmt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.fmt === f)));
+    $("p-cap-box").hidden = !(f === "colour" && isOpen());             // (the caption box: on the Polaroid only, from Dec 20; see YOUR CAPTION)
   };
   document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => setFmt(b.dataset.fmt)));
 
@@ -3597,12 +3601,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      both write with it. (Set the ink colour, lineJoin/lineCap "round" and textBaseline before calling.) */
   const HAND = "'Nothing You Could Do', cursive";
   const wobble = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;   // -0.5 to 0.5
+  const letters = t => "Segmenter" in Intl ? [...new Intl.Segmenter().segment(t)].map(s => s.segment) : [...t];   // (one letter at a time; an emoji counts as one, however it's built)
   const felt = (x, t, left, y, fs, rnd) => {
     x.font = `400 ${fs}px ${HAND}`;
-    [...t].forEach((ch, i) => {
-      x.save(); x.translate(left + x.measureText(t.slice(0, i)).width, y + rnd() * 6);
+    letters(t).forEach((ch, i, all) => {
+      x.save(); x.translate(left + x.measureText(all.slice(0, i).join("")).width, y + rnd() * 6);
       x.rotate(rnd() * .08); const k = 1 + rnd() * .08; x.scale(k, k);
       x.globalAlpha = .86 + rnd() * .2;
+      if (/\p{Extended_Pictographic}/u.test(ch)) { x.globalAlpha = 1; x.fillText(ch, 0, 0); x.restore(); return; }   // (an emoji in a guest's caption is stamped, not inked)
       x.lineWidth = fs * .055; x.strokeText(ch, 0, 0);                    // THE THICK FELT PEN (Kathi, Dec 7): every stroke
       x.fillText(ch, 0, 0); x.fillText(ch, .8, .5);                     //   drawn wide and round, then filled twice, a hair apart
       x.restore();
@@ -3676,11 +3682,34 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        6. a champagne veil over it all (CHAMP, the colour of the room's champagne), a little thicker in the light
      The card is champagne-white to match (#f6f0e6).
      The knobs: 1.08 = colour strength; .12 = how milky the blacks are; .08 = how strong the light leak is;
-     .10 = how thick the champagne veil is. */
+     .10 = how thick the champagne veil is.
+     YOUR CAPTION (Kathi, Dec 16: "Starting Dec 20, give them the option to write their own caption with limited characters
+     in the Polaroid. We can use 'Ready to soar' as the suggestion"): from opening day, the Polaroid's view in the
+     Photobooth has a box for up to 28 letters (the box's maxlength). What they write takes the place of "I'm Ready to
+     Soar."; left empty, that stays. "NRM Winter Ball '26" is always the second line. A long caption is written a little
+     smaller so it fits. The card without its writing is kept (polCard), so each change only redraws the writing. */
   const CHAMP = [.97, .89, .79];                                          // champagne (247, 227, 201)
-  const polaroidOf = async filmUrl => {
-    const pic = await loadImg(filmUrl);
+  let polCard = null;                                                  // (the last card made, before its writing: { film, c })
+  const polaroidOf = async (filmUrl, say = "") => {
     await fontsReady(["400 70px 'Nothing You Could Do'", "400 27px Oswald"]);
+    if (!polCard || polCard.film !== filmUrl) polCard = { film: filmUrl, c: await polaroidCard(filmUrl) };
+    const W = 1080, H = 1350, M = 50, BOT = 240, IH = H - M - BOT, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); x.drawImage(polCard.c, 0, 0);
+    const rnd = wobble(7);                                                 // (see THE FELT-TIP PEN)
+    x.translate(W / 2, M + IH + BOT / 2 + 4); x.rotate(-.025);             // the label, centred, a little askew
+    x.fillStyle = x.strokeStyle = "#1f1b19"; x.textBaseline = "middle";   // the felt-tip's ink
+    x.lineJoin = x.lineCap = "round";                                        // (a round, soft nib)
+    [say || "I\u2019m Ready to Soar.", "NRM Winter Ball \u201926"].forEach((t, n) => {   // two lines, one above the middle, one below (\u2019 = the apostrophe in I'm and '26)
+      let fs = 72; x.font = `400 ${fs}px ${HAND}`;
+      const tw = x.measureText(t).width; if (tw > W - 200) fs = Math.floor(fs * (W - 200) / tw);
+      x.font = `400 ${fs}px ${HAND}`;
+      const left = -x.measureText(t).width / 2 + (n ? 14 : -8), y = (n - .5) * 72 * 1.1;   // (the second line starts a touch to the right)
+      felt(x, t, left, y, fs, rnd);
+    });
+    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
+  };
+  const polaroidCard = async filmUrl => {
+    const pic = await loadImg(filmUrl);
     const W = 1080, H = 1350, M = 50, BOT = 240, IW = W - 2 * M, IH = H - M - BOT;   // the card, its borders, the picture
     const c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d");
@@ -3717,23 +3746,27 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     };
     filmLabel("NOT RISING MAGAZINE", W / 2, M / 2, 0);                                  // the top border
     filmLabel("GET YOUR WINGS AT NEBULARISING.MEDIA", W - M / 2, M + IH / 2, Math.PI / 2);   // up the right border, reading downward
-    const rnd = wobble(7);                                                 // (see THE FELT-TIP PEN)
-    x.save(); x.translate(W / 2, M + IH + BOT / 2 + 4); x.rotate(-.025);   // the label, centred, a little askew
-    x.fillStyle = x.strokeStyle = "#1f1b19"; x.textBaseline = "middle";   // the felt-tip's ink
-    x.lineJoin = x.lineCap = "round";                                        // (a round, soft nib)
-    const LINES = ["I\u2019m Ready to Soar.", "NRM Winter Ball \u201926"];      // (\u2019 = the apostrophe in I'm and '26)
-    let fs = 72; x.font = `400 ${fs}px ${HAND}`;
-    const tw = Math.max(...LINES.map(t => x.measureText(t).width)); if (tw > W - 200) fs = Math.floor(fs * (W - 200) / tw);
-    LINES.forEach((t, n) => {                                              // two lines, one above the middle, one below
-      x.font = `400 ${fs}px ${HAND}`;
-      const left = -x.measureText(t).width / 2 + (n ? 14 : -8), y = (n - .5) * fs * 1.1;   // (the second line starts a touch to the right)
-      felt(x, t, left, y, fs, rnd);
-    });
-    x.restore();
-    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
+    return c;
   };
   let urls = {};
   const showFmt = f => { if (urls[f]) $("print-img").src = urls[f]; };
+  /* THEIR CAPTION, as they type (see YOUR CAPTION): a quarter of a second after the last letter, the Polaroid is written
+     again, and then the photo strips, which hold the Polaroid too. capWait is that work under way, so Save and Share wait
+     for the newest one. */
+  const captionSaid = () => isOpen() ? $("p-cap").value.replace(/\s+/g, " ").trim() : "";
+  let capWait = Promise.resolve(), capTimer = 0;
+  const writeCaption = async () => {
+    const now = urls, said = captionSaid(); if (!S.film || !now.colour) return;
+    const same = () => now === urls && said === captionSaid();        // (no new photo, and no new letters, since)
+    const pic = await polaroidOf(S.film, said); if (!same()) return;
+    now.colour = pic; if (fmt === "colour") showFmt("colour");
+    const strip = await within(makeStrip(now), 8000); if (strip && same()) { now.strip = strip; if (fmt === "strip") showFmt("strip"); }
+  };
+  $("p-cap").addEventListener("input", () => {
+    $("p-cap-n").textContent = `${$("p-cap").value.length}/${$("p-cap").maxLength}`;
+    clearTimeout(capTimer); capWait = new Promise(done => { capTimer = setTimeout(() => writeCaption().catch(() => {}).then(done), 250); });
+  });
+  $("p-cap-box").addEventListener("submit", e => { e.preventDefault(); $("p-cap").blur(); });   // (Done on a phone's keyboard puts the keyboard away)
   document.querySelectorAll("[data-fmt]").forEach(b => b.addEventListener("click", () => showFmt(b.dataset.fmt)));
 
   /* THE SHOOT: the guest's picture (their photo as they are, or the portrait from their own AI) gets the film filter
@@ -3744,12 +3777,12 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        - develop() makes all the prints. The whole of it sits inside one try / catch: try = do this; catch = if ANY of it
          goes wrong, come here, and tell the guest.
        - SHOOT_WAIT is the longest anyone waits (40000 = 40 seconds). Past that it says so too.
-       - the photo strip is the one extra that needs another picture: if that takes over 8 seconds, the Polaroid stands in.
+       - the photo strip is the one extra, made last: if that takes over 8 seconds, the Polaroid stands in.
        - shot counts the photos taken, so one they walked away from (Change my photo) can't land on top of a newer one. */
   const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0;
   const develop = async src => {
     const film1 = await film(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
-    const made = { colour: await polaroidOf(film1) };
+    const made = { colour: await polaroidOf(film1, captionSaid()) };
     if (ball) {                                                       // (from Dec 20: the two covers and the strip too)
       made.cover = await coverOf(film1, name, false, w); made.colourcover = await coverOf(film1, name, true, w);
       made.strip = await within(makeStrip(made), 8000).catch(() => null) || made.colour;   // (THE PHOTO STRIP, from their three prints)
@@ -3810,7 +3843,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      share menu (where Save Image puts it in the photos, and each social app that's installed appears); a computer
      downloads it. */
   const printName = () => `NOT RISING Winter Ball ${{ cover: "cover", colourcover: "colour cover", colour: "Polaroid", strip: "photo strip" }[fmt]}.jpg`;
-  const printFile = async () => new File([await (await fetch(urls[fmt])).blob()], printName(), { type: "image/jpeg" });
+  const printFile = async () => (await within(capWait, 3000), new File([await (await fetch(urls[fmt])).blob()], printName(), { type: "image/jpeg" }));
   const phone = () => matchMedia("(pointer: coarse)").matches;                // (a touch screen: a phone or a tablet)
   const shareSheet = async text => {                                          // true if the phone's share menu opened
     try { const f = await printFile(); if (phone() && navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share(text ? { files: [f], text } : { files: [f] }); } else return false; }
@@ -4313,11 +4346,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     catch (e) { return late; }
   };
   const cvStep = async by => {
-    if (cvBusy || !cv || cv.at < 0 || wallItems.length < 2) return;
+    if (cvBusy || !cv || cv.at < 0 || wallItems.length < (cv.down ? 1 : 2)) return;
     cvBusy = true;
     try {                                                              // (finally: whatever happens, the arrows work again)
       if (by > 0 && cv.at + 4 > wallItems.length) { const more = wallGrow(); if (cv.at + 1 >= wallItems.length) await more; }   // (near the end: the next page)
-      const img = $("cv-img"), to = (cv.at + by + wallItems.length) % wallItems.length;
+      const n = wallItems.length, img = $("cv-img"), to = (cv.at + by - (cv.down && by > 0 ? 1 : 0) + n) % n;   // (after Take it down, the next cover has already moved up into its place)
       await slide(img, 0, -by * 36, 130);
       showCover(wallItems[to]);                                        // (looked up now, not before the slide: a new page may have joined the list meanwhile)
       await within(img.decode(), 2000).catch(() => {});
@@ -4547,28 +4580,48 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       e.preventDefault(); goBook(name, e.key === "ArrowRight" ? 1 : -1);
     });
   });
-  /* THE PHOTO STRIP (Kathi, Dec 14): Vol. 1's 20 humans, just their faces, on four retro film strips (two each side),
-     and the guest's own strip in the middle: their B&W cover, colour cover and Polaroid, all on white. (Not "Class of
-     2026" yet: the Yearbook is a surprise for New Year's.) The white, the type and the 20 faces are one ready-made
-     picture, strip-frame.webp (1080 x 1350, a 4:5 post); the guest's three prints go into its three empty windows
-     (STRIP_WIN, measured when the picture was made), each filling its window with the film's rounded corners. It's
-     made in their browser from their own prints, as soon as the print develops: it's the Photobooth's fourth print
-     (Photo strip), and it's on the last step after hanging and on their own cover on the Wall too (see YOURS). A
-     saved one opens the share menu on a phone with a caption ready (STRIP_SAY); on a computer it downloads. */
-  const STRIP_WIN = [{ x: 431.5, y: 284, w: 203, h: 261 }, { x: 431.5, y: 559, w: 203, h: 261 }, { x: 431.5, y: 833.9, w: 203, h: 252.1 }];
-  const STRIP_SAY = "I'm on the cover at the NOT RISING Winter Ball, with the 20 humans of Vol. 1. Get your wings at nebularising.media";
-  const makeStrip = async p => {
-    const [frame, ...prints] = await Promise.all(["assets/img/nebula9/strip-frame.webp", p.cover, p.colourcover, p.colour].map(loadImg));
-    const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
-    const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
-    x.drawImage(frame, 0, 0, 1080, 1350);
+  /* THE PHOTO STRIP (Kathi, Dec 14; Dec 16: "just two strips of their own. We can remove the framing of the 20"): two
+     matching retro film strips side by side on white, like the pair a real photobooth prints. Each holds the guest's B&W
+     cover, colour cover and Polaroid. The whole picture (1080 x 1350, a 4:5 post) is drawn here in their browser, from
+     their own prints, as soon as the print develops: it's the Photobooth's fourth print (Photo strip), and it's in the
+     Save menu after hanging and on their own cover in the Guestbook too (see YOURS). How it's drawn:
+       filmCard  one strip, drawn at (0, 0) in its own small measurements (FILM_W x FILM_H): black film, the little marks
+                 down both edges, the words up the right edge, then the three prints in their windows (FILM_WIN)
+       makeStrip the white page, NOT RISING and WINTER BALL | 2026 on top, the strip twice (moved and scaled into
+                 place), and the two lines at the foot
+     A saved one opens the share menu on a phone with a caption ready (STRIP_SAY); on a computer it downloads. */
+  const FILM_W = 249, FILM_H = 846, FILM_WIN = [{ y: 22, h: 261 }, { y: 297, h: 261 }, { y: 572, h: 252 }];   // (every window is 203 wide, 15.5 in)
+  const STRIP_SAY = "I'm on the cover at the NOT RISING Winter Ball. Get your wings at nebularising.media";
+  const filmCard = (x, prints) => {
+    const CREAM = "#ebe5d8";
+    x.save(); x.shadowColor = "rgba(0,0,0,.16)"; x.shadowBlur = 14; x.shadowOffsetY = 7; x.fillStyle = "#13110f"; x.fillRect(0, 0, FILM_W, FILM_H); x.restore();
+    x.fillStyle = CREAM;
+    const bars = (bx, by, w, n) => { for (let i = 0; i < n; i++) x.fillRect(bx, by + i * 4, w, 2); };   // the little stacks of lines
+    bars(4, 28, 8, 3); bars(4, 305, 8, 4); bars(4, 581, 8, 5); bars(228, 24, 12, 5); bars(228, 802, 12, 4);
+    [153, 430, 702].forEach(y => { x.beginPath(); x.moveTo(4, y - 5); x.lineTo(12, y); x.lineTo(4, y + 5); x.fill(); });   // the little arrows
+    x.save(); x.translate(234, 423); x.rotate(Math.PI / 2); x.font = "400 15px Oswald, 'Arial Narrow', sans-serif"; x.textBaseline = "middle";
+    hcSpaced(x, "NOT RISING MAGAZINE   \u00B7   WINTER BALL 2026", 0, 0, 3.6); x.restore();
     prints.forEach((im, i) => {
-      const r = STRIP_WIN[i], k = Math.max(r.w / im.naturalWidth, r.h / im.naturalHeight), sw = r.w / k, sh = r.h / k;   // (fills the window; a sliver trimmed if shapes differ)
+      const r = { x: 15.5, w: 203, ...FILM_WIN[i] }, k = Math.max(r.w / im.naturalWidth, r.h / im.naturalHeight), sw = r.w / k, sh = r.h / k;   // (fills the window; a sliver trimmed if shapes differ)
       x.save(); x.beginPath(); if (x.roundRect) x.roundRect(r.x, r.y, r.w, r.h, 9); else x.rect(r.x, r.y, r.w, r.h); x.clip();
       x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, r.x, r.y, r.w, r.h);
       x.restore();
     });
-    const url = c.toDataURL("image/jpeg", .9); c.width = c.height = 0; return url;
+  };
+  const makeStrip = async p => {
+    const prints = await Promise.all([p.cover, p.colourcover, p.colour].map(loadImg));
+    await fontsReady(["900 120px Poppins", "700 19px Inter", "400 27px Oswald"]);
+    const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
+    x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#111"; x.textBaseline = "alphabetic";
+    x.font = "900 131px Poppins, Inter, 'Arial Black', sans-serif"; hcSpaced(x, "NOT RISING", W / 2, 150, -4);
+    x.font = "700 21px Inter, Arial, sans-serif"; hcSpaced(x, "WINTER BALL  |  2026", W / 2, 198, 4);
+    const k = 1.1, gap = 64, left = (W - 2 * FILM_W * k - gap) / 2;       // k: how big the strips are; gap: the white between them
+    [left, left + FILM_W * k + gap].forEach(at => { x.save(); x.translate(at, 236); x.scale(k, k); filmCard(x, prints); x.restore(); });
+    x.fillStyle = "#111"; x.font = "700 18px Inter, Arial, sans-serif"; hcSpaced(x, "WINTER BALL GUEST", W / 2, 1236, 4);
+    x.fillStyle = "#333"; x.font = "700 16px Inter, Arial, sans-serif"; hcSpaced(x, "Get your wings at NEBULARISING.MEDIA", W / 2, 1280, 2);
+    return jpegOf(c, .92);                                            // (see PICTURE TO FILE)
   };
   const saveStrip = async (b, p) => {
     const label = b.innerHTML; b.disabled = true; b.textContent = "Making your card . . .";
@@ -4766,7 +4819,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const keepMine = rec => KEEP.set("mine", JSON.stringify([rec, ...mineList().filter(m => m.id !== rec.id)].slice(0, 10)));
   const dropMine = id => KEEP.set("mine", JSON.stringify(mineList().filter(m => m.id !== id)));
   /* PRINTS: the guest's B&W cover, colour cover and Polaroid, kept only in their own browser (IndexedDB, the browser's
-     storage for bigger things) under their cover's id, so their photo strip can be made again on a later visit.
+     storage for bigger things) under their cover's id, so their photo strips can be made again on a later visit.
      Never sent anywhere. If the browser won't keep them (private browsing), the card is offered only on the night. */
   const PRINTS = (() => {
     let db = null;
@@ -4803,10 +4856,17 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (!res.ok && res.reason !== "gone") return cvsay("It didn\u2019t come down. Try again.");
     dropMine(rec.id); PRINTS.del(rec.id);
     if (S.mine && S.mine.id === rec.id) S.mine = null;
+    /* OUT OF THE CYCLE (Kathi, Dec 16: "if you keep scrolling from there without refreshing, it reloads their cover back"):
+       the page keeps its own list of covers for the arrows, so theirs is crossed off that list too, here and now. */
     wallAsked = null; wallRaw = wallRaw.filter(w => w.id !== rec.id);   // (the Wall asks again, without it)
+    if (wallNext !== null) wallNext = Math.max(0, wallNext - 1); wallTotal = Math.max(0, wallTotal - 1);   // (everyone after it moves up one)
+    wallList(); if (cv.w.id === rec.id) cv.down = true;
+    $("cv-prev").hidden = $("cv-next").hidden = !wallItems.length; $("cv-count").textContent = "";
     if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
     $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
-    cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone.");
+    cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone. ");
+    const again = document.createElement("button"); again.type = "button"; again.className = "link"; again.textContent = "Refresh now.";   // (Kathi, Dec 16; a tap refreshes the page)
+    again.addEventListener("click", () => location.reload()); $("cv-say").append(again);
   });
   $("h-mine-go").addEventListener("click", () => { if (S.mine && mineOf(S.mine.id)) showCover(S.mine); });
 
