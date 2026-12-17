@@ -346,6 +346,9 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
    tapping it is tapping her; it bobs in step with the arrow, and like the arrow it's there from Dec 20 (and backstage) */
 .usher .start { left: 30%; bottom: calc(96% + var(--arrow) * 4 / 3 + 7px); translate: -50% 0; padding: 9px 10px 9px 12px; }
 .usher:disabled :is(.usher-arrow, .start) { display: none; }
+/* ONE SIGN AT A TIME (Kathi, Dec 17): once START HERE is up (Hux can be tapped: from Dec 20, and backstage), Get your wings and
+   Get your crown step aside. The Dressing Room and the Glam Chair are still in the menu, in the room itself and on the map */
+.usher:not(:disabled) ~ .float { display: none; }
 .lit .usher :is(.usher-arrow, .start) { opacity: 1; transition: opacity .8s 2.2s; animation: arrow-bob 1.9s ease-in-out 2.2s infinite alternate; }
 @keyframes arrow-bob { from { transform: translateY(-4px); } to { transform: translateY(3px); } }
 /* the wide picture: further back, nearer the Photobooth's door (on a tablet on its side the picture is taller than the
@@ -387,7 +390,12 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
    Its tail points down at her head (30% across her picture), so the bubble starts just left of that and grows right;
    it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. On a phone, a line
    too long for one row gets a bubble as wide as the card (.long), and the tail moves along to stay over her head. */
-.hux-chat { box-sizing: border-box; width: 100%; min-height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
+.hux-sign { position: fixed; z-index: 1; container-type: inline-size; pointer-events: none; }   /* (the hall's hanging sign, copied over the dark: HER SPOTLIGHT, in the script) */
+.lit .hux-sign .sign { animation: neon-on 1.2s steps(1, end) forwards; animation-play-state: running !important;   /* (the hall's own signs rest while a card is open: RESTING) */
+  background: linear-gradient(170deg, rgb(30,42,74), rgb(17,24,48)); box-shadow: 0 0 0 26px rgba(8,6,20,.9), 0 0 24px rgba(130,196,255,.45); }   /* (solid, and dark all round it, so her card doesn't show through) */
+.hux-sign .sign::before, .hux-sign .sign::after { display: none; }
+#pop-hux > .box { transition: translate .35s ease-out; }
+.hux-chat { box-sizing: border-box; width: 100%; height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
   --head: calc((100% - var(--hw)) / 2 + var(--hw) * .3);       /* (where her head is, from the card's left) */
   padding-left: max(0px, calc(var(--head) - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
 .hux-chat.long { padding-left: 0; }
@@ -425,7 +433,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 @media (min-aspect-ratio: 1/1) and (min-width: 560px) {
   #pop-hux .note { width: min(90vw, 860px); grid-template-columns: auto minmax(0, 1fr); column-gap: 26px; }
   #pop-hux .hux-big { grid-row: 1 / 3; grid-column: 1; width: min(40vw, 400px, calc((100dvh - 200px) * 1.078)); margin: 0; align-self: center; }
-  #pop-hux .hux-chat, #pop-hux .hux-chat.long { grid-row: 1; grid-column: 2; min-height: 0; padding-left: .8em; align-self: end; margin: 0; }
+  #pop-hux .hux-chat, #pop-hux .hux-chat.long { grid-row: 1; grid-column: 2; height: auto; padding-left: .8em; align-self: end; margin: 0; }
   #pop-hux .hux-go { grid-row: 2; grid-column: 2; justify-self: start; align-self: start; width: auto; margin: 14px 0 0 .8em; }
   #pop-hux .back-to { grid-column: 1 / -1; }
   #pop-hux .hux-msg, #pop-hux .hux-chat.long .hux-msg { width: auto; text-align: left; transform-origin: 0 50%; font-size: clamp(15px, 1.5vw, 21px); padding: .55em .85em; }
@@ -4437,33 +4445,61 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      tapping her opens her card (HUX'S CARD), and its Open the map button closes the card and opens the map, the
      Program (as the usher handing it over). Before Dec 20 she just stands there, looking lovely. */
   const hux = $("usher");
-  if (isOpen()) { hux.disabled = false; hux.setAttribute("aria-label", "Start here: Hux, your cosmic guide (tap to say hi)"); }
+  const huxDay = () => { hux.disabled = !isOpen(); hux.setAttribute("aria-label", isOpen() ? "Start here: Hux, your cosmic guide (tap to say hi)" : "Hux, your usher"); };
+  huxDay();                                                            // (and again when the Backstage switch is tapped)
   hux.addEventListener("click", () => { if (!hux.disabled) { open("hux"); huxPlay(); } });
   $("hux-map").addEventListener("click", () => { $("pop-hux").close(); mapReady().then(m => m.open(true)); });
   /* HUX'S LINES (Kathi, Dec 16), as Kathi says hello at THE SPEAK's Dollar Bill Bar: the typing dots, then each line in
-     turn in the one bubble, up about a third of a second a word plus a second (1.8 to 5.2 s); the last line stays.
+     turn in the one bubble, up about a third of a second a word plus a second (1.8 to 6 s); the last line stays.
      Open the map is under her from the moment the card opens (Kathi, Dec 16). Each time her card opens it starts from
      the top; tapping the bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.)
      To change what she says, change the words between the quotes. Each pair of quotes is one bubble, so one line shows at a
-     time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n would start a new line inside a bubble.) */
-  const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.", "Let me show you around.", "Here's The Winter Ball Program.", "We're doing a Scavenger Hunt.",
-                    ["Access the map here.", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar?"];
+     time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n starts a new line inside a bubble; \u00a0 is a space that never breaks, so NOT RISING stays on one line.) */
+  const CHANCE = Date.now() < new Date(2027, 0, 3);                    // (signing by Jan 2 is what counts for the feature; after that she only says to sign)
+  const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.\nLet me show you around.", "Tonight, you are invited to soar.",
+                    "Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", "Catch all 11 stars.",
+                    [CHANCE ? "Then sign the guestbook for a chance to be featured on NOT\u00a0RISING Magazine.\n(AI photo optional.)" : "Then sign the guestbook.\n(AI photo optional.)", "#sign"],
+                    ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar, Starcatcher? 💫"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
-  document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ");   // (for screen readers: all her lines at once)
+  document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ").replace(/\n/g, " ");   // (for screen readers: all her lines at once)
   /* HER SPOTLIGHT (Kathi, Dec 17: "make the corresponding button glow and everything else gets dark"): a line written as a pair,
      ["what she says", "what to light"], lights that place while it's up: the screen goes dark, the place glows gold, and only it
-     and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner. Any other
-     line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the same one that shows guests round the map. */
+     and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner; "#sign" is the
+     hanging sign with the count (Dec 17). Any other line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the
+     same one that shows guests round the map.
+     THE HANGING SIGN is out in the hall, behind her card, so hangSign() puts a copy of it over the dark, exactly where the real one
+     hangs (hux-sign, the size of the hall, so the copy comes out the same size). If it would cover her bubble, as on a phone, her
+     card slides down just enough to clear it. The next line takes the copy away and puts everything back. */
+  let huxAt = null, huxCopy = null;                                    // (the line that's up; the sign's copy, while it's there)
+  const hangSign = () => {
+    const y = scrollY; if (sign.getBoundingClientRect().top < 8) scrollTo({ top: 0, behavior: "instant" });   // (a short screen, scrolled down to Hux: back up to the sign)
+    const hall = sign.parentElement.getBoundingClientRect(), copy = sign.cloneNode(true), box = document.createElement("div");
+    copy.removeAttribute("id"); copy.classList.remove("wait"); box.className = "hux-sign"; box.inert = true; box.append(copy);
+    Object.assign(box.style, { left: hall.left + "px", top: hall.top + "px", width: hall.width + "px", height: hall.height + "px" });
+    $("pop-hux").append(box); huxCopy = { box, y };
+    const s = copy.getBoundingClientRect(), b = huxMsg.getBoundingClientRect(), down = s.bottom + 20 - b.top;
+    if (down > 0 && b.left < s.right + 12 && b.right > s.left - 12) $("pop-hux").firstElementChild.style.translate = `0 ${Math.round(down)}px`;
+    return copy;
+  };
+  const takeSign = () => {
+    if (!huxCopy) return; huxCopy.box.remove(); $("pop-hux").firstElementChild.style.translate = "";
+    if (scrollY !== huxCopy.y) scrollTo({ top: huxCopy.y, behavior: "instant" }); huxCopy = null;
+  };
   const huxLight = line => {
-    const r = huxRun, card = $("pop-hux");
-    mapReady().then(m => { if (r === huxRun && m.spot) m.spot(card, card.open && Array.isArray(line) ? card.querySelector(line[1]) : null, [huxMsg]); });
+    const card = $("pop-hux"); huxAt = line; takeSign();
+    mapReady().then(m => {
+      if (huxAt !== line || !m.spot) return;
+      if (!card.open || !Array.isArray(line)) return m.spot(card, null);
+      const onSign = line[1] === "#sign", place = onSign ? hangSign() : card.querySelector(line[1]);
+      setTimeout(() => { if (huxAt === line) m.spot(card, place, [huxMsg]); }, onSign ? 400 : 0);   // (once her card has slid)
+    });
   };
   const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
-  const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
+  const huxRead = line => Math.min(6000, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
   /* huxLine puts one line in the bubble (in a new node, so it fades up again). If it takes two rows there, as the longer ones
      do on a phone, the bubble goes as wide as the card (.long); if that's still not enough, the letters go down a size at a
-     time until it fits on one row (never under 11px). */
+     time until it fits on one row (never under 11px). A line with a \n in it keeps its size and takes the rows it needs. */
   const huxLine = t => {
     const chat = huxMsg.parentElement, w = huxMsg.querySelector(".words"), n = w.cloneNode();
     n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); chat.classList.remove("long"); huxMsg.style.fontSize = "";
@@ -4491,8 +4527,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      shows once on a phone or computer. The tour itself is HUX'S TOURS in map.js, the same one that shows guests round the map.
        dressing  the Dressing Room, three stops
        paste     Make it in your AI, as soon as the prompt is copied: step 2, Paste in AI
-       booth     the Photobooth: its two doors, so guests know an AI portrait isn't required (Kathi, Dec 17); then, if they've copied
-                 a prompt, where the portrait goes. Guests coming straight back from their AI skip it: they have their portrait
+       booth     the Photobooth, everyone's first visit, with an AI portrait or without (Kathi, Dec 17: "I want it to be obvious that
+                 they can come as they are"): its two doors; then, if they've copied a prompt, where the portrait goes
        sign      the Photobooth, a moment after their print comes up (from Dec 20, when signing opens)
        back      they've been to ChatGPT and come back: on the Make it in your AI card, or in the hall if their phone had let the page go
      To change her words, change what's after say, between the quotes. at: is the place she lights; also: one more place to leave bright. */
@@ -4503,7 +4539,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     paste:    [{ say: "Paste this in your AI and come back here when you have your portrait.", at: () => $("open-ai").closest("li") }],
     booth:    [{ say: "Come as you are, or build your look. AI is optional.", at: () => document.querySelector("#pop-booth .doors") },
                { say: "Got your portrait? Add it here.", at: () => S.door === "look" && KEEP.get("pet") ? $("b-add") : null }],
-    sign:     [{ say: (Date.now() < new Date(2027, 0, 3) ? "Sign the guestbook for a chance to be featured on NOT RISING." : "Sign the guestbook here.") + " You can take it down or change it later.",   // (signing by Jan 2 is what counts for the feature)
+    sign:     [{ say: (CHANCE ? "Sign the guestbook for a chance to be featured on NOT\u00a0RISING." : "Sign the guestbook here.") + " You can take it down or change it later.",
                  at: () => $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
   };
@@ -4518,7 +4554,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      (Phones often let a page go while its guest is in another app: then it starts again in the hall, and she lights the Photobooth there.) */
   const welcomeBack = () => {
     if (KEEP.get("went") !== "1" || document.visibilityState !== "visible" || !($("pop-soar").open || !document.querySelector("dialog[open]"))) return;
-    KEEP.set("went", ""); KEEP.set("tour-back", ""); KEEP.set("tour-booth", "1"); guide("back");   // (and the Photobooth needn't say it again)
+    KEEP.set("went", ""); KEEP.set("tour-back", ""); guide("back");
   };
   document.addEventListener("visibilitychange", welcomeBack); addEventListener("pageshow", e => { if (e.persisted) welcomeBack(); });
 
@@ -5756,7 +5792,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   if (BACKSTAGE && !STAGING) $("stg-day").firstChild.textContent = "Backstage · ";
   $("stg-day").addEventListener("click", () => {                      // Before Dec 20 > From Dec 20 > Closing night > Before
     if (!isOpen()) { dayShown = true; creditsShown = false; } else if (!credits()) { creditsShown = true; } else { dayShown = false; creditsShown = false; }
-    sd(); if (soaring === null) countWall(); else paintSign();
+    sd(); huxDay(); if (soaring === null) countWall(); else paintSign();
   });
 }
 </script>
@@ -5765,6 +5801,6 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=7" defer></script>
-<script src="/thetradingpost/assets/map.js?v=9" defer></script>
+<script src="/thetradingpost/assets/map.js?v=10" defer></script>
 </body>
 </html>
