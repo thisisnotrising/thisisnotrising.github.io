@@ -400,7 +400,6 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .hux-msg.in { opacity: 1; transform: none; transition: opacity .2s, transform .5s cubic-bezier(.2, 1.5, .4, 1); }
 #pop-hux .hux-msg { max-width: 100%; margin: 0; font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles: without margin 0 the bubble drifted to the middle and its tail missed her head) */
 #pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 4vw, 17px); padding-left: .6em; padding-right: .6em; }
-@media (max-width: 359px) { #pop-hux .hux-chat.long .hux-msg { font-size: 13px; } }   /* (the tiniest phones: her last line and its star on one row) */
 .hux-msg .words { white-space: pre-line; }                             /* (a line break in HUX'S LINES shows as one) */
 .hux-msg .dots { display: flex; gap: .22em; padding: .32em .1em; }
 .hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
@@ -667,7 +666,7 @@ dialog.pop { overflow-y: auto; }
 .ph img:not([src]) { visibility: hidden; }   /* (while it develops there's no picture yet: no broken-picture icon) */
 .print .cap { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; font: 400 15px/1 "Nothing You Could Do", cursive, var(--body); color: #3a3229; }
 .dev { margin-top: 12px !important; font: 600 11px/1 var(--display) !important; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
-.dev i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .dev i:nth-child(2) { animation-delay: .2s; } .dev i:nth-child(3) { animation-delay: .4s; }
+.dev i, .soon i { font-style: normal; animation: dot 1.2s steps(1) infinite; } .dev i:nth-child(2), .soon i:nth-child(2) { animation-delay: .2s; } .dev i:nth-child(3), .soon i:nth-child(3) { animation-delay: .4s; }   /* (.soon: the Guestbook's "Loading . . .") */
 /* the black-and-white cover: the same portrait, full bleed, in black and white, NOT RISING across the top */
 /* THE COVER first: a NOT RISING cover, built by the code exactly like the real covers (black page, masthead, the
    black-and-white photo, the guest's name), as it will hang on the Wall of Humans. "Colour photo" shows the colour one. */
@@ -1812,7 +1811,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <button class="tree-row crystal" type="button" data-next="tree"><img src="assets/img/nebula9/giving-tree.webp?v=2" alt="" loading="lazy" decoding="async">
       <span><small>Merch &middot; Print copies</small><b>NOT RISING Vol. 1 <span aria-hidden="true">&#x2192;&#xFE0E;</span></b><em>Meet the 20 humans who were on it first.</em></span></button>
     <div class="wall-grid" id="wall-grid"></div><i id="wall-end" aria-hidden="true"></i>
-    <span class="soon" id="wall-soon">First covers soon</span>
+    <span class="soon" id="wall-soon">Loading <i>.</i> <i>.</i> <i>.</i></span>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
   <div class="go-panel crystal"><button class="go crystal" type="button" data-next="booth">The Photobooth <span aria-hidden="true">&#x2192;&#xFE0E;</span></button></div>
@@ -1849,7 +1848,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
     <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
-      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map can be accessed from upper right corner of screen. Ready to soar, Starcatcher?</span></div>
+      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map can be accessed here or from upper right corner of screen. Ready to soar, Starcatcher?</span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
     <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -4086,6 +4085,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      If the guestbook doesn't answer within 30 seconds, or at all, it's asked again the next time it's opened. */
   const WALL_PAGE = 24;
   let wallRaw = [], wallNext = null, wallTotal = 0, wallJob = null;
+  let wallWaiting = false, wallHeard = false;                          // (waiting: asked, no answer yet; heard: the last answer was a good one)
   const getWall = from => within(fetch(`${NEBULA9_URL}?from=${from}&n=${WALL_PAGE}`).then(r => r.json()), 30000).catch(() => null).then(d => d || { ok: false });
   const wallClean = d => (d.ok && Array.isArray(d.wall) ? d.wall : []).filter(w => w && JPEG_DATA.test(w.img))
     .map(w => ({ ...w, back: backOK(w.back) ? w.back : null, id: typeof w.id === "string" ? w.id : "" }));
@@ -4098,8 +4098,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   };
   const loadWall = () => {
     if (!wallAsked) {
+      wallWaiting = true; wallNext = null;
       const job = wallAsked = (NEBULA9_URL ? getWall(0) : Promise.resolve({ ok: true, wall: [] })).then(d => {
         if (wallAsked !== job) return;                                  // (asked again since: that answer wins)
+        wallWaiting = false; wallHeard = !!d.ok;
         if (!d.ok) { wallAsked = null; return; }                        // (no answer: ask again next time, instead of staying empty)
         wallRaw = wallClean(d); wallNext = Number.isInteger(d.next) ? d.next : null; wallTotal = Number.isInteger(d.total) ? d.total : wallRaw.length;
       });
@@ -4132,10 +4134,16 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     else { wallEye.unobserve($("wall-end")); wallEye.observe($("wall-end")); }   // (looked at afresh: if the end is still near, the next page comes too)
   };
   const wallGrow = async () => { const n = wallItems.length; if (await wallMore()) drawWall(n); };
+  /* WHAT THE CARD SAYS WHEN THERE'S NOTHING TO SHOW (Kathi, Dec 16: "Make it say Loading . . ."): Google takes a few seconds
+     to answer, so it says "Loading . . ." (only the dots move) until it does; "First covers soon" only if the answer is that
+     nobody has signed yet; and if there's no answer, that the guestbook is busy. Covers it already has (the guest's own,
+     just signed, or an earlier look) show at once, and the fresh ones take their place. */
   const renderWall = () => {
-    $("wall-soon").textContent = isOpen() ? "First covers soon" : "Opens Dec 20";
-    if (!isOpen()) { $("wall-grid").innerHTML = ""; $("wall-soon").hidden = false; return; }          // (see OPENING DAY)
-    loadWall().then(() => drawWall(0));
+    const soon = $("wall-soon");
+    if (!isOpen()) { $("wall-grid").innerHTML = ""; soon.textContent = "Opens Dec 20"; soon.hidden = false; return; }          // (see OPENING DAY)
+    const answer = loadWall();
+    if (wallWaiting) { wallList(); soon.innerHTML = "Loading <i>.</i> <i>.</i> <i>.</i>"; drawWall(0); }
+    answer.then(() => { soon.textContent = wallHeard ? "First covers soon" : "The guestbook is busy. Try again."; drawWall(0); });
   };
   /* THE COUNT: how many covers are up, on the sign hanging from the moon (see THE COUNT in the styles). The Wall's
      script answers "how many?" (?count=1) without sending the pictures; an older script that sends the whole Wall
@@ -4164,6 +4172,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       if (d && d.ok && Number.isInteger(d.count) && d.count >= 0) soaring = d.count;
       else if (d && d.ok && Array.isArray(d.wall)) soaring = d.wall.filter(w => w && JPEG_DATA.test(w.img)).length;
       if (soaring !== null) KEEP.set("count", String(soaring));
+      /* READY BEFORE THEY ASK (Kathi, Dec 16: "The guestbook card takes forever to load"): Google needs 2 to 3 seconds to send
+         the covers, so once the count is in, and somebody has signed, the first page is fetched quietly while the guest looks
+         around the hall. By the time they open the Guestbook it's usually there. (Not for phones set to save data.) */
+      if (soaring > 0 && !(navigator.connection && navigator.connection.saveData)) loadWall();
     }).catch(() => {}).finally(() => { clearTimeout(late); paintSign(); lightUp(); });
   };
   countWall();
@@ -4208,16 +4220,19 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      To change what she says, change the words between the quotes. Each pair of quotes is one bubble, so one line shows at a
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n would start a new line inside a bubble.) */
   const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt.",
-                    "Map can be accessed from", "upper right corner of screen.", "Ready to soar, Starcatcher?💫"];
+                    "Map can be accessed here", "or from upper right corner of screen", "Ready to soar, Starcatcher?💫"];
   const huxMsg = $("hux-msg"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
   const huxRead = line => Math.min(5200, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
   /* huxLine puts one line in the bubble (in a new node, so it fades up again). If it takes two rows there, as the longer ones
-     do on a phone, the bubble goes as wide as the card (.long), where it fits on one. */
+     do on a phone, the bubble goes as wide as the card (.long); if that's still not enough, the letters go down a size at a
+     time until it fits on one row (never under 11px). */
   const huxLine = t => {
     const chat = huxMsg.parentElement, w = huxMsg.querySelector(".words"), n = w.cloneNode();
-    n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); chat.classList.remove("long");
-    if (n.offsetHeight > 1.5 * parseFloat(getComputedStyle(n).lineHeight)) chat.classList.add("long");
+    n.textContent = t; w.replaceWith(n); huxMsg.classList.remove("typing"); chat.classList.remove("long"); huxMsg.style.fontSize = "";
+    const twoRows = () => n.offsetHeight > 1.5 * parseFloat(getComputedStyle(n).lineHeight);
+    if (twoRows()) chat.classList.add("long");
+    for (let s = Math.floor(parseFloat(getComputedStyle(n).fontSize)); twoRows() && !t.includes("\n") && s > 11;) huxMsg.style.fontSize = --s + "px";
   };
   const huxEnd = () => { huxRun++; huxMsg.classList.add("in"); huxLine(HUX_SAYS[HUX_SAYS.length - 1]); huxDone = true; };
   async function huxPlay() {
@@ -4788,7 +4803,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (!res.ok && res.reason !== "gone") return cvsay("It didn\u2019t come down. Try again.");
     dropMine(rec.id); PRINTS.del(rec.id);
     if (S.mine && S.mine.id === rec.id) S.mine = null;
-    wallAsked = null;                                                  // (the Wall asks again, without it)
+    wallAsked = null; wallRaw = wallRaw.filter(w => w.id !== rec.id);   // (the Wall asks again, without it)
     if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
     $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
     cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone.");
@@ -4821,7 +4836,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
          the other, and the two dissolve in the blur. On the small screen in the room the film keeps the same timing.
        THE LOOK (filmDraw): the strip (dark film, sprocket holes, and edge print with each name and frame number) over a
          soft, out-of-focus wall of more strips, which slide with the camera but slower, each at its own speed, like
-         strips further away; then THE OLD FILM over it all: old colour, flicker, grain, dust and scratches.
+         strips further away; then THE OLD FILM over it all: black and white, flicker, grain, dust and scratches.
        THE CREDITS: from Jan 2, after each showing the names roll (th-roll-on, in the styles), then the film starts over.
      The screen and WATCH IT BIG are two canvases playing the same film; only the one in view is drawn, and nothing at
      all while the theater is closed. WATCH IT BIG starts the film from its title card, with the music (THE MUSIC).
@@ -5105,23 +5120,23 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     }
     x.restore();
   };
-  /* THE OLD FILM (Kathi, Dec 14: "add flicker and grain to make it like an old school vintage color movie"): laid over
-     every picture, the way an old colour print looks through an old projector: warm colour with the blacks faded to
-     brown, drifting light, a dark edge (vignette), the light flickering, heavy grain that changes every picture, and
-     now and then a speck of dust, a hair, or a scratch running down the film for a moment. The frame also wobbles a
-     hair in the projector (THE WEAVE, in filmDraw). The flicker stays small (under a tenth of the light), which is
-     gentle on eyes. Visitors who ask for less motion get the colour, a still grain and the vignette, and nothing else. */
+  /* THE OLD FILM (Kathi, Dec 14: "add flicker and grain to make it like an old school vintage color movie"; Dec 16: "remove
+     the sepia filter ... just be plain black and white. Keep the jitters and scratches"): laid over every picture, the way
+     an old black-and-white print looks through an old projector: a dark edge (vignette), the light flickering and flaring
+     as it moves, heavy grain that changes every picture, and now and then a speck of dust, a hair, or a scratch running
+     down the film for a moment. The frame also wobbles a hair in the projector (THE WEAVE, in filmDraw). Last of all,
+     BLACK AND WHITE takes out every colour, so the covers in colour match the rest. The flicker stays small (under a
+     tenth of the light), which is gentle on eyes. Visitors who ask for less motion get the black and white, a still
+     grain and the vignette, and nothing else. */
   let grain = null, grain2 = null; const DIRT = [];                   // (DIRT: the scratches on screen now)
   const finish = (x, W, H, t, flash) => {
     x.save();
     const m = still.matches ? 0 : 1, R = Math.max(W, H), rnd = Math.random, px = W / 1280;
-    x.globalCompositeOperation = "soft-light"; x.fillStyle = "rgba(255,168,92,.5)"; x.fillRect(0, 0, W, H);   // the warm colour
-    x.globalCompositeOperation = "screen"; x.fillStyle = "rgba(70,38,16,.2)"; x.fillRect(0, 0, W, H);       // the blacks, faded to brown
-    const sun = (cx, cy, r, c) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, c); g.addColorStop(1, "rgba(255,200,140,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
-    sun(W * (.2 + .6 * (.5 + .5 * Math.sin(t * .11 * m))), H * (.1 + .3 * (.5 + .5 * Math.sin(t * .07 * m + 1))), R * .55, `rgba(255,220,160,${(.3 + .35 * flash).toFixed(3)})`);
-    sun(W * (.95 - .25 * (.5 + .5 * Math.sin(t * .05 * m + 2))), H * .9, R * .45, "rgba(255,150,80,.2)");
+    const sun = (cx, cy, r, light) => { const g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, `rgba(255,255,255,${light.toFixed(3)})`); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+    x.globalCompositeOperation = "screen";                               // the light: plain white, drifting a little, and flaring on the moves and the beat
+    sun(W * (.2 + .6 * (.5 + .5 * Math.sin(t * .11 * m))), H * (.1 + .3 * (.5 + .5 * Math.sin(t * .07 * m + 1))), R * .55, .06 + .35 * flash);
     x.globalCompositeOperation = "source-over";
-    const v = x.createRadialGradient(W / 2, H / 2, R * .3, W / 2, H / 2, R * .75); v.addColorStop(0, "rgba(20,12,8,0)"); v.addColorStop(1, `rgba(20,12,8,${(.58 + m * .06 * (rnd() - .5)).toFixed(3)})`);
+    const v = x.createRadialGradient(W / 2, H / 2, R * .3, W / 2, H / 2, R * .75); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, `rgba(0,0,0,${(.5 + m * .06 * (rnd() - .5)).toFixed(3)})`);
     x.fillStyle = v; x.fillRect(0, 0, W, H);
     if (m) {                                                             // THE FLICKER: the light dips a little every picture, now and then a little more
       const dip = rnd() < .05 ? .06 + .03 * rnd() : .035 * rnd();
@@ -5156,6 +5171,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
         if (--d.life <= 0) DIRT.splice(k, 1);
       }
     }
+    // BLACK AND WHITE: "saturation" keeps each spot's light and takes this paint's amount of colour: none. (If a browser
+    // doesn't know it, it's skipped, rather than painting the screen grey.)
+    x.globalCompositeOperation = "saturation"; if (x.globalCompositeOperation === "saturation") { x.fillStyle = "#808080"; x.fillRect(0, 0, W, H); }
     x.restore();
   };
   const filmDraw = (c, t) => {
