@@ -988,7 +988,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .h-cover.flips { cursor: pointer; transition: transform .18s ease-in; -webkit-tap-highlight-color: transparent; }
 .h-cover.turning { transform: perspective(900px) rotateY(90deg); }
 #cv-hint { margin-top: 10px !important; text-align: center; }
-.cv-acts { width: min(92vw, 460px); }
 .wallform label { font: 600 10px/1 var(--display); letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .cap-form { margin: 14px 0; } .cap-form label { display: flex; justify-content: space-between; }   /* (the Polaroid's caption, with its letter count on the right) */
 .wallform .wf-feature { margin: 0 0 4px; font: italic 500 16px/1.35 "Cormorant Garamond", Georgia, serif; color: rgba(255,255,255,.88); text-align: center; }
@@ -1434,15 +1433,35 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
      their photo strip, Change it and Take it down (see YOURS in the script).
    - Back: every Photobooth card ends with a Back link to the card the guest came from (see BACK in the script). */
 .wall-card.mine figcaption { color: var(--gold); }
-/* THE WALL'S SLIDESHOW (Kathi, Dec 14): a cover up close has an arrow either side, and a swipe sideways (or a trackpad's
-   sideways scroll, or the arrow keys) turns to the next cover on the Wall; "3 of 12" under it */
-.cv-stage { position: relative; display: grid; grid-template-columns: 34px auto 34px; grid-template-areas: "prev cover next" ". count ."; align-items: center; justify-content: center; column-gap: 10px; }
-#cv-prev { grid-area: prev; } #cv-img { grid-area: cover; } #cv-next { grid-area: next; } #cv-count { grid-area: count; }
-/* on a phone the cover takes the card's whole width, so the arrows go under it, either side of "1 of 8" (Dec 16: beside the
-   cover they landed on the bulbs) */
-@media (max-width: 599px) { .cv-stage { grid-template-columns: 1fr auto 1fr; grid-template-areas: "cover cover cover" "prev count next"; column-gap: 18px; row-gap: 12px; }
-  #cv-prev { justify-self: end; } #cv-next { justify-self: start; }
-  .cv-stage .cv-count { margin: 0 !important; min-width: 5em; text-align: center; } }
+/* THE WALL'S SLIDESHOW (Kathi, Dec 14; laid out again Dec 16): a cover up close has an arrow either side, its two buttons
+   right under it, then the arrows again around "3 of 12". A swipe sideways (or a trackpad's sideways scroll, or the arrow
+   keys) turns to the next cover on the Wall too. The grid is three columns: arrow, cover, arrow; the buttons and the
+   bottom row each run across all three. */
+.cv-stage { position: relative; display: grid; grid-template-columns: 34px auto 34px; align-items: center; justify-content: center; column-gap: 10px; row-gap: 12px; }
+.cv-stage > .cv-side { grid-row: 1; grid-column: 1; } .cv-stage > #cv-img { grid-row: 1; grid-column: 2; } .cv-stage > #cv-img ~ .cv-side { grid-column: 3; }
+.cv-stage > .cv-acts, .cv-stage > .cv-foot { grid-column: 1 / -1; }
+.cv-stage > .cv-acts { margin: 0; justify-self: center; width: 100%; max-width: 460px; }
+.cv-foot { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.cv-foot .cv-count { margin: 0 !important; min-width: 5em; text-align: center; }
+/* THE SPREAD (Kathi, Dec 16: "default to showing the back card in the wide screen if available"): on a screen wider than it's
+   tall, a guest's back card shows beside their front, the same size, with their name under it. The script puts the word
+   "both" on the card when they shared a back. Everywhere else the Front | Back buttons turn the cover, as before. */
+#cv-back { display: none; }
+.cv-acts:has(#cv-ss[hidden]) { grid-template-columns: 1fr; }     /* (a guest who left no Substack link: one button, the whole row) */
+.cv-stage:has(#cv-img[hidden]) { grid-template-columns: minmax(0, 1fr); } .cv-stage:has(#cv-img[hidden]) > .cv-side { display: none; }     /* (their cover just came down: no picture, so only the arrows at the bottom) */
+.cv-stage > .cv-side { position: relative; }
+.cv-side::before { content: ""; position: absolute; inset: -8px; }  /* (a bigger place to tap than the circle) */
+/* on a phone: the arrows sit between the bulbs and the cover, and the cover is as tall as the phone leaves room for, so the
+   buttons and the bottom arrows show without scrolling (350px = everything on the card that isn't the cover; .773 = a
+   cover's shape). Never narrower than 54% of the phone, never wider than 66%. */
+@media (max-width: 599px) {
+  #pop-cover .note { padding: 38px 24px 40px; }
+  .cv-stage { grid-template-columns: 28px auto 28px; column-gap: 3px; margin: 0 -2px; }
+  .cv-stage > .cv-side { width: 28px; height: 28px; }
+  #pop-cover .h-cover { width: clamp(54vw, calc((100dvh - 350px) * .773), 66vw); margin-top: 12px; }
+  .cv-stage > .cv-acts { width: calc(100% - 8px); } .cv-stage .cv-acts .go { padding: 12px 6px; letter-spacing: .1em; gap: .6em; }
+}
+@media (max-width: 385px) { .cv-stage .cv-acts .go { font-size: 10.5px; letter-spacing: .04em; } }   /* (a narrow phone: each button's words on one line) */
 .cv-stage .h-cover { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .cv-step { flex: none; width: 34px; height: 34px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(217,180,95,.5);
   background: rgba(20,16,12,.7); color: #f4f1ea; cursor: pointer; }
@@ -1880,12 +1899,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <button class="pick crystal" type="button" data-side="back" aria-pressed="false">Back</button>
     </div>
     <!-- THE WALL'S SLIDESHOW (Kathi, Dec 14: "when they see the covers big, they can scroll to see the rest") -->
+    <!-- (Kathi, Dec 16: "move the Back and Substack buttons directly under the cover. The scroll arrows can show up on each
+         side as well as the bottom") From top to bottom: the cover with an arrow either side, its two buttons, then
+         the same two arrows again around "1 of 3". Both pairs do the same thing: data-by says which way (-1 back, 1 on). -->
     <div class="cv-stage">
-      <button class="cv-step" id="cv-prev" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
+      <button class="cv-step cv-side" data-by="-1" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
       <img class="h-cover" id="cv-img" alt="" draggable="false">
-      <button class="cv-step" id="cv-next" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
-      <p class="fine cv-count" id="cv-count" aria-live="polite"></p>
+      <button class="cv-step cv-side" data-by="1" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
+      <div class="go-panel crystal acts two cv-acts">
+        <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Guestbook</button>
+        <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
+      </div>
+      <div class="cv-foot">
+        <button class="cv-step" data-by="-1" type="button" aria-label="The cover before"><svg class="arw" style="rotate:180deg"><use href="#arw"/></svg></button>
+        <p class="fine cv-count" id="cv-count" aria-live="polite"></p>
+        <button class="cv-step" data-by="1" type="button" aria-label="The next cover"><svg class="arw"><use href="#arw"/></svg></button>
+      </div>
     </div>
+    <img class="h-cover" id="cv-back" alt="" draggable="false" hidden>   <!-- (wide screens: their back card, beside the front; see THE SPREAD in the styles) -->
     <p class="fine" id="cv-hint" hidden>Tap the cover to turn it over.</p>
     <p class="say" id="cv-say" hidden></p>
     <!-- YOURS (Kathi, Dec 14): only on the phone or computer this cover was hung from (see YOURS in the script) -->
@@ -1903,10 +1934,6 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
         </div>
       </div>
     </div>
-  </div>
-  <div class="go-panel crystal acts two cv-acts">
-    <button class="go crystal" type="button" data-next="wall"><span aria-hidden="true">&#x2190;&#xFE0E;</span> The Guestbook</button>
-    <a class="go crystal" id="cv-ss" target="_blank" rel="noopener">Their Substack <span aria-hidden="true">&#x2197;&#xFE0E;</span></a>
   </div>
 </div></dialog>
 
@@ -1928,11 +1955,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
 
 /* 1 · A PHONE HELD UPRIGHT: one width for every card (they were 86%, 90% or 92% before, so walking from one card to the next
    the edges jumped) */
-@media (max-width: 599px) { dialog.pop > .box > .note, #pop-cover .cv-acts { width: min(92vw, 520px) !important; } }
+@media (max-width: 599px) { dialog.pop > .box > .note { width: min(92vw, 520px) !important; } }
 
 /* 2 · A TABLET HELD UPRIGHT */
 @media (min-width: 600px) and (max-aspect-ratio: 1/1) and (min-height: 800px) {
-  #pop-hux .note, #pop-booth .note, #pop-hc .note, #pop-soaring .note, #pop-cover .note, #pop-cover .cv-acts,
+  #pop-hux .note, #pop-booth .note, #pop-hc .note, #pop-soaring .note, #pop-cover .note,
   #pop-vol1 .note, #pop-s1 .note, #pop-s2 .note, #pop-hs .note, #pop-lulu .note { width: min(78vw, 640px); }
   #pop-pets .note, #pop-soar .note, #pop-hang .note { width: min(86vw, 700px); }
   #pop-hux .note { --hw: min(70%, 400px); }
@@ -1960,9 +1987,24 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     grid-column: 1; grid-row: 1 / -1; align-self: center; margin: 0; }
   :is(#pop-cover, #pop-vol1, #pop-s1, #pop-s2, #pop-hs, #pop-hc) h2 { font-size: clamp(22px, 2.3vw, 42px); }
   #pop-cover #cv-sides { justify-self: center; }
-  #pop-cover .h-cover { width: min(calc((100dvh - var(--edge) - var(--pad) - 108px) * .773), 38vw, 760px); margin: 0; }   /* (108: the count under it, and the two buttons under the card) */
+  #pop-cover .h-cover { width: min(calc((100dvh - var(--edge) - var(--pad) - 114px) * .773), 38vw, 760px); margin: 0; }   /* (114: its two buttons, and the arrows with the count) */
   .v1-cover { width: min(calc((100dvh - var(--edge) - var(--pad)) * .773), 42vw, 760px); }
   #pop-hc .hc-img { width: min(calc((100dvh - var(--edge) - 52px) * .8), 44vw, 800px); }
+  /* THE SPREAD (see #cv-back): front and back side by side, the name under the back in smaller letters, and both columns ending on
+     the same line at the bottom (Kathi, Dec 16). 33vw = each is at most a third of the screen's width; --under is the room kept
+     below them: the front's buttons and arrows on the left; the name, and Share, Change it, Take it down if it's yours, on the right */
+  #pop-cover .note.both { --under: 114px; grid-template-columns: auto auto; grid-template-rows: auto auto auto auto 1fr auto; }
+  #pop-cover .note.both:has(#cv-mine:not([hidden])) { --under: 122px; }
+  #pop-cover .note.both .h-cover { width: min(calc((100dvh - var(--edge) - var(--pad) - var(--under)) * .773), 33vw, 760px); }
+  #pop-cover .note.both > .cv-stage:has(#cv-img) { align-self: stretch; align-content: space-between; }   /* (:has(#cv-img) only makes this rule stronger than the one above) */
+  #pop-cover .note.both > #cv-back { display: block; grid-row: 1; align-self: start; justify-self: center; }
+  #pop-cover .note.both > .kicker { grid-row: 2; align-self: start; margin: 14px 0 4px; font-size: 11px; }
+  #pop-cover .note.both > h2 { grid-row: 3; margin: 0; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.1; }
+  #pop-cover .note.both > :is(#cv-sides, #cv-hint) { display: none; }
+  #pop-cover .note.both > #cv-say { grid-row: 4; } #pop-cover .note.both > #cv-mine { grid-row: 6; align-self: end; }
+  #pop-cover .note.both > :is(.kicker, h2, #cv-say, #cv-mine) { width: 0; min-width: 100%; box-sizing: border-box; }   /* (a long name wraps under the back; it never widens the card) */
+  #pop-cover .note.both #cv-mine > .acts { margin-top: 8px; grid-template-columns: repeat(3, 1fr); } #pop-cover .note.both #cv-mine > .acts > .go { grid-column: auto; padding: 11px 4px; font-size: 10px; letter-spacing: .06em; gap: .5em; }
+  #pop-cover .note:has(#cv-img[hidden]) { display: block; width: min(88vw, 470px); }   /* (a cover that just came down: no picture, so one small column) */
   /* THE PHOTOBOOTH: your photo on the left, the words and buttons on the right; once it's made, your print on the left */
   #pop-booth .note { width: min(88vw, 880px); } #pop-booth .note:has(#b-print:not([hidden])) { width: min(92vw, 1040px); }
   #b-own, #b-print { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr repeat(6, auto) 1fr; column-gap: clamp(22px, 3vw, 44px); }
@@ -2000,6 +2042,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   dialog.pop:not(#pop-theater):not(#pop-news) { padding: 16px calc(max(12px, env(safe-area-inset-right, 0px)) + 56px) 12px; }
   dialog.pop:not(#pop-theater):not(#pop-news) .nr-sound-bar { flex-direction: column; }
   .wall-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .cv-stage > .cv-foot { display: none; } .cv-stage:has(#cv-img[hidden]) > .cv-foot { display: flex; } .cv-stage > .cv-acts { width: 0; min-width: 100%; } .cv-stage .cv-acts .go { padding: 9px 4px; font-size: 10px; letter-spacing: .05em; gap: .5em; }
+  #pop-cover .h-cover { width: max(128px, calc((100dvh - var(--edge) - var(--pad) - 62px) * .773)); }   /* (very short: the arrows beside the cover are enough) */
+  /* (the spread on a phone on its side: the same, smaller; your own cover keeps a little more room below for its three buttons) */
+  #pop-cover .note.both { --under: 62px; grid-template-columns: auto minmax(226px, auto); }
+  #pop-cover .note.both:has(#cv-mine:not([hidden])) { --under: 100px; }
+  #pop-cover .note.both .h-cover { width: max(116px, calc((100dvh - var(--edge) - var(--pad) - var(--under)) * .773)); }
+  #pop-cover .note.both > .kicker { margin: 10px 0 3px; font-size: 9px; } #pop-cover .note.both > h2 { font-size: 14px; }
+  #pop-cover .note.both #cv-mine > .acts { margin-top: 6px; gap: 4px; } #pop-cover .note.both #cv-mine > .acts > .go { padding: 9px 2px; font-size: 8.5px; letter-spacing: .02em; gap: .3em; white-space: nowrap; }
   #pop-cover .note .fine, :is(#pop-vol1, #pop-s1, #pop-s2, #pop-hs) .bk-nav { margin-top: 4px !important; }
   #pop-hux .note { padding: 30px 34px; }
   :is(#pop-tree, #pop-vol1) .note p.kicker { font-size: 11px; letter-spacing: .1em; }
@@ -4314,6 +4364,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   /* A COVER UP CLOSE: the cover; Front | Back if they shared the back (drawn here from their words, see THE BACK COVER),
      and tapping the cover turns it over (see THE FLIP); and Their Substack, the way out (only a plain https:// link) */
   let cv = null; const backs = new Map();
+  const cvWide = matchMedia("(min-aspect-ratio: 1/1) and (min-width: 640px)");   // (THE SPREAD: the same rule as the styles' "wider than it is tall")
+  const spread = () => cvWide.matches && !!(cv && cv.w.back);                      // (front and back are side by side, so there's nothing to turn over)
   const paintCover = async () => {
     document.querySelectorAll("#cv-sides [data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === cv.side)));
     if (cv.side === "back" && cv.w.back) {
@@ -4321,15 +4373,30 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       if (!backs.has(k)) backs.set(k, await backOf(cv.w.back.heavy, cv.w.back.more, firstName(cv.w.name)));
       $("cv-img").src = backs.get(k); $("cv-img").alt = `The back of ${cv.w.name}'s cover`;
     } else { $("cv-img").src = cv.w.img; $("cv-img").alt = `${cv.w.name}'s cover`; }
+    await paintBack();
   };
+  /* THE SPREAD's right-hand side: their back card, drawn the first time it's needed and kept (backs) */
+  const paintBack = async () => {
+    if (!spread()) return;
+    const w = cv.w, k = w.name + "|" + w.back.heavy + "|" + w.back.more, img = $("cv-back");
+    if (!backs.has(k)) { img.style.visibility = "hidden"; backs.set(k, await backOf(w.back.heavy, w.back.more, firstName(w.name))); }
+    if (!cv || cv.w !== w) return;                                    // (they've already gone on to the next cover)
+    img.src = backs.get(k); img.alt = `The back of ${w.name}'s cover`; img.style.visibility = "";
+  };
+  cvWide.addEventListener("change", () => {                             // (a phone turned on its side, or back: the front on the left again)
+    if (!cv || !$("pop-cover").open || $("cv-img").hidden) return;
+    if (spread()) cv.side = "front"; canFlip($("cv-img"), !!cv.w.back && !spread()); paintCover();
+  });
+  const cvSteps = [...document.querySelectorAll("#pop-cover .cv-step")], cvArrows = on => cvSteps.forEach(b => { b.hidden = !on; });   // (all four arrows: either side, and at the bottom)
   const showCover = w => {
     cv = { w, side: "front", at: wallItems.indexOf(w) }; $("cv-img").hidden = false; cvsay("");
     const many = wallItems.length > 1 && cv.at >= 0;                  // (THE WALL'S SLIDESHOW: arrows and "3 of 12")
-    $("cv-prev").hidden = $("cv-next").hidden = !many; $("cv-count").textContent = many ? `${cv.at + 1} of ${wallCount()}` : "";
+    cvArrows(many); $("cv-count").textContent = many ? `${cv.at + 1} of ${wallCount()}` : "";
     $("cv-name").textContent = cv.w.name;
-    $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back);   // (THE FLIP)
+    $("cv-sides").hidden = $("cv-hint").hidden = !cv.w.back; canFlip($("cv-img"), !!cv.w.back && !spread());   // (THE FLIP)
+    document.querySelector("#pop-cover .note").classList.toggle("both", !!cv.w.back); $("cv-back").hidden = !cv.w.back;   // (THE SPREAD)
     const ss = /^https:\/\/[^\s"'<>]+$/.test(cv.w.substack || ""); $("cv-ss").hidden = !ss; if (ss) $("cv-ss").href = cv.w.substack;
-    paintCover(); paintMine(); open("cover");
+    cv.painted = paintCover().catch(() => {}); paintMine(); open("cover");
   };
   $("wall-grid").addEventListener("click", e => {
     const b = e.target.closest("[data-i]"); if (!b) return;
@@ -4351,13 +4418,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     try {                                                              // (finally: whatever happens, the arrows work again)
       if (by > 0 && cv.at + 4 > wallItems.length) { const more = wallGrow(); if (cv.at + 1 >= wallItems.length) await more; }   // (near the end: the next page)
       const n = wallItems.length, img = $("cv-img"), to = (cv.at + by - (cv.down && by > 0 ? 1 : 0) + n) % n;   // (after Take it down, the next cover has already moved up into its place)
-      await slide(img, 0, -by * 36, 130);
+      const both = (...a) => Promise.all([img, $("cv-back")].filter(x => x.offsetParent).map(x => slide(x, ...a)));   // (THE SPREAD: the back slides along with the front)
+      await both(0, -by * 36, 130);
       showCover(wallItems[to]);                                        // (looked up now, not before the slide: a new page may have joined the list meanwhile)
-      await within(img.decode(), 2000).catch(() => {});
-      await slide(img, by * 36, 0, 170);
+      await within(Promise.all([img.decode(), cv.painted]), 2000).catch(() => {});
+      await both(by * 36, 0, 170);
     } finally { cvBusy = false; }
   };
-  $("cv-prev").addEventListener("click", () => cvStep(-1)); $("cv-next").addEventListener("click", () => cvStep(1));
+  cvSteps.forEach(b => b.addEventListener("click", () => cvStep(Number(b.dataset.by))));   // (data-by: -1 = the cover before, 1 = the next)
   $("cv-img").addEventListener("pointerdown", e => { swipe = { x: e.clientX, y: e.clientY }; });
   $("cv-img").addEventListener("pointerup", e => {
     if (!swipe) return; const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y; swipe = null;
@@ -4861,9 +4929,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     wallAsked = null; wallRaw = wallRaw.filter(w => w.id !== rec.id);   // (the Wall asks again, without it)
     if (wallNext !== null) wallNext = Math.max(0, wallNext - 1); wallTotal = Math.max(0, wallTotal - 1);   // (everyone after it moves up one)
     wallList(); if (cv.w.id === rec.id) cv.down = true;
-    $("cv-prev").hidden = $("cv-next").hidden = !wallItems.length; $("cv-count").textContent = "";
+    cvArrows(!!wallItems.length); $("cv-count").textContent = "";
     if (soaring > 0) { soaring--; paintSign(); }                       // (THE COUNT: one fewer)
-    $("cv-mine").hidden = true; $("cv-img").hidden = true; $("cv-sides").hidden = $("cv-hint").hidden = true;
+    $("cv-mine").hidden = true; $("cv-img").hidden = $("cv-back").hidden = true; document.querySelector("#pop-cover .note").classList.remove("both"); $("cv-sides").hidden = $("cv-hint").hidden = true;
     cvsay("It\u2019s down. Its picture is deleted, and it\u2019s gone from the guestbook for everyone. ");
     const again = document.createElement("button"); again.type = "button"; again.className = "link"; again.textContent = "Refresh now.";   // (Kathi, Dec 16; a tap refreshes the page)
     again.addEventListener("click", () => location.reload()); $("cv-say").append(again);
