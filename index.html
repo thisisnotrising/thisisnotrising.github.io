@@ -1776,24 +1776,24 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   -webkit-tap-highlight-color: transparent; }
 .th-msign::before, .th-msign::after { content: ""; position: absolute; bottom: 100%; width: 1px; height: 9cqw; background: linear-gradient(rgba(230,200,140,0), rgba(230,200,140,.9)); }
 .th-msign::before { left: 24%; } .th-msign::after { right: 24%; }
-/* (Kathi, Dec 17: the sign clearly says "Not Rising Magazine's / FUTURE 20 / We are a Nebula Rising. / Get A Print Copy")
-   four lines, each its own size: the magazine's name small in gold; FUTURE 20 big in NOT RISING's own heavy type
-   (Poppins); the motto in the neon script; and get a print copy small in gold with an arrow, the way in to Vol. 1. */
+/* (Kathi, Dec 17: "We are not rising / FUTURE 20 / We're a nebula rising." (lowercase: "artistic choice"), both mottos "in the script text in neon", and a smaller
+   button underneath: "Get Vol. 1") three lines: the two mottos in the neon script, FUTURE 20 between them, big, in NOT RISING's
+   own heavy type (Poppins). Under the sign hangs the button, in the same glass as Watch it big; it sways with the sign. The button
+   (and a tap anywhere on the sign) opens Vol. 1's card. */
 .th-msign > span { display: block; }
 .th-msign .ms-big { font: 900 clamp(18px, 4.3cqw, 46px)/1.1 Poppins, "Arial Black", sans-serif; letter-spacing: .14em; margin-left: .14em; color: #eef6ff;
   text-shadow: 0 0 1px #fff, 0 0 7px rgba(170,215,255,.6), 0 0 16px rgba(90,170,255,.3); }   /* (Dec 17: "less in your face": smaller, spaced out, a softer glow) */
 .th-msign .ms-line { font-size: clamp(18px, 4.3cqw, 48px); line-height: 1.15; white-space: nowrap; }
-.th-msign .ms-mag, .th-msign small { font: 600 clamp(9px, 1.9cqw, 16px)/1.1 var(--display); text-transform: uppercase; letter-spacing: .2em;
-  color: #fff7ea; text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,228,176,.95), 0 0 12px rgba(255,204,130,.8), 0 0 22px rgba(255,190,110,.5); }
-.th-msign .ms-mag { margin: .3em 0 .35em .2em; }
-.th-msign small { display: flex; align-items: center; gap: .5em; margin: .5em 0 .15em .2em; }
-.th-msign small .arw { width: 1em; height: 1em; }
+.th-msign .ms-top { margin: .15em 0 .05em; }
+.th-msign .th-buy { position: absolute; left: 50%; top: calc(100% + 9px); translate: -50% 0; opacity: 1; animation: none; line-height: 1; letter-spacing: .18em;
+  padding: 7px 9px 7px 11px; gap: 6px; font-size: clamp(8px, 1.25cqw, 10px); }   /* (Dec 17: "make the button smaller") */
+.th-msign .th-buy .arw { width: 9px; height: 9px; }
 #pop-theater.up .th-msign { animation: neon-on 1.8s steps(1, end) 1s forwards, sway 7s ease-in-out 3s infinite alternate; }
-.th-msign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.th-buy:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (hover: hover) { .th-msign:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 30px rgba(150,210,255,.75), 0 6px 18px rgba(20,24,40,.35); } }
 @media (min-aspect-ratio: 7/6) { .th-msign { top: 15%; padding: .6cqw 1.8cqw .7cqw; min-width: 8cqw; }
   .th-msign .ms-big { font-size: clamp(16px, 2.3cqw, 46px); } .th-msign .ms-line { font-size: clamp(17px, 2.4cqw, 48px); }
-  .th-msign .ms-mag, .th-msign small { font-size: clamp(9px, 1cqw, 16px); } .th-msign::before, .th-msign::after { height: 6cqw; } }
+  .th-msign::before, .th-msign::after { height: 6cqw; } }
 @media (prefers-reduced-motion: reduce) { #pop-theater.up .th-msign { animation: none; opacity: 1; } }
 /* THE SCREEN: the film plays on it (THE FILM, in the script). Under it, the white of the picture's screen. */
 .th-screen { position: absolute; left: 25.05%; top: 37.5%; width: 50%; height: 17.96%; margin: 0; padding: 0; border: 0; overflow: hidden;
@@ -1868,7 +1868,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     </button>
     <span class="th-side wide-only" data-quad="92,344 402,371 402,508 92,521" aria-hidden="true"><canvas></canvas></span>
     <span class="th-side wide-only" data-quad="1270,371 1580,344 1580,521 1270,508" aria-hidden="true"><canvas></canvas></span>
-    <button class="th-msign" id="th-msign" type="button" aria-label="NOT RISING Magazine's Future 20. We are a Nebula Rising. Get a print copy of Vol. 1"><span class="ms-mag">Not Rising Magazine&rsquo;s</span><span class="ms-big">FUTURE 20</span><span class="ms-line">We are a Nebula Rising.</span><small>get a print copy <svg class="arw" aria-hidden="true"><use href="#arw"/></svg></small></button>
+    <div class="th-msign" id="th-msign"><span class="ms-line ms-top">We are not rising</span><span class="ms-big">FUTURE 20</span><span class="ms-line">We&rsquo;re a nebula rising.</span><button class="float crystal th-buy" type="button">Get Vol. 1 <svg class="arw" aria-hidden="true"><use href="#arw"/></svg></button></div>
     <button class="float crystal th-hint" id="th-hint" type="button" hidden><span class="th-hint-say">Watch it big<small id="th-runtime"></small></span><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
   </div>
@@ -4816,7 +4816,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       { label: "Hardcover", kind: "print", href: "" },                 // Lulu
     ],
     s2: [
-      { label: "Paperback", kind: "print", href: "" },                 // Lulu
+      { label: "Paperback \u00b7 $9.99 USD", kind: "print", usd: 9.99, lulu: "2dcefcf5-d0a1-4102-9bc3-8923965712ff",
+        href: "https://svc.lulu.com/?items=2dcefcf5-d0a1-4102-9bc3-8923965712ff" },   // Lulu (Kathi, Dec 17)
       { label: "Hardcover", kind: "print", href: "" },                 // Lulu
     ],
     hs: [
@@ -5733,7 +5734,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     thOver(thBig); music(true);
   };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
-  $("th-msign").addEventListener("click", () => open("vol1"));       // (THE SIGN, Get A Print Copy: straight to Vol. 1's card (Kathi, Dec 17); its Back returns here)
+  $("th-msign").addEventListener("click", () => open("vol1"));       // (THE SIGN and its Get Vol. 1 button: straight to Vol. 1's card (Kathi, Dec 17); its Back returns here)
   /* THE SIDE SCREENS: each one's rectangle is bent onto its four corners on the wall (a "perspective" transform, worked
      out from the four corners: the standard way to map a square onto any four-sided shape), and redone whenever the
      picture changes size. */
