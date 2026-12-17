@@ -509,10 +509,11 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 .arw { flex: none; width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
 @media (max-width: 360px) { .panel > button { letter-spacing: .12em; padding: 9px 10px; } }
 /* (Kathi, Dec 16) a short screen on its side (a tablet or phone on its side, a short laptop window): the menu is one
-   slim row along the bottom, in the same order, so it keeps clear of Hux on the runway */
-@media (orientation: landscape) and (max-height: 680px) { .panel { grid-template-columns: repeat(6, auto); } .panel > button { padding: 9px 11px; } }
+   slim row along the bottom, in the same order, so it keeps clear of Hux on the runway. (Dec 17) The same for any window
+   much wider than it's tall (37/20: 1.85 times or more): three rows would cover her there */
+@media (orientation: landscape) and (max-height: 680px), (min-aspect-ratio: 37/20) { .panel { grid-template-columns: repeat(6, auto); } .panel > button { padding: 9px 11px; } }
 /* a short screen on its side: the cue moves to the bottom left corner, clear of Hux and START HERE (the navigation stays centred, as on every screen) */
-@media (orientation: landscape) and (max-height: 680px) {
+@media (orientation: landscape) and (max-height: 680px), (min-aspect-ratio: 37/20) {
   .cue { left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; }
 }
 </style>
