@@ -342,13 +342,16 @@ button.sign:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 .lit .usher::before { opacity: 1; }
 .usher-arrow { position: absolute; left: 30%; bottom: 96%; width: var(--arrow); height: calc(var(--arrow) * 4 / 3); translate: -50% 0; overflow: visible;
   filter: drop-shadow(0 0 6px rgba(255,236,210,.8)) drop-shadow(0 2px 3px rgba(40,18,50,.35)); opacity: 0; pointer-events: none; }
-.usher:disabled .usher-arrow { display: none; }
-.lit .usher-arrow { opacity: 1; transition: opacity .8s 2.2s; animation: arrow-bob 1.9s ease-in-out 2.2s infinite alternate; }
+/* START HERE (Kathi, Dec 17): a floating sign over the arrow, in the same glass as Get your wings. It's part of her button, so
+   tapping it is tapping her; it bobs in step with the arrow, and like the arrow it's there from Dec 20 (and backstage) */
+.usher .start { left: 30%; bottom: calc(96% + var(--arrow) * 4 / 3 + 7px); translate: -50% 0; padding: 9px 10px 9px 12px; }
+.usher:disabled :is(.usher-arrow, .start) { display: none; }
+.lit .usher :is(.usher-arrow, .start) { opacity: 1; transition: opacity .8s 2.2s; animation: arrow-bob 1.9s ease-in-out 2.2s infinite alternate; }
 @keyframes arrow-bob { from { transform: translateY(-4px); } to { transform: translateY(3px); } }
-@media (prefers-reduced-motion: reduce) { .lit .usher-arrow { animation: none; } }
 /* the wide picture: further back, nearer the Photobooth's door (on a tablet on its side the picture is taller than the
    screen: she's there once you scroll down a little, above the menu) */
-@media (min-aspect-ratio: 7/6) { .usher { left: 44.4%; bottom: 22%; width: 8.2%; --arrow: clamp(20px, 1.9cqw, 34px); } }
+@media (min-aspect-ratio: 7/6) { .usher { left: 44.4%; bottom: 19.2%; width: 8.2%; --arrow: clamp(15px, 1.35cqw, 34px); }
+  .usher .start { bottom: calc(96% + var(--arrow) * 4 / 3 + 4px); padding: .5em .55em .5em .75em; font-size: clamp(9px, .7cqw, 18px); } }   /* (small and low enough to leave NOT RISING, on the backdrop behind it, clear) */
 
 /* ---- HUX'S CARD (Kathi, Dec 16): Hux under her frosted glass speech bubble, and at the end of her words, the way to
    the map. The card is the merch card's frosted glass (no bulbs). ---- */
@@ -469,6 +472,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
         <path d="M10 2.5 h10 a1.5 1.5 0 0 1 1.5 1.5 v15 h5.2 a1.2 1.2 0 0 1 .9 2 L16 37 a1.4 1.4 0 0 1 -2 0 L2.4 21 a1.2 1.2 0 0 1 .9 -2 h5.2 v-15 a1.5 1.5 0 0 1 1.5 -1.5 z"
               fill="url(#ua-glass)" stroke="#fff" stroke-opacity=".9" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M11.5 5.5 v13" stroke="#fff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/></svg>
+      <span class="float crystal start">Start here<i class="glint" aria-hidden="true"></i></span>
     </button>
     <!-- THE HALL COMES ALIVE: twinkling lights (one row per picture: on its hanging lights, sconces, vanity bulbs and
          glittering floor), falling snow and the photobooth's flash (see THE HALL in the styles) -->
@@ -507,8 +511,8 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 /* (Kathi, Dec 16) a short screen on its side (a tablet or phone on its side, a short laptop window): the menu is one
    slim row along the bottom, in the same order, so it keeps clear of Hux on the runway */
 @media (orientation: landscape) and (max-height: 680px) { .panel { grid-template-columns: repeat(6, auto); } .panel > button { padding: 9px 11px; } }
-/* a phone on its side: the cue moves to the bottom left corner (the navigation stays centred, as on every screen) */
-@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+/* a short screen on its side: the cue moves to the bottom left corner, clear of Hux and START HERE (the navigation stays centred, as on every screen) */
+@media (orientation: landscape) and (max-height: 680px) {
   .cue { left: max(20px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: none; }
 }
 </style>
@@ -880,6 +884,11 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .pet-looks small { font: 400 13px/1.3 var(--body); color: rgba(246,239,226,.82); }
 .steps .go-panel { margin-top: 10px; max-width: 100%; box-sizing: border-box; }
 .steps > li { min-width: 0; }
+/* ONE STEP AT A TIME (Kathi, Dec 17): the button to tap next glows gold (.now, set by upNext in the script). The glow is a
+   second, brighter layer fading in and out: only its strength changes, which a phone does without redrawing anything */
+.steps .now { box-shadow: 0 0 0 2px #f6e2a6, 0 0 18px 4px rgba(243,217,140,.55); }
+.steps .now::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: 0 0 0 2px #fff3cf, 0 0 30px 9px rgba(243,217,140,.7); opacity: 0; animation: now-glow 1.1s ease-in-out infinite alternate; }
+@keyframes now-glow { to { opacity: 1; } }
 .steps .go { white-space: normal; line-height: 1.3; text-align: center; }   /* (a long label, like Copy custom look prompt, wraps on a phone instead of pushing past the card: Dec 8) */
 .steps .patience { color: var(--gold); font-style: italic; }   /* (step 2: the portrait takes a while) */
 .steps .say { margin: 8px 0 0 !important; }
@@ -1907,7 +1916,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   <div class="note">
     <div class="tree-sky" aria-hidden="true"><i style="left:13%;top:36%;--s:10px;--d:2.2s"></i><i style="left:13%;top:6%;--s:8px;--d:1.4s"></i><i style="left:48%;top:60%;--s:8px;--d:0.7s"></i><i style="left:96%;top:14%;--s:10px;--d:1.8s"></i><i style="left:12%;top:7%;--s:6px;--d:0.3s"></i><i style="left:30%;top:35%;--s:6px;--d:2.1s"></i><i style="left:13%;top:76%;--s:6px;--d:0.2s"></i><i style="left:29%;top:85%;--s:7px;--d:2.0s"></i><i style="left:63%;top:58%;--s:6px;--d:0.6s"></i><i style="left:68%;top:57%;--s:7px;--d:0.8s"></i><i style="left:13%;top:25%;--s:12px;--d:0.3s"></i><i style="left:89%;top:89%;--s:10px;--d:1.4s"></i><i style="left:71%;top:24%;--s:5px;--d:3.2s"></i><i style="left:9%;top:14%;--s:7px;--d:0.9s"></i><i style="left:4%;top:6%;--s:6px;--d:0.7s"></i><i style="left:5%;top:70%;--s:6px;--d:3.0s"></i><i style="left:13%;top:30%;--s:6px;--d:0.7s"></i><i style="left:5%;top:85%;--s:5px;--d:1.5s"></i><i style="left:88%;top:15%;--s:12px;--d:1.0s"></i><i style="left:7%;top:3%;--s:7px;--d:0.2s"></i><i style="left:94%;top:15%;--s:5px;--d:2.0s"></i><i style="left:69%;top:11%;--s:12px;--d:1.9s"></i><i style="left:94%;top:80%;--s:12px;--d:3.3s"></i><i style="left:3%;top:82%;--s:8px;--d:2.3s"></i><i style="left:95%;top:9%;--s:12px;--d:2.2s"></i><i style="left:90%;top:53%;--s:7px;--d:0.0s"></i><i style="left:91%;top:43%;--s:6px;--d:2.6s"></i><i style="left:6%;top:82%;--s:5px;--d:1.2s"></i><i style="left:14%;top:64%;--s:6px;--d:1.8s"></i><i style="left:94%;top:47%;--s:9px;--d:0.5s"></i><i style="left:92%;top:52%;--s:10px;--d:1.8s"></i><i style="left:60%;top:40%;--s:9px;--d:2.6s"></i><i style="left:4%;top:62%;--s:10px;--d:2.5s"></i><i style="left:87%;top:83%;--s:9px;--d:0.5s"></i><i style="left:11%;top:37%;--s:10px;--d:0.1s"></i><i style="left:54%;top:42%;--s:12px;--d:1.6s"></i><i style="left:5%;top:75%;--s:10px;--d:3.1s"></i><i style="left:29%;top:43%;--s:5px;--d:0.5s"></i><i style="left:87%;top:8%;--s:9px;--d:0.2s"></i><i style="left:51%;top:15%;--s:10px;--d:3.1s"></i><i style="left:12%;top:61%;--s:8px;--d:2.3s"></i><i style="left:12%;top:28%;--s:7px;--d:0.4s"></i><i style="left:91%;top:84%;--s:9px;--d:0.4s"></i><i style="left:85%;top:42%;--s:12px;--d:3.4s"></i><i style="left:9%;top:49%;--s:9px;--d:0.8s"></i><i style="left:88%;top:22%;--s:5px;--d:1.1s"></i></div>
     <div class="hux-chat"><p class="hux-msg" id="hux-msg" aria-hidden="true"><svg class="tail down" viewBox="0 0 12 10" aria-hidden="true"><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0Z" fill="rgba(18,16,20,.82)"/><path d="M3 0C3.8 4 2.2 7.4 0 10 5 8.6 8.6 5 11 0" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><svg class="tail side" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9Z" fill="rgba(18,16,20,.82)"/><path d="M0 0C1.5 5 5 9.5 10 11.5 6 12 2.5 11 0 9" fill="none" stroke="rgba(255,255,255,.55)" stroke-width=".5"/></svg><span class="dots"><i></i><i></i><i></i></span><span class="words"></span></p>
-      <span class="vh">OMG Hi! You made it! Here's your Program. It's a scavenger hunt. Map can be accessed here or from upper right corner of screen. Ready to soar, Starcatcher?</span></div>
+      <span class="vh"></span></div>
     <img class="hux-big" src="assets/img/nebula9/hux-usher-560.webp" alt="Hux, a merle Aussie in ice-blue wings, a tiara and a ruffled organza dress" draggable="false">
     <div class="go-panel crystal acts hux-go" id="hux-go"><button class="go crystal" type="button" id="hux-map">Open the map <span aria-hidden="true">&#x2726;&#xFE0E;</span></button></div>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
@@ -2169,7 +2178,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "dressing" || name === "glam") toMirror(name);   // the makeover moves into this place, then is drawn
     if (name === "booth") renderBooth();
     if (name === "review") renderReview();
-    if (name === "soar") { paintThanks(); paintPet(); $("copied").hidden = true; $("prompt-box").hidden = true; }   // (the look as the review card left it: free or custom)
+    if (name === "soar") { paintThanks(); paintPet(); $("copied").hidden = true; $("prompt-box").hidden = true; upNext($("copy-prompt")); }   // (the look as the review card left it: free or custom)
     document.body.classList.add("away");                            // (see RESTING)
     if (name === "wall") renderWall(from === "cover");
     if (name === "theater") renderTheater();
@@ -2184,6 +2193,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
     if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the guestbook)
     if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
+    if (name === "dressing") guide("dressing");                        // (HUX, THE COSMIC GUIDE)
+    if (name === "booth" && !S.portrait) guide("booth");
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
@@ -2917,9 +2928,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const PET_LOOKS = [0, 1].flatMap(st => DREAM.looks[st].map((L, look) => ({ style: st, look })));   // the four gowns, then the three suits
   /* KEEP: the guest's phone remembers two things (if the browser lets it; some private windows don't, then the
      page simply carries on): the look they're unlocking, and which look the thank-you covers */
+  const KEPT = {};                           // (a browser that won't keep things: remembered here until the page closes)
   const KEEP = {
-    get: n => { try { return localStorage.getItem("nebula9-" + n); } catch (e) { return null; } },
-    set: (n, v) => { try { localStorage.setItem("nebula9-" + n, v); } catch (e) {} } };
+    get: n => { let v = null; try { v = localStorage.getItem("nebula9-" + n); } catch (e) {} return v ?? KEPT[n] ?? null; },
+    set: (n, v) => { KEPT[n] = v; try { localStorage.setItem("nebula9-" + n, v); } catch (e) {} } };
   let thanked = KEEP.get("thanks");          // a LOOK CODE, or "*" = the next look they copy (if the saved look was lost)
   const waiting = () => thanked === "*";                       // A COFFEE WAITING: it covers the next custom look copied
   const unlocked = () => waiting() || thanked === lookCode();
@@ -3869,7 +3881,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        - SHOOT_WAIT is the longest anyone waits (40000 = 40 seconds). Past that it says so too.
        - the photo strip is the one extra, made last: if that takes over 8 seconds, the Polaroid stands in.
        - shot counts the photos taken, so one they walked away from (Change my photo) can't land on top of a newer one. */
-  const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0;
+  const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0, tapped = 0;   // (tapped: the last photo whose buttons they've used)
+  $("b-after").addEventListener("click", () => { tapped = shot; });
   const develop = async src => {
     const film1 = await film(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
     const made = { colour: await polaroidOf(film1, captionSaid()) };
@@ -3900,7 +3913,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     $("print-img").src = urls[fmt];
     void print.offsetWidth;                                           // let the dark print show before it develops
     print.classList.add("developed");
-    setTimeout(() => { if (mine !== shot) return; $("dev").hidden = true; $("b-after").hidden = false; print.classList.add("done"); }, 4000);
+    setTimeout(() => { if (mine !== shot) return; $("dev").hidden = true; $("b-after").hidden = false; print.classList.add("done");
+                       if (canHang() && !S.replace) guide("sign", 1800, () => mine === shot && tapped !== shot); }, 4000);   // (they get a moment with their print first; if they've already tapped something, Hux waits for the next one)
   });
 
   /* COPY YOUR LOOK: the prompt for the guest's own AI (if copying isn't allowed, show it to select) */
@@ -3927,7 +3941,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     try { await navigator.clipboard.writeText(t); box.hidden = true; $("copied").textContent = `Copied. Next: open ChatGPT, add a photo of ${forPet() ? "your pet" : "yourself"}, paste and send.`; }
     catch (e) { box.hidden = false; box.select(); $("copied").textContent = "Select the text below and copy it."; }
     $("copied").hidden = false;
+    upNext($("open-ai"));
+    if (box.hidden) { $("open-ai").closest("li").scrollIntoView({ block: "nearest", behavior: "smooth" }); guide("paste"); }   // (the next step, in view, and Hux explains it)
   });
+  /* ONE STEP AT A TIME (Kathi, Dec 17): upNext(button) makes that button glow, and only that one: Copy prompt when the card opens,
+     Open ChatGPT once it's copied, The Photobooth once they've gone to ChatGPT. Hux says hello when they come back (HUX, THE COSMIC GUIDE). */
+  const upNext = b => document.querySelectorAll("#g-own .go-panel").forEach(p => p.classList.toggle("now", p.contains(b)));
+  const toBooth = document.querySelector('#g-own [data-next="booth"]');
+  $("open-ai").addEventListener("click", () => { KEEP.set("went", "1"); upNext(toBooth); });
   const say = t => { $("say").textContent = t; $("say").hidden = false; };
   /* THE PRINT AS A FILE, for saving and sharing: whichever print is showing, as a JPEG. A phone shares it through its own
      share menu (where Save Image puts it in the photos, and each social app that's installed appears); a computer
@@ -4407,12 +4428,13 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const mapArrive = () => {
     if (GO) { setTimeout(() => { if (!document.querySelector("dialog[open]")) open(GO); }, 900); return; }
     // (Dec 16: the map no longer opens by itself on a first visit: Hux, THE USHER, in the hall, hands it over)
+    welcomeBack();                                                     // (back from ChatGPT, and the phone had let the page go)
   };
   /* HUX, THE USHER (Kathi, Dec 16): from Dec 20 (and backstage) Hux is a button, with her glass arrow over her:
      tapping her opens her card (HUX'S CARD), and its Open the map button closes the card and opens the map, the
      Program (as the usher handing it over). Before Dec 20 she just stands there, looking lovely. */
   const hux = $("usher");
-  if (isOpen()) { hux.disabled = false; hux.setAttribute("aria-label", "Hux, your usher (tap to say hi)"); }
+  if (isOpen()) { hux.disabled = false; hux.setAttribute("aria-label", "Start here: Hux, your cosmic guide (tap to say hi)"); }
   hux.addEventListener("click", () => { if (!hux.disabled) { open("hux"); huxPlay(); } });
   $("hux-map").addEventListener("click", () => { $("pop-hux").close(); mapReady().then(m => m.open(true)); });
   /* HUX'S LINES (Kathi, Dec 16), as Kathi says hello at THE SPEAK's Dollar Bill Bar: the typing dots, then each line in
@@ -4421,9 +4443,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      the top; tapping the bubble skips to the end. (Screen readers get all her lines at once, from the hidden sentence.)
      To change what she says, change the words between the quotes. Each pair of quotes is one bubble, so one line shows at a
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n would start a new line inside a bubble.) */
-  const HUX_SAYS = ["OMG Hi!", "You made it!", "Here's your Program", "It's a scavenger hunt.",
-                    ["Map can be accessed here", "#hux-map"], ["or from upper right corner of screen", ".nr-map-btn"], "Ready to soar, Starcatcher?💫"];
+  const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.", "Let me show you around.", "Here's The Winter Ball Program.", "We're doing a Scavenger Hunt.",
+                    ["Access the map here.", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar?"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
+  document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ");   // (for screen readers: all her lines at once)
   /* HER SPOTLIGHT (Kathi, Dec 17: "make the corresponding button glow and everything else gets dark"): a line written as a pair,
      ["what she says", "what to light"], lights that place while it's up: the screen goes dark, the place glows gold, and only it
      and her bubble stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner. Any other
@@ -4459,6 +4482,42 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   }
   huxMsg.addEventListener("click", () => { if (!huxDone) huxEnd(); });
   $("pop-hux").addEventListener("close", () => { huxRun++; huxLight(""); });
+
+  /* HUX, THE COSMIC GUIDE (Kathi, Dec 17: "a Cosmic Tour by our Cosmic Guide Hux"): the first time a guest reaches one of these
+     moments, Hux shows them where to tap: the screen goes dark, the place glows gold, and Next (or a tap anywhere) goes on. Each
+     shows once on a phone or computer. The tour itself is HUX'S TOURS in map.js, the same one that shows guests round the map.
+       dressing  the Dressing Room, three stops
+       paste     Make it in your AI, as soon as the prompt is copied: step 2, Paste in AI
+       booth     the Photobooth: its two doors, so guests know an AI portrait isn't required (Kathi, Dec 17); then, if they've copied
+                 a prompt, where the portrait goes. Guests coming straight back from their AI skip it: they have their portrait
+       sign      the Photobooth, a moment after their print comes up (from Dec 20, when signing opens)
+       back      they've been to ChatGPT and come back: on the Make it in your AI card, or in the hall if their phone had let the page go
+     To change her words, change what's after say, between the quotes. at: is the place she lights; also: one more place to leave bright. */
+  const GUIDE = {
+    dressing: [{ say: "Tap the arrows to try on wings.", at: () => dbox.querySelector(".mk-mirror") },
+               { say: "Pick your wings, colour and pose.", at: () => dbox.querySelector(".mk-cats"), also: () => dbox.querySelector(".mk-tray") },
+               { say: "Love it? Review your look.", at: () => $("to-review") }],
+    paste:    [{ say: "Paste this in your AI and come back here when you have your portrait.", at: () => $("open-ai").closest("li") }],
+    booth:    [{ say: "Come as you are, or build your look. AI is optional.", at: () => document.querySelector("#pop-booth .doors") },
+               { say: "Got your portrait? Add it here.", at: () => S.door === "look" && KEEP.get("pet") ? $("b-add") : null }],
+    sign:     [{ say: (Date.now() < new Date(2027, 0, 3) ? "Sign the guestbook for a chance to be featured on NOT RISING." : "Sign the guestbook here.") + " You can take it down or change it later.",   // (signing by Jan 2 is what counts for the feature)
+                 at: () => $("hang"), also: () => print }],
+    back:     [{ say: "You're back! Add your portrait here.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
+  };
+  const guide = (name, wait = 700, ok = () => true) => {
+    if (KEEP.get("tour-" + name)) return;
+    const card = document.querySelector("dialog.pop[open]") || document.body;
+    mapReady().then(m => setTimeout(() => {                             // (only if they're still on that card, and nothing else is open over it)
+      if ((document.querySelector("dialog.pop[open]") || document.body) === card && ok() && m.tour && m.tour(card, GUIDE[name])) KEEP.set("tour-" + name, "1");
+    }, wait));
+  };
+  /* YOU'RE BACK: went is kept when they tap Open ChatGPT. On their return Hux lights the way to the Photobooth, once per trip.
+     (Phones often let a page go while its guest is in another app: then it starts again in the hall, and she lights the Photobooth there.) */
+  const welcomeBack = () => {
+    if (KEEP.get("went") !== "1" || document.visibilityState !== "visible" || !($("pop-soar").open || !document.querySelector("dialog[open]"))) return;
+    KEEP.set("went", ""); KEEP.set("tour-back", ""); KEEP.set("tour-booth", "1"); guide("back");   // (and the Photobooth needn't say it again)
+  };
+  document.addEventListener("visibilitychange", welcomeBack); addEventListener("pageshow", e => { if (e.persisted) welcomeBack(); });
 
   /* THE PREVIEWS (Kathi, Dec 16): a book's Preview button opens the Newsstand popup at that book (the address's #key
      opens it there: see DIRECT LINKS in assets/newsstand.js). The popup loads fresh each time (and empties when it
@@ -5703,6 +5762,6 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      where it left off. It all lives in the Trading Post's assets/sound.js (one file for the whole tiny world; backstage
      only until it goes live there). When the theater's film plays World Wings, the holiday music pauses and comes back after. -->
 <script src="/thetradingpost/assets/sound.js?v=7" defer></script>
-<script src="/thetradingpost/assets/map.js?v=8" defer></script>
+<script src="/thetradingpost/assets/map.js?v=9" defer></script>
 </body>
 </html>
