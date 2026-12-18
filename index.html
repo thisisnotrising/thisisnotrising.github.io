@@ -2262,6 +2262,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
     if (name === "wall") star("guestbook");                            // (THE MAP: Sign the guestbook, at the guestbook)
     if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
+    if (name === "booth") setTimeout(() => readyBooth(), 1200);       // (GETTING READY EARLY, once the card and Hux are up)
     if (!back && (name === "booth" || (name === "dressing" && from !== "glam" && from !== "review"))) guide(name);   // (HUX, THE COSMIC GUIDE: every time they walk in, but not when they step back, or go to and fro between the two mirrors)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
@@ -3250,9 +3251,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   $("portrait").addEventListener("change", e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
     e.target.value = "";                                              // (so the same photo can be picked again: browsers ignore a repeat)
-    shrink(f, 1600).then(src => { S.portrait = src; showIn($("b-mirror"), src, "Your portrait"); renderBooth();
+    shrink(f, 1600).then(src => { S.portrait = src; faceSlow = false;   // (a new photo: the face finder gets a fresh try)
+                                  showIn($("b-mirror"), src, "Your portrait"); renderBooth();
                                   // THE NEXT STEP IN VIEW: on a phone "Take the photo" is below the screen's edge, so the card scrolls to it
-                                  requestAnimationFrame(() => $("b-go").scrollIntoView({ block: "nearest", behavior: "smooth" })); },
+                                  requestAnimationFrame(() => $("b-go").scrollIntoView({ block: "nearest", behavior: "smooth" }));
+                                  setTimeout(() => readyPhoto(src), 700); },   // (GETTING READY EARLY, once the scroll is done)
                          () => { $("b-mirror").innerHTML = "<span>That file didn't open. Try a JPG or PNG.</span>"; });
   });
   $("ok-own").addEventListener("change", e => { S.okOwn = e.target.checked; gateShoot(); });
@@ -3362,12 +3365,13 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      in assets/vendor/face-api/ (see its README). It loads when a cover is made, and runs on the phone's graphics chip
      (WebGL). Without one it isn't used: on the phone's main chip the same search locks the whole page for 15 seconds or
      more (Dec 16). ALL of it, loading and looking, shares one time limit, FACE_WAIT (12000 = 12 seconds); past that the
-     cover goes ahead without it (faceSlow), so a slow phone never leaves a guest on "Developing . . .".
+     cover goes ahead without it (faceSlow), so a slow phone never leaves a guest on "Developing . . .". Since Dec 18 it
+     starts early, while the guest is still choosing (see GETTING READY EARLY).
      If it can't load, runs out of time or finds no face, the cover makes a safe guess instead: on a portrait from their AI, a generous box
      round the head that UPPER BODY found; on a photo as it is, the whole upper middle of the picture.
      Each face's box is made a little bigger (FACE_PAD) so the words keep clear of the hairline and chin too. */
   const FACE_DIR = "assets/vendor/face-api/";
-  const FACE_WAIT = 12000; let faceKit = null, faceSlow = false;     // (faceSlow: it ran out of time for this photo, so don't wait again)
+  const FACE_WAIT = 12000; let faceKit = null, faceSlow = false;     // (faceSlow: it ran out of time for this photo, so don't wait again; a new photo resets it)
   const within = (job, ms) => Promise.race([job, new Promise(ok => setTimeout(() => ok(null), ms))]);   // (gives up after ms)
   /* LETTERING WITH A LIMIT: waits for these fonts to arrive, but never more than 4 seconds; after that the picture is
      drawn with the stand-in named next in each font list, rather than waiting for good. Each list is only waited for
@@ -3384,6 +3388,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (!fontWaits.has(key)) fontWaits.set(key, within(cssReady.then(() => Promise.all(list.map(f => document.fonts.load(f)))).catch(() => {}), 4000));
     return fontWaits.get(key);
   };
+  // THE PRINTS' FONTS (one list each, used by the Polaroid, the covers and the photo strip, and by GETTING READY EARLY)
+  const POLAROID_FONTS = ["400 70px 'Nothing You Could Do'", "400 27px Oswald"];
+  const COVER_FONTS = ["900 120px Poppins", "900 120px Inter", "700 19px Inter", "italic 500 60px 'Cormorant Garamond'"];
+  const STRIP_FONTS = ["900 120px Poppins", "700 19px Inter", "400 27px Oswald"];
   const loadScript = src => new Promise((ok, no) => { const t = document.createElement("script"); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
   const faceModel = () => Promise.all([fetch(FACE_DIR + "tiny_face_detector_model-weights_manifest.json").then(r => r.json()),
                                        fetch(FACE_DIR + "tiny_face_detector_model.bin").then(r => r.arrayBuffer())]);
@@ -3538,7 +3546,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     return ink === PAGE ? 1.05 / (L[Math.floor(L.length * .85)] + .05) < 2 : (L[Math.floor(L.length * .15)] + .05) / (INK_LUM + .05) < 2; };
   const coverOf = async (filmUrl, name, colour, raves) => {
     const pic = await loadImg(filmUrl);
-    await fontsReady(["900 120px Poppins", "900 120px Inter", "700 19px Inter", "italic 500 60px 'Cormorant Garamond'"]);
+    await fontsReady(COVER_FONTS);
     const W = 816, H = 1056, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.fillStyle = PAGE; x.fillRect(0, 0, W, H);
     // the photo, filling its window
@@ -3862,7 +3870,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const CHAMP = [.97, .89, .79];                                          // champagne (247, 227, 201)
   let polCard = null;                                                  // (the last card made, before its writing: { film, c })
   const polaroidOf = async (filmUrl, say = "") => {
-    await fontsReady(["400 70px 'Nothing You Could Do'", "400 27px Oswald"]);
+    await fontsReady(POLAROID_FONTS);
     if (!polCard || polCard.film !== filmUrl) polCard = { film: filmUrl, c: await polaroidCard(filmUrl) };
     const W = 1080, H = 1350, M = 50, BOT = 240, IH = H - M - BOT, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.drawImage(polCard.c, 0, 0);
@@ -3950,9 +3958,38 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        - SHOOT_WAIT is the longest anyone waits (40000 = 40 seconds). Past that it says so too.
        - the photo strip is the one extra, made last: if that takes over 8 seconds, the Polaroid stands in.
        - shot counts the photos taken, so one they walked away from (Change my photo) can't land on top of a newer one. */
+  /* GETTING READY EARLY (Kathi, Dec 18: "It keeps taking forever to develop"): the slow parts of a print all used to
+     wait for the tap on Take the photo: the face finder arriving (about half a megabyte) and starting up, its first
+     look (a phone's graphics chip works out the face finder's sums the first time it's asked), and the fonts. Now
+     they start while the guest is still choosing:
+       - readyBooth, a moment after they walk into the Photobooth (so the card itself draws first): the prints' fonts
+         start arriving, and from Dec 20 (when the covers are made) the face finder too
+       - readyPhoto, a moment after they choose a photo (once it's in the mirror): its film is made (filmOnce keeps
+         it, so the tap doesn't make it twice), and from Dec 20 the face finder looks for the faces in it, while they
+         tick the box and tap Take the photo
+     The tap then picks up what's already done. The face finder's time limit (FACE_WAIT) counts from choosing the photo. */
+  const readyBooth = () => {
+    const fonts = isOpen() ? [...POLAROID_FONTS, ...COVER_FONTS, ...STRIP_FONTS] : POLAROID_FONTS;
+    cssReady.then(() => fonts.forEach(f => document.fonts.load(f).catch(() => {})));   // (asks for them only: the prints still wait their own 4 seconds)
+    if (isOpen() && COVER_LAYOUT === "face") loadFaceKit();
+  };
+  let filmFor = { key: "", job: null };                              // (the last photo's film: which photo, and the film on its way)
+  const filmOnce = src => {
+    const key = src.length + "|" + src.slice(-64);
+    if (filmFor.key !== key) {
+      const job = film(src); filmFor = { key, job };
+      job.catch(() => { if (filmFor.job === job) filmFor = { key: "", job: null }; });   // (if it fails, the tap tries again)
+    }
+    return filmFor.job;
+  };
+  const readyPhoto = src => {
+    if (S.portrait !== src) return;                                   // (they've chosen another since)
+    const job = filmOnce(src);
+    if (isOpen() && COVER_LAYOUT === "face") job.then(loadImg).then(facesIn).catch(() => {});
+  };
   const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0;
   const develop = async src => {
-    const film1 = await film(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
+    const film1 = await filmOnce(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
     const made = { colour: await polaroidOf(film1, captionSaid()) };
     if (ball) {                                                       // (from Dec 20: the two covers and the strip too)
       made.cover = await coverOf(film1, name, false, w); made.colourcover = await coverOf(film1, name, true, w);
@@ -3971,7 +4008,6 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     $("hang").hidden = !canHang();                                    // (live, no Wall script yet: no Hang button, rather than a staging line)
     print.classList.remove("developed", "done"); $("print-img").removeAttribute("src");
     $("print-cap").textContent = "Winter Ball";
-    faceSlow = false;                                                 // (a new photo: the face finder gets a fresh try)
     let out = null;
     try { out = await within(develop(src), SHOOT_WAIT); } catch (e) {}
     if (mine !== shot) return;                                        // (they've taken another since)
@@ -5048,7 +5084,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   };
   const makeStrip = async p => {
     const prints = await Promise.all([p.cover, p.colourcover, p.colour].map(loadImg));
-    await fontsReady(["900 120px Poppins", "700 19px Inter", "400 27px Oswald"]);
+    await fontsReady(STRIP_FONTS);
     const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
     const x = c.getContext("2d"); x.imageSmoothingQuality = "high";
     x.fillStyle = "#fff"; x.fillRect(0, 0, W, H);
