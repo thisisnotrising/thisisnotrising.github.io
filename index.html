@@ -1843,6 +1843,17 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
    card is on screen in WATCH IT BIG, this button opens Merch; centred above Sound and the music credit */
 .th-ask { position: fixed; z-index: 2; left: 50%; translate: -50% 0; bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); padding: 12px 18px;
   border: 0; border-radius: 3px; font: 700 12px/1 var(--body); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; animation: fade .6s ease-out; }
+/* THE SCENES (Kathi, Dec 17: "Add a navigation option to the movie: Title / Future 20 / TO BE HUMAN / Credits"): along the top of WATCH IT
+   BIG, in the same "a | b | c" links as Hux's card; a tap jumps the film (and the song with it) to that scene, and the scene
+   that's playing is lit gold. On a phone it sits under the x and the corner buttons. */
+.th-ch { position: fixed; z-index: 2; left: 50%; translate: -50% 0; top: calc(env(safe-area-inset-top, 0px) + 14px); display: flex; align-items: center; gap: .3em;
+  padding: 3px 10px; border-radius: 999px; background: rgba(12,10,9,.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); white-space: nowrap; font: 500 12px/1 var(--body); color: rgba(255,255,255,.45); }
+.th-ch i { font-style: normal; }
+.th-ch button { margin: 0; padding: 7px 5px; border: 0; background: none; color: rgba(246,239,226,.88); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.th-ch button[aria-current="true"] { color: #f3d98c; font-weight: 700; text-decoration: none; }
+.th-ch button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; border-radius: 3px; }
+@media (max-width: 640px) { .th-ch { top: calc(env(safe-area-inset-top, 0px) + 60px); font-size: 11.5px; padding: 2px 8px; } }
 .th-music a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .th-music { position: fixed; z-index: 5; right: max(14px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); margin: 0; max-width: min(60vw, 420px);
   text-align: right; font: 400 11px/1.35 var(--body); color: rgba(255,242,224,.8); text-shadow: 0 1px 3px rgba(0,0,0,.85); }
@@ -1886,6 +1897,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <canvas class="th-film" id="th-film-b" role="img" aria-label="A Nebula Is Rising: NOT RISING's covers on strips of vintage film, to World Wings by Yoke Lore"></canvas>
     <div class="th-credits th-credits-big"><ol></ol></div>
     <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
+    <nav class="th-ch" id="th-ch" aria-label="Scenes"><button type="button" data-ch="0">Title</button><i aria-hidden="true">|</i><button type="button" data-ch="1">Future 20</button><i aria-hidden="true">|</i><button type="button" data-ch="2">TO BE HUMAN</button><i aria-hidden="true">|</i><button type="button" data-ch="3">Credits</button></nav>
     <button class="crystal th-ask" id="th-ask" type="button" hidden>Support Human Curation &middot; Merch <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
     <audio id="th-audio" preload="none" loop></audio>
   </div>
@@ -5702,6 +5714,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     const stop = FILM.plan[at], here = FILM.items[stop.reel.at.get(stop.slot)];
     const ask = !thBig.hidden && !FILM.rolling && !!here && (here.kind === "end" || here.kind === "title");   // (Dec 15: at the start and the end)
     if ($("th-ask").hidden === ask) $("th-ask").hidden = !ask;
+    if (!thBig.hidden) paintCh();                                     // (THE SCENES: which one is lit)
     FILM.raf = requestAnimationFrame(filmTick);
   };
   const filmGo = () => fontsReady(["900 20px Poppins", "900 20px Inter", "700 20px Inter", "italic 500 20px 'Cormorant Garamond'", "600 20px Oswald"])
@@ -5775,6 +5788,28 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     thOver(thBig); music(true);
   };
   thScreen.addEventListener("click", thLarge); $("th-hint").addEventListener("click", thLarge);
+  /* THE SCENES (see the styles): where each one starts, in seconds of the film, read off THE PLAN: the title (the very
+     start), the first of the 20 issues after it, the first To Be Human cover, and THE TEAM's card. A tap moves the film
+     there and the song with it (songAt), so they stay in step; from the credits it stops the roll first. */
+  const chTimes = () => {
+    const P = FILM.plan || [], first = test => { const h = P.find(h => { const it = FILM.items[h.item]; return it && test(it); }); return h ? h.start : null; };
+    return [0, first(it => it.kind === "cover" && !it.tbh), first(it => it.kind === "cover" && it.tbh), first(it => it.kind === "team")];
+  };
+  let chLit = -1;
+  const paintCh = () => {                                              // (the scene that's playing, lit; from filmTick)
+    const T = chTimes(); let n = FILM.rolling ? 3 : 0;
+    if (!FILM.rolling) T.forEach((t, k) => { if (t !== null && FILM.t >= t - .05) n = k; });
+    if (n === chLit) return; chLit = n;
+    $("th-ch").querySelectorAll("[data-ch]").forEach(b => { if (+b.dataset.ch === n) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
+  };
+  $("th-ch").addEventListener("click", e => {
+    const b = e.target.closest("[data-ch]"); if (!b || !FILM.items) return;
+    const t = chTimes()[+b.dataset.ch]; if (t === null) return;
+    FILM.rolling = false; theater.classList.remove("th-roll-on");
+    FILM.base = 0; FILM.cur = 0; FILM.t = t; FILM.last = 0; audio.volume = 1;
+    if (!audio.paused || (MUSIC && !FILM.muted)) songAt(t + FILM.DOWN);   // (the song jumps with it, if the sound is on)
+    chLit = -1; paintCh();
+  });
   $("th-msign").addEventListener("click", () => open("vol1"));       // (THE SIGN and its Get Vol. 1 button: straight to Vol. 1's card (Kathi, Dec 17); its Back returns here)
   /* THE SIDE SCREENS: each one's rectangle is bent onto its four corners on the wall (a "perspective" transform, worked
      out from the four corners: the standard way to map a square onto any four-sided shape), and redone whenever the
