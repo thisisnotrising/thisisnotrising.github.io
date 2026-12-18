@@ -8,4 +8,5 @@ The Winter Ball cover places the guest's words around every face in their photo,
 - `tiny_face_detector_model.bin` and `tiny_face_detector_model-weights_manifest.json`: its Tiny Face Detector model
   (about 190 KB), copied unchanged from the same package's model/ folder.
 
-index.html loads these only when someone opens the Hang card (search FACES in index.html).
+index.html loads these when the covers are made: from Dec 20, a moment after someone walks into the Photobooth
+(search FACES and GETTING READY EARLY in index.html).
