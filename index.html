@@ -1783,15 +1783,18 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
   -webkit-tap-highlight-color: transparent; }
 .th-msign::before, .th-msign::after { content: ""; position: absolute; bottom: 100%; width: 1px; height: 9cqw; background: linear-gradient(rgba(230,200,140,0), rgba(230,200,140,.9)); }
 .th-msign::before { left: 24%; } .th-msign::after { right: 24%; }
-/* (Kathi, Dec 17: "We are not rising / FUTURE 20 / We're a nebula rising." (lowercase: "artistic choice"), both mottos "in the script text in neon", and a smaller
-   button underneath: "Get Vol. 1") three lines: the two mottos in the neon script, FUTURE 20 between them, big, in NOT RISING's
-   own heavy type (Poppins). Under the sign hangs the button, in the same glass as Watch it big; it sways with the sign. The button
+/* (Kathi, Dec 17: "A Nebula / Meet the Future 20 / is Rising", and a smaller button underneath: "Get Vol. 1") three lines: the
+   two blue ones in the ice-blue neon script, and between them MEET THE FUTURE 20 in small champagne capitals (.ms-mid), like the
+   hall's (TO SOAR). Under the sign hangs the button, in the same glass as Watch it big; it sways with the sign. The button
    (and a tap anywhere on the sign) opens Vol. 1's card. */
 .th-msign > span { display: block; }
-.th-msign .ms-big { font: 900 clamp(18px, 4.3cqw, 46px)/1.1 Poppins, "Arial Black", sans-serif; letter-spacing: .14em; margin-left: .14em; color: #eef6ff;
-  text-shadow: 0 0 1px #fff, 0 0 7px rgba(170,215,255,.6), 0 0 16px rgba(90,170,255,.3); }   /* (Dec 17: "less in your face": smaller, spaced out, a softer glow) */
 .th-msign .ms-line { font-size: clamp(18px, 4.3cqw, 48px); line-height: 1.15; white-space: nowrap; }
 .th-msign .ms-top { margin: .15em 0 .05em; }
+/* (Kathi, Dec 17: "I want it to be consistent with" the hall's Get Ready (To soar) With Me: "MEET THE FUTURE 20 in one line in between")
+   the middle line exactly like the hall's (TO SOAR) (see THE WELCOME, .sign small): plain Oswald capitals, widely spaced, tilted a touch,
+   in the warm champagne neon beside the ice-blue script */
+.th-msign .ms-mid { font: 400 clamp(9px, 2cqw, 22px)/1 var(--display); text-transform: uppercase; letter-spacing: .24em; margin: .35em 0 .3em .24em; rotate: -3deg; white-space: nowrap;
+  color: #fff7ea; text-shadow: 0 0 2px #fff, 0 0 6px rgba(255,228,176,.95), 0 0 12px rgba(255,204,130,.8), 0 0 22px rgba(255,190,110,.5); }
 .th-msign .th-buy { position: absolute; left: 50%; top: calc(100% + 9px); translate: -50% 0; opacity: 1; animation: none; line-height: 1; letter-spacing: .18em;
   padding: 7px 9px 7px 11px; gap: 6px; font-size: clamp(8px, 1.25cqw, 10px); }   /* (Dec 17: "make the button smaller") */
 .th-msign .th-buy .arw { width: 9px; height: 9px; }
@@ -1799,7 +1802,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .th-buy:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (hover: hover) { .th-msign:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.2), 0 0 30px rgba(150,210,255,.75), 0 6px 18px rgba(20,24,40,.35); } }
 @media (min-aspect-ratio: 7/6) { .th-msign { top: 15%; padding: .6cqw 1.8cqw .7cqw; min-width: 8cqw; }
-  .th-msign .ms-big { font-size: clamp(16px, 2.3cqw, 46px); } .th-msign .ms-line { font-size: clamp(17px, 2.4cqw, 48px); }
+  .th-msign .ms-mid { font-size: clamp(9px, 1.1cqw, 22px); } .th-msign .ms-line { font-size: clamp(17px, 2.4cqw, 48px); }
   .th-msign::before, .th-msign::after { height: 6cqw; } }
 @media (prefers-reduced-motion: reduce) { #pop-theater.up .th-msign { animation: none; opacity: 1; } }
 /* THE SCREEN: the film plays on it (THE FILM, in the script). Under it, the white of the picture's screen. */
@@ -1868,19 +1871,19 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
       <source media="(min-aspect-ratio: 7/6)" data-srcset="assets/img/nebula9/theater-wide.webp?v=2">
       <img alt="" decoding="async" data-src="assets/img/nebula9/theater-tall.webp?v=2">
     </picture>
-    <button class="th-screen" id="th-screen" type="button" aria-label="Human-Curated Voices of 2026, a film of NOT RISING's covers. Watch it big" disabled>
+    <button class="th-screen" id="th-screen" type="button" aria-label="A Nebula Is Rising, a film of NOT RISING's covers. Watch it big" disabled>
       <canvas class="th-film" id="th-film-s" aria-hidden="true"></canvas>
       <span class="th-card" id="th-card"><b>Human-Curated<br>Voices of 2026</b><span id="th-say">Opens Dec 20</span></span>
       <span class="th-credits" aria-hidden="true"><ol></ol></span>
     </button>
     <span class="th-side wide-only" data-quad="92,344 402,371 402,508 92,521" aria-hidden="true"><canvas></canvas></span>
     <span class="th-side wide-only" data-quad="1270,371 1580,344 1580,521 1270,508" aria-hidden="true"><canvas></canvas></span>
-    <div class="th-msign" id="th-msign"><span class="ms-line ms-top">We are not rising</span><span class="ms-big">FUTURE 20</span><span class="ms-line">We&rsquo;re a nebula rising.</span><button class="float crystal th-buy" type="button">Get Vol. 1 <svg class="arw" aria-hidden="true"><use href="#arw"/></svg></button></div>
+    <div class="th-msign" id="th-msign"><span class="ms-line ms-top">A Nebula</span><span class="ms-mid">Meet the Future 20</span><span class="ms-line">is Rising</span><button class="float crystal th-buy" type="button">Get Vol. 1 <svg class="arw" aria-hidden="true"><use href="#arw"/></svg></button></div>
     <button class="float crystal th-hint" id="th-hint" type="button" hidden><span class="th-hint-say">Watch it big<small id="th-runtime"></small></span><svg class="arw" style="rotate:-90deg"><use href="#arw"/></svg><i class="glint" aria-hidden="true"></i></button>
   </div>
   </div>
   <div class="th-big" id="th-big" hidden>
-    <canvas class="th-film" id="th-film-b" role="img" aria-label="Human-Curated Voices of 2026: NOT RISING's covers on strips of vintage film, to World Wings by Yoke Lore"></canvas>
+    <canvas class="th-film" id="th-film-b" role="img" aria-label="A Nebula Is Rising: NOT RISING's covers on strips of vintage film, to World Wings by Yoke Lore"></canvas>
     <div class="th-credits th-credits-big"><ol></ol></div>
     <button class="th-x" id="th-x" type="button" aria-label="Back to the theater">&times;</button>
     <button class="crystal th-ask" id="th-ask" type="button" hidden>Support Human Curation &middot; Merch <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>
@@ -5287,6 +5290,17 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     { src: "tbh-s3.webp", tbh: true, name: "To Be Human \u00b7 Season 3 \u00b7 Amanda Jane Lee" },
     { src: "tbh-holiday.webp", tbh: true, name: "To Be Human \u00b7 Holiday Special \u00b7 Kathi Eric Dalguntas" },
   ];
+  /* THE TEAM (Kathi, Dec 17: "Add a black card shouting out THE TEAM, names and titles, STAR CATCHERS | STACK HUNTERS | HUMANS"):
+     a black frame on the film, just before the end card, laid out like her page: two columns, then the Editor-in-Chief, then
+     the line along the bottom. Each line here is [the title, [the names]]; they fill the card two by two, left then right. */
+  const TEAM = [
+    ["Editorial Directors", ["Jennifer Hong", "Jennifer Houle", "Kevin Guiney"]],
+    ["Contributing Editors", ["Sam Illingworth", "Rebecca Watson", "Pragya", "Mia Kiraki"]],
+    ["Columnist", ["Andrea Chiarelli"]],
+    ["Contributing Writer", ["Amanda Jane Lee"]],
+    ["Editor-in-Chief", ["Kathi Eric Dalguntas"]],
+  ];
+  const TEAM_LINE = "STAR CATCHERS  |  STACK HUNTERS  |  HUMANS";
   /* THE SONG'S MAP. bar: where the part starts, counted in bars from the song's first downbeat (a bar is 4 beats, about
      1.68 seconds; bar 16 is 0:28 into the song). way: "sideways" or "upright". show: what it shows: the title, the end
      card, or "cycle": the next covers of THE CYCLE. Two parts in a row with the same way stay on the same reel. */
@@ -5308,6 +5322,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     { bar: 20,  part: "verse 1",  way: "upright",  show: "cycle" },     // 0:35
     { bar: 24,  part: "chorus 1", way: "sideways", show: "cycle" },     // 0:41
     { bar: 68,  part: "verse 2",  way: "upright",  show: "cycle" },     // 1:55
+    { bar: 93,  part: "verse 2",  way: "upright",  show: ["team"] },    // 2:37  THE TEAM (Kathi, Dec 17), about 10 seconds, just before the end card
     { bar: 99,  part: "chorus 2", way: "sideways", show: ["end"] },     // 2:47  the end card, and THE ASK (to bar FILM_BARS, 3:07)
   ];
   /* THE RUN at the start: [slot, beats there, beats of the move out]. The title is slot 0; slots -1, -2, ... to its left
@@ -5326,9 +5341,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     return e;
   };
   const filmSet = () => {                                             // THE PROGRAMME, on THE SONG'S MAP
-    const list = [{ kind: "title" }, ...FILM_COVERS.map(c => ({ kind: "cover", src: FILM_DIR + c.src, name: c.name, tbh: !!c.tbh })), { kind: "end" }];
+    const list = [{ kind: "title" }, ...FILM_COVERS.map(c => ({ kind: "cover", src: FILM_DIR + c.src, name: c.name, tbh: !!c.tbh })), { kind: "team", name: "The Team" }, { kind: "end" }];
     FILM.items = list; FILM.t = 0; FILM.bgDirty = true; FILM.len = FILM_BARS * 4 * BEAT;   // (ONE ROUND)
-    const item = w => w === "title" ? 0 : w === "end" ? list.length - 1 : w + 1;   // (an item: its place in the list)
+    const item = w => w === "title" ? 0 : w === "end" ? list.length - 1 : w === "team" ? list.length - 2 : w + 1;   // (an item: its place in the list)
     /* THE PLAN: the stops, in order. Each has a reel, a slot, and a time (its beats); the move out of it takes the end
        of that time. */
     const BAR = 4 * BEAT; FILM.reels = []; FILM.plan = [];
@@ -5428,18 +5443,36 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     x.font = font.replace("#", Math.max(1, size).toFixed(1) + "px"); x.fillStyle = colour; x.textAlign = align || "center"; x.textBaseline = "middle";
     if (most) x.fillText(s, X, Y, most); else x.fillText(s, X, Y);
   };
-  /* THE TITLE CARD (Kathi, Dec 14: "let's have it say NOT RISING Magazine / presents / Human-Curated Voices of 2026 /
-     Featuring Writers on Substack") and THE END CARD: black on cream, like a NOT RISING cover */
+  /* THE TITLE CARD (Kathi, Dec 17: "NOT RISING Magazine / presents / A NEBULA IS RISING / New stars are being born. /
+     featuring the Future 20 / The algorithm didn't pick this. Humans did.") and THE END CARD: black on cream, like a NOT
+     RISING cover; and THE TEAM's card, cream on black */
   const card = (x, it, X, Y, w, h) => {
-    x.fillStyle = "#efe7d8"; x.fillRect(X, Y, w, h);
-    const c = X + w / 2, ink = "#141110", serif = "italic 500 # 'Cormorant Garamond', Georgia, serif", bold = "900 # Inter, 'Arial Black', sans-serif";
-    if (it.kind === "title") {
-      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .22, ink);
-      text(x, "MAGAZINE", "700 # Inter, Arimo, sans-serif", w * .05, c, Y + h * .3, ink);
-      text(x, "presents", serif, w * .09, c, Y + h * .42, ink);
-      text(x, "HUMAN-CURATED", bold, w * .085, c, Y + h * .54, ink, "center", w * .86);
-      text(x, "VOICES OF 2026", bold, w * .085, c, Y + h * .63, ink, "center", w * .86);
-      text(x, "Featuring Writers on Substack", serif, w * .075, c, Y + h * .78, ink, "center", w * .88);
+    const team = it.kind === "team";
+    x.fillStyle = team ? "#0d0c0b" : "#efe7d8"; x.fillRect(X, Y, w, h);
+    const c = X + w / 2, ink = team ? "#efe7d8" : "#141110", serif = "italic 500 # 'Cormorant Garamond', Georgia, serif", bold = "900 # Inter, 'Arial Black', sans-serif";
+    if (team) {
+      const L = X + w * .09, R = X + w * .54, col = w * .4, small = "400 # Arimo, Inter, sans-serif", name = "700 # Inter, Arimo, sans-serif", soft = "rgba(239,231,216,.72)";
+      text(x, "T H E   T E A M", bold, w * .072, L, Y + h * .12, ink, "left", w * .82);
+      const block = ([title, names], bx, by, most) => {             // a title, and its names under it
+        text(x, title, small, w * .034, bx, Y + h * by, soft, "left", most);
+        names.forEach((n, k) => text(x, n, name, w * .042, bx, Y + h * (by + .052 + k * .047), ink, "left", most));
+      };
+      const rows = [.25, .53, .7];
+      for (let i = 0, r = 0; i < TEAM.length; i += 2, r++) {           // two by two; one left alone takes the whole width
+        const two = i + 1 < TEAM.length;
+        block(TEAM[i], L, rows[Math.min(r, rows.length - 1)], two ? col : w * .82);
+        if (two) block(TEAM[i + 1], R, rows[Math.min(r, rows.length - 1)], col);
+      }
+      text(x, TEAM_LINE, "700 # Inter, Arimo, sans-serif", w * .03, c, Y + h * .9, ink, "center", w * .84);
+    } else if (it.kind === "title") {
+      text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .17, ink);
+      text(x, "MAGAZINE", "700 # Inter, Arimo, sans-serif", w * .05, c, Y + h * .245, ink);
+      text(x, "presents", serif, w * .085, c, Y + h * .34, ink);
+      text(x, "A NEBULA IS RISING", bold, w * .07, c, Y + h * .43, ink, "center", w * .88);
+      text(x, "New stars are being born.", serif, w * .066, c, Y + h * .5, ink, "center", w * .88);
+      text(x, "featuring the Future 20", serif, w * .075, c, Y + h * .64, ink, "center", w * .88);
+      text(x, "The algorithm didn\u2019t pick this.", serif, w * .06, c, Y + h * .75, ink, "center", w * .88);
+      text(x, "Humans did.", serif, w * .06, c, Y + h * .81, ink, "center", w * .88);
     } else {   // THE ASK (Kathi, Dec 14: "Do 'Your purchase is a vote for human curation'"): the film is the mission moment, and it ends on the ask
       text(x, "NOT RISING", "900 # Poppins, 'Arial Black', sans-serif", w * .15, c, Y + h * .2, ink);
       text(x, "VOL. 1", "700 # Inter, Arimo, sans-serif", w * .05, c, Y + h * .28, ink);
@@ -5452,7 +5485,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   };
   const frameIn = (x, it, X, Y, w, h, r) => {                         // what's in one frame's window
     x.save(); round(x, X, Y, w, h, r); x.clip();
-    if (it.kind === "title" || it.kind === "end") card(x, it, X, Y, w, h);
+    if (it.kind === "title" || it.kind === "end" || it.kind === "team") card(x, it, X, Y, w, h);
     else {
       const e = pic(it.src);
       if (!e.ok) { x.fillStyle = "#3a2e25"; x.fillRect(X, Y, w, h); }
@@ -5715,7 +5748,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     $("th-sound").hidden = $("th-music").hidden = !MUSIC || !isOpen();
     const run = Math.round(FILM_BARS * 4 * BEAT + FILM.DOWN), runSay = `${Math.floor(run / 60)} min ${run % 60} sec` + (credits() ? " + credits" : "");   // (THE RUNNING TIME)
     $("th-runtime").textContent = runSay;
-    thScreen.setAttribute("aria-label", `Human-Curated Voices of 2026, a film of NOT RISING's covers, ${runSay}. Watch it big`);
+    thScreen.setAttribute("aria-label", `A Nebula Is Rising, a film of NOT RISING's covers, ${runSay}. Watch it big`);
     if (isOpen()) {
       if (!FILM.chose) FILM.muted = window.NRSound ? !NRSound.music : false;   // (THE MUSIC: as their Music button was)
       ownSound(true); filmSet(); music(true);                         // (the song starts on the tap that opened the theater, so phones allow it)
