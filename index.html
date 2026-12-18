@@ -1381,11 +1381,14 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .tree-sky i { background: #f6d98e; filter: drop-shadow(0 0 4px rgba(255,214,130,.95)); }   /* (gold, mostly) */
 .tree-sky i:nth-child(4n) { background: #fff; filter: drop-shadow(0 0 3px rgba(255,240,250,.9)); }
 #pop-tree .note p.kicker { white-space: nowrap; letter-spacing: .14em; font-size: min(15px, 3.7vw); text-shadow: 0 1px 6px rgba(0,0,0,.8); }
-.pop.print-card .note p.kicker, .pop.print-card .hs-sub, .pop.print-card .say, .pop.print-card .fine { text-shadow: 0 1px 6px rgba(0,0,0,.8); }   /* (the words, clear on the pale glass) */
+.pop.print-card .note p.kicker, .pop.print-card .hs-sub, .pop.print-card .say, .pop.print-card .fine, .pop.print-card .bk-about { text-shadow: 0 1px 6px rgba(0,0,0,.8); }   /* (the words, clear on the pale glass) */
 /* SWIPING BETWEEN THE BOOKS (Kathi, Dec 15): on each book's card (Vol. 1, Season 1, Season 2, the Holiday Special) a row
    under the buttons: the previous book, a dot for each book (the one you're on is gold), the next book. A swipe left or
    right on the card does the same, and so do the arrow keys. The new card slides in from the side it came from. Back
    still goes where it went before (Merch, usually): swiping isn't a step back. (BOOK_ROW, in the script.) */
+/* WHAT THE BOOK IS (Kathi, Dec 17: "add these descriptions to the actual Nebula cards under the price"): one short paragraph on each
+   book's card, under its price. To change one, find class="bk-about" in the card (#pop-vol1, #pop-s1, #pop-s2, #pop-hs). */
+.bk-about { margin: 12px auto 2px !important; max-width: 320px; font-size: 13px; line-height: 1.5; color: rgba(246,239,226,.86); text-wrap: pretty; }
 .bk-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 4px auto 0 !important; }
 .bk-nav .bk-step { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; color: #fff;
   font: 400 20px/1 var(--body); }
@@ -1642,6 +1645,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <div class="go-panel crystal acts" id="s1-buy"></div>
     <p class="say" id="s1-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="s1-fx" hidden></p>
+    <p class="bk-about">Based on a true story about an ordinary human and her extraordinary father, who lost his ability to speak and move after a stroke. Your purchase is a vote for human curation.</p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -1658,6 +1662,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <div class="go-panel crystal acts" id="s2-buy"></div>
     <p class="say" id="s2-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="s2-fx" hidden></p>
+    <p class="bk-about">Based on an allegedly true story about an ordinary human and a cold-case murder in Lake Powell, Utah. Your purchase is a vote for human curation.</p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -1674,6 +1679,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <div class="go-panel crystal acts" id="hs-buy"></div>
     <p class="say" id="hs-soon">Print copies on sale Dec 20.</p>
     <p class="fine" id="hs-fx" hidden></p>
+    <p class="bk-about">Based on a true story about an ordinary human and her extraordinary quest to find herself. Your purchase is a vote for human curation.</p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -1690,6 +1696,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
     <div class="go-panel crystal acts" id="v1-buy"></div>
     <p class="say" id="v1-soon">On sale Dec 20.</p>
     <p class="fine" id="v1-fx" hidden></p>
+    <p class="bk-about">A compilation of human-curated voices defining their better tomorrow. Your purchase is a vote for human curation.</p>
     <p class="fine back-to"><button class="link" type="button" data-back>&#x2190;&#xFE0E; Back</button></p>
   </div>
 </div></dialog>
@@ -4812,7 +4819,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      PLACE (for Back). */
   const TBH_BOOKS = {
     s1: [
-      { label: "Paperback", kind: "print", href: "" },                 // Lulu
+      { label: "Paperback \u00b7 $11.11 USD", kind: "print", usd: 11.11, lulu: "605d845b-8ec7-479e-91a5-02b4a18feccf",
+        href: "https://svc.lulu.com/?items=605d845b-8ec7-479e-91a5-02b4a18feccf" },   // Lulu (Kathi, Dec 17)
       { label: "Hardcover", kind: "print", href: "" },                 // Lulu
     ],
     s2: [
