@@ -395,6 +395,17 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
    it sits on the bottom of its space, so a longer bubble grows upward and Hux never moves. On a phone, a line
    too long for one row gets a bubble as wide as the card (.long), and the tail moves along to stay over her head. */
 .hux-wall { position: fixed; z-index: 1; pointer-events: none; border-radius: 3px; }   /* (the Guestbook's wall, lit: HER SPOTLIGHT, in the script) */
+/* (Kathi, Dec 17) THE COUNT, lit: on her Guestbook line her card's own dark (and its blur) steps aside, and the spotlight's sheet,
+   a touch darker, dims the hall instead, so its hole shows the real sign hanging from the moon, live, as it sways */
+#pop-hux { transition: background-color .45s; }
+#pop-hux.thru { background-color: transparent; }
+#pop-hux.thru::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+#pop-hux.thru .nr-spot { background: rgba(5,3,14,.94); }
+#pop-hux .hux-chat, #pop-hux .hux-big { transition: translate .45s; }   /* (on a phone or iPad her bubble sits where the sign hangs: for that line it slides down, just under it, */
+#pop-hux .hux-chat.under { position: relative; z-index: 5; }                /*  over the rest of her card; and where she stands under it, she steps down with it) */
+#pop-hux.thru .hux-msg { background-color: rgba(18,16,20,.93); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.5), inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.2), 0 0 0 16px rgba(5,3,14,.94); }   /* (and a dark edge round it,
+   as dark as the sheet, wide enough to fill the light's window round it, corners and all, so no bit of the hall peeks in) */   /* (with her card's dark stepped aside, her glass is a touch more solid, so the hall's lettering doesn't show through) */
 .hux-chat { box-sizing: border-box; width: 100%; height: 4.5em; display: flex; align-items: flex-end; margin-bottom: -8px;
   --head: calc((100% - var(--hw)) / 2 + var(--hw) * .3);       /* (where her head is, from the card's left) */
   padding-left: max(0px, calc(var(--head) - 1.3em)); font: 700 17px/1.3 var(--body); color: #fff; }
@@ -4515,7 +4526,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const CHANCE = Date.now() < new Date(2027, 0, 3);                    // (signing by Jan 2 is what counts for the feature; after that she only says to sign)
   const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.\nLet me show you around.", "Tonight, you are invited to soar.",
                     ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars\nand get your Winter\u00A0Ball\u00A0plaque.", ".nr-map-btn", "glimmer"],
-                    [CHANCE ? "Sign the Guestbook for a chance to get featured on NOT\u00a0RISING Magazine.\n(AI photo is optional.)" : "Sign the Guestbook.\n(AI photo is optional.)", "guestbook"],
+                    [CHANCE ? "Sign the Guestbook\nfor a chance to get featured\non NOT\u00a0RISING Magazine." : "Sign the Guestbook.", "soaring"],   // (Kathi, Dec 17: "(AI photo is optional)" came out)
                     ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar? 💫"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
   document.querySelector("#pop-hux .vh").textContent = HUX_SAYS.map(huxWords).join(" ").replace(/\n/g, " ");   // (for screen readers: all her lines at once)
@@ -4523,7 +4534,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      ["what she says", "what to light"], lights that place while it's up: the screen goes dark, the place glows gold, and only it,
      her bubble and the row at the foot of her card stay bright. "#hux-map" is her Open the map button; ".nr-map-btn" is the star button in the corner, and a third
      word, "glimmer", sets eleven little stars twinkling round it, one after another; "guestbook" is the wall of photos on the hall's
-     left. Any other line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the same one that shows guests
+     left; "soaring" (Kathi, Dec 17: "highlight the 4 have chosen to soar sign instead of the guestbook. I want to draw attention to
+     how many they are competing with") is THE COUNT, the sign hanging from the moon, lit for real through the dark (#pop-hux.thru in
+     the styles); until the count has come in (the sign still says Get Ready (To soar) With Me), it's the Guestbook's wall instead.
+     Any other line brings the lights back up. The light itself is THE SPOTLIGHT in map.js, the same one that shows guests
      round the map.
      THE GUESTBOOK'S WALL is out in the hall, behind her card, so hallPiece() lays that piece of the hall's own picture over the dark,
      exactly where it is (GUESTBOOK: left, top, width, height, in % of each picture). A phone's screen cuts that wall off at its left
@@ -4538,14 +4552,25 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     el.style.background = `url("${pic.currentSrc || pic.src}") ${-l * z}px ${-t * z}px / ${hall.width * z}px ${hall.height * z}px no-repeat`; return el;
   };
   const huxLight = line => {
-    const card = $("pop-hux"); huxAt = line; if (huxBit) { huxBit.remove(); huxBit = null; }
+    const card = $("pop-hux"); huxAt = line; if (huxBit) { huxBit.remove(); huxBit = null; } card.classList.remove("thru");
+    const chat = huxMsg.closest(".hux-chat"), big = card.querySelector(".hux-big"); chat.classList.remove("under"); chat.style.translate = big.style.translate = "";
     mapReady().then(m => {
       if (huxAt !== line || !m.spot) return;
       if (!card.open || !Array.isArray(line)) return m.spot(card, null);
-      const place = line[1] === "guestbook" ? hallPiece() : card.querySelector(line[1]);
+      const count = line[1] === "soaring" && $("sign").classList.contains("counting") && !$("sign").classList.contains("wait");   // (THE COUNT, once it's up)
+      if (count) {
+        card.classList.add("thru"); $("sign").scrollIntoView({ block: "nearest" });
+        const sg = $("sign").getBoundingClientRect(), bb = huxMsg.getBoundingClientRect(), me = big.getBoundingClientRect();   // (her bubble over the sign, as on a phone:
+        if (bb.left < sg.right && bb.right > sg.left && bb.top < sg.bottom + 12 && bb.bottom > sg.top) {                       //  it slides down, just under it)
+          const by = Math.round(sg.bottom + 14 - bb.top); chat.classList.add("under"); chat.style.translate = `0 ${by}px`;
+          if (me.top >= bb.bottom - 40 && me.left < bb.right && me.right > bb.left) big.style.translate = `0 ${by}px`;     // (she stands under her bubble: she steps down with it)
+        }
+      }
+      const place = count ? $("sign") : line[1] === "guestbook" || line[1] === "soaring" ? hallPiece() : card.querySelector(line[1]);
       m.spot(card, place, [huxMsg], line[2] === "glimmer");
     });
   };
+  $("pop-hux").addEventListener("close", () => $("pop-hux").classList.remove("thru"));   // (her card's own dark is back for next time)
   const huxMsg = $("hux-msg"), huxNote = huxMsg.closest(".note"); let huxRun = 0, huxDone = false;        // (huxDone: she's on her last line)
   const huxWait = ms => new Promise(r => setTimeout(r, ms));
   const huxRead = line => Math.min(6000, Math.max(1800, 1000 + line.trim().split(/\s+/).length * 320));
