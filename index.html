@@ -1471,6 +1471,7 @@ dialog.zoom .close { position: fixed; top: max(14px, env(safe-area-inset-top)); 
 .hs-sub { margin: -4px auto 0 !important; font: 500 12px/1.3 var(--display) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
 /* THE PAPERBACK: Lulu's button, stacked up to 600 px wide; side by side (780 px) on a computer */
 .lulu-slot { width: 100%; max-width: 600px; margin: 4px auto 0; }
+.lulu-hold { position: fixed; left: -9999px; top: 0; width: 760px; opacity: 0; pointer-events: none; }   /* (WARMING THE SHOP: drawn out of sight) */
 .lulu-slot:empty { display: none; }
 /* (Dec 15, "Yes please": THE PAPERBACK on the print cards' frosted glass with its ring of bulbs too. Lulu's box is its
    own white panel; the sides leave room for the bulbs, and on a computer Lulu still gets its 780 px to sit side by side) */
@@ -2244,6 +2245,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     d.showModal();
     const ring = d.querySelector(".tree-lights"); if (ring) drawTreeLights(ring);   // (MERCH'S LIGHTS, on Merch and the print cards: now the card has its size)
     if (name === "tree") { askShelf(); twinkle(); warm(["vol1-cover", "tbh-s1-cover", "tbh-s2-cover", "tbh-holiday-cover"].map(f => `assets/img/nebula9/${f}.webp`)); }   // (THE SHELF, ON ITS WAY)
+    if (name === "tree") setTimeout(() => luluScript().catch(() => {}), 900);   // (WARMING THE SHOP: Lulu's script, while they browse the shelf)
     if (name === "vol1" || name === "tree" || TBH_BOOKS[name]) star("giving");   // (THE MAP: Merch, once a card is up)
     if (name === "theater") star("theater");                           // (THE MAP: Visit the theater)
     if (name === "dressing" || name === "glam") star("wings");        // (THE MAP: Try on wings and crowns: walking in counts)
@@ -3490,6 +3492,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   /* PICTURE TO FILE: a canvas becomes a JPEG (as text), then the canvas is emptied straight away, because iPhones only
      allow a little canvas memory in all and stop drawing when it runs out */
   const jpegOf = (c, q) => { const u = c.toDataURL("image/jpeg", q); c.width = c.height = 0; return u; };
+  const okPic = u => typeof u === "string" && /^data:image\/(jpeg|png)/.test(u) && u.length > 2000;   // (a real picture: some privacy settings, Brave's shields among them, hand back an empty one instead)
   /* THE BOTTOM SHADE (Kathi, Dec 12): a soft gradient over the lower part of the photo, like the shade magazines lay
      under their cover lines, so the name has a steadier ground. It's clear at FADE.from (.5 = halfway down the photo),
      nearly half its full strength halfway to the bottom, and strongest at the bottom edge. On a cover in white ink it
@@ -4169,7 +4172,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       : HG.show ? "Both sides go into the guestbook as soon as you hang it."
       : "Your cover goes into the guestbook as soon as you hang it. The back stays private: only you see it.";
   };
-  const drawBack = async () => { try { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; } catch (e) { HG.back = null; } };   // (if it can't be drawn, the next step still opens)
+  const drawBack = async () => { try { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; if (!okPic(HG.back)) HG.back = null; } catch (e) { HG.back = null; } };   // (if it can't be drawn, the next step still opens)
   const toReview = async () => {
     if (!$("w-name").value) $("w-name").value = $("c-name").value;
     await drawBack(); HG.side = "front"; paintReview(); hsay(""); showStep("review");
@@ -4643,21 +4646,24 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   let cv = null; const backs = new Map();
   const cvWide = matchMedia("(min-aspect-ratio: 1/1) and (min-width: 640px)");   // (THE SPREAD: the same rule as the styles' "wider than it is tall")
   const spread = () => cvWide.matches && !!(cv && cv.w.back);                      // (front and back are side by side, so there's nothing to turn over)
+  /* (Kathi's iPhone, Dec 17: in Brave, the back came up empty) if the back can't be drawn as a picture in this browser, the front stays
+     up and a line says so, rather than an empty space */
   const paintCover = async () => {
-    document.querySelectorAll("#cv-sides [data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === cv.side)));
     if (cv.side === "back" && cv.w.back) {
       const k = cv.w.name + "|" + cv.w.back.heavy + "|" + cv.w.back.more;
-      if (!backs.has(k)) backs.set(k, await backOf(cv.w.back.heavy, cv.w.back.more, firstName(cv.w.name)));
-      $("cv-img").src = backs.get(k); $("cv-img").alt = `The back of ${cv.w.name}'s cover`;
+      if (!backs.has(k)) { const u = await backOf(cv.w.back.heavy, cv.w.back.more, firstName(cv.w.name)).catch(() => ""); if (okPic(u)) backs.set(k, u); }
+      if (backs.has(k)) { $("cv-img").src = backs.get(k); $("cv-img").alt = `The back of ${cv.w.name}'s cover`; }
+      else { cv.side = "front"; $("cv-img").src = cv.w.img; $("cv-img").alt = `${cv.w.name}'s cover`; cvsay("This browser won\u2019t let the back be drawn here."); }
     } else { $("cv-img").src = cv.w.img; $("cv-img").alt = `${cv.w.name}'s cover`; }
+    document.querySelectorAll("#cv-sides [data-side]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.side === cv.side)));
     await paintBack();
   };
   /* THE SPREAD's right-hand side: their back card, drawn the first time it's needed and kept (backs) */
   const paintBack = async () => {
     if (!spread()) return;
     const w = cv.w, k = w.name + "|" + w.back.heavy + "|" + w.back.more, img = $("cv-back");
-    if (!backs.has(k)) { img.style.visibility = "hidden"; backs.set(k, await backOf(w.back.heavy, w.back.more, firstName(w.name))); }
-    if (!cv || cv.w !== w) return;                                    // (they've already gone on to the next cover)
+    if (!backs.has(k)) { img.style.visibility = "hidden"; const u = await backOf(w.back.heavy, w.back.more, firstName(w.name)).catch(() => ""); if (okPic(u)) backs.set(k, u); }
+    if (!cv || cv.w !== w || !backs.has(k)) return;                   // (they've already gone on to the next cover; or it couldn't be drawn here)
     img.src = backs.get(k); img.alt = `The back of ${w.name}'s cover`; img.style.visibility = "";
   };
   cvWide.addEventListener("change", () => {                             // (a phone turned on its side, or back: the front on the left again)
@@ -4884,7 +4890,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     const card = v => `<button class="go crystal" type="button" data-lulu="${list.indexOf(v)}">${esc(v.label)} <span aria-hidden="true">&#x2192;&#xFE0E;</span></button>`;   // (THE PAPERBACK)
     $(pre + "-buy").innerHTML = (/^https:\/\/[^\s"'<>]+$/.test(preview) ? link(preview, "Preview") : "") + live.map(v => v.lulu ? card(v) : link(v.href, v.label)).join("");
     $(pre + "-soon").hidden = live.length > 0;
-    paintFx(live, pre); askFx(live, pre);
+    paintFx(live, pre); askFx(live, pre); warmLulu(live);              // (WARMING THE SHOP)
   };
   const paintVol1 = () => paintBook(VOL1, "v1", "");                 // (no Preview link here any more: the Preview button under the cover opens VOL1_PREVIEW in the Newsstand popup)
   /* THE PAPERBACK CARD: Lulu's buy button (its script, lulu-buy.js, from Lulu) loads the first time the card opens, not
@@ -4897,23 +4903,42 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const luluScript = () => luluLoad || (luluLoad = new Promise((ok, no) => {
     const s = document.createElement("script"); s.src = LULU_JS; s.defer = true; s.onload = ok; s.onerror = no; document.head.appendChild(s);
   }));
+  /* WARMING THE SHOP (Kathi, Dec 17: "The links to Lulu direct are taking forever to load"): Lulu's button has to fetch its
+     script (about 140 KB), the book's details and its cover before it can draw, which on a phone can take seconds. So it
+     starts early, out of sight: Lulu's script as soon as Merch opens, and each book's button as soon as that book's card
+     opens (warmLulu, from paintBook), in a holder off the screen (.lulu-hold). By the time the guest taps Paperback the
+     button is usually drawn already, and THE PAPERBACK card just moves it in. A book's button is made once and kept. */
+  const luluReady = new Map();                                         // (book id: its Lulu button, drawn or drawing)
+  const luluHold = document.createElement("div"); luluHold.className = "lulu-hold"; luluHold.setAttribute("aria-hidden", "true"); luluHold.inert = true;
+  document.body.appendChild(luluHold);
+  const luluButton = id => {
+    if (!luluReady.has(id)) { const b = document.createElement("lulu-buy-button"); b.setAttribute("buy-button-id", id); b.setAttribute("variant", "product-showcase"); luluHold.appendChild(b); luluReady.set(id, b); }
+    return luluReady.get(id);
+  };
+  const warmLulu = list => {
+    const ids = list.filter(v => v.lulu && !luluReady.has(v.lulu)).map(v => v.lulu); if (!ids.length) return;
+    setTimeout(() => luluScript().then(() => ids.forEach(luluButton)).catch(() => {}), 400);   // (just after the card is up, so it opens smoothly)
+  };
+  /* THE PAPERBACK CARD, waiting: "Opening the shop . . ." while Lulu's button draws; after 3 seconds Lulu's own checkout link
+     joins it ("Taking a while?"), so nobody is stuck waiting, and the button keeps trying for up to 30 seconds; once it's drawn,
+     both go. If Lulu's script can't load at all, the plain link shows at once. */
   const showLulu = v => {
     const slot = $("lulu-slot");
-    if (slot.dataset.id !== v.lulu) {                                 // (Lulu's button for this book, made once)
-      slot.dataset.id = v.lulu; slot.innerHTML = "";
-      const b = document.createElement("lulu-buy-button");
-      b.setAttribute("buy-button-id", v.lulu); b.setAttribute("variant", "product-showcase"); slot.appendChild(b);
+    if (slot.dataset.id !== v.lulu) {                                 // (this book's button in; the last book's back out of sight, kept)
+      slot.dataset.id = v.lulu; [...slot.children].forEach(old => luluHold.appendChild(old));
+      slot.appendChild(luluButton(v.lulu));
     }
-    $("lulu-plain").innerHTML = `<a href="${esc(v.href)}" target="_blank" rel="noopener">Open Lulu&rsquo;s checkout &#x2197;&#xFE0E;</a>`;
+    const link = `<a href="${esc(v.href)}" target="_blank" rel="noopener">Open Lulu&rsquo;s checkout &#x2197;&#xFE0E;</a>`;
     const drawn = () => { const b = slot.firstElementChild; return !!(b && b.shadowRoot && b.shadowRoot.querySelector("button")); };
     let gaveUp = false, tries = 0;
-    const plain = () => { gaveUp = true; $("lulu-wait").hidden = true; $("lulu-plain").hidden = false; };
+    const plain = () => { gaveUp = true; $("lulu-wait").hidden = true; $("lulu-plain").innerHTML = link; $("lulu-plain").hidden = false; };
     $("lulu-plain").hidden = true; $("lulu-wait").hidden = drawn();
     luluScript().catch(plain);                                         // (Lulu's script didn't load: the plain link at once)
-    const look = () => {                                               // (every quarter second, 40 times: 10 seconds)
-      if (gaveUp) return;
-      if (drawn()) { $("lulu-wait").hidden = true; return; }
-      if (++tries > 40) return plain();
+    const look = () => {                                               // (every quarter second)
+      if (gaveUp || slot.dataset.id !== v.lulu || !$("pop-lulu").open) return;
+      if (drawn()) { $("lulu-wait").hidden = $("lulu-plain").hidden = true; return; }
+      if (++tries === 12) { $("lulu-plain").innerHTML = "Taking a while? " + link; $("lulu-plain").hidden = false; }   // (3 seconds)
+      if (tries > 120) return plain();                                 // (30 seconds: it isn't coming)
       setTimeout(look, 250);
     };
     look();
