@@ -4175,8 +4175,17 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const drawBack = async () => { try { HG.back = heavyOK() ? await backOf(heavyWord(), HG.more, signer()) : null; if (!okPic(HG.back)) HG.back = null; } catch (e) { HG.back = null; } };   // (if it can't be drawn, the next step still opens)
   const toReview = async () => {
     if (!$("w-name").value) $("w-name").value = $("c-name").value;
-    await drawBack(); HG.side = "front"; paintReview(); hsay(""); showStep("review");
+    await drawBack(); HG.side = "front"; paintReview(); hsay(""); hangSaid = false; showStep("review");
   };
+  /* HUX AT HANG IT (Kathi, Dec 17: "Do it where the Hang It buttons appear"): once the Save | Hang it row comes into view
+     (straight away on a tall screen; on a phone, when they scroll down to it), Hux says her line at Hang it (GUIDE.hang),
+     once each time they reach this step */
+  let hangSaid = false;
+  const onReview = () => !document.querySelector('#pop-hang [data-step="review"]').hidden;
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => {
+    if (hangSaid || !isOpen() || !onReview() || !es.some(e => e.isIntersecting)) return;
+    hangSaid = true; guide("hang", 500, onReview);
+  }, { threshold: .9 }).observe($("hang-it").parentElement);
   $("h-skip").addEventListener("click", () => { HG.heavy = null; HG.heavyOther = ""; $("h-heavy-other").value = ""; HG.more = ""; $("h-more").value = ""; paintHeavy(); toReview(); });
   $("h-next").addEventListener("click", () => toReview());
   $("h-sides").addEventListener("click", e => { const b = e.target.closest("[data-side]"); if (b) { HG.side = b.dataset.side; paintReview(); } });
@@ -4505,7 +4514,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      time (Kathi, Dec 16); to add a line, add another pair of quotes and a comma. (\n starts a new line inside a bubble; \u00a0 is a space that never breaks, so NOT RISING stays on one line.) */
   const CHANCE = Date.now() < new Date(2027, 0, 3);                    // (signing by Jan 2 is what counts for the feature; after that she only says to sign)
   const HUX_SAYS = ["OMG Hi!", "I'm Huxley, your cosmic guide.\nLet me show you around.", "Tonight, you are invited to soar.",
-                    ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars\nto discover different rooms.", ".nr-map-btn", "glimmer"],
+                    ["Here's the Winter Ball Program.\nWe're doing a scavenger hunt.", ".nr-map-btn"], ["Catch all 11 stars\nand get your Winter\u00A0Ball\u00A0plaque.", ".nr-map-btn", "glimmer"],
                     [CHANCE ? "Sign the Guestbook for a chance to get featured on NOT\u00a0RISING Magazine.\n(AI photo is optional.)" : "Sign the Guestbook.\n(AI photo is optional.)", "guestbook"],
                     ["Access your map here", "#hux-map"], ["Or in the upper right corner of screen.", ".nr-map-btn"], "Ready to soar? 💫"];
   const huxWords = line => Array.isArray(line) ? line[0] : line;
@@ -4597,6 +4606,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
                { say: CHANCE ? "Sign the Guestbook for a chance to be featured in NOT\u00a0RISING in\u00a02027." : "Sign the Guestbook here.",
                  at: () => S.replace ? null : $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here to see yourself on the cover, or to sign the Guestbook.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
+    hang:     [{ say: "See how it looks on the Wall. You can change or delete\u00a0it\u00a0after.", at: () => $("hang-it") }],   // (Kathi, Dec 17: on the Guestbook's last step, at Hang it)
   };
   const guide = (name, wait = 700, ok = () => true) => {
     const card = document.querySelector("dialog.pop[open]") || document.body;
