@@ -2234,7 +2234,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   #pop-cover .note.both .h-cover { width: max(116px, calc((100dvh - var(--edge) - var(--pad) - var(--under)) * .773)); }
   #pop-cover .note.both > .kicker { margin: 10px 0 3px; font-size: 9px; } #pop-cover .note.both > h2 { font-size: 14px; }
   #pop-cover .note.both #cv-mine > .acts { margin-top: 6px; gap: 4px; } #pop-cover .note.both #cv-mine > .acts > .go { padding: 9px 2px; font-size: 8.5px; letter-spacing: .02em; gap: .3em; white-space: nowrap; }
-  #pop-cover .note .fine, :is(#pop-vol1, #pop-s1, #pop-s2, #pop-hs) .bk-nav { margin-top: 4px !important; }
+  #pop-cover .note .fine, :is(#pop-vol1, #pop-s1, #pop-s2, #pop-hs, .bundle-card) .bk-nav { margin-top: 4px !important; }
   #pop-hux { --foot: 30px; } #pop-hux .note { padding: 30px 34px calc(var(--foot) + 43px); }
   :is(#pop-tree, #pop-vol1) .note p.kicker { font-size: 11px; letter-spacing: .1em; }
   .mk-style.three button { padding-left: 10px; padding-right: 10px; letter-spacing: .08em; }
@@ -2335,6 +2335,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "booth") star("pose");                                // (THE MAP: Strike a pose: walking in counts)
     if (name === "booth") setTimeout(() => readyBooth(), 1200);       // (GETTING READY EARLY, once the card and Hux are up)
     if (!back && (name === "booth" || (name === "dressing" && from !== "glam" && from !== "review"))) guide(name);   // (HUX, THE COSMIC GUIDE: every time they walk in, but not when they step back, or go to and fro between the two mirrors)
+    if (!back && name === "tree") guide("tree", 1100);               // (HUX, THE COSMIC GUIDE: Merch's prints and bundles, once the shelf is up)
   };
   document.querySelectorAll("[data-pop]").forEach(b => b.addEventListener("click", () => open(b.dataset.pop)));
   document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => open(b.dataset.next)));
@@ -4725,6 +4726,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        print     the Photobooth, as soon as their print is up (from Dec 20): the frames, Save and Share, then the Guestbook. The lit
                  buttons work while she talks, and the print stays bright, so they can see each frame as they tap it
        back      they've been to ChatGPT and come back: on the Make it in your AI card, or in the hall if their phone had let the page go
+       tree      Merch (Kathi, Dec 19: "I would like Hux to show up in the merch area to show them the prints and the bundles"):
+                 the books on the tree, then the Bundles line under it. Every time they walk in (not when they come Back to it)
      To change her words, change what's after say, between the quotes. at: is the place she lights (a list in [ ] is lit as one); also: one more place to leave bright; glimmer: true sets stars twinkling round it. */
   const GUIDE = {
     dressing: [{ say: "Tap the arrows to try on wings.", at: () => dbox.querySelector(".mk-mirror") },
@@ -4739,6 +4742,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
                  at: () => S.replace ? null : $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here to see yourself on the cover, or to sign the Guestbook.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
     hang:     [{ say: "See how it looks on the Wall. You can change or delete\u00a0it\u00a0after.", at: () => $("hang-it") }],   // (Kathi, Dec 17: on the Guestbook's last step, at Hang it)
+    tree:     [{ say: "I supervised while my human designed them. She worked really hard. Tap one to see it up close.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
+               { say: "Want more than one? A bundle saves you up to\u00a027%.", at: () => document.querySelector("#pop-tree .tree-bundles") }],   // (Kathi, Dec 19: Merch; the first stop is her line, word for word)
   };
   const guide = (name, wait = 700, ok = () => true) => {
     const card = document.querySelector("dialog.pop[open]") || document.body;
@@ -5112,8 +5117,10 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     open("lulu"); showLulu(v);
   }));
   /* BOOK_ROW: SWIPING BETWEEN THE BOOKS (see the styles). BOOKS is their order, as on Merch's tree from the top: to add
-     a book, add its card's name here (and to PLACE). open(name, true) opens it without making it a step back. */
-  const BOOKS = ["vol1", "s1", "s2", "hs"];
+     a book, add its card's name here (and to PLACE). open(name, true) opens it without making it a step back.
+     (Kathi, Dec 19: "I also want all bundles to show up in the scrolls") the three bundles follow the four books, in the
+     order of Merch's Bundles line: Holiday, To Be Human, Collector's. */
+  const BOOKS = ["vol1", "s1", "s2", "hs", "bhol", "btbh", "bcol"];
   const goBook = (from, step) => {
     const to = BOOKS[(BOOKS.indexOf(from) + step + BOOKS.length) % BOOKS.length], d = $("pop-" + to);
     d.classList.remove("bk-in-r", "bk-in-l"); d.classList.add(step > 0 ? "bk-in-r" : "bk-in-l");
