@@ -426,6 +426,7 @@ html.nr-reading #pop-news > .news-back { opacity: 0; pointer-events: none; }
 #pop-hux .hux-msg { max-width: 100%; margin: 0; font: 700 17px/1.3 var(--body); color: #fff; }   /* (over the card's own p styles: without margin 0 the bubble drifted to the middle and its tail missed her head) */
 #pop-hux .hux-chat.long .hux-msg { font-size: clamp(14px, 4vw, 17px); padding-left: .6em; padding-right: .6em; }
 .hux-msg .words { white-space: pre-line; }                             /* (a line break in HUX'S LINES shows as one) */
+.nr-tour p { white-space: pre-line; }                                   /* (Dec 19) and in a tour line too (GUIDE: Merch's two lines) */
 .hux-msg .dots { display: flex; gap: .22em; padding: .32em .1em; }
 .hux-msg .dots i { width: .32em; height: .32em; border-radius: 50%; background: rgba(255,255,255,.92); animation: hux-hop .6s ease-in-out infinite; }
 .hux-msg .dots i:nth-child(2) { animation-delay: .1s; } .hux-msg .dots i:nth-child(3) { animation-delay: .2s; }
@@ -4748,7 +4749,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
                  at: () => S.replace ? null : $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here to see yourself on the cover, or to sign the Guestbook.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
     hang:     [{ say: "See how it looks on the Wall. You can change or delete\u00a0it\u00a0after.", at: () => $("hang-it") }],   // (Kathi, Dec 17: on the Guestbook's last step, at Hang it)
-    tree:     [{ say: "Get your print copies here. I supervised when my human built them. She worked really hard.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
+    tree:     [{ say: "Get your print copies here. I supervised when my human created them. She worked really hard.\nTap a cover to see it up close.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
                ...(BUNDLES_ON ? [{ say: "Want more than one? A bundle saves you up to\u00a027%.", at: () => document.querySelector("#pop-tree .tree-bundles") }] : [])],   // (Kathi, Dec 19: Merch; the first stop is her line, word for word)
   };
   const guide = (name, wait = 700, ok = () => true) => {
