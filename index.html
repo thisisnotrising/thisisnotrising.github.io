@@ -4742,7 +4742,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
                  at: () => S.replace ? null : $("hang"), also: () => print }],
     back:     [{ say: "You're back! Add your portrait here to see yourself on the cover, or to sign the Guestbook.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
     hang:     [{ say: "See how it looks on the Wall. You can change or delete\u00a0it\u00a0after.", at: () => $("hang-it") }],   // (Kathi, Dec 17: on the Guestbook's last step, at Hang it)
-    tree:     [{ say: "I supervised while my human designed them. She worked really hard. Tap one to see it up close.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
+    tree:     [{ say: "These are prints. I supervised when my human built them. She worked really hard.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
                { say: "Want more than one? A bundle saves you up to\u00a027%.", at: () => document.querySelector("#pop-tree .tree-bundles") }],   // (Kathi, Dec 19: Merch; the first stop is her line, word for word)
   };
   const guide = (name, wait = 700, ok = () => true) => {
