@@ -2262,6 +2262,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
 <script>
 {
   const $ = id => document.getElementById(id);
+  /* THE BUNDLES' SWITCH (Kathi, Dec 19, the day before launch: launch with the single copies first). false hides every
+     way to the three bundles: Merch's Bundles line, the In a bundle line on each book's card, the bundles in the books'
+     swipe row, Hux's bundles stop, and their direct links (?go=bhol and the rest open Merch instead). Their cards stay
+     in the page, ready: change false to true to bring them all back at once. */
+  const BUNDLES_ON = false;
   /* STAGING = this is the staging copy: shows the staging tools (the warmth switch, the render list). build.py sets it
      to false for the live site, which hides them. */
   const STAGING = "no" === "yes";
@@ -2303,6 +2308,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     if (name === "theater" && !(BACKSTAGE || STAGING || isOpen())) name = "theater-soon";
     /* MERCH OPENS WITH THE BALL (Kathi, Dec 16: "save the merch card for Dec 20"): until then every way to it, and to each book's
        card, gets the "Opens Dec 20" card. Backstage Passes are in already (isOpen knows; its switch shows both sides). */
+    if (!BUNDLES_ON && /^(bhol|btbh|bcol)$/.test(name)) name = "tree";       // (THE BUNDLES' SWITCH)
     if (/^(tree|vol1|s1|s2|hs|lulu|news|bhol|btbh|bcol)$/.test(name) && !isOpen()) name = "tree-soon";
     const d = $("pop-" + name); if (!d || d.open) return;
     const from = (document.querySelector("dialog.pop[open]") || { id: "" }).id.slice(4) || null;   // (the card they're on, if any)
@@ -4743,7 +4749,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     back:     [{ say: "You're back! Add your portrait here to see yourself on the cover, or to sign the Guestbook.", at: () => $("pop-soar").open ? toBooth : document.querySelector('.panel [data-pop="booth"]') }],
     hang:     [{ say: "See how it looks on the Wall. You can change or delete\u00a0it\u00a0after.", at: () => $("hang-it") }],   // (Kathi, Dec 17: on the Guestbook's last step, at Hang it)
     tree:     [{ say: "Get your print copies here. I supervised when my human built them. She worked really hard.", at: () => [...document.querySelectorAll("#pop-tree .tree-book")], glimmer: true },
-               { say: "Want more than one? A bundle saves you up to\u00a027%.", at: () => document.querySelector("#pop-tree .tree-bundles") }],   // (Kathi, Dec 19: Merch; the first stop is her line, word for word)
+               ...(BUNDLES_ON ? [{ say: "Want more than one? A bundle saves you up to\u00a027%.", at: () => document.querySelector("#pop-tree .tree-bundles") }] : [])],   // (Kathi, Dec 19: Merch; the first stop is her line, word for word)
   };
   const guide = (name, wait = 700, ok = () => true) => {
     const card = document.querySelector("dialog.pop[open]") || document.body;
@@ -5004,12 +5010,14 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   };
   /* BUNDLES (Kathi, Dec 19): each bundle card's buy button, from Dec 20 like the books'. They're in Kathi's
      thisisnotrising.org shop (WooCommerce, printed and shipped by Lulu Direct), so the button leaves for the shop in a new
-     tab (no usd: the line about Lulu charging in US dollars is for Lulu's own checkout). Each book's card names its bundles
+     tab. (Kathi, Dec 19: "make sure each bundle card also has their equivalent international currency sign and the
+     notice") usd shows the price in other currencies like the books' (THE PRICE IN YOUR CURRENCY); by says who charges in
+     US dollars in the notice under it (the shop, not Lulu, for these). Each book's card names its bundles
      (IN A BUNDLE), and those names open these cards first. */
   const BUNDLES = {
-    bhol: [ { label: "Get the bundle \u00b7 $43.99", kind: "print", href: "https://thisisnotrising.org/product/not-rising-magazine-holiday-bundle/" } ],
-    btbh: [ { label: "Get the bundle \u00b7 $29.99", kind: "print", href: "https://thisisnotrising.org/product/to-be-human-bundle/" } ],
-    bcol: [ { label: "Get the bundle \u00b7 $60", kind: "print", href: "https://thisisnotrising.org/product/collectors-bundle/" } ],
+    bhol: [ { label: "Get the bundle \u00b7 $43.99 USD", kind: "print", usd: 43.99, by: "The shop", href: "https://thisisnotrising.org/product/not-rising-magazine-holiday-bundle/" } ],
+    btbh: [ { label: "Get the bundle \u00b7 $29.99 USD", kind: "print", usd: 29.99, by: "The shop", href: "https://thisisnotrising.org/product/to-be-human-bundle/" } ],
+    bcol: [ { label: "Get the bundle \u00b7 $60 USD", kind: "print", usd: 60, by: "The shop", href: "https://thisisnotrising.org/product/collectors-bundle/" } ],
   };
   /* IN A BUNDLE (Kathi, Dec 19): each book's card names the bundles it's in, on one line under its buttons ("In a bundle
      . To Be Human . Collector's"); each name opens that bundle's card. Keyed like paintBook's ids (v1 = Vol. 1). It shows
@@ -5018,7 +5026,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   const BUNDLE_NAME = { bhol: "Holiday", btbh: "To Be Human", bcol: "Collector\u2019s" };
   const paintInBundles = pre => {
     const el = $(pre + "-bundles"); if (!el) return;
-    const ids = (IN_BUNDLES[pre] || []).filter(id => isOpen() && BUNDLES[id] && BUNDLES[id].some(v => /^https:\/\/[^\s"'<>]+$/.test(v.href)));
+    const ids = (IN_BUNDLES[pre] || []).filter(id => BUNDLES_ON && isOpen() && BUNDLES[id] && BUNDLES[id].some(v => /^https:\/\/[^\s"'<>]+$/.test(v.href)));
     el.hidden = !ids.length;
     el.innerHTML = ids.length ? "In a bundle &middot; " + ids.map(id => `<button class="link" type="button" data-open="${id}">${esc(BUNDLE_NAME[id])}</button>`).join(" &middot; ") : "";
   };
@@ -5040,7 +5048,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     $(pre + "-fx").hidden = !priced.length;
     $(pre + "-fx").innerHTML = priced.map(v => `<span class="fx">${esc((priced.length > 1 ? v.label.split(" \u00b7")[0] + ": " : "")
       + FX.filter(c => fxRates[c]).map(c => money(v.usd * fxRates[c], c)).join(" \u00b7 "))}</span>`).join("")
-      + (priced.length ? "Lulu charges in US dollars and your bank converts." : "");
+      + (priced.length ? (priced[0].by || "Lulu") + " charges in US dollars and your bank converts." : "");   // (by: THE BUNDLES)
   };
   const askFx = (live, pre = "v1") => {
     if (fxAsked || !live.some(v => v.usd)) return; fxAsked = true;
@@ -5120,7 +5128,8 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
      a book, add its card's name here (and to PLACE). open(name, true) opens it without making it a step back.
      (Kathi, Dec 19: "I also want all bundles to show up in the scrolls") the three bundles follow the four books, in the
      order of Merch's Bundles line: Holiday, To Be Human, Collector's. */
-  const BOOKS = ["vol1", "s1", "s2", "hs", "bhol", "btbh", "bcol"];
+  const BOOKS = ["vol1", "s1", "s2", "hs", ...(BUNDLES_ON ? ["bhol", "btbh", "bcol"] : [])];   // (THE BUNDLES' SWITCH)
+  if (!BUNDLES_ON) document.querySelectorAll(".tree-bundles").forEach(el => el.hidden = true);   // (THE BUNDLES' SWITCH: Merch's Bundles line)
   const goBook = (from, step) => {
     const to = BOOKS[(BOOKS.indexOf(from) + step + BOOKS.length) % BOOKS.length], d = $("pop-" + to);
     d.classList.remove("bk-in-r", "bk-in-l"); d.classList.add(step > 0 ? "bk-in-r" : "bk-in-l");
