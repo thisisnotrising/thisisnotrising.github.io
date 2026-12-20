@@ -4043,9 +4043,13 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        - readyBooth, a moment after they walk into the Photobooth (so the card itself draws first): the prints' fonts
          start arriving, and from Dec 20 (when the covers are made) the face finder too
        - readyPhoto, a moment after they choose a photo (once it's in the mirror): its film is made (filmOnce keeps
-         it, so the tap doesn't make it twice), and from Dec 20 the face finder looks for the faces in it, while they
-         tick the box and tap Take the photo
-     The tap then picks up what's already done. The face finder's time limit (FACE_WAIT) counts from choosing the photo. */
+         it, so the tap doesn't make it twice)
+     The tap then picks up what's already done.
+     NOT THE FACE FINDER'S FIRST LOOK (Kathi, Dec 19: "this keeps freezing"): from Dec 18 to 19 the face finder also
+     looked for the faces right after the photo was chosen. Its first look ties up the whole page while the phone's
+     graphics chip gets ready (about 3.5 seconds on a phone-speed test), so the page froze just as guests ticked the box
+     or typed their name. Now it looks at the tap, while "Developing . . ." is up and there's nothing to tap. (It still
+     arrives early, in readyBooth: that part is quick.) */
   const readyBooth = () => {
     const fonts = isOpen() ? [...POLAROID_FONTS, ...COVER_FONTS, ...STRIP_FONTS] : POLAROID_FONTS;
     cssReady.then(() => fonts.forEach(f => document.fonts.load(f).catch(() => {})));   // (asks for them only: the prints still wait their own 4 seconds)
@@ -4062,11 +4066,11 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
   };
   const readyPhoto = src => {
     if (S.portrait !== src) return;                                   // (they've chosen another since)
-    const job = filmOnce(src);
-    if (isOpen() && COVER_LAYOUT === "face") job.then(loadImg).then(facesIn).catch(() => {});
+    filmOnce(src);                                                    // (the face finder waits for the tap: see NOT THE FACE FINDER'S FIRST LOOK)
   };
   const SHOOT_WAIT = 40000, DEVELOPING = $("dev").innerHTML; let shot = 0;
   const develop = async src => {
+    await new Promise(ok => requestAnimationFrame(() => setTimeout(ok, 0)));   // ("Developing . . ." shows on screen first, before the heavy work)
     const film1 = await filmOnce(src), ball = isOpen(), name = ball ? $("c-name").value : "", w = HG.made ? fiveWords() : [];   // (the five words, once they've seen them on a cover)
     const made = { colour: await polaroidOf(film1, captionSaid()) };
     if (ball) {                                                       // (from Dec 20: the two covers and the strip too)
