@@ -3539,8 +3539,17 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
        with no room beside the guest, a group may cross hair or shoulders, never a face (shrinking to 55% if it must).
        If they don't all fit, all the words get a little smaller together, so none is left off. All of it stays above
        the name. GUEST_SHOULDERS says how wide the guest is below the head (0: only the head is kept clear). */
+  /* PETS (Kathi, Dec 21: "why are the animals' faces being cropped like this?"). The face finder only knows human
+     faces (on Bua Bein's and Millie the Cat's covers it was never more than 34% sure), and UPPER BODY frames a person
+     from the top of the head to the waist, which on a pet is the wing tips, crown and ears, so the cut fell at the eyes.
+     So when the guest's AI portrait is of their pet (they copied a pet's prompt: the Photobooth's tick says "this is
+     my pet"), the cover skips both and keeps nearly the whole picture, like COME AS YOU ARE. Its words keep clear of
+     PET_CLEAR, the middle of the photo where a centred pet's face sits (shares of the photo's width and height:
+     x0/x1 = left and right, y0/y1 = top and bottom). */
+  const isPet = () => S.door !== "asis" && KEEP.get("pet") === "1";
+  const PET_CLEAR = { x0: .2, x1: .8, y0: .05, y1: .75 };
   const COVER_LAYOUT = "face";
-  const GUEST_SHOULDERS = 1;                                        // (how far the shoulders spread past the head, in face-widths each side; 0 = only the head is kept clear)
+  const GUEST_SHOULDERS = 1;                                       // (how far the shoulders spread past the head, in face-widths each side; 0 = only the head is kept clear)
   const FACE_CROP = { face: .2, top: .24 };
   const facesInMemo = new Map();
   const facesIn = pic => {
@@ -3637,8 +3646,9 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
       return { sx: (p.width - sw) / 2, sy: (p.height - sh) * .1, sw, sh };
     };
     // THE FACE CROP: framed on the faces, if the face finder found any; otherwise as before
-    const found = COVER_LAYOUT === "face" ? await facesIn(pic) : null;
-    const f = found ? faceCrop(pic, found, pw / ph) : S.door === "asis" ? whole(pic, pw / ph) : upperBody(pic, pw / ph);
+    const pet = isPet();                                            // (PETS: no face finder, nearly the whole picture)
+    const found = COVER_LAYOUT === "face" && !pet ? await facesIn(pic) : null;
+    const f = found ? faceCrop(pic, found, pw / ph) : S.door === "asis" || pet ? whole(pic, pw / ph) : upperBody(pic, pw / ph);
     x.drawImage(pic, f.sx, f.sy, f.sw, f.sh, px, py, pw, ph);      // the window, filling the photo
     // the faces on the cover: unpadded (heads, for THE FLOW) and padded (faces, for NEVER OVER A FACE)
     const heads = found ? found.map(b => ({ x0: px + (b.x - f.sx) * pw / f.sw, x1: px + (b.x + b.w - f.sx) * pw / f.sw,
@@ -3647,6 +3657,7 @@ dialog.pop { --edge: 88px; --pad: 96px; --words: clamp(230px, 27vw, 430px); }
     const close = S.door === "asis", pad = close ? CLOSE_PAD : FACE_PAD;   // (COME AS YOU ARE: only the face kept clear)
     const faces = heads ? heads.map(b => { const w = b.x1 - b.x0, h = b.y1 - b.y0;
         return { x0: b.x0 - w * pad.side, x1: b.x1 + w * pad.side, y0: b.y0 - h * pad.top, y1: b.y1 + h * pad.bottom }; })
+      : pet ? [{ x0: px + pw * PET_CLEAR.x0, x1: px + pw * PET_CLEAR.x1, y0: py + ph * PET_CLEAR.y0, y1: py + ph * PET_CLEAR.y1 }]   // (PETS)
       : raves && raves.length ? await facesOn(pic, f, px, py, pw, ph) : [];   // (see FACES: for THE RAVES)
     /* NOIR (a touch of it): every pixel of the photo, one by one (j = row, k = column):
          1. grey, mixed the way portrait photographers do with a red filter (more red, less blue), so skin glows
